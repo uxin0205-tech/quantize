@@ -1,0 +1,959 @@
+{
+  "units": "AP and F1 in points out of 100, storage in bytes",
+  "s16": {
+    "selected": {
+      "case": "mix18",
+      "source_or_addon_sha256": "dae2d4953b4fb42f15a4543c84c6e349eb11a31698c4a1dcabe9c91f4f4d0abd",
+      "source_parameters": 19891680,
+      "training_inputs": {
+        "count": 128,
+        "seed": 1219,
+        "modules": 153,
+        "partition": "search-train",
+        "ids_digest": "c46b806970047cd3de75dab58ab144cc85c8f800eebf40cfdb10e0cbccca8d07"
+      },
+      "allowance": 0.018,
+      "by_component": {
+        "other": {
+          "counts": {
+            "8": 2302856,
+            "4": 67648,
+            "6": 4389488,
+            "7": 12704104
+          },
+          "mean_bits": 6.882369260817456
+        },
+        "attention": {
+          "counts": {
+            "6": 51456,
+            "7": 306112,
+            "8": 42304
+          },
+          "mean_bits": 6.977112676056338
+        }
+      },
+      "matched_parameter_tensors": 302,
+      "savings_vs_w8_percent": 13.287114245130116,
+      "savings_vs_nominal_fp32_percent": 77.96121921325901,
+      "zip": "release/s16-mixed.zip",
+      "zip_bytes": 16880467,
+      "zip_sha256": "593162a7b585cd1d9c5360d1def81b680f820ed61861e3fbe40751c3e4148899"
+    },
+    "storage": {
+      "data8": {
+        "model_bytes": 20222525,
+        "mean_bits": 8.0,
+        "parameter_histogram": {
+          "8": 19863968
+        },
+        "payload_sha256": "70759d4ad9fbf91237dca445383c6cdae6cdf7f7eb41048aae1c0f9d096eb148"
+      },
+      "flat6": {
+        "model_bytes": 15353744,
+        "mean_bits": 6.008496187670056,
+        "parameter_histogram": {
+          "8": 84384,
+          "6": 19779584
+        },
+        "payload_sha256": "2fde073552605b33248044e564e658a82bdb2054f05b283a872db1f8b679caab"
+      },
+      "weight18": {
+        "model_bytes": 17809523,
+        "mean_bits": 6.99486205374475,
+        "parameter_histogram": {
+          "8": 2395652,
+          "6": 2486192,
+          "7": 14978284,
+          "4": 3840
+        },
+        "payload_sha256": "89cfe7d6b6e564cbb2ba8b2cc1ba1adf325970a5eff744b0f3320c5a37fd06ff"
+      },
+      "moment18": {
+        "model_bytes": 17535536,
+        "mean_bits": 6.884276495008449,
+        "parameter_histogram": {
+          "8": 2345160,
+          "4": 67648,
+          "6": 4440944,
+          "7": 13010216
+        },
+        "payload_sha256": "1429d67de241539240d4476dab3af9923cbc056e656ec62f417028246eb5fce1"
+      },
+      "mix18": {
+        "model_bytes": 17535535,
+        "mean_bits": 6.884276495008449,
+        "parameter_histogram": {
+          "8": 2345160,
+          "4": 67648,
+          "6": 4440944,
+          "7": 13010216
+        },
+        "payload_sha256": "af85c5d8e28019e3e9b9990dbf431207689dc808674e68439ad2a025bfe33c6f"
+      },
+      "mix30": {
+        "model_bytes": 16025044,
+        "mean_bits": 6.275770681869806,
+        "parameter_histogram": {
+          "8": 506004,
+          "4": 312320,
+          "6": 13955112,
+          "7": 5090532
+        },
+        "payload_sha256": "23dd84cdbe1c6e9fb70582ec737cfcd7eb84cfcbd708b4bc16834c8c93e9b4fe"
+      },
+      "shuffle18": {
+        "model_bytes": 17535535,
+        "mean_bits": 6.884276495008449,
+        "parameter_histogram": {
+          "8": 2345160,
+          "4": 67648,
+          "6": 4440944,
+          "7": 13010216
+        },
+        "payload_sha256": "ff3c2b28f09598b3c6f96af38151013d3333205ca6849ed9bf82b3ea467edb58"
+      },
+      "shuffle18_1220": {
+        "model_bytes": 17535535,
+        "mean_bits": 6.884276495008449,
+        "parameter_histogram": {
+          "8": 2345160,
+          "4": 67648,
+          "6": 4440944,
+          "7": 13010216
+        },
+        "payload_sha256": "4006abea38a007cc0978e4c27910cfe58277f547afd39a4c40f34e672438ebab"
+      },
+      "shuffle18_1221": {
+        "model_bytes": 17535535,
+        "mean_bits": 6.884276495008449,
+        "parameter_histogram": {
+          "8": 2345160,
+          "4": 67648,
+          "6": 4440944,
+          "7": 13010216
+        },
+        "payload_sha256": "0d0027d7e5b47e430ae16f727040e39515d6c46880c315c4eeaf5b0bcbc69361"
+      }
+    },
+    "dev": {
+      "fp": {
+        "file": "runs/s16/dev_row/scores.json",
+        "images": 600,
+        "ball": {
+          "AP": 68.60374344088405,
+          "F1": 95.26462395543176,
+          "tp": 342,
+          "pred": 356,
+          "gt": 362
+        },
+        "bat": {
+          "AP": 79.90687781182937,
+          "F1": 97.04984740590031,
+          "tp": 477,
+          "pred": 494,
+          "gt": 489
+        },
+        "endpoints": {
+          "visible": 964,
+          "point02": 474,
+          "point05": 830,
+          "point10": 915,
+          "point15": 921
+        }
+      },
+      "data8": {
+        "file": "runs/s16/dev_rgb/scores.json",
+        "images": 600,
+        "ball": {
+          "AP": 68.48746124470657,
+          "F1": 94.56066945606695,
+          "tp": 339,
+          "pred": 355,
+          "gt": 362
+        },
+        "bat": {
+          "AP": 79.51187765824143,
+          "F1": 96.46107178968654,
+          "tp": 477,
+          "pred": 500,
+          "gt": 489
+        },
+        "endpoints": {
+          "visible": 964,
+          "point02": 473,
+          "point05": 825,
+          "point10": 913,
+          "point15": 923
+        }
+      },
+      "flat6": {
+        "file": "runs/s16/dev_flat6/scores.json",
+        "images": 600,
+        "ball": {
+          "AP": 67.78184698828235,
+          "F1": 93.03621169916435,
+          "tp": 334,
+          "pred": 356,
+          "gt": 362
+        },
+        "bat": {
+          "AP": 79.37432308098484,
+          "F1": 95.63451776649747,
+          "tp": 471,
+          "pred": 496,
+          "gt": 489
+        },
+        "endpoints": {
+          "visible": 964,
+          "point02": 417,
+          "point05": 809,
+          "point10": 896,
+          "point15": 912
+        }
+      },
+      "weight18": {
+        "file": "runs/s16/dev_weight18/scores.json",
+        "images": 600,
+        "ball": {
+          "AP": 67.34970980426566,
+          "F1": 94.15041782729804,
+          "tp": 338,
+          "pred": 356,
+          "gt": 362
+        },
+        "bat": {
+          "AP": 79.9777291956611,
+          "F1": 96.34146341463415,
+          "tp": 474,
+          "pred": 495,
+          "gt": 489
+        },
+        "endpoints": {
+          "visible": 964,
+          "point02": 477,
+          "point05": 806,
+          "point10": 905,
+          "point15": 911
+        }
+      },
+      "moment18": {
+        "file": "runs/s16/dev_moment18/scores.json",
+        "images": 600,
+        "ball": {
+          "AP": 67.59931003263974,
+          "F1": 94.29763560500696,
+          "tp": 339,
+          "pred": 357,
+          "gt": 362
+        },
+        "bat": {
+          "AP": 79.5776304888529,
+          "F1": 96.53061224489797,
+          "tp": 473,
+          "pred": 491,
+          "gt": 489
+        },
+        "endpoints": {
+          "visible": 964,
+          "point02": 466,
+          "point05": 809,
+          "point10": 898,
+          "point15": 909
+        }
+      },
+      "mix18": {
+        "file": "runs/s16/dev_mix18/scores.json",
+        "images": 600,
+        "ball": {
+          "AP": 68.24383378055417,
+          "F1": 94.98607242339833,
+          "tp": 341,
+          "pred": 356,
+          "gt": 362
+        },
+        "bat": {
+          "AP": 79.50373675185921,
+          "F1": 96.76113360323887,
+          "tp": 478,
+          "pred": 499,
+          "gt": 489
+        },
+        "endpoints": {
+          "visible": 964,
+          "point02": 470,
+          "point05": 827,
+          "point10": 918,
+          "point15": 924
+        }
+      },
+      "mix30": {
+        "file": "runs/s16/dev_mix30/scores.json",
+        "images": 600,
+        "ball": {
+          "AP": 68.22011357878823,
+          "F1": 94.54545454545455,
+          "tp": 338,
+          "pred": 353,
+          "gt": 362
+        },
+        "bat": {
+          "AP": 80.06491594105815,
+          "F1": 96.6497461928934,
+          "tp": 476,
+          "pred": 496,
+          "gt": 489
+        },
+        "endpoints": {
+          "visible": 964,
+          "point02": 455,
+          "point05": 822,
+          "point10": 913,
+          "point15": 919
+        }
+      },
+      "shuffle18": {
+        "file": "runs/s16/dev_shuffle18/scores.json",
+        "images": 600,
+        "ball": {
+          "AP": 68.48334560392331,
+          "F1": 93.98601398601399,
+          "tp": 336,
+          "pred": 353,
+          "gt": 362
+        },
+        "bat": {
+          "AP": 79.60841392331028,
+          "F1": 96.46107178968654,
+          "tp": 477,
+          "pred": 500,
+          "gt": 489
+        },
+        "endpoints": {
+          "visible": 964,
+          "point02": 462,
+          "point05": 815,
+          "point10": 911,
+          "point15": 921
+        }
+      },
+      "shuffle18_1220": {
+        "file": "runs/s16/dev_shuffle18_1220/scores.json",
+        "images": 600,
+        "ball": {
+          "AP": 67.93130091430596,
+          "F1": 94.53015427769986,
+          "tp": 337,
+          "pred": 351,
+          "gt": 362
+        },
+        "bat": {
+          "AP": 79.824358271291,
+          "F1": 97.25330620549339,
+          "tp": 478,
+          "pred": 494,
+          "gt": 489
+        },
+        "endpoints": {
+          "visible": 964,
+          "point02": 475,
+          "point05": 819,
+          "point10": 912,
+          "point15": 923
+        }
+      },
+      "shuffle18_1221": {
+        "file": "runs/s16/dev_shuffle18_1221/scores.json",
+        "images": 600,
+        "ball": {
+          "AP": 68.07908756751654,
+          "F1": 94.67787114845937,
+          "tp": 338,
+          "pred": 352,
+          "gt": 362
+        },
+        "bat": {
+          "AP": 79.64440164140771,
+          "F1": 96.6497461928934,
+          "tp": 476,
+          "pred": 496,
+          "gt": 489
+        },
+        "endpoints": {
+          "visible": 964,
+          "point02": 465,
+          "point05": 831,
+          "point10": 911,
+          "point15": 922
+        }
+      }
+    },
+    "bbat": {
+      "fp": {
+        "file": "runs/s16/val_weights/scores.json",
+        "images": 683,
+        "ball": {
+          "AP": 51.16774725181483,
+          "F1": 87.96895213454074,
+          "tp": 340,
+          "pred": 380,
+          "gt": 393
+        },
+        "bat": {
+          "AP": 71.17025686683476,
+          "F1": 90.55191768007484,
+          "tp": 484,
+          "pred": 530,
+          "gt": 539
+        },
+        "endpoints": {
+          "visible": 1064,
+          "point02": 366,
+          "point05": 818,
+          "point10": 923,
+          "point15": 938
+        }
+      },
+      "data8": {
+        "file": "runs/s16/formal_int/scores.json",
+        "images": 683,
+        "ball": {
+          "AP": 51.053822227526915,
+          "F1": 87.56476683937824,
+          "tp": 338,
+          "pred": 379,
+          "gt": 393
+        },
+        "bat": {
+          "AP": 70.87125364531211,
+          "F1": 90.2621722846442,
+          "tp": 482,
+          "pred": 529,
+          "gt": 539
+        },
+        "endpoints": {
+          "visible": 1064,
+          "point02": 365,
+          "point05": 812,
+          "point10": 922,
+          "point15": 935
+        }
+      },
+      "mix18": {
+        "file": "runs/s16/formal_mix18/scores.json",
+        "images": 683,
+        "ball": {
+          "AP": 51.18381650983031,
+          "F1": 87.45148771021992,
+          "tp": 338,
+          "pred": 380,
+          "gt": 393
+        },
+        "bat": {
+          "AP": 71.29975761226498,
+          "F1": 90.73900841908326,
+          "tp": 485,
+          "pred": 530,
+          "gt": 539
+        },
+        "endpoints": {
+          "visible": 1064,
+          "point02": 371,
+          "point05": 819,
+          "point10": 918,
+          "point15": 940
+        }
+      },
+      "mix30": {
+        "file": "runs/s16/formal_mix30/scores.json",
+        "images": 683,
+        "ball": {
+          "AP": 50.07836650353602,
+          "F1": 87.4189364461738,
+          "tp": 337,
+          "pred": 378,
+          "gt": 393
+        },
+        "bat": {
+          "AP": 71.13670768390836,
+          "F1": 90.85820895522389,
+          "tp": 487,
+          "pred": 533,
+          "gt": 539
+        },
+        "endpoints": {
+          "visible": 1064,
+          "point02": 363,
+          "point05": 815,
+          "point10": 919,
+          "point15": 945
+        }
+      }
+    },
+    "coco": {
+      "fp": {
+        "file": "runs/s16/coco_int/scores.json",
+        "images": 5000,
+        "person_AP": 64.1867541326582
+      },
+      "data8": {
+        "file": "runs/s16/coco_int/scores.json",
+        "images": 5000,
+        "person_AP": 64.00231086950025
+      },
+      "mix18": {
+        "file": "runs/s16/coco_mix18/scores.json",
+        "images": 5000,
+        "person_AP": 63.95268043810102
+      },
+      "mix30": {
+        "file": "runs/s16/coco_mix30/scores.json",
+        "images": 5000,
+        "person_AP": 63.95492004573552
+      }
+    },
+    "mlb": {
+      "fp": {
+        "file": "runs/s16/test_fp/scores.json",
+        "images": 408,
+        "ball": {
+          "AP": 20.439814082913518,
+          "F1": 54.966887417218544,
+          "tp": 166,
+          "pred": 196,
+          "gt": 408
+        }
+      },
+      "data8": {
+        "file": "runs/s16/test_int/scores.json",
+        "images": 408,
+        "ball": {
+          "AP": 20.215599249255828,
+          "F1": 55.6836902800659,
+          "tp": 169,
+          "pred": 199,
+          "gt": 408
+        }
+      },
+      "mix18": {
+        "file": "runs/s16/test_mix18/scores.json",
+        "images": 408,
+        "ball": {
+          "AP": 20.308492064673793,
+          "F1": 54.15282392026578,
+          "tp": 163,
+          "pred": 194,
+          "gt": 408
+        }
+      },
+      "mix30": {
+        "file": "runs/s16/test_mix30/scores.json",
+        "images": 408,
+        "ball": {
+          "AP": 20.614312234093923,
+          "F1": 55.97381342062193,
+          "tp": 171,
+          "pred": 203,
+          "gt": 408
+        }
+      }
+    },
+    "paired": {
+      "draws": 1000,
+      "seed": 1219,
+      "formal-val": {
+        "unit": "BBAT source",
+        "units": 258,
+        "images": 683,
+        "mixed_minus_fp": {
+          "ball_AP": {
+            "difference": 0.016069258015477317,
+            "paired_percentile_95": [
+              -0.9109138842848077,
+              0.6710182408775381
+            ]
+          },
+          "bat_AP": {
+            "difference": 0.12950074543022083,
+            "paired_percentile_95": [
+              -0.4590078848379473,
+              0.9265172196617057
+            ]
+          },
+          "ball_F1": {
+            "difference": -0.5174644243208206,
+            "paired_percentile_95": [
+              -2.6093041858864554,
+              0.841923605621475
+            ]
+          },
+          "bat_F1": {
+            "difference": 0.18709073900842554,
+            "paired_percentile_95": [
+              -0.2685153769955598,
+              0.7639705708789328
+            ]
+          },
+          "endpoint_percent": {
+            "difference": -0.4699248120300723,
+            "paired_percentile_95": [
+              -1.2150101508628228,
+              0.097103986941147
+            ]
+          }
+        }
+      },
+      "test": {
+        "unit": "MLB image",
+        "units": 408,
+        "images": 408,
+        "mixed_minus_fp": {
+          "ball_AP": {
+            "difference": -0.13132201823972522,
+            "paired_percentile_95": [
+              -0.5012497811164025,
+              0.2794845534823054
+            ]
+          },
+          "ball_F1": {
+            "difference": -0.8140634969527625,
+            "paired_percentile_95": [
+              -2.6083072073175044,
+              0.970126628657834
+            ]
+          }
+        }
+      }
+    }
+  },
+  "m04": {
+    "selected": {
+      "case": "mix30",
+      "source_or_addon_sha256": "8d539131943953f46876c22c55cf67542aacf1445cd5809012baf71125f10cb5",
+      "source_parameters": 13148541,
+      "training_inputs": {
+        "count": 128,
+        "seed": 1219,
+        "modules": 61,
+        "partition": "fit",
+        "ids_digest": "e4460eb83454c4bd1a9ac0096fc7ec7b7f86f90096b787398997b05aa53d0f5c"
+      },
+      "allowance": 0.03,
+      "by_component": {
+        "other": {
+          "counts": {
+            "8": 129685,
+            "6": 6934040,
+            "7": 723912,
+            "4": 21768
+          },
+          "mean_bits": 6.120335159976976
+        },
+        "ss2d": {
+          "counts": {
+            "4": 12408,
+            "6": 2971688,
+            "7": 171784,
+            "8": 72024
+          },
+          "mean_bits": 6.090156336743596
+        },
+        "transformer": {
+          "counts": {
+            "8": 10816,
+            "6": 1869376,
+            "7": 222400,
+            "4": 2496
+          },
+          "mean_bits": 6.1135534476468445
+        }
+      },
+      "matched_parameter_tensors": 172,
+      "savings_vs_w8_percent": 22.208648726874504,
+      "savings_vs_nominal_fp32_percent": 79.78387107740699,
+      "zip": "release/m04-mixed.zip",
+      "zip_bytes": 10260323,
+      "zip_sha256": "7ccb51b35f0d06e0d68a1004d4b42ea669d044fa0a394c5506f1c8d4bc7f0ee5"
+    },
+    "storage": {
+      "clean_data": {
+        "model_bytes": 13667977,
+        "mean_bits": 8.0,
+        "parameter_histogram": {
+          "8": 13142397
+        },
+        "payload_sha256": "753b4c24b7a470a98b2b433060c923072208c4268c554c53ff64b2c2f3d1ef85"
+      },
+      "flat6": {
+        "model_bytes": 10481060,
+        "mean_bits": 6.021173154334023,
+        "parameter_histogram": {
+          "8": 139133,
+          "6": 13003264
+        },
+        "payload_sha256": "6cf44d9554990bb7d0a9bfe720eecda45e8da23c09d0257ebed882c8e6e5929d"
+      },
+      "weight30": {
+        "model_bytes": 10602889,
+        "mean_bits": 6.09438232614644,
+        "parameter_histogram": {
+          "8": 141677,
+          "6": 12041840,
+          "7": 958272,
+          "4": 608
+        },
+        "payload_sha256": "19b046c56abe400acd4147a64ea9894198a0e5f9d3341bdc11ce00547d4afae5"
+      },
+      "moment30": {
+        "model_bytes": 10632505,
+        "mean_bits": 6.1118366763688545,
+        "parameter_histogram": {
+          "8": 212525,
+          "6": 11775104,
+          "7": 1118096,
+          "4": 36672
+        },
+        "payload_sha256": "81cb4c9ecb8bf3a6fdd0fced7b346b132bb5bb9d7f8a82f9893705f8e8e003a0"
+      },
+      "mix18": {
+        "model_bytes": 11744388,
+        "mean_bits": 6.788527846176006,
+        "parameter_histogram": {
+          "8": 435349,
+          "6": 3182248,
+          "7": 9514016,
+          "4": 10784
+        },
+        "payload_sha256": "cfc2226a6929ff909d98c72608d130fffe6ab4cbd69d9d6172a793e68bebe90f"
+      },
+      "mix30": {
+        "model_bytes": 10632504,
+        "mean_bits": 6.1118366763688545,
+        "parameter_histogram": {
+          "8": 212525,
+          "6": 11775104,
+          "7": 1118096,
+          "4": 36672
+        },
+        "payload_sha256": "fa23c3e8a9447262b486fd3dc0299b9bbb324409c18a2379f47f990bab84b0da"
+      },
+      "shuffle30": {
+        "model_bytes": 10632504,
+        "mean_bits": 6.1118366763688545,
+        "parameter_histogram": {
+          "8": 212525,
+          "6": 11775104,
+          "7": 1118096,
+          "4": 36672
+        },
+        "payload_sha256": "c283c465542086fa86b61fa617119f657c5511c71e6eb2d3bd7b3f5b43a220b0"
+      },
+      "shuffle30_1220": {
+        "model_bytes": 10632504,
+        "mean_bits": 6.1118366763688545,
+        "parameter_histogram": {
+          "8": 212525,
+          "6": 11775104,
+          "7": 1118096,
+          "4": 36672
+        },
+        "payload_sha256": "48c59a8a716bc24004c5f15bcc8b573abc7c0f60b90d53617bf1e15d681ca946"
+      },
+      "shuffle30_1221": {
+        "model_bytes": 10632504,
+        "mean_bits": 6.1118366763688545,
+        "parameter_histogram": {
+          "8": 212525,
+          "6": 11775104,
+          "7": 1118096,
+          "4": 36672
+        },
+        "payload_sha256": "340ac42dc48059e01bf34ceec81b00f2465b199cd4bde1980881178ce4e8a7df"
+      }
+    },
+    "dev": {
+      "fp": {
+        "file": "runs/m04/dev_clean/scores.json",
+        "images": 567,
+        "crops": 1461,
+        "AP": 79.25894905110596,
+        "AP50": 94.85498879055606,
+        "AP75": 88.31004531796813
+      },
+      "clean_data": {
+        "file": "runs/m04/dev_integer/scores.json",
+        "images": 567,
+        "crops": 1461,
+        "AP": 79.20824789110702,
+        "AP50": 94.84003327772737,
+        "AP75": 88.22351888050778,
+        "saturations": 0,
+        "updates": 1238740992
+      },
+      "flat6": {
+        "file": "runs/m04/dev_flat6/scores.json",
+        "images": 567,
+        "crops": 1461,
+        "AP": 78.95720923116349,
+        "AP50": 94.84212875623551,
+        "AP75": 88.23475424511066,
+        "saturations": 0,
+        "updates": 1238740992
+      },
+      "weight30": {
+        "file": "runs/m04/dev_weight30/scores.json",
+        "images": 567,
+        "crops": 1461,
+        "AP": 79.12401731649187,
+        "AP50": 94.87041626710551,
+        "AP75": 88.1911686611652,
+        "saturations": 0,
+        "updates": 1238740992
+      },
+      "moment30": {
+        "file": "runs/m04/dev_moment30/scores.json",
+        "images": 567,
+        "crops": 1461,
+        "AP": 79.13326965176108,
+        "AP50": 94.84942857262058,
+        "AP75": 88.25118282916013,
+        "saturations": 0,
+        "updates": 1238740992
+      },
+      "mix18": {
+        "file": "runs/m04/dev_mix18/scores.json",
+        "images": 567,
+        "crops": 1461,
+        "AP": 79.20575961021432,
+        "AP50": 94.85599793441625,
+        "AP75": 88.2173767588776,
+        "saturations": 0,
+        "updates": 1238740992
+      },
+      "mix30": {
+        "file": "runs/m04/dev_mix30/scores.json",
+        "images": 567,
+        "crops": 1461,
+        "AP": 79.25794504287816,
+        "AP50": 94.83308423280413,
+        "AP75": 88.21357431972534,
+        "saturations": 0,
+        "updates": 1238740992
+      },
+      "shuffle30": {
+        "file": "runs/m04/dev_shuffle30/scores.json",
+        "images": 567,
+        "crops": 1461,
+        "AP": 79.15995350157795,
+        "AP50": 94.85012786613639,
+        "AP75": 88.2389953584399,
+        "saturations": 0,
+        "updates": 1238740992
+      },
+      "shuffle30_1220": {
+        "file": "runs/m04/dev_shuffle30_1220/scores.json",
+        "images": 567,
+        "crops": 1461,
+        "AP": 79.04786554100302,
+        "AP50": 94.84078456481535,
+        "AP75": 88.20565882539645,
+        "saturations": 0,
+        "updates": 1238740992
+      },
+      "shuffle30_1221": {
+        "file": "runs/m04/dev_shuffle30_1221/scores.json",
+        "images": 567,
+        "crops": 1461,
+        "AP": 79.12221445629098,
+        "AP50": 94.84443765971061,
+        "AP75": 88.25902185571992,
+        "saturations": 0,
+        "updates": 1238740992
+      }
+    },
+    "coco": {
+      "fp": {
+        "file": "runs/m04/val_weights/scores.json",
+        "images": 5000,
+        "crops": 104125,
+        "AP": 72.06150660264277,
+        "AP50": 89.65825589333973,
+        "AP75": 79.57036440879452
+      },
+      "clean_data": {
+        "file": "runs/m04/val_integer/scores.json",
+        "images": 5000,
+        "crops": 104125,
+        "AP": 71.92707724678253,
+        "AP50": 89.6212234625505,
+        "AP75": 79.41964142862533,
+        "saturations": 0,
+        "updates": 88284672000
+      },
+      "mix30": {
+        "file": "runs/m04/val_mix30/scores.json",
+        "images": 5000,
+        "crops": 104125,
+        "AP": 71.94294897179331,
+        "AP50": 89.6169682755354,
+        "AP75": 79.29134011263919,
+        "saturations": 0,
+        "updates": 88284672000
+      }
+    },
+    "paired": {
+      "images": 5000,
+      "seed": 1219,
+      "draws": 1000,
+      "ap_points": {
+        "fp": 72.06150660264277,
+        "val_integer": 71.92707724678253,
+        "val_mix30": 71.94294897179331
+      },
+      "differences": {
+        "val_integer_minus_fp": {
+          "difference": -0.13442935586023452,
+          "paired_percentile_95": [
+            -0.24661156751326097,
+            -0.03339382703973404
+          ]
+        },
+        "val_mix30_minus_fp": {
+          "difference": -0.11855763084945181,
+          "paired_percentile_95": [
+            -0.24717181411558437,
+            -0.024135986353206178
+          ]
+        },
+        "val_mix30_minus_val_integer": {
+          "difference": 0.01587172501078271,
+          "paired_percentile_95": [
+            -0.09323352383189025,
+            0.11044260862740098
+          ]
+        }
+      }
+    },
+    "scan_dev": {
+      "fixed_q10": {
+        "AP": 59.0982456048352,
+        "saturations": 4733974,
+        "updates": 1238740992
+      },
+      "static_per_channel": {
+        "AP": 79.17679105386274,
+        "saturations": 7780,
+        "updates": 1238740992
+      },
+      "uniform_rom": {
+        "AP": 79.16567028826019,
+        "saturations": 0,
+        "updates": 1238740992
+      },
+      "adaptive": {
+        "AP": 79.25794504287816,
+        "saturations": 0,
+        "updates": 1238740992
+      }
+    }
+  }
+}

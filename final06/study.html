@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YOLO 與 MambaPose｜整數量化實驗全紀錄</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:auto;background:#f4f6f7;color:#122f43;font-family:"Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.72}header{background:#102f43;color:white}header div,main,nav>div{max-width:1090px;margin:auto;padding:24px 36px}header div{padding-top:40px;padding-bottom:34px}a{color:#006b62;text-underline-offset:4px;font-weight:600}header a{color:#a1eadd;margin-right:20px}header small{color:#94dfd5;letter-spacing:1px;font-weight:600}h1{font-size:clamp(26px,4vw,38px);letter-spacing:.3px;line-height:1.45;margin:12px 0}header p{color:#dce8ee;margin:6px 0 17px}nav{position:sticky;top:0;background:white;z-index:5;box-shadow:0 1px 0 #dfe7eb}nav div{display:flex;gap:23px;overflow:auto;white-space:nowrap;padding-block:14px}nav a{text-decoration:none;color:#304e63;font-size:15px}nav a:hover,nav a.on{color:#008176;box-shadow:0 3px 0 #0a847b}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cards a,article,.listing{display:block;background:#fff;padding:28px 32px;border:1px solid #dfebeb;border-radius:9px;min-width:0}.cards a{text-decoration:none;border-top:4px solid #008176;font-size:19px}.cards a:nth-child(2){border-top-color:#4765a5}.cards a:nth-child(3){border-top-color:#244c68}.cards a:nth-child(4){border-top-color:#ba672d}.cards a:hover{box-shadow:0 3px 15px #d8e4e6}.cards p{font-size:15px;color:#274354;font-weight:400;line-height:1.75;margin:6px 0}article,.listing{margin:20px 0;padding:32px 40px}h2{font-size:25px;margin:3px 0 12px;line-height:1.45}h3{color:#006c62;font-size:19px;margin:24px 0 6px}p{margin:10px 0}article>h2+p,.muted{color:#526b7d;font-size:14px}.topics{border-bottom:2px solid #89a3b3;padding:16px 0 10px;margin-top:32px;display:flex;align-items:center;gap:17px;flex-wrap:wrap}.topics strong{font-size:26px;margin-right:auto}.topics a{font-size:14px}.wide{overflow:auto;margin:14px 0}table{border-spacing:0;border-collapse:separate;min-width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 12px;white-space:nowrap}th{color:white;background:#204056;font-weight:500;position:sticky;top:0;z-index:1}tr:nth-child(even){background:#eef5f7}td:first-child,th:first-child{text-align:left}tr:hover td{background:#d8f0ea}.results{max-height:570px}img{width:100%;height:auto;display:block;margin:auto;max-width:835px}figure{margin:17px 0 12px}figcaption{font-size:13px;color:#587386;text-align:center}input,select{font:inherit;font-size:15px;padding:8px 11px;border:1px solid #becfd7;border-radius:5px;max-width:100%;color:inherit;background:white}.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:22px 0}.tools label{font-size:14px}summary{color:#006f64;cursor:pointer;font-weight:600}footer{margin:20px auto 50px;font-size:14px;color:#536f7e}a:focus-visible,summary:focus-visible{outline:3px solid #ca7327}
+@media(max-width:700px){main,header div,nav>div{padding-inline:14px}.cards{grid-template-columns:1fr}article,.listing,.cards a{padding:18px 15px}body{font-size:15px}.topics strong{width:100%}h2{font-size:21px}header a{font-size:14px}nav div{gap:15px}}
+</style>
+<header id="top"><div><small>整數量化研究　 /　 第 06 組　 /　 2026.12.25</small>
+<h1>YOLO 與 MambaPose 的量化實驗</h1>
+<p>從分區校準、低位元訓練到完整系統。正式評分固定 system 6080a77，COCO val2017 共 5,000 張。</p>
+<a href="study.pdf">完整 PDF</a><a href="experiments.xlsx">Excel 工作簿</a><a href="sources.csv">原始資料索引</a><a href="#compare">查詢 68 組串接</a></div></header>
+<nav><div><a href="#top">總覽</a><a href="#yolo">01　YOLO</a><a href="#mamba">02　MambaPose</a><a href="#system">03　合併討論</a><a href="#innovation">04　創新驗證</a><a href="#compare">成績查詢</a></div></nav>
+<main>
+<div class="cards">@@CARDS@@</div>
+<p class="muted">前期固定 104,125 個外部人框的 W8 為 71.927 AP。第 06 組原版完整串接為 70.941 AP。請在相同資料、相同人框來源和相同儲存格式下比較。</p>
+@@PAGES@@
+<section id="compare" class="listing">
+<h2>完整串接成績查詢</h2><p>每列都有正式評分。容量只計兩個 QMS 檔案，節省比例以雙 W8 的 31.138 MB 為基準。破折號代表缺少同條件數值或不適用。</p>
+<div class="tools"><label>關鍵字 <input id="q" type="search" placeholder="compact、3/3/3/8…"></label>
+<label>容量上限 <select id="cap"><option value="100">全部</option><option>28</option><option>25</option><option>23</option><option>21.2</option><option>19</option><option>18.5</option><option>17.1</option><option>16.2</option></select> MB</label>
+<label>球類成績 <select id="ball"><option value="0">全部</option><option value="1">三項已測</option></select></label>
+<label>排序 <select id="sort"><option value="ap">最高 Pose AP</option><option value="mb">最小模型</option><option value="f1">最高姿態 F1</option></select></label><b id="count" aria-live="polite"></b></div>
+<div class="wide results"><table><thead><tr>@@HEAD@@</tr></thead><tbody id="rows">@@ROWS@@</tbody></table></div>
+<p class="muted">容量和球類篩選均保留原版作為基準。三項已測指同款 YOLO 已有 BBAT 球 AP、球棒 AP 及 MLB 球 F1。兩張固定另一側的表格都包含 compact-w6467，組合數請以本表為準。</p>
+</section><footer>@@FOOT@@　<a href="#top">回到頂端</a></footer></main>
+<script>
+const byId=id=>document.getElementById(id), body=byId('rows'), all=[...body.children];
+function filter(){
+ const q=byId('q').value.trim().toLowerCase(),key=byId('sort').value,cap=Number(byId('cap').value);
+ const active=all.filter(r=>r.textContent.toLowerCase().includes(q)&&Number(r.dataset.mb)<=cap&&(r.dataset.id==='reference'||r.dataset.ball>=byId('ball').value));
+ active.sort((a,b)=>a.dataset.id==='reference'?-1:b.dataset.id==='reference'?1:(a.dataset[key]-b.dataset[key])*(key==='mb'?1:-1));
+ body.replaceChildren(...active);byId('count').textContent=active.length+' 筆';
+}
+for(const x of ['q','cap','ball','sort'])byId(x).addEventListener('input',filter);
+filter();
+function activeTab(){const p=[...document.querySelectorAll('nav a')];const cur=p.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<115).pop()||p[0];p.forEach(a=>a.classList.toggle('on',a===cur))}
+addEventListener('scroll',activeTab,{passive:true});activeTab();
+</script></html>

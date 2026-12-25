@@ -1,0 +1,2 @@
+# Preserve the original bytes when comparing the published files to the archive.
+results/** -text

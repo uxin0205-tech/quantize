@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>四區整數量化實驗</title>
+<style>
+*{box-sizing:border-box}
+:root{--text:#173442;--teal:#026758;--gray:#54707b;--accent:#a7541a;--line:#d7e2e1;--pale:#eff6f3}
+body{margin:0;color:var(--text);background:#f3f5f2;font:15px/1.55 system-ui,"Noto Sans TC","Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:30px 28px 48px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.025em}
+h2{font-size:21px}
+p{color:var(--gray);font-size:14px}
+.eyebrow{color:var(--teal);font-weight:720;font-size:12px;letter-spacing:.12em}
+nav,.row,header,.controls,.tags,.legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav{background:#dfe9e5;padding:5px;gap:3px;border-radius:10px}
+button,input,select{background:white;border:1px solid #bacfce;border-radius:7px;color:var(--text);font:inherit;font-size:14px;padding:8px 11px;max-width:100%;min-height:38px}
+button,select{cursor:pointer;font-weight:620}
+button:hover{background:var(--pale)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #cb7730;outline-offset:2px}
+nav button{background:transparent;border:none;padding-inline:18px}
+nav button[aria-pressed=true]{background:#173d46;color:white}
+#scope{margin:12px 0;color:#4c626e}
+section,.card{border-radius:13px;background:#fff;border:1px solid var(--line);padding:21px 23px}
+section{margin-top:16px}
+#summary{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+@media(min-width:741px){#summary.four{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1090px){#summary.four{grid-template-columns:repeat(4,1fr)}}
+#interval{font-weight:600;color:var(--teal);margin-top:10px}
+#other p{max-width:84ch}
+#other .row{margin-bottom:10px}
+#personGrid{display:grid;grid-template-columns:minmax(180px,270px) minmax(0,1fr);gap:24px;align-items:center}
+#skeleton{display:block;width:100%;max-height:345px;overflow:hidden}
+#example .controls{margin-block:15px;gap:10px}
+#exampleResult{font-size:19px;font-weight:680;line-height:1.4}
+#exampleMeta,#exampleCaption{margin-top:12px}
+#exampleCaption{max-width:74ch}
+#exampleTable td:first-child,#exampleTable th:first-child{position:static}
+#example label{min-width:0}
+#example select{max-width:100%}
+#example td,#example th{padding:7px 10px}
+.card{padding:15px 20px;position:relative}
+.card .k{font-size:13px;color:var(--gray)}
+.card h3{font-size:16px}
+.metric{font-size:31px;font-weight:720;letter-spacing:-.04em}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.positive{color:var(--teal)} .negative{color:#994223}
+label{font-size:13px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.controls{justify-content:flex-start}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.choices label{align-items:stretch;flex-direction:column}
+.choices select{width:100%}
+.wide{overflow:auto;margin-top:12px}
+table{border-spacing:0;min-width:100%;font-size:14px;text-align:right;white-space:nowrap}
+th,td{padding:9px 11px;border-bottom:1px solid #e1e8e6}
+th{font-weight:660;color:#405761;background:#f4f8f7}
+tr :first-child{text-align:left}
+th:first-child,td:first-child{position:sticky;left:0;background:#fff}
+th:first-child{background:#f4f8f7}
+#listing{max-height:440px}
+thead{position:sticky;top:0;z-index:3}
+tr.focus td{background:#e0f3ec}
+tr.baseline td{background:#fff1e4}
+td button{padding:3px 6px;min-height:28px;font:600 13px ui-monospace,monospace;background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9dbab8}
+.legend{font-size:13px;justify-content:flex-start;margin-top:8px;gap:24px}
+#graph{position:relative;margin-top:10px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:12px system-ui,sans-serif;fill:var(--gray)}
+#plot circle{cursor:pointer}
+#plot circle:hover{stroke:#122b30;stroke-width:2}
+#hint{position:absolute;background:#122e36;color:#fff;font-size:13px;border-radius:6px;padding:8px 12px;pointer-events:none;box-shadow:0 2px 12px #183e4820;max-width:100%}
+#note{margin-bottom:12px}
+.sub{font-size:13px;color:var(--gray);margin-top:10px}
+#defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 22px;margin-top:14px}
+#defs p{padding:6px 0;border-bottom:1px solid var(--line)}
+.foot{margin:16px auto;color:var(--gray);font-size:13px}
+#filters{margin-top:15px;row-gap:8px}
+@media(max-width:740px){
+#personGrid{grid-template-columns:minmax(0,1fr);gap:12px}#skeleton{max-height:260px}#exampleResult{font-size:17px}
+main{padding:18px 12px}header{gap:12px}nav{width:100%;justify-content:space-around}nav button{flex:1;padding-inline:5px}
+section{padding:15px 12px}.card{padding:10px 12px}
+#summary{grid-template-columns:1fr;gap:7px}
+.card{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}
+.card .k{font-size:12px}.metric{font-size:24px}
+.card .metricline{text-align:right;grid-column:2;grid-row:1/3}
+.card .row{gap:4px;justify-content:flex-start}.card h3{font-size:14px}
+.choices{grid-template-columns:1fr;gap:7px}.legend{gap:12px}
+.controls{gap:7px}.wide:after{content:'左右滑動可查看其餘欄位';position:sticky;left:0;font-size:12px;color:var(--gray)}
+td,th{font-size:13px;padding:7px 9px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="eyebrow">整數量化研究　/　四區權重</div><h1 id="title">模型實驗比較</h1></div>
+ <nav aria-label="資料選擇"><button id="formal" aria-pressed="true">正式驗證</button><button id="development" aria-pressed="false">開發實驗</button></nav>
+</header>
+<p id="scope"></p>
+<div id="summary"></div>
+<section>
+ <div class="row">
+  <h2>容量與表現</h2>
+  <div class="controls"><label>評估項目<select id="field"></select></label><label><input type="checkbox" id="zoom" checked>聚焦 W8 附近</label></div>
+ </div>
+ <div class="legend" id="legend"></div>
+ <div id="graph"><svg id="plot" role="img" aria-label="橫軸為模型 MB，縱軸為所選分數"></svg><div id="hint" hidden></div></div>
+ <p id="chartnote"></p>
+</section>
+<section>
+ <div class="row"><h2>兩組差距</h2><button id="peer">對照相同位元的一般取整</button></div>
+ <div class="choices">
+  <label>要看的配置<select id="a"></select></label>
+  <label>比較基準<select id="b"></select></label>
+ </div>
+ <p id="note"></p>
+ <div class="wide"><table id="gap"></table></div>
+ <p id="interval" aria-live="polite" hidden></p>
+</section>
+<section id="other" hidden>
+ <div class="row"><h2>跨資料檢查</h2>
+ <div class="controls"><label>資料<select id="external"><option value="test">CrowdPose test</option><option value="val">CrowdPose val</option><option value="video">棒球影片</option></select></label>
+ <label id="groupLabel">關節或情境<select id="group">
+  <option value="all">共通 12 點</option><option value="arms">手肘與手腕</option><option value="elbows">手肘</option><option value="wrists">手腕</option><option value="crowded_arms">擁擠場景的手臂</option><option value="close">最接近的兩格相差 &lt; 10%</option><option value="clear">前兩格相差 ≥ 50%</option>
+ </select></label></div></div>
+ <p id="otherNote"></p>
+ <div class="wide"><table id="transfer"></table></div>
+ <p class="sub" id="otherCaption"></p>
+</section>
+<section id="example" hidden>
+ <div class="row"><h2>手肘與手腕的實測落點</h2><span id="exampleSource" class="eyebrow"></span></div>
+ <div class="controls">
+  <label>模型<select id="lens"></select></label>
+  <label>情境<select id="situation"></select></label>
+ </div>
+ <div id="personGrid">
+  <svg id="skeleton" role="img" aria-label="W8 與所選模型在同一人物框上的關節位置" viewBox="0 0 192 256"></svg>
+  <div>
+   <div class="legend" id="poseLegend"></div>
+   <p id="exampleMeta"></p>
+   <div id="exampleResult" aria-live="polite"></div>
+   <div class="wide"><table id="exampleTable"></table></div>
+   <p id="exampleCaption"></p>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="row"><h2>實測清單</h2><span id="total" class="sub" aria-live="polite"></span></div>
+ <div id="filters" class="controls">
+  <label>單區對照<select id="one"></select></label>
+  <label>大小上限（MB）<input type="number" min="0" step="0.1" id="cap" style="width:96px" placeholder="全部"></label>
+  <label>搜尋<input id="q" placeholder="代號或位元配置" type="search" size="18"></label>
+  <button id="reset">清除篩選</button>
+ </div>
+ <p class="sub">點選配置可更新比較。選擇單區對照時，會固定所選配置的另外三區。</p>
+ <div id="listing" class="wide"><table id="results"></table></div>
+</section>
+<section>
+ <h2>如何閱讀代號</h2><p id="ordering"></p><div id="defs"></div>
+</section>
+<p class="foot">AP、F1 和命中率採百分制。模型容量包含位元串、倍率、索引與模型查表，1 MB 為 1,000,000 bytes。矩陣載入時解包為 INT8，容量差不能直接換算為速度。</p>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id)
+const data=JSON.parse($('data').textContent), s16=data.tag==='s16'
+const {balanced,compact,small}=data.chosen, base='w8_w8_w8_w8'
+const label={[base]:'W8',[balanced]:'平衡版',[compact]:'精簡版',
+ [data.controls.balanced]:'平衡對照',[data.controls.compact]:'精簡對照'}
+if(s16){label.t6_n6_l5_j6='6／6／5／6 研究對照';label.c6_c6_c5_c6='上輪精簡'}
+const accents={[base]:'#47657a',[balanced]:'#077b65',[compact]:'#b4551b'}
+const highlights=[base,balanced,compact]
+if(!s16){
+ label[small]='極限版'
+ label.t3_t3_t3_w8='3 位元校準'
+ label.qa0vb_qa0vs_qa0vt_w8='3 位元訓練 A'
+ label.qb0vb_qb0vs_qb0vt_w8='3 位元訓練 B'
+ label[data.controls.small]='極限對照'
+ label.c5_c6_w8_w8='上輪平衡'
+ label.c5_c4_w5_w8='上輪精簡'
+ accents[small]='#73539b'
+ highlights.push(small)
+ $('summary').classList.add('four')
+ $('peer').textContent='對照同位元與分組的一般取整'
+}
+const fields={ball_AP:'BBAT 球 AP',ball_F1:'BBAT 球 F1',bat_AP:'球棒 AP',bat_F1:'球棒 F1',endpoints:'端點命中率',person_AP:'人框 AP',mlb_AP:'MLB 球 AP',mlb_F1:'MLB 球 F1',AP:'姿態 AP',AP50:'AP50',AP75:'AP75',AP_M:'中型 AP',AP_L:'大型 AP',AR:'平均召回率',mlb_val_AP:'MLB val AP',mlb_A_AP:'MLB A AP',mlb_B_AP:'MLB B AP',mlb_val_F1:'MLB val F1',mlb_A_F1:'MLB A F1',mlb_B_F1:'MLB B F1'}
+const zones=s16?['骨幹','融合','Detect','Pose']:['一般骨幹','SS2D','Transformer','讀出']
+const f=(x,n=3)=>Number(x).toFixed(n),mb=x=>f(x/1e6,3),signed=(x,n=3)=>(x>0?'+':'')+f(x,n)
+const opt=(a,b)=>'<option value="'+a+'">'+b+'</option>'
+const dot=c=>'<span class="dot" style="background:'+c+'"></span>'
+const nice=k=>(label[k]?label[k]+'　':'')+k.split('_').map(x=>x.toUpperCase()).join(' / ')
+const title=s16?'S16　棒球、球棒與人框':'M04　人體姿態'
+document.title=title+'｜量化比較'
+$('title').textContent=title
+$('ordering').textContent='由左到右依序為'+zones.join('、')+'。每一區的位元數請看「位元」欄。'
+$('one').innerHTML=opt(-1,'全部配置')+zones.map((z,i)=>opt(i,'只換'+z)).join('')
+const definitions=s16?[
+ ['W','原本的均勻碼和整數尺度'],
+ ['C','前一輪固定尺度的相關性取整'],
+ ['B / G / F','只用 BBAT、三領域全圖、全圖加局部'],
+ ['D / J / R','對角項、組內相關、平衡能量後的組內相關'],
+ ['N','依各區權重分布學習非均勻整數碼本'],
+ ['H / P','均勻碼跨群組校正，H 用局部加全圖，P 用全圖'],
+ ['T / L','N 的跨群組校正，T 用局部加全圖，L 用全圖'],
+ ['A / E','更新碼本與等量迭代的固定碼本對照'],
+ ['U / I','A 和 E 再做跨群組校正'],
+ ['Z / Y','用 W8 教師校正末端卷積。Z1FP 是在 P6 上校正 Pose 預測'],
+ ['X','用上游整數輸出殘差校正區內權重或偏差'],
+ ['LSQ / SD4 / LSSD4','可學尺度的均勻碼、固定及可學尺度的 SD4'],
+ ['EXACT / PAPER / FILTER','整張量最優、原文近似與逐輸出三元碼']
+]:data.definitions
+$('defs').innerHTML=definitions.map(([k,v])=>'<p><strong>'+k+'</strong>　'+v+'</p>').join('')
+let source,rows,metrics,metric,stage,picked=compact,ref=base
+const delta=(v,invert=false)=>'<strong class="'+(v===0?'':(v>0)!==invert?'positive':'negative')+'">'+signed(v)+'</strong>'
+function makeTable(id,columns,tableRows){
+ $(id).innerHTML='<thead><tr>'+columns.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+tableRows.join('')+'</tbody>'
+}
+function tr(cells,cls=''){
+ return '<tr class="'+cls+'">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+}
+function renderSummary(){
+ $('summary').innerHTML=highlights.map(k=>{
+  const row=source[k]
+  return '<div class="card"><div class="row"><h3>'+dot(accents[k])+label[k]+'</h3><span class="k">'+row.bits+'</span></div><div class="metricline"><span class="metric">'+f(row[metric])+'</span> <span class="k">'+fields[metric]+'</span></div><div class="k">'+mb(row.model_bytes)+' MB　'+(k===base?'容量基準':'節省 '+f(row.saved_pct,2)+'%')+'</div></div>'
+ }).join('')
+ $('legend').innerHTML=highlights.map(k=>'<span>'+dot(accents[k])+label[k]+'</span>').join('')+'<span>'+dot('#a2b6be')+'其他配置</span>'
+}
+function compare(){
+ const a=source[picked],b=source[ref]
+ const changes=picked.split('_').flatMap((v,i)=>v===ref.split('_')[i]?[]:[zones[i]])
+ $('note').textContent=(changes.length?'不同區域為'+changes.join('、'):'兩個配置相同')+'。差距以所選配置減去比較基準。'
+ const out=[tr(['模型 MB',mb(a.model_bytes),mb(b.model_bytes),delta((a.model_bytes-b.model_bytes)/1e6,true)])]
+ for(const k of metrics)out.push(tr([fields[k],f(a[k]),f(b[k]),delta(a[k]-b[k])]))
+ if(a.point10!==undefined)out.push(tr(['端點命中數',a.point10,b.point10,a.point10-b.point10]))
+ if(a.loss!==undefined)out.push(tr(['開發退步分數',f(a.loss),f(b.loss),delta(a.loss-b.loss,true)]))
+ if(a.confirmation_AP!=null&&b.confirmation_AP!=null)out.push(tr(['決選集 AP',f(a.confirmation_AP),f(b.confirmation_AP),delta(a.confirmation_AP-b.confirmation_AP)]))
+ if(a.decision!=null&&b.decision!=null)out.push(tr([s16?'雙方向退步分數':'兩批平均 AP',f(a.decision),f(b.decision),delta(a.decision-b.decision,s16)]))
+ makeTable('gap',['項目','所選配置','比較基準','差距'],out)
+ if(!s16)detail()
+ const uniform=s16?a.bits.split('/').map(n=>'w'+n).join('_'):data.peers[picked]
+ $('peer').disabled=!source[uniform]||picked===uniform
+ $('peer').onclick=()=>{ref=uniform;redraw()}
+}
+const interval=x=>'['+signed(x[0])+', '+signed(x[1])+']'
+function detail(){
+ const official=stage==='formal'
+ const range=data.uncertainty.find(r=>r.candidate===picked&&r.control===ref||r.control===picked&&r.candidate===ref)
+ $('interval').hidden=!official||!range
+ if(range){
+  let ci=range.paired_percentile_95
+  if(range.candidate!==picked)ci=[-ci[1],-ci[0]]
+  $('interval').textContent='姿態 AP 差距的 95% 配對區間為 '+interval(ci)+'。按影像重抽 1,000 次，未校正多重比較。'
+ }
+ $('other').hidden=!official
+ $('example').hidden=!official
+ if(!official)return
+ const split=$('external').value,video=split==='video'
+ $('groupLabel').style.display=video?'none':'flex'
+ const items=data.examples[split]
+ const current=$('lens').value
+ $('lens').innerHTML=Object.keys(items).map(k=>opt(k,nice(k))).join('')
+ $('lens').value=items[picked]?picked:items[current]?current:compact
+ renderExample()
+ const table=[]
+ const row=(key,values)=>tr(['<button data-key="'+key+'">'+nice(key)+'</button>',...values],key===picked?'focus':key===ref?'baseline':'')
+ if(video){
+  for(const [key,r] of Object.entries(data.video)){
+   table.push(row(key,[f(r.mean_px),f(r.p95_px),f(r.arm_mean_px),f(r.arm_p95_px),r.arm_over10,r.wrist_over10]))
+  }
+  makeTable('transfer',['配置','平均 px','P95 px','手臂平均 px','手臂 P95 px','手臂 > 10 px','手腕 > 10 px'],table)
+  $('otherNote').textContent='294 幀、1,207 個固定人物框。這段影片沒有關節標註，數字反映相對 W8 的座標漂移。'
+  $('otherCaption').textContent='距離採原始影片像素，最後兩欄是次數。手臂計算 4,828 個手肘與手腕，手腕為其中的 2,414 個點。'
+ }else{
+  const group=data.crowd[split][$('group').value]
+  for(const [key,r] of Object.entries(group.scores)){
+   table.push(row(key,[f(r.PCK05),f(r.PCK10),delta(r.delta10),r.interval10&&key!==base?interval(r.interval10):'—',f(r.switch_pct,2)+'%',r.gained,r.lost]))
+  }
+  makeTable('transfer',['配置','PCK 5%','PCK 10%','對 W8 差距','配對 95% 區間','換格率','新增命中','失去命中'],table)
+  $('otherNote').textContent=group.points.toLocaleString('en-US')+' 個已標註關節。PCK 是定位誤差落在人物框長邊 5% 或 10% 以內的比例。差距與命中數都以 10% 門檻對照 W8。'
+  $('otherCaption').textContent='依 W8 的前兩格分數差除以第一名分數來分組。擁擠度門檻為 0.8。區間按影像重抽 1,000 次，單獨手腕與手肘沒有計算區間。'
+ }
+}
+function renderExample(){
+ const split=$('external').value, key=$('lens').value
+ const group=data.examples[split][key]
+ const modes={median:'每人最大偏移的中位數',p95:'每人最大偏移的 P95',max:'最大偏移',confident:'W8 分數 ≥ 0.5 的最大偏移',gained:'新增命中中的最大偏移',lost:'失去命中中的最大偏移'}
+ const old=$('situation').value
+ $('situation').innerHTML=Object.keys(group).map(k=>opt(k,modes[k])).join('')
+ const which=group[old]?old:'median'
+ $('situation').value=which
+ const ex=group[which],name=['左肘','右肘','左腕','右腕'][ex.joint-7],target=ex.target
+ const edges=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]]
+ const blue='#455b86',orange='#c85a14',green='#00795c'
+ function mark(x,y,r,clr,stroke='#fff',width=.8){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+stroke+'" stroke-width="'+width+'" fill="'+clr+'"/>'}
+ function cell(item,c){return '<rect x="'+item.cell%6*32+'" y="'+Math.floor(item.cell/6)*32+'" width="32" height="32" fill="'+c+'" opacity=".13"/>'}
+ function body(item,c,dash){
+  const p=item.points_q7.map(([x,y])=>[x/128,y/128])
+  let lines=edges.map(([i,j])=>'<line x1="'+p[i][0]+'" y1="'+p[i][1]+'" x2="'+p[j][0]+'" y2="'+p[j][1]+'" stroke="'+c+'" stroke-width="1.8" stroke-linecap="round" '+dash+'/>').join('')
+  for(const [x,y] of p.slice(5))lines+=mark(x,y,2,c)
+  return lines
+ }
+ let plot='<rect width="192" height="256" fill="#f2f6f5"/>'
+ for(let i=0;i<=8;i++)plot+='<path d="M0 '+32*i+' h192" stroke="#c4d6d1" stroke-width=".55"/>'
+ for(let i=0;i<=6;i++)plot+='<path d="M'+32*i+' 0 v256" stroke="#c4d6d1" stroke-width=".55"/>'
+ plot+=cell(ex.base,blue)+cell(ex.model,orange)+body(ex.base,blue,'stroke-dasharray="3 3"')+body(ex.model,orange,'')
+ const center=r=>r.points_q7[ex.joint].map(x=>x/128)
+ plot+=mark(...center(ex.base),5.4,'none',blue,1.7)+mark(...center(ex.model),3.4,orange)
+ if(target)plot+='<path d="M'+(target[0]-5)+' '+target[1]+'h10 M'+target[0]+' '+(target[1]-5)+'v10" stroke="'+green+'" stroke-width="2.1"/>'
+ $('skeleton').innerHTML=plot
+ $('exampleSource').textContent=$('external').selectedOptions[0].textContent
+ $('poseLegend').innerHTML='<span>'+dot(blue)+'W8 虛線</span><span>'+dot(orange)+'所選模型</span>'+(target?'<span>'+dot(green)+'標註十字</span>':'')
+ $('exampleMeta').textContent=(target?'影像 ':'幀 ')+ex.image+'　人物 '+ex.person+'　'+name+'　'+(ex.base.cell===ex.model.cell?'同格':'換格')+'　候選 '+ex.eligible_people.toLocaleString('en-US')+' 人'
+ $('exampleResult').textContent=name+'相對 W8 偏移 '+f(ex.pixels,2)+' px'+(target?'，相當於框長邊的 '+f(ex.shift_pct,2)+'%':'')
+ const cellInfo=(key,rec,err)=>tr([key,rec.cell,f(rec.score_q15/32768),...(target?[f(err,2)+'%',err<=10?'命中':'未命中']:[])])
+ makeTable('exampleTable',['模型','格號','分數',...(target?['標註誤差','PCK 10%']:[])],[cellInfo('W8',ex.base,ex.base_error_pct),cellInfo('所選',ex.model,ex.error_pct)])
+ $('exampleCaption').textContent='圖上是同一個 192 × 256 裁切的 12 個關節，底色是選中的格子，距離採原始影像像素。'+(target?'標註誤差以人物框長邊為單位。':'影片沒有標註，偏移量無法判定誰比較準。')+'每人取符合條件的手肘或手腕中偏移最大的一點。示例與上表分組分開選擇。'
+}
+function plot(items){
+ const W=Math.max(280,$('graph').clientWidth),H=W<620?270:318,L=52,R=20,T=20,B=38
+ const axis=items.length?items:rows, mbs=axis.map(row=>row.model_bytes/1e6)
+ const x0=Math.min(...mbs)-.35,x1=Math.max(...mbs)+.35
+ const high=Math.max(...axis.map(row=>row[metric]))
+ const bottom=$('zoom').checked?Math.max(0,source[base][metric]-(s16?5:2)):0
+ const shown=items.filter(row=>row[metric]>=bottom)
+ const low=$('zoom').checked?Math.min(bottom,high):0
+ const y0=Math.max(0,low-.1),y1=Math.max(y0+1,high+.4)
+ const tx=v=>L+(v-x0)/(x1-x0)*(W-L-R)
+ const ty=v=>H-B-(v-y0)/(y1-y0)*(H-T-B)
+ const line=(x,y,u,v,clr='#e1e9e6')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+clr+'"/>'
+ const text=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>'
+ let svg=''
+ for(let i=0;i<=4;i++){
+  const v=y0+(y1-y0)*i/4
+  svg+=line(L,ty(v),W-R,ty(v))+text(L-9,ty(v)+4,f(v,1),'end')
+ }
+ const ticks=W<500?3:7
+ for(let j=0;j<=ticks;j++){
+  const v=x0+(x1-x0)*j/ticks
+  svg+=text(tx(v),H-B+21,f(v,1))
+ }
+ if(source[base][metric]<=y1&&source[base][metric]>=y0)svg+='<g stroke-dasharray="4 4">'+line(L,ty(source[base][metric]),W-R,ty(source[base][metric]),'#718a9c')+'</g>'
+ function priority(r){return r.key===picked?3:r.key===ref?2:accents[r.key]?1:0}
+ shown.sort((a,b)=>priority(a)-priority(b)).forEach(r=>{
+  const key=r.key,stroke=key===picked?'#13383a':key===ref?'#8b5e36':'white'
+  svg+='<circle data-key="'+key+'" cx="'+tx(r.model_bytes/1e6)+'" cy="'+ty(r[metric])+'" r="'+(priority(r)?6.5:4.2)+'" fill="'+(accents[key]||(key===picked?'#009881':'#8faeb7'))+'" stroke="'+stroke+'" stroke-width="'+(priority(r)>1?2.6:1)+'"/>'
+ })
+ $('plot').setAttribute('viewBox','0 0 '+W+' '+H)
+ $('plot').innerHTML=svg
+ $('hint').hidden=true
+ $('chartnote').textContent='橫軸為模型 MB，虛線為 W8 的'+fields[metric]+'。圖中顯示 '+shown.length+' / '+items.length+' 組。'+(shown.length<items.length?'取消聚焦可查看低分配置。':'')+'點選圓點可更新下方比較。'
+}
+function drawTable(){
+ const i=Number($('one').value),limit=Number($('cap').value)||Infinity
+ const q=$('q').value.toLowerCase().trim().replaceAll(' ','')
+ const match=picked.split('_')
+ const list=rows.filter(row=>row.model_bytes<=limit*1e6&&
+  (!q||[row.key,row.bits,nice(row.key)].join(' ').toLowerCase().replaceAll(' ','').includes(q))&&
+  (i<0||row.key.split('_').every((part,n)=>n===i||part===match[n])))
+ list.sort((a,b)=>b[metric]-a[metric]||a.model_bytes-b.model_bytes)
+ $('total').textContent=list.length+' / '+rows.length+' 組'
+ const cols=[metric,...metrics.filter(x=>x!==metric)]
+ let extras=stage==='development'?(s16?['loss','mirror_loss','decision']:['confirmation_AP','decision','saturations']):(s16?[]:['saturations'])
+ const title={loss:'開發退步',mirror_loss:'翻轉退步',decision:s16?'雙方向退步':'兩批平均 AP',confirmation_AP:'決選集 AP',saturations:'飽和次數'}
+ const columns=['配置','位元','MB',...cols.map(k=>fields[k]),...extras.map(k=>title[k])]
+ const lines=list.map(r=>tr(['<button data-key="'+r.key+'">'+nice(r.key)+'</button>',r.bits,mb(r.model_bytes),...cols.map(k=>f(r[k])),...extras.map(k=>r[k]==null?'—':k==='saturations'?r[k]:f(r[k]))],r.key===picked?'focus':r.key===ref?'baseline':''))
+ makeTable('results',columns,lines)
+ plot(list)
+}
+function redraw(){
+ $('a').value=picked
+ $('b').value=ref
+ renderSummary()
+ compare()
+ drawTable()
+}
+function resetFilter(){
+ $('one').value=-1
+ $('cap').value=''
+ $('q').value=''
+}
+function setStage(next){
+ stage=next
+ source=data[stage]
+ rows=Object.values(source)
+ const official=stage==='formal'
+ $('formal').setAttribute('aria-pressed',String(official))
+ $('development').setAttribute('aria-pressed',String(!official))
+ metrics=Object.keys(fields).filter(k=>k in source[base])
+ if(!metrics.includes(metric))metric=metrics[0]
+ if(!source[picked])picked=compact
+ if(!source[ref])ref=base
+ $('field').innerHTML=metrics.map(k=>opt(k,fields[k])).join('')
+ $('field').value=metric
+ const first=[balanced,compact,small,base,...Object.values(data.controls),...(s16?['t6_n6_l5_j6','c6_c6_c5_c6']:['c5_c6_w8_w8','c5_c4_w5_w8'])].filter((k,i,a)=>source[k]&&a.indexOf(k)===i)
+ const keys=[...first,...Object.keys(source).sort().filter(k=>!first.includes(k))]
+ for(const id of ['a','b'])$(id).innerHTML=keys.map(k=>opt(k,nice(k)+'　·　'+mb(source[k].model_bytes)+' MB')).join('')
+ $('scope').textContent=official?(s16?'BBAT 683 張、COCO 人框 5,000 張、MLB test 408 張。另列 MLB val、A 和 B。':'COCO val2017 的 5,000 張影像，使用同一組 104,125 個人物框。')+'共 '+rows.length+' 組，依開發分數凍結入選名單。':'共 '+rows.length+' 組實測，含 '+data.unique+' 份不同權重內容。'+(s16?'退步分數越低越好。未執行翻轉複核時以「—」顯示。':'開發集 567 張，決選集 '+data.selection_size.images+' 張。入圍者以兩批 AP 平均決選，越高越好。「—」表示未測或未列入決選。')
+ resetFilter()
+ redraw()
+}
+$('plot').onpointermove=e=>{
+ const key=e.target.dataset.key,h=$('hint')
+ if(!key){h.hidden=true;return}
+ const box=$('graph').getBoundingClientRect(),r=source[key]
+ h.textContent=nice(key)+'　'+mb(r.model_bytes)+' MB　'+f(r[metric])
+ h.hidden=false
+ h.style.left=Math.max(0,Math.min(e.clientX-box.left+8,box.width-h.offsetWidth))+'px'
+ h.style.top=Math.max(0,e.clientY-box.top-h.offsetHeight-8)+'px'
+}
+$('plot').onpointerleave=()=>$('hint').hidden=true
+for(const id of ['lens','situation'])$(id).onchange=renderExample
+for(const id of ['external','group'])$(id).onchange=detail
+for(const id of ['plot','results','transfer'])$(id).onclick=e=>{if(e.target.dataset.key){picked=e.target.dataset.key;redraw()}}
+$('a').onchange=e=>{picked=e.target.value;redraw()}
+$('b').onchange=e=>{ref=e.target.value;redraw()}
+$('field').onchange=e=>{metric=e.target.value;redraw()}
+$('zoom').onchange=drawTable
+$('reset').onclick=()=>{resetFilter();drawTable()}
+for(const id of ['cap','q','one'])$(id).oninput=drawTable
+for(const id of ['formal','development'])$(id).onclick=()=>setStage(id)
+window.onresize=drawTable
+setStage('formal')
+</script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M04 · 權重分布與四區選型</title>
+<style>
+:root{color-scheme:light;--ink:#162c3b;--sub:#4c6270;--rule:#d4dfdf;--teal:#006d65;--amber:#efad65;--warm:#f1f4f2;--wash:#f9faf8;--blue:#325ca4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--warm);color:var(--ink);font-family:system-ui,"Noto Sans TC","PingFang TC",sans-serif;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:22px 26px 28px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px;margin:0 0 22px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,33px);font-weight:780;letter-spacing:.01em}h2{font-size:19px}h3{font-size:15px}
+a{color:var(--teal);text-underline-offset:4px}
+p,.muted,small{color:var(--sub);font-size:14px}small{display:block}
+.tag{color:var(--teal);font-weight:730;letter-spacing:.1em;font-size:12px}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+label{display:block;font-weight:650;font-size:14px}
+button,input,select{font:inherit;font-size:15px;color:var(--ink);border:1px solid #aebfc4;border-radius:6px;background:#fff;padding:7px 10px;min-width:0}
+select,input[type=number]{display:block;width:100%;margin-top:5px;height:41px}
+button,select{cursor:pointer}button:hover,button[aria-pressed=true]{color:#fff;border-color:var(--teal);background:var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e3994b;outline-offset:2px}
+section{background:white;border:1px solid var(--rule);border-radius:12px;padding:18px 21px;margin-top:16px}
+.bar,.row,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.bar{justify-content:space-between;gap:12px}
+.faces,.tune,.evidence,.duo,.splits{display:grid;gap:14px;min-width:0}
+.tune{grid-template-columns:1fr 1.5fr 1fr auto;align-items:end}
+.faces{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.check{padding:6px 0;cursor:pointer}input[type=checkbox]{accent-color:var(--teal);height:17px;width:17px;vertical-align:middle}
+.actions{gap:7px;border-top:1px solid var(--rule);padding-top:14px;margin-top:16px}.actions>button{font-size:13px;padding:4px 9px}
+.actions small{margin-right:4px;font-size:13px}
+#guide{margin-top:11px;font-size:13px}
+#answer{background:var(--ink);border:0;color:white}#answer small{color:#c1d9db}
+#answer strong{font-size:24px;display:block;overflow-wrap:anywhere;font-weight:670;line-height:1.4}
+.evidence{grid-template-columns:1.4fr 1.5fr repeat(3,1fr);gap:20px;margin:12px 0 7px}
+.evidence>div:not(:first-child){padding-left:20px;border-left:1px solid #516473}
+.export{margin-top:15px;padding-top:11px;border-top:1px solid #536673}.export summary{font-size:14px}.export code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px;margin:10px auto;color:#c2f3e4;background:#0c2333;border-radius:6px}.export a{color:#c4e8e5}.export button{font-size:13px}#key{display:block;font-size:18px;overflow-wrap:anywhere;color:#a7e8d5;margin:0}
+#count{font-size:13px;color:#d7e3e3}
+#left{color:#a7e8d5}
+#meter{display:flex;gap:1px;height:9px;border-radius:4px;overflow:hidden;background:#62737c;margin-top:16px}
+#shares{font-size:13px;color:#d4e2e2;margin-top:7px;display:flex;gap:16px;flex-wrap:wrap}
+i.dot{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%}
+[hidden]{display:none!important}#empty{background:#ffefda;color:#6c411d}
+#zones{display:flex;gap:6px;flex-wrap:wrap}#zones button{font-size:14px}
+.duo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:25px;margin-top:14px}
+.duo>div{min-width:0}#layer{font-size:14px;margin:0}
+#legend{font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#plot{display:block;width:100%;height:auto;overflow:visible}
+#plot text{font-size:13px;fill:var(--sub)}
+#plot line{stroke:#d9e2e6}
+#plot rect{fill:#19968b}
+#plot path{stroke:#29467c;stroke-width:2.3;fill:none}
+#plot circle{fill:#29467c}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid #e4ebeb;padding:7px 3px;white-space:nowrap}
+th{color:var(--sub);font-weight:590}td:first-child,th:first-child{text-align:left}
+td.current{color:var(--teal);font-weight:660}
+.note{margin-top:14px;font-size:13px}
+#matrixTitle,#measure{font-size:13px;margin-top:8px;overflow-wrap:anywhere;color:var(--sub)}
+#codes{display:flex;align-items:stretch;flex-wrap:wrap;gap:5px;margin-top:11px;font-size:12px}
+#codes span{border:1px solid #d6dfdf;background:linear-gradient(0deg,#d8f1e9 var(--high),#fbfcfc var(--high));min-width:59px;padding:4px;text-align:center;border-radius:5px}
+#codes b{display:block;font-size:14px}
+details{margin-top:12px;border-top:1px solid var(--rule);padding-top:9px}summary{font-weight:635;cursor:pointer}
+#results{overflow:auto;margin-top:12px;max-height:410px}#results th{position:sticky;top:0;background:var(--warm)}#results button{border:0;text-align:left;padding:2px 6px;font-size:14px}
+#results tbody tr.active{background:#e2f2ec}
+footer{padding-top:18px}footer p+p{margin-top:8px}
+@media(max-width:870px){.duo{grid-template-columns:1fr}.tune,.faces{grid-template-columns:1fr 1fr}.evidence{grid-template-columns:repeat(3,1fr);gap:12px}.evidence>div:not(:first-child){padding:0;border:0}#answer strong{font-size:21px}.bar>select{max-width:100%}}
+@media(max-width:580px){main{padding:16px 12px}section{padding:14px 13px}nav{gap:12px}header{gap:8px;margin-bottom:12px}select{padding:5px}#guide,#shares,.note{font-size:12px}.actions{gap:6px}.actions small{width:100%}.tune,.faces{gap:9px}#answer strong{font-size:19px}#answer small{font-size:12px}.evidence{grid-template-columns:1fr 1fr 1fr}.evidence>div:first-child{grid-column:1/3}#proxy{font-size:16px!important}#plot text{font-size:16px}#key{font-size:16px}#shares{column-gap:10px;row-gap:4px}#zones button{font-size:12px;padding:6px}td,th{font-size:13px}.check{font-size:12px}input[type=checkbox]{margin-left:0}#reset{font-size:13px}.tag{font-size:11px}}
+</style>
+<main>
+<header><div><div class="tag">M04　／　權重量化實驗</div><h1>四區選型與權重分布</h1></div>
+<nav><a href="m04-six.md">6 MB 實驗</a><a href="m04-screen.md">方法比較</a><a href="m04-deployment.html">已測模型</a></nav></header>
+<section>
+<div class="tune">
+<label>容量上限（bytes）<input type="number" id="budget" value="6000000" step="1" min="1" max="99999999"></label>
+<label>排序依據<select id="rule"></select></label>
+<label class="check"><input id="skip" type="checkbox" checked> 排除原開發組合</label>
+<button id="reset">回到 6 MB</button>
+</div>
+<div class="faces" id="locks"></div>
+<div class="actions" id="examples"><small>載入整組對照</small></div>
+<details><summary>重看 6 MB 交叉實驗</summary><p class="note">固定 SS2D 的 t64g4 和 Transformer 的 t16g3，比較不同一般骨幹與讀出規則。按下「套用」會固定四區與 6 MB 上限。</p><div class="row"><label>一般骨幹<select id="changeBack"></select></label><label>讀出<select id="changeEnd"><option value="h7">h7</option><option value="w7">w7</option></select></label><button id="cross" style="align-self:end">套用</button></div></details>
+<p id="guide"></p>
+</section>
+<section id="empty" hidden role="status"></section>
+<section id="answer" aria-live="polite">
+<div class="bar"><code id="key"></code><div id="count"></div></div>
+<div class="evidence">
+<div><small>模型檔案（bytes）</small><strong id="size"></strong><small id="left"></small></div>
+<div><small id="proxyTitle"></small><strong id="proxy"></strong><small id="tagline"></small></div>
+<div><small>開發 AP</small><strong id="dev"></strong><small>567 張</small></div>
+<div><small>保留 AP</small><strong id="holdout"></strong><small>2,100 張</small></div>
+<div><small>正式 AP</small><strong id="formal"></strong><small>5,000 張</small></div>
+</div>
+<div id="meter"></div><div id="shares"></div>
+<details class="export"><summary>匯出這一組整數權重並實測</summary>
+<small>在這份研究專案根目錄執行，需要原本權重庫、資料集與 GPU。會建立新資料夾，保留原檔。要省略開發 AP 評估可拿掉 <b>--dev</b>。</small><code id="cmd"></code>
+<div class="bar"><button id="copy">複製指令</button><a href="m04-low-reproduce.md">環境與驗證說明</a></div></details>
+</section>
+<section id="detail">
+<div class="bar"><h2>權重變化</h2><div id="zones"></div></div>
+<div class="duo">
+<div><select id="layer" aria-label="選取矩陣"></select>
+<div class="bar" style="margin-top:10px"><h3 id="matrix"></h3><div id="legend"></div></div>
+<svg id="plot" role="img" viewBox="0 0 570 245" aria-label="W8 與候選權重的分布"></svg>
+<p class="note">橫軸為還原權重除以原先 W8 同組的均方根，縱軸為該範圍內的係數百分比。每格寬 0.25，兩端收納絕對值達 4.125 以上的權重。零附近一格包含非零值，精確的零值比例列在表內。</p></div>
+<div><h3 id="compare"></h3><div id="statistics"></div><p id="matrixTitle"></p><p id="measure"></p></div>
+</div>
+<details><summary>查看實際使用的整數碼值與比例</summary><p class="note">深淺表示各碼值的頻率，以出現最多的碼值為 100% 高度。卡片上的數字是占所有係數的比例。這裡顯示乘上各組倍率之前的碼，未使用的碼不列出。</p><div id="codes"></div></details>
+<details open><summary>比較本區的量化規則</summary><p class="note">按排序依據列出本區所有候選。按下代號會固定這一區，其餘區沿用上方限制。單區開發 AP 是其餘三區均為 W8 時的實測值。</p>
+<div id="results"></div></details>
+</section>
+<footer>
+<p>檔案大小納入倍率、索引、查表及模型描述，採用主研究的原始整數封裝。下方長條按模型實際大小分配，包含共用欄位。所有矩陣輸入為 A8。曾在主研究開發集評過的權重可選擇排除，該限制依整數內容判斷。</p>
+<p>排序分數只用於同一指標內的比較，越小越好。表內 AP 僅列已實測值，空白以「—」表示。開發與保留使用標註人物框，正式分數使用固定偵測框，各欄請分開比較。上方選項只改變這一頁的提名結果，不會執行 GPU 推論或建立模型檔。</p>
+</footer></main>
+<script type="application/json" id="data">__INVENTORY__</script>
+<script>
+'use strict'
+const d=JSON.parse(document.getElementById('data').textContent)
+const $=id=>document.getElementById(id)
+const fmt=x=>x.toLocaleString('en-US')
+const labels=['一般骨幹','SS2D','Transformer','讀出']
+const titles={W:'權重重建',Dg:'通道能量',X:'通道間相關',B:'相關與偏差',F:'位置加權',R:'錯位對照',S:'單區開發 AP'}
+const help={W:'僅按矩陣權重的相對平方誤差排序。',Dg:'依各輸入通道的平均平方值加權，忽略交叉項。',X:'以輸入的完整二階矩估計矩陣輸出的變化。',B:'以輸入的完整二階矩與平均值，估計矩陣及直接相鄰偏差合計的變化。',F:'額外提高重要位置的權重，SS2D 與 Transformer 各使用對應的統計。',R:'將重要位置錯開，檢查位置對應的影響。',S:'把 4 次單區替換造成的開發 AP 損失相加。此項使用標註，不能當成整組 AP 的預測值。'}
+const colors=['#76d2ba','#8db5ec','#ffbe78','#ed91b3','#e2e9eb']
+const skip=new Set(d.skip)
+const badges=(c,n)=>'<i class="dot" style="background:'+c+'"></i>'+n
+let zone=1
+let model=null
+function better(x,y){
+ if(!y)return true
+ if(x.loss!==y.loss)return x.loss<y.loss
+ if(x.bytes!==y.bytes)return x.bytes<y.bytes
+ // All tokens are lower-case ASCII letters/digits. A space precedes all extensions.
+ return x.lex<y.lex
+}
+function group(opts,iz,rule){
+ const items=[]
+ for(const [a,x] of opts[iz])for(const [b,y] of opts[iz+1]){
+  items.push({key:a+'_'+b,lex:a+' '+b,loss:x.loss[rule]+y.loss[rule],bytes:x.part+y.part})
+ }
+ return items
+}
+function choose(limit,rule,pins,exclude){
+ const opts=d.zones.map((z,i)=>Object.entries(d.choices[z]).filter(([m,x])=>!pins[i]||pins[i]===m||pins[i]===String(x.bits)))
+ const left=group(opts,0,rule),right=group(opts,2,rule).sort((a,b)=>a.bytes-b.bytes)
+ if(left.length===0||right.length===0)return {n:0}
+ const need=d.fixed+Math.min(...left.map(x=>x.bytes))+right[0].bytes
+ const best=[]
+ let top=null,n=0
+ for(const b of right){if(better(b,top))top=b;best.push(top)}
+ const avoid=new Map(),byKey=new Map(right.map(v=>[v.key,v.bytes]))
+ if(exclude)for(const k of skip){
+  const bits=k.split('_'),a=bits.slice(0,2).join('_'),b=bits.slice(2).join('_')
+  if(!byKey.has(b))continue
+  if(!avoid.has(a))avoid.set(a,new Map())
+  avoid.get(a).set(b,byKey.get(b))
+ }
+ let winner=null
+ for(const a of left){
+  const remaining=limit-d.fixed-a.bytes
+  let lo=0,hi=right.length
+  while(lo<hi){const mid=(lo+hi)>>>1;if(right[mid].bytes<=remaining)lo=mid+1;else hi=mid}
+  if(lo===0)continue
+  let b=best[lo-1],ban=avoid.get(a.key)
+  n+=lo
+  if(ban){
+   for(const c of ban.values())if(c<=remaining)n--
+   if(ban.has(b.key)){
+    b=null
+    for(let j=0;j<lo;j++)if(!ban.has(right[j].key)&&better(right[j],b))b=right[j]
+    if(!b)continue
+   }
+  }
+  const now={key:a.key+'_'+b.key,lex:a.lex+' '+b.lex,bytes:d.fixed+a.bytes+b.bytes,loss:a.loss+b.loss}
+  if(better(now,winner))winner=now
+ }
+ return {n,need,winner}
+}
+function scores(x,rule){
+ return rule==='S'?(x/1e12).toFixed(4):(x/1e10).toFixed(4)+'%'
+}
+function describe(keys,method){
+ const sum={hist:Array(35).fill(0),zero:0,near:0,tail:0,groups:0,grid:{},err:Array(6).fill(0)}
+ for(const k of keys){
+  const t=d.matrices[k].data[method]
+  for(const name of ['zero','near','tail','groups'])sum[name]+=t[name]
+  t.hist.forEach((n,i)=>sum.hist[i]+=n)
+  t.err.forEach((v,i)=>sum.err[i]+=v/keys.length)
+  for(const [v,n] of Object.entries(t.grid))sum.grid[v]=(sum.grid[v]||0)+n
+ }
+ sum.n=sum.hist.reduce((a,b)=>a+b,0)
+ return sum
+}
+function histogram(a,b){
+ const y=h=>h.hist.map(n=>100*n/h.n)
+ const line=y(a),bars=y(b),top=Math.max(5,5*Math.ceil(Math.max(...line,...bars)/5))
+ const X=i=>50+15*i,Y=y=>210-186*y/top
+ let html=''
+ for(const t of [0,top/2,top]){
+  html+='<line x1="43" x2="568" y1="'+Y(t)+'" y2="'+Y(t)+'"/><text x="39" y="'+(Y(t)+5)+'" text-anchor="end">'+t+'%</text>'
+ }
+ for(let i=1;i<=33;i+=8){
+  html+='<text x="'+X(i)+'" y="234" text-anchor="middle">'+(i-17)/4+'</text>'
+ }
+ bars.forEach((v,i)=>{
+  let txt=i===0?'≤ −4.125':i===34?'≥ 4.125':((i-17)/4).toString()
+  html+='<rect x="'+(X(i)-6.5)+'" y="'+Y(v)+'" width="13" height="'+(210-Y(v))+'"><title>'+txt+'　'+v.toFixed(3)+'%</title></rect>'
+ })
+ html+='<path d="'+line.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ')+'"/>'
+ line.forEach((v,i)=>{html+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="2.5"><title>W8　'+v.toFixed(3)+'%</title></circle>'})
+ $('plot').innerHTML=html
+}
+function matrix(){
+ const z=d.zones[zone],m=model.key.split('_')[zone]
+ const item=$('layer').value
+ const keys=item?[item]:Object.keys(d.matrices).filter(k=>d.matrices[k].zone===z)
+ const a=describe(keys,'w8'),b=describe(keys,m)
+ $('matrix').textContent=fmt(a.n)+' 個係數'
+ $('legend').innerHTML=badges('#29467c','W8 參照')+badges('#19968b',m+' 候選')
+ $('compare').textContent=labels[zone]+'　'+(item?d.matrices[item].shape.join(' × '):keys.length+' 個矩陣')
+ histogram(a,b)
+ const pct=n=>(100*n/a.n).toFixed(3)+'%'
+ const col=x=>[fmt(x.groups),pct(x.zero),pct(x.near),pct(x.tail),fmt(Object.keys(x.grid).length),
+  (100*x.err[0]).toFixed(4)+'%',(100*x.err[3]).toFixed(4)+'%']
+ const ca=col(a),cb=col(b)
+ $('statistics').innerHTML='<table><thead><tr><th>指標</th><th>W8</th><th>'+m+'</th></tr></thead><tbody>'+
+ ['倍率組數','精確為零','小於 0.25 RMS','超過 3 RMS','使用的碼值數','W 相對誤差','B 相對誤差'].map((s,i)=>'<tr><td>'+s+'</td><td>'+ca[i]+'</td><td class="current">'+cb[i]+'</td></tr>').join('')+'</tbody></table>'
+ $('matrixTitle').textContent=item?d.matrices[item].name:'小值與尾端按絕對值統計。W 與 B 為各矩陣相對平方誤差的等權平均。'
+ $('measure').textContent='W 衡量權重變化。B 另計入輸入相關和直接相鄰偏差。'
+ const hi=Math.max(...Object.values(b.grid))
+ $('codes').innerHTML=Object.keys(b.grid).map(Number).sort((a,b)=>a-b).map(v=>'<span style="--high:'+100*b.grid[v]/hi+'%" title="'+fmt(b.grid[v])+' 個係數"><b>'+v+'</b>'+pct(b.grid[v])+'</span>').join('')
+}
+function refreshZone(resetLayer){
+ const z=d.zones[zone],m=model.key.split('_')[zone],rule=$('rule').value
+ for(let i=0;i<4;i++)$('zone'+i).setAttribute('aria-pressed',i===zone?'true':'false')
+ if(resetLayer){
+  $('layer').innerHTML='<option value="">整區分布</option>'
+  for(const [key,x] of Object.entries(d.matrices)){
+   if(x.zone===z)$('layer').add(new Option(x.name.replace(/^model\.model\.base\./,''),key))
+  }
+ }
+ matrix()
+ const items=Object.entries(d.choices[z]).sort(([a,x],[b,y])=>x.loss[rule]-y.loss[rule]||x.part-y.part||(a<b?-1:1))
+ $('results').innerHTML='<table><thead><tr><th>規則</th><th>位元</th><th>區域 bytes</th><th>'+rule+' 貢獻</th><th>單區開發 AP</th><th>零值比例</th><th>超過 3 RMS</th></tr></thead><tbody>'+
+ items.map(([name,v])=>{
+  const row=d.zones.map((_,i)=>zone===i?name:'w8').join('_')
+  const ref=d.scores[row].dev
+  const parts=Object.values(d.matrices).filter(e=>e.zone===z).map(x=>x.data[name])
+  const n=parts.reduce((s,x)=>s+x.hist.reduce((a,b)=>a+b,0),0)
+  const part=label=>(100*parts.reduce((s,x)=>s+x[label],0)/n).toFixed(3)+'%'
+  return '<tr class="'+(name===m?'active':'')+'"><td><button data-pin="'+name+'">'+name+'</button></td><td>'+v.bits+'</td><td>'+fmt(v.part)+'</td><td>'+scores(v.loss[rule],rule)+'</td><td>'+ref.toFixed(3)+'</td><td>'+part('zero')+'</td><td>'+part('tail')+'</td></tr>'
+ }).join('')+'</tbody></table>'
+}
+function update(){
+ const pins=d.zones.map((z,i)=>$('pin'+i).value)
+ const limit=Number($('budget').value),rule=$('rule').value,exclude=$('skip').checked
+ const valid=Number.isSafeInteger(limit)&&limit>0&&limit<=99999999
+ const r=valid?choose(limit,rule,pins,exclude):{n:0}
+ $('guide').textContent=help[rule]+' 在目前的容量與分區條件下，優先找出總分最低的組合。'
+ $('answer').hidden=$('detail').hidden=!r.n
+ $('empty').hidden=!!r.n
+ model=r.winner
+ if(!r.n){
+  $('empty').textContent=!valid?'請輸入 1 至 99,999,999 之間的整數 bytes。':r.need>limit?'這組分區條件最少需要 '+fmt(r.need)+' bytes。請放寬上限或分區。':'可行組合已在原開發清單。請取消排除或放寬限制。'
+  return
+ }
+ const ids=model.key.split('_')
+ const record=d.scores[model.key]
+ $('key').textContent=model.key
+ $('count').textContent='符合限制 '+fmt(r.n)+' 組'
+ $('size').textContent=fmt(model.bytes)
+ $('cmd').textContent='../mambapose/.venv/bin/python -B -m adaptive.atlas_export '+model.key+' --budget '+limit+' --dev'
+ $('copy').textContent='複製指令'
+ $('left').textContent='剩餘 '+fmt(limit-model.bytes)+' bytes'
+ $('proxyTitle').textContent=rule==='S'?'S 單區損失總和':'相對平方誤差 · '+rule
+ $('proxy').textContent=scores(model.loss,rule)
+ $('tagline').textContent=skip.has(model.key)?'原開發清單':Object.values(d.winners).some(o=>o.key===model.key)?'6 MB 實驗提名':record?'後續分區實驗':'尚未整組評分'
+ for(const k of ['dev','holdout','formal'])$(k).textContent=record?.[k]!=null?record[k].toFixed(3):'—'
+ const parts=[...ids.map((v,i)=>d.choices[d.zones[i]][v].part),d.fixed]
+ $('meter').innerHTML=parts.map((n,i)=>'<span style="background:'+colors[i]+';flex:'+n+'"></span>').join('')
+ $('shares').innerHTML=parts.map((n,i)=>'<span>'+badges(colors[i],i===4?'共用':labels[i]+' '+d.choices[d.zones[i]][ids[i]].bits+' 位元')+'　'+fmt(n)+'</span>').join('')
+ refreshZone(!$('layer').options.length)
+}
+function reset(){
+ $('skip').checked=true
+ $('budget').value=6000000
+ $('rule').value='B'
+ $('changeBack').value='f3'
+ $('changeEnd').value='h7'
+ d.zones.forEach((_,i)=>$('pin'+i).value='')
+ zone=1
+ $('layer').options.length=0
+ update()
+}
+d.rules.forEach(r=>$('rule').add(new Option(r+' · '+titles[r],r)))
+d.zones.forEach((z,i)=>{
+ const label=document.createElement('label')
+ label.textContent=labels[i]
+ const s=document.createElement('select');s.id='pin'+i
+ s.add(new Option('自動',''))
+ for(let j=3;j<=8;j++)s.add(new Option('限 '+j+' 位元',String(j)))
+ for(let j=3;j<=8;j++){
+  const g=document.createElement('optgroup')
+  g.label='固定 '+j+' 位元規則'
+  for(const m of Object.keys(d.choices[z]).sort())if(d.choices[z][m].bits===j)g.append(new Option(m,m))
+  s.append(g)
+ }
+ s.addEventListener('change',update)
+ label.append(s);$('locks').append(label)
+ const btn=document.createElement('button')
+ btn.textContent=labels[i]
+ btn.id='zone'+i
+ btn.onclick=()=>{zone=i;refreshZone(true)}
+ $('zones').append(btn)
+})
+for(const [m,label] of Object.entries({w8:'W8',w4:'均勻 W4',lsq4:'舊版 LSQ4',b4:'全列修正 B4',n4:'分布碼表 N4',t4:'跨組修正 T4',t3:'跨組修正 T3'})){
+ const btn=document.createElement('button')
+ btn.textContent=label
+ btn.id='show'+m
+ btn.onclick=()=>{
+  $('skip').checked=false
+  const keys=[m,m,m,'w8']
+  $('budget').value=d.fixed+keys.reduce((sum,v,i)=>sum+d.choices[d.zones[i]][v].part,0)
+  keys.forEach((v,i)=>$('pin'+i).value=v)
+  update()
+ }
+ $('examples').append(btn)
+}
+for(const [name,v] of Object.entries(d.choices.backbone).sort()){
+ if(v.bits===3&&d.fixed+v.part+d.choices.ss2d.t64g4.part+d.choices.transformer.t16g3.part+d.choices.readout.h7.part<=6000000)$('changeBack').add(new Option(name,name))
+}
+$('changeBack').value='f3'
+$('cross').onclick=()=>{
+ const choices=[$('changeBack').value,'t64g4','t16g3',$('changeEnd').value]
+ choices.forEach((v,i)=>$('pin'+i).value=v)
+ $('budget').value=6000000
+ $('skip').checked=true
+ zone=0
+ $('layer').options.length=0
+ update()
+}
+$('results').onclick=e=>{
+ const btn=e.target.closest('button[data-pin]')
+ if(!btn)return
+ $('pin'+zone).value=btn.dataset.pin
+ update()
+ $('locks').scrollIntoView({block:'center'})
+}
+$('rule').onchange=$('skip').onchange=update
+$('budget').oninput=update
+$('layer').onchange=matrix
+$('copy').onclick=async()=>{
+ const node=$('cmd')
+ try{
+  await navigator.clipboard.writeText(node.textContent)
+  $('copy').textContent='已複製'
+ }catch{
+  const range=document.createRange()
+  range.selectNodeContents(node)
+  const selection=window.getSelection()
+  selection.removeAllRanges()
+  selection.addRange(range)
+  $('copy').textContent='已選取，請手動複製'
+ }
+}
+$('reset').onclick=reset
+reset()
+</script></html>

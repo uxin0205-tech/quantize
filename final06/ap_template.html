@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M04 姿態量化比較</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f38;--muted:#4c666e;--ocean:#006e62;--rule:#cedcda;--paper:#fcfdfb;--soft:#e7f3ee}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;padding:36px 32px 60px;margin:auto}
+aside,header,nav,.choice,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px}
+aside{font-size:14px;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:12px}
+aside strong{letter-spacing:.08em;color:var(--ocean)}
+h1{font-size:clamp(26px,4.2vw,40px);letter-spacing:.015em;margin:24px 0 4px;line-height:1.28}
+p{margin:6px 0 12px;color:var(--muted)}
+h2{font-size:22px;line-height:1.5;margin:18px 0 6px}
+nav{justify-content:flex-start;border-bottom:1px solid var(--rule);margin:24px 0 14px;gap:0 22px}
+button,select{background:transparent;color:inherit;font:inherit;padding:9px 0;border:0;cursor:pointer}
+button{border-bottom:3px solid transparent}
+button[aria-pressed=true]{border-color:var(--ocean);color:var(--ocean);font-weight:bold}
+button:hover{background:var(--soft)}
+select{border:1px solid var(--rule);border-radius:6px;padding:6px;max-width:100%}
+.choice{margin-bottom:8px}
+label{font-size:14px;color:var(--muted)}
+.scroll{overflow:auto}
+table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap;font-size:15px}
+th,td{padding:12px 10px;border-bottom:1px solid #dfebe7}
+th{font-weight:550;background:#ecf2f0;font-size:14px}
+th:first-child,td:first-child{text-align:left;padding-left:12px;white-space:normal;min-width:180px}
+th:nth-child(n+2):nth-child(-n+5),td:nth-child(n+2):nth-child(-n+5){text-align:center}
+td:nth-child(6){font-size:17px;font-weight:700}
+td:nth-child(8){font-size:14px}
+td:last-child,small,footer{font-size:13px;color:var(--muted)}
+td small{display:block}
+tr.ref{background:var(--soft)}
+td.up{color:var(--ocean);font-weight:bold}
+.track{height:5px;background:#e3ece8;width:75px;margin:7px 0 1px auto}
+.track i{display:block;background:#319083;height:100%}
+.hint{background:#f0f6f3;border-left:3px solid var(--ocean);padding:12px 16px;margin:20px 0 12px}
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+dl{display:grid;grid-template-columns:max-content auto;gap:8px 20px}
+dt{font-weight:bold}dd{margin:0;color:var(--muted)}
+footer{margin-top:24px}a{color:var(--ocean);text-underline-offset:4px}
+@media(max-width:740px){main{padding:17px 14px}nav{gap:0 14px}button{font-size:14px}td,th{padding:10px 6px}th:first-child,td:first-child{min-width:120px}dl{display:block}dd{margin-bottom:9px}select{max-width:240px}.scroll{border-right:1px solid var(--rule)}}
+@media(max-width:740px){
+aside{font-size:12px;gap:5px}h1{font-size:23px}h2{font-size:20px;margin:8px 0}p{font-size:15px}
+.scroll{overflow:visible;border:0}table,tbody{display:block;white-space:normal}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:11px 0;border-bottom:1px solid var(--rule);padding:15px 10px}
+td,td:first-child,td:last-child{padding:0;border:none;min-width:0;white-space:normal}
+td:first-child{grid-column:1 / span 3;grid-row:1;font-size:16px;font-weight:bold}
+td:last-child{grid-column:4;grid-row:1}
+td:before{display:block;font-size:12px;color:var(--muted);font-weight:400}
+td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5){grid-row:3;font-size:14px}
+td:nth-child(2):before{content:'骨幹'}td:nth-child(3):before{content:'SS2D'}
+td:nth-child(4):before{content:'注意力'}td:nth-child(5):before{content:'輸出'}
+td:nth-child(6){grid-column:1;grid-row:2;text-align:left;font-size:19px}
+td:nth-child(6):before{content:'AP'}
+td:nth-child(7){grid-column:2 / span 2;grid-row:2;text-align:center}
+td:nth-child(7):before{content:'AP 差值'}td small{font-size:12px}
+td:nth-child(8){grid-column:4;grid-row:2;text-align:right;white-space:nowrap;font-size:13px}
+td:nth-child(8):before{content:'模型大小'}
+td:nth-child(9){grid-row:4;grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:9px;font-size:14px}
+td:nth-child(9):before{content:'比基準縮小'}.track{margin:0 0 0 auto;width:34%}
+}
+</style>
+<main>
+<aside><strong>M04　／　姿態估計</strong><span>COCO val2017　·　5,000 張影像　·　104,125 個固定人框</span></aside>
+<header><h1>量化後的 AP 和模型大小</h1><span id="progress"></span></header>
+<p>固定同一批人框，只比較姿態模型。AP 越高越好，縮小比例越高越省空間。沒有完整結果的版本先留空。</p>
+<nav id="tabs" aria-label="比較主題"></nav>
+<div class="choice"><h2 id="title"></h2><label>比較基準　<select id="reference" aria-label="比較基準"></select></label></div>
+<p id="lead"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="姿態量化比較">
+<table>
+<thead><tr><th>做法</th><th>骨幹</th><th>SS2D</th><th>Transformer</th><th>輸出</th><th>AP</th><th>AP 差值</th><th>模型大小</th><th>比基準縮小</th><th>狀態</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div class="hint" id="note" aria-live="polite"></div>
+<details open><summary>四區各自負責什麼？</summary>
+<dl>
+<dt>影像骨幹</dt><dd>找出邊緣、形狀和紋理。這裡有約 749 萬個權重，增加 1 位元就要多用約 0.94 MB。</dd>
+<dt>SS2D</dt><dd>沿著影像傳遞資訊。這次會把早期的誤差對後續位置的影響納入量化校正。</dd>
+<dt>Transformer</dt><dd>讓各關節找出對應的影像位置。注意力會重複使用部分特徵，所以單獨測試增加精度有沒有幫助。</dd>
+<dt>關節輸出</dt><dd>選出每個關節的位置與信心分數。只有約 8.3 萬個權重，從 8 降到 4 位元約省 0.04 MB，需確認值得。</dd>
+</dl></details>
+<details><summary>怎麼解讀分數？</summary>
+<p>數字代表各區權重的位元數。大小含整數權重、索引、常數與查表，1 MB 為 100 萬 bytes。它不代表顯存用量或速度。</p>
+<p>每個版本都使用相同的 COCO 人框評分。先前實測取自既有的逐筆匹配紀錄，已重算 AP。新版實測需完成全批評分、核對人框順序與整數推論檢查。篩選階段與影片觀察另行記錄。</p>
+<p>提供區間時，採同一批影像做 1,000 次配對重抽，顯示 AP 差值的 95% 區間，未校正多重比較。區間跨過零時，這批資料仍無法確認誰比較好。</p></details>
+<footer><span>關閉頁面不影響訓練。分區佇列每完成一項便更新表格，重新開啟即可讀取。</span><a href="AP.csv">完整指標 CSV</a><a href="AP.md">文字版</a><a href="aligned/STATUS.md">分區佇列</a><a href="STATUS.md">主佇列</a></footer>
+</main>
+<script>
+const data=__EXPERIMENTS__;
+const element=id=>document.getElementById(id);
+const names=['版本與大小','4 位元方法','一次改一區','訓練方式'];
+const leads=[
+  '先前的平衡版縮小 29.67%，AP 與 8 位元版本只差 0.047 分。',
+  '前三區都用 4 位元，輸出保留 8 位元。LSQ 學習刻度，分區碼表則依各區權重分布安排可用的數值。',
+  '以這輪訓練前的版本為起點，每次只改動一區。先看 AP 差值，再看多留一位元增加多少空間。',
+  '前三區都是 3 位元，輸出維持 8 位元。先看只訓練哪一區最有效，再合訓初篩表現最好的兩區。'
+];
+const defaults=['old-w8','old-table4','parent','vector'];
+const fmt=x=>x.toFixed(3);
+const signed=x=>(x>0?'+':'')+fmt(x);
+function add(parent,tag,text,cls=''){
+ const e=document.createElement(tag);e.textContent=text;e.className=cls;parent.append(e);return e;
+}
+element('progress').textContent='新版已評分 '+data.completed+' / '+data.planned+' 組';
+const select=element('reference');
+for(const id of defaults){
+ let row=data.items[id];
+ if(row[3].AP!=null) add(select,'option',row[0]).value=id;
+}
+let active=0;
+function render(){
+ const [title,keys]=data.groups[active];
+ element('title').textContent=title+'？'; element('lead').textContent=leads[active];
+ const base=select.value;
+ const [,baseBits,baseSize,baseMetrics]=data.items[base];
+ const body=element('rows');body.replaceChildren();
+ let list=keys.includes(base)?keys:[base,...keys];
+ let measured=0;
+ for(const id of list){
+   const [name,bits,size,metrics,status]=data.items[id];
+   const tr=add(body,'tr','',id===base?'ref':'');
+   add(tr,'td',name+(id===base && id!=='old-w8'?'（基準）':''));
+   bits.forEach((bit,i)=>add(tr,'td',bit,bit!==baseBits[i]?'up':''));
+   let ap=metrics.AP;
+   if(ap!=null && keys.includes(id)) measured++;
+   add(tr,'td',ap!=null?fmt(ap):'—');
+   let delta=add(tr,'td',ap==null?'—':id===base?'基準':signed(ap-baseMetrics.AP));
+   let ci=data.intervals[id]?.[base];
+   if(ci) add(delta,'small','['+ci.map(signed).join(', ')+']');
+   add(tr,'td',size?(size/1e6).toFixed(3)+' MB':'—');
+   const saved=size?100*(1-size/baseSize):null;
+   const cell=add(tr,'td',saved==null?'—':saved.toFixed(2)+'%');
+   if(saved>0){let bar=add(cell,'div','','track');add(bar,'i','').style.width=saved+'%'}
+   add(tr,'td',status);
+ }
+ let text='本頁已評分 '+measured+' / '+keys.length+' 組。';
+ if(active===0 && base==='old-w8') text+='平衡版的 AP 差值區間跨過零，目前無法確認兩者的準確度有差異。';
+ else if(measured<keys.length) text+='完整評分結束後才判斷哪一種做法較好。';
+ text+='綠色數字標出位元數和基準不同的區域。括號內為 95% 區間。';
+ element('note').textContent=text;
+}
+function change(i){
+ active=i; select.value=data.items[defaults[i]][3].AP!=null?defaults[i]:'old-w8';
+ Array.from(element('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));render();
+}
+names.forEach((name,i)=>{const btn=add(element('tabs'),'button',name);btn.onclick=()=>change(i)});
+select.onchange=render;change(0);
+</script>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 06 組｜量化實驗</title>
+<style>
+:root{color-scheme:light;--ink:#122e39;--sub:#536b78;--line:#dfe6e8;--jade:#007263;--nav:#0b323e;--wash:#f2f6f6}*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.65 system-ui,"Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}header{background:var(--nav);color:white;padding:28px 0 36px}main,header>div{width:min(1180px,93%);margin:auto}a{color:var(--jade);text-underline-offset:3px}header a{color:#aff4dd}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:.02em;margin:8px 0}h2{font-size:21px}header p{color:#d1e7eb}.sub,small{color:var(--sub);font-size:14px}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.top span{color:#99e4ce;font-size:13px;letter-spacing:.12em;font-weight:650}.kpis{margin:-17px 0 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpis>div,article,details{background:white;border:1px solid var(--line);border-radius:10px;padding:17px 21px}.kpis b{display:block;font-size:28px;line-height:1.4;font-weight:700;letter-spacing:-.02em}.kpis span{color:var(--jade);font-size:13px}.kpis div:first-child b{color:var(--jade)}nav{display:flex;gap:5px;flex-wrap:wrap;margin:18px 0 10px}button,input,select{font:inherit;padding:8px 13px;border-radius:7px;border:1px solid #c4d1d6;background:white;color:var(--ink)}button{border:1px solid transparent;background:none;cursor:pointer;font-weight:600}button[aria-selected=true]{color:white;background:var(--jade)}button:hover:not([aria-selected=true]){background:#e0edea}input{width:min(312px,100%)}#tools{display:flex;gap:8px;margin:16px 0 7px;flex-wrap:wrap;align-items:center}#tools span{margin-left:auto}.scroll{max-height:62vh;overflow:auto;margin:14px 0 4px}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;text-align:left;white-space:nowrap}td,th{padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#eaf1f3;position:sticky;top:0;z-index:2;font-weight:600}tr:hover td{background:#f3faf8}.number{text-align:right}.point{color:var(--jade);font-weight:650}td:first-child{font-weight:550}article,details{margin-bottom:14px}details{padding-top:12px;padding-bottom:12px}summary{cursor:pointer;font-weight:650}#notes{margin:11px 0;color:var(--sub)}#method{font-size:14px;color:var(--sub);padding:10px 0 3px}footer{padding:4px 0 27px;font-size:14px;display:flex;gap:18px;flex-wrap:wrap}progress{accent-color:var(--jade);width:100%;height:9px}.err{color:#a23217}.wait{color:#607585}#tasks{columns:2;column-gap:40px;list-style:none;padding:0;font-size:14px}#tasks li{display:flex;gap:12px;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0;break-inside:avoid}#tasks span{flex-shrink:0}.hide{display:none!important}@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr);gap:7px}.kpis>div,article,details{padding:12px}.kpis b{font-size:23px}#tasks{columns:1}button{padding:7px 9px}header{padding-top:18px}td,th{padding:8px}select{max-width:100%}}
+</style>
+</head>
+<body>
+<header><div><div class="top"><span>SYSTEM　/　06　·　COCO VAL2017</span><a href="system.csv">下載系統成績 CSV</a></div>
+<h1>S16 ＋ M04 量化實驗</h1>
+<p>單類人框　/　Joint4　/　E-1 direct　/　每次 1 張影像、1 個人框</p></div></header>
+<main>
+<div class="kpis" id="kpis"></div>
+<nav aria-label="切換評分方式" id="tabs"></nav>
+<article><div class="top"><h2 id="heading"></h2><a id="link"></a></div><p id="notes"></p>
+<div id="tools"><select id="groups" aria-label="實驗系列"></select><input id="filter" placeholder="搜尋方法或設定" aria-label="搜尋資料"><span id="count" class="sub"></span></div>
+<div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div><div id="method"></div></article>
+<article id="clip"><div class="top"><h2>實拍影片與原系統的一致性</h2><a href="video.csv">下載影片比對 CSV</a></div><p class="sub" id="videonote"></p><div class="scroll"><table><thead><tr><th>S16</th><th>人框 F1</th><th>球 F1</th><th>球棒 F1</th><th>球棒框</th><th>原始球棒框</th></tr></thead><tbody id="videorows"></tbody></table></div><a href="../video_06.json">查看完整 JSON</a>　<a href="preview.json">查看 M04 平衡版前 5 幀</a></article>
+<details open><summary id="progress"></summary><progress id="meter"></progress><div class="sub" id="stamp"></div><ol id="tasks"></ol></details>
+<footer><a href="../../../docs/system06.md">操作與重現</a><a href="RESULTS.md">評分說明</a><a href="scores.csv">合併分數 CSV</a><a href="jobs.csv">GPU 工作清單</a><a href="../STATUS.md">封裝與影片進度</a><a href="sources.json">版本及檔案校驗值</a></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("data").textContent), ref=data.baseline;
+const full=data.records.filter(v=>v.kind==="06 整數串接"), fixed=data.records.filter(v=>v.kind!=="06 整數串接");
+const fmt=v=>v===""||v==null?"—":Number(v).toFixed(3);
+const sign=v=>Number(v)>0?"+"+fmt(v):fmt(v);
+const comma=v=>Number(v).toLocaleString("en-US");
+const cell=(tag,text,parent,cls="")=>{const a=document.createElement(tag);a.textContent=text;a.className=cls;parent.appendChild(a);return a};
+const kpis=[["官方姿態 AP",fmt(ref.AP),"5,000 張 COCO 影像"],["官方 F1",fmt(ref.F1),"人框門檻 0.25"],["完整整數系統",full.length+" / 20","已通過評分的組合"],["固定人框診斷",fixed.length+" / 2","10,880 個官方人框"]];
+for(const [key,v,note] of kpis){const el=cell("div","",$("kpis"));cell("small",key,el);cell("b",v,el);cell("span",note,el)}
+const tabs=[
+ ["正式系統","完整系統的姿態成績","每組 S16 重新偵測 5,000 張影像，再用 M04 逐人估計關節。保留所有通過 0.25 的人框，依原系統計算 AP50–95。","system.csv"],
+ ["固定人框","單獨替換 M04","只使用原始 S16 的 10,880 個人框和信心分數，分離偵測與姿態量化的影響。","system.csv"],
+ ["M04 歷史實驗","M04 單模型比較","每組使用 104,125 個固定人框。這組 8 位元基準為 71.927，與正式系統採用的人框不同。","../AP.html"],
+ ["S16 偵測","S16 球、球棒和人框","BBAT 球與球棒 AP 使用 683 張影像，MLB 球 F1 使用 408 張影像。單類版本的人框 AP 未沿用 80 類結果。","../s16/AP.md"],
+ ["來源表","所有實驗表格","包含初篩、正式評估、容量、延遲、跨資料集與消融比較。每列可直接開啟來源。","sources.csv"]];
+let tab=0;
+function render(){
+ const type=tabs[tab],main=tab<2; $("heading").textContent=type[1];$("notes").textContent=type[2];$("link").href=type[3];$("link").textContent=main?"下載 CSV":"開啟原始資料";
+ const header=main?["偵測器","M04","人框","Pose AP","與官方差值","95% 區間","F1","兩模型 MB"]:tab===2?["實驗","設定","權重位元","AP","AP50","AP75","模型 MB"]:tab===3?["實驗","設定","權重位元","球 AP","球棒 AP","MLB 球 F1","人框 AP","模型 MB"]:["檔案","紀錄數","欄位數"];
+ $("tools").classList.toggle("hide",main);$("groups").classList.toggle("hide",tab===4);
+ let rows=[];
+ if(main){
+  rows.push(["官方 S16","原始 Joint4",comma(ref.boxes),fmt(ref.AP),"—","—",fmt(ref.F1),"—","reference.json"]);
+  for(const r of (tab===0?full:fixed)) rows.push([r.s16,r.m04+" "+r.bits,comma(r.scores.boxes),fmt(r.scores.AP),sign(r.delta),r.interval?r.interval.map(sign).join(" 至 "):"—",fmt(r.scores.F1),r.qms?fmt(r.qms/1e6):"—",r.file]);
+ }else if(tab===4){rows=data.files.map(([f,n,c,link])=>[f,comma(n),c,link])}
+ else for(const row of data.history){
+  if(!row[0].startsWith(tab===2?"M04":"S16"))continue;
+  rows.push([row[1],row[2],row[3]||"—",...(tab===2?[row[5],row[6],row[7]]:[row[9],row[10],row[11],row[12]]).map(fmt),row[4]?fmt(row[4]/1e6):"—",row[13]]);
+ }
+ const group=$("groups").value,needle=$("filter").value.trim().toLowerCase();
+ rows=rows.filter(r=>(!group||r[0]===group)&&r.slice(0,-1).join(" ").toLowerCase().includes(needle));
+ $("count").textContent=rows.length+" 筆";
+ $("head").replaceChildren();$("body").replaceChildren();const tr=cell("tr","",$("head"));
+ const start=main?2:tab===4?1:3;
+ for(const [i,h] of header.entries())cell("th",h,tr,i>=start?"number":"");
+ for(const row of rows){const url=row.pop(),r=cell("tr","",$("body"));for(const [i,v] of row.entries()){
+  const t=cell("td","",r,(i>=start?"number ":"")+(i===3?"point":""));
+  if(i===(tab===4?0:1))cell("a",v,t).href=url;else t.textContent=v;
+ }}
+ $("method").textContent=main?(rows.length===1?"已驗證原始基準。量化分數會在完整推論和檢查通過後加入。":"模型大小合計兩份 .qms 權重，1 MB 為 1,000,000 bytes。區間採影像配對重抽 1,000 次。"):"不同報表可能重複引用同一模型。空欄代表該項未提供可比數值。";
+}
+function select(n){
+ tab=n;$("filter").value="";$("groups").replaceChildren(new Option("全部實驗",""));
+ if(n===2||n===3)for(const g of new Set(data.history.filter(r=>r[0].startsWith(n===2?"M04":"S16")).map(r=>r[1])))$("groups").appendChild(new Option(g,g));
+ Array.from($("tabs").children).forEach((b,i)=>b.setAttribute("aria-selected",i===n));render()
+}
+tabs.forEach((t,i)=>{cell("button",t[0],$("tabs")).onclick=()=>select(i)});$("groups").onchange=render;$("filter").oninput=render;
+if(data.video){
+ const p=data.video.pose;$("videonote").textContent=p.frames+" 幀影片使用 S16 "+p.s16+" 與 M04 "+p.m04+"（3／3／3／8），配對 "+comma(p.matched_joints)+" 個關節。位移中位數 "+p.median_px.toFixed(2)+" 像素，第 90 百分位 "+p.p90_px.toFixed(2)+" 像素。影片沒有人工真值。";
+ for(const [n,a,b,c,d,e] of data.video.rows){const row=cell("tr","",$("videorows"));for(const text of [n,fmt(a),fmt(b),fmt(c),d,e])cell("td",text,row)}
+}else $("clip").hidden=true;
+$("progress").textContent="佇列進度　"+data.done+" / "+data.tasks.length+" 項完成或沿用";$("meter").max=data.tasks.length;$("meter").value=data.done;
+$("stamp").textContent="資料更新於 "+data.time+"。重新整理頁面可查看最新紀錄。";
+data.tasks.forEach(([k,v],i)=>{const li=cell("li",(i+1)+". "+k,$("tasks"));cell("span",v,li,v.includes("失敗")?"err":v==="等待"?"wait":"point")});
+select(0);
+</script></body></html>

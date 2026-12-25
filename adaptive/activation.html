@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>M04｜輸入位元與姿態 AP</title>
+<style>
+:root{--ink:#133136;--muted:#4f6969;--fine:#cfdbd7;--blue:#284aa7;--teal:#00675b;--gold:#a34c18;--pale:#ecf4ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f2;color:var(--ink);font:15px/1.7 system-ui,"Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1232px;margin:auto;padding:26px 24px 50px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.3vw,41px);letter-spacing:-.045em;line-height:1.35;margin:6px 0}
+h2{font-size:21px;letter-spacing:-.02em}h3{font-size:16px}
+p{max-width:80ch}a{color:var(--teal);text-underline-offset:4px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;color:var(--teal);font-size:13px;font-weight:700}
+.top span{letter-spacing:.08em}
+nav,.buttons,.controls,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{gap:16px;line-height:1.5}.row{justify-content:space-between}
+.lead,small,.hint,.axis{color:var(--muted)}small,.hint{font-size:13px}
+section,details{margin-top:18px;background:#fff;border-radius:16px;border:1px solid var(--fine);padding:22px}
+button,select,input{background:white;border:1px solid #a8bdb8;border-radius:8px;color:inherit;font:inherit;font-size:14px;min-height:38px;max-width:100%;padding:6px 10px}
+button{cursor:pointer;font-weight:600}button:hover,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #428c87;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.cards{margin-top:14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.card{border-radius:11px;padding:12px;text-align:left;min-width:0;border-color:var(--fine);line-height:1.4;width:100%}
+.card big{display:block;font-size:clamp(19px,2.3vw,27px);margin:3px 0;letter-spacing:-.03em}
+.card small{display:block;font-weight:500}.card[aria-pressed=true] small{color:#c9eee7}
+.card .name{display:block;color:var(--teal)}.card[aria-pressed=true] .name{color:#a4f1d2}
+.card .cap{margin-top:8px;display:block;white-space:nowrap;font-weight:500;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(295px,1fr);gap:24px;align-items:stretch;margin-top:12px}.grid>*{min-width:0}
+#plot{display:block;overflow:visible;width:100%;height:310px;margin:0}
+svg text{fill:var(--muted);font:12px system-ui,sans-serif}svg circle{cursor:pointer}svg circle:hover,svg circle:focus-visible{stroke:var(--ink);stroke-width:3}
+.controls{margin:14px 0 6px;align-items:end}
+.controls label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);min-width:0;gap:3px}
+.controls label>*{color:var(--ink)}
+#q{max-width:190px}
+#detail{background:#eff5f1;padding:18px;border-radius:12px;overflow-wrap:anywhere}
+.num{display:block;font-weight:750;font-size:32px;line-height:1.35;letter-spacing:-.025em}
+#detail dl{display:grid;grid-template-columns:1fr auto;gap:2px;margin:10px 0;font-size:14px}dd{margin:0;font-weight:bold}
+#detail button{margin-top:10px;margin-right:6px}.key{font-family:ui-monospace,monospace;font-size:12px;overflow-wrap:anywhere}
+.dot{display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:5px}.legend{display:flex;flex-wrap:wrap;gap:0 15px;justify-content:center;font-size:13px}
+.scroller{overflow:auto;max-height:414px;margin-top:10px;border-top:1px solid var(--fine);border-bottom:1px solid var(--fine)}
+table{width:100%;text-align:right;white-space:nowrap;border-spacing:0;font-size:14px}
+th,td{padding:8px 12px;border-bottom:1px solid #e1e8e3}th{background:#f5f8f6;color:#415c5a;position:sticky;top:0;z-index:1;font-weight:600}td:first-child,th:first-child{text-align:left}
+td:first-child button{padding:0;background:none;color:var(--teal);border:0;min-height:26px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+tr.selected td{background:#e3f0e8}tr:last-child td{border-bottom:none}
+td code{font-size:13px}.gap{margin-top:12px}
+summary{cursor:pointer;font-size:19px;font-weight:700}
+.insight{padding:12px 15px;background:var(--pale);border-radius:9px;margin-top:12px}
+.bar{display:inline-block;vertical-align:middle;background:#267369;height:10px;border-radius:2px;margin-right:8px}
+footer{margin-top:20px}
+@media(max-width:970px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}#plot{height:290px}}
+@media(max-width:560px){main{padding:16px 12px 40px}section,details{padding:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.card{padding:9px}.controls label{flex:1 1 42%}.controls input,#q{max-width:100%;width:100%}#plot{height:265px}.buttons{gap:5px}.buttons button{padding:6px 9px}.lead{font-size:14px}.grid{gap:12px}h2{font-size:19px}th,td{padding:7px 9px}.top{gap:8px}.card big{font-size:22px}#detail{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><span>M04　／　MambaPose</span><nav><a href="m04-adaptive.html">權重實驗</a><a href="#mechanism">峰值與尺度</a><a href="#external">外部驗證</a><a href="#timing">GPU 量測</a></nav></div>
+<h1>輸入壓到幾位元，姿態還有多準？</h1>
+<p class="lead">固定精簡版 5／4／4／7 位元權重。比較一般骨幹、SS2D、Transformer、讀出四區的矩陣輸入。每人累計量含 78 次呼叫的碼值和 INT16 尺度，不含權重或其餘暫存。</p>
+</header>
+<section aria-labelledby="head">
+<div class="row"><h2 id="head">編碼量與姿態 AP</h2><div class="buttons" id="splits"><button id="formal">COCO 正式</button><button id="holdout">保留集</button><button id="development">開發集</button></div></div>
+<p class="hint" id="note"></p>
+<div id="cards" class="cards"></div>
+<div class="controls">
+<label>每人累計上限（MB）<input id="cap" type="number" placeholder="不限" min="0" step="0.1" style="width:155px"></label>
+<label>區域<select id="zone"><option value="all">四區皆可</option><option value="backbone">一般骨幹</option><option value="ss2d">SS2D</option><option value="transformer">Transformer</option><option value="readout">讀出</option></select></label>
+<label>輸入位元<select id="bits"><option value="">不限</option><option>4</option><option>6</option><option>8</option></select></label>
+<label>搜尋設定<input id="q" type="search" placeholder="peak、g8、compact"></label>
+<label>排序<select id="order"><option value="score">AP 高到低</option><option value="size">編碼量小到大</option></select></label>
+<button id="reset">清除條件</button>
+</div>
+<div class="grid">
+<div>
+<svg id="plot" role="group" aria-label="各設定累計編碼量和 AP 的散點圖"></svg>
+<div class="legend"><span><i class="dot" style="background:var(--gold)"></i>目前選取</span><span><i class="dot" style="background:var(--teal)"></i>入選與 A8</span><span><i class="dot" style="background:var(--blue)"></i>其他實測</span><span>虛線連接各容量上限的最高 AP</span></div>
+</div>
+<aside id="detail" aria-live="polite"></aside>
+</div>
+<div class="row gap"><h3 id="count"></h3><span class="hint">點選名稱或圖上的點，查看四區方法和差值。1 MB = 1,000,000 bytes。</span></div>
+<div class="scroller" id="results" tabindex="0" role="region" aria-label="篩選結果"></div>
+<p class="hint gap">std 採一般對稱碼。full、near、peak、far 依序增加額外碼的幅度，正負方向依每組的極值決定。neg 固定負方向。g 是組長上限，s 是尺度的二進位位移，r 代表額外更新一次最小平方尺度。</p>
+</section>
+<section id="mechanism">
+<h2>峰值碼在什麼分布有幫助？</h2>
+<p class="lead">用同一個 A8 模型擷取的輸入比較局部重建誤差，隔離上游改變。分組依最大絕對值與第二大值的比例劃分。</p>
+<div class="controls">
+<label>裁切<select id="kind"><option value="plain">原始</option><option value="aug">增強</option></select></label>
+<label>峰值比<select id="ratio"><option value="isolated">孤立峰值 &gt; 2</option><option value="middle">1.25 到 2 之間</option><option value="close">接近 ≤ 1.25</option><option value="all">所有群組</option></select></label>
+<label>編碼<select id="method"></select></label>
+</div>
+<div id="strata" class="scroller"></div>
+<p class="hint gap">誤差降幅以相同位元的 std 為基準。每個百分比以該區間總平方誤差計算，和完整模型 AP 是不同指標。</p>
+<h3 class="gap">固定 A4，分開檢查尺度、峰值和局部更新</h3>
+<div class="controls"><label>最小平方更新<select id="refit"><option value="0">關閉</option><option value="1">開啟一次</option></select></label></div>
+<div id="effects" class="scroller"></div>
+<p id="interaction" class="insight"></p>
+<p class="hint gap">四區組長上限均為 16。正式 AP 差值採相同 5,000 張影像配對重抽 1,000 次。括號為逐項 95% 百分位區間，沒有校正多重比較。</p>
+</section>
+<section id="external">
+<div class="row"><h2>換到擁擠場景和棒球影片，表現如何？</h2><label>比較基準<select id="anchor"><option value="control">同權重 A8</option><option value="W8">W8 權重與 A8</option></select></label></div>
+<p class="lead">CrowdPose test 有 260,523 個有效關節。預測落在人物框長邊 10% 距離以內即為命中。最右兩欄是無標註影片的 4,828 個肘腕點，相對所選基準的偏移。</p>
+<div class="scroller" id="extra" tabindex="0" aria-label="CrowdPose 命中率與棒球影片肘腕偏移"></div>
+<p class="hint gap">整體命中率的差值和 95% 區間以同張影像配對。兩格接近指 W8 的第二高質量超過最高的 90%。影片偏移小表示接近基準預測，無法判斷哪一版更準。</p>
+</section>
+<details id="timing"><summary>RTX 5090 實測延遲與峰值記憶體</summary>
+<p class="hint gap">每批以 GPU 上的 uint8 輸入開始，預熱後交錯量測 48 次。列出同步時間中位數與第 10 至第 90 百分位。記憶體以單次呼叫高於閒置值的 PyTorch 配置峰值計算。</p>
+<div id="speed" class="scroller" tabindex="0"></div>
+</details>
+<footer class="hint"><nav><a href="m04-activation-formal.csv">正式 CSV</a><a href="m04-activation-development.csv">開發 CSV</a><a href="m04-activation-contrasts.csv">配對差值</a><a href="m04-activation-results.json">完整 JSON</a><a href="m04-secondary.csv">外部驗證 CSV</a></nav>
+<p class="gap">保留集取自 COCO train2017，已排除這輪已知的校準與評估影像，原始網路訓練可能看過。研究過程共用同一份 val2017。使用者可以切換檢視階段，三份資料的 AP 不可相減當作量化效果。</p></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+
+'use strict'
+const el=id=>document.getElementById(id)
+const doc=JSON.parse(el('data').textContent)
+const base='a8_a8_a8_a8'
+const names={a8:'A8 基準',balanced:'平衡',compact:'精簡',small:'輕量',range16:'全 A4 · 組 16',range8:'全 A4 · 組 8'}
+const regions=['backbone','ss2d','transformer','readout']
+const styles=['一般骨幹','SS2D','Transformer','讀出']
+const splits={
+ formal:['AP','COCO val2017 的 5,000 張圖，共 104,125 個固定人物框。差值以此階段的 A8 為準。'],
+ holdout:['holdout_AP','另外保留的 900 張影像，共 1,486 個人物裁切。三個混合設定依這批和開發 AP 的平均選出。'],
+ development:['dev_AP','567 張影像，共 1,461 個人物裁切。全 A4 的兩種組長分開選擇，各取這批 AP 最高值。']
+}
+const n=(x,d=3)=>x==null?'—':x.toFixed(d)
+const fmt=x=>x.toLocaleString('en-US')
+const signed=x=>(x>0?'+':'')+n(x)
+const metric=r=>r[splits[split][0]]
+const caption=r=>names[r.profile]||r.profile||r.key
+const bit=x=>x.split('g')[0].slice(-1)
+const precision=r=>regions.map(z=>bit(r[z])).join('／')
+const band=vals=>`[${vals.map(signed).join(', ')}]`
+const refs={a8:base,...doc.choices}
+const columns=(headers,rows)=>`<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`
+const tr=(a,cls='')=>`<tr class="${cls}">${a.map(x=>`<td>${x}</td>`).join('')}</tr>`
+let split='formal', active=doc.choices.compact, list=[], map={}
+const mb=r=>n(r.bytes/1e6,3)
+function clear(){
+ for(const id of ['cap','q','bits'])el(id).value=''
+ el('zone').value='all'
+ el('order').value='score'
+}
+function choose(k,all=false){
+ if(all)clear()
+ active=k
+ render()
+}
+function detail(){
+ const r=map[active]
+ if(!r){el('detail').textContent='目前沒有符合條件的設定。可提高容量上限或放寬位元限制。';return}
+ const v=metric(r)
+ const actual=split==='formal'
+ const delta=signed(v-metric(map[base]))
+ const ci=actual&&active!==base?`<br>95% 區間 ${band([r.low95,r.high95])}`:''
+ const peer=doc.controls[r.choice]
+ const ctr=peer||(['peak4','peak6'].includes(r.profile)?active.replaceAll('peak','std'):null)
+ const table=styles.map((t,i)=>`<dt>${t}</dt><dd>${r[regions[i]]}</dd>`).join('')
+ let comparison=''
+ if(ctr&&map[ctr]&&metric(map[ctr])!=null){
+  const inc=signed(v-metric(map[ctr]))
+  const ref=doc.paired.differences[peer?r.choice+'_minus_std':'a'+bit(r.backbone)+'_peak_minus_std']
+  comparison=`<p class="gap">與同位元 std 相差 <b>${inc}</b> 分${actual?'<br>95% 區間 '+band(ref.paired_percentile_95):''}</p><button id="peer" data-ref="${ctr}">查看同位元 std</button>`
+ }
+ el('detail').innerHTML=`<div class="row"><b>${names[r.profile]||r.profile||'自訂比較'}</b><span>${precision(r)}</span></div>
+ <span class="num">${n(v)} AP</span><p>較 A8 ${delta} 分${ci}</p>
+ <dl>${table}</dl>
+ <p>${fmt(r.bytes)} bytes，節省 ${n(r.saved_pct,2)}%</p>${comparison}
+ ${active!==base?'<button data-ref="'+base+'">查看 A8</button>':''}`
+}
+function plot(){
+ const svg=el('plot')
+ const w=Math.max(240,svg.clientWidth),h=svg.clientHeight
+ const x0=41,y0=32,x1=w-20,y1=h-47
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`)
+ if(!list.length){svg.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle">沒有符合條件的設定</text>`;return}
+ const xvals=list.map(r=>r.bytes/1e6),yvals=list.map(metric)
+ let low=Math.max(0,Math.min(...xvals)-.15),high=Math.max(...xvals)+.15
+ let bottom=Math.min(...yvals)-.4,top=Math.max(...yvals)+.4
+ const sx=x=>x0+(x-low)*(x1-x0)/(high-low)
+ const sy=y=>y1-(y-bottom)*(y1-y0)/(top-bottom)
+ const items=[`<text x="1" y="15">AP ↑</text><text text-anchor="middle" x="${(x0+x1)/2}" y="${h-4}">每人累計 MB</text>`]
+ for(let i=0;i<=4;i++){
+  const v=bottom+(top-bottom)*i/4,y=sy(v)
+  items.push(`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="#d9e4df"/><text x="${x0-7}" y="${y+4}" text-anchor="end">${n(v,1)}</text>`)
+ }
+ const count=w>=460?6:4
+ for(let i=0;i<=count;i++){
+  const u=low+(high-low)*i/count
+  items.push(`<text x="${sx(u)}" y="${y1+20}" text-anchor="middle">${n(u,high-low>.6?1:2)}</text>`)
+ }
+ const focus=r=>r.key===active?2:r.choice||r.key===base?1:0
+ const saved=[...list].sort((a,b)=>a.bytes-b.bytes||metric(b)-metric(a))
+ let best=-Infinity,path=[]
+ for(const r of saved)if(metric(r)>best){
+  best=metric(r)
+  path.push(`${sx(r.bytes/1e6)},${sy(best)}`)
+ }
+ items.push(`<polyline points="${path.join(' ')}" stroke="#799f92" stroke-dasharray="3 4" fill="none" stroke-width="1.7"/>`)
+ for(const r of [...list].sort((a,b)=>focus(a)-focus(b))){
+  const f=focus(r),label=`${caption(r)}　${mb(r)} MB　AP ${n(metric(r))}`
+  items.push(`<circle data-key="${r.key}" cx="${sx(r.bytes/1e6)}" cy="${sy(metric(r))}" r="${[4.2,6.3,7.4][f]}" fill="${['#284aa7','#00675b','#a34c18'][f]}" stroke="white" stroke-width="${f?1.5:.7}" opacity="${f?1:.68}" role="button" tabindex="0" aria-label="${label}"><title>${label}</title></circle>`)
+ }
+ svg.innerHTML=items.join('')
+}
+function render(){
+ map=split==='formal'?doc.formal:doc.development
+ const cap=el('cap').value===''?Infinity:Number(el('cap').value)*1e6
+ const bitFilter=el('bits').value,zone=el('zone').value
+ const q=el('q').value.toLowerCase().trim()
+ const slots=zone==='all'?regions:[zone]
+ const eligible=Object.values(map).filter(r=>metric(r)!=null)
+ list=eligible.filter(r=>r.bytes<=cap&&(!bitFilter||slots.some(z=>bit(r[z])===bitFilter))&&
+   (!q||(r.key+' '+caption(r)+' '+(r.profile||'')).toLowerCase().includes(q)))
+ const size=el('order').value==='size'
+ list.sort((a,b)=>size?a.bytes-b.bytes||metric(b)-metric(a):metric(b)-metric(a)||a.bytes-b.bytes)
+ if(!list.some(r=>r.key===active))active=list[0]?.key
+ el('note').textContent=splits[split][1]
+ for(const k of Object.keys(splits))el(k).setAttribute('aria-pressed',k===split)
+ el('cards').innerHTML=Object.keys(names).map(k=>{
+  const r=map[refs[k]]
+  return `<button data-ref="${r.key}" class="card" aria-pressed="${r.key===active}"><span class="name">${names[k]}</span><big>${n(metric(r))}</big><small>${precision(r)}</small><span class="cap">${mb(r)} MB</span><small>省 ${n(r.saved_pct,2)}%</small></button>`
+ }).join('')
+ el('count').textContent=`${list.length} / ${eligible.length} 組設定`
+ const actual=split==='formal'
+ const extra=actual?['AP75','中型 AP','大型 AP','95% 差值區間']:['開發 AP','保留 AP']
+ const heading=['輸入設定','累計 MB','節省','AP','較 A8',...extra,'骨幹','SS2D','Transformer','讀出']
+ el('results').innerHTML=columns(heading,list.map(r=>{
+  const x=actual?[n(r.AP75),n(r.AP_M),n(r.AP_L),band([r.low95,r.high95])]:[n(r.dev_AP),n(r.holdout_AP)]
+  return tr([`<button data-key="${r.key}">${caption(r)}</button>`,mb(r),n(r.saved_pct,2)+'%',n(metric(r)),signed(metric(r)-metric(map[base])),...x,...regions.map(z=>`<code>${r[z]}</code>`)],active===r.key?'selected':'')
+ }))
+ plot()
+ detail()
+ external()
+}
+
+
+function histogram(){
+ const mode=el('kind').value,ratio=el('ratio').value,method=el('method').value
+ const stats=doc.stats[mode]
+ el('strata').innerHTML=columns(['區域','組數','占該區','相對 std 的誤差降幅','反轉尺度組數','尺度達上限'],regions.map((z,i)=>{
+  const x=stats[z][ratio],s=x.methods[method],b=x.methods['std'+method.slice(-1)]
+  const drop=100*(1-s.loss/b.loss)
+  return tr([styles[i],fmt(x.groups),n(x.groups*100/stats[z].all.groups,2)+'%',`<span class="bar" style="width:${drop}px"></span>${n(drop,2)}%`,fmt(s.negative_step),fmt(s.scale_ceiling)])
+ }))
+}
+function effects(){
+ const r=Number(el('refit').value)
+ const pair=doc.paired
+ const delta=(x,t)=>`${signed(x.delta)} ${t?band(x.paired_percentile_95):''}`
+ const combinations=doc.factorial.filter(x=>Number(x.refit)===r)
+ const ap=(u,m)=>n(doc.formal[combinations.find(x=>x.unit===u&&x.method===m).key].AP)
+ el('effects').innerHTML=columns(['尺度單位','std AP','peak AP','peak 減 std 與 95% 區間'],[1,4].map(u=>{
+  const x=pair.differences[`unit${u}_refit${r}_peak_minus_std`]
+  return tr([u,ap(u,'std'),ap(u,'peak'),delta(x,true)])
+ }))
+ const effect=pair.interactions['unit_by_peak_refit'+r]
+ const phrase=effect.delta<0?'縮小':effect.delta>0?'增加':'維持不變'
+ el('interaction').textContent=`把尺度單位從 1 放大到 4，peak 相對 std 的 AP 增益${phrase}。兩個增益相減為 ${delta(effect,true)} 分。`
+}
+function external(){
+ const mode=el('anchor').value,ref=mode==='control'?'同權重 A8':'W8'
+ const rows=Object.entries(doc.transfer).map(([name,item])=>{
+  const control=mode==='control'&&name==='a8'
+  const val=k=>control?0:item[k+'_'+mode]
+  const interval=control?'基準':signed(val('delta'))+' '+band([val('low95'),val('high95')])
+  return tr([names[name]||name,n(item.test_PCK10),interval,n(item.test_arms_PCK10),n(item.test_close_PCK10),n(val('arm_p95')),fmt(val('arm_over10'))],active===doc.profiles[name].key?'selected':'')
+ })
+ el('extra').innerHTML=columns(['設定','PCK10','較'+ref+' 的差值與 95% 區間','肘腕','兩格接近','P95 像素','逾 10 px 點數'],rows)
+}
+function timing(){
+ const records=doc.benchmark.models
+ const cells=r=>[`${n(r.median_ms)} [${n(r.p10_ms)}, ${n(r.p90_ms)}]`,n(r.peak_allocated_above_idle/1048576,2)]
+ el('speed').innerHTML=columns(['設定','單次最大輸入 bytes','1 人 ms','1 人 MiB','8 人 ms','8 人 MiB'],Object.entries(records).map(([key,o])=>tr([names[key]||key,fmt(doc.profiles[key].largest_operand_bytes),...cells(o['1']),...cells(o['8'])])))
+}
+for(const k of Object.keys(splits))el(k).onclick=()=>{
+ split=k
+ const available=split==='formal'?doc.formal:doc.development
+ if(available[active]?.[splits[split][0]]==null)active=doc.choices.compact
+ clear()
+ render()
+}
+for(const id of ['cards','plot','results','detail']){
+ el(id).addEventListener('click',e=>{
+  const t=e.target.closest('[data-key],[data-ref]')
+  if(t){
+   const row=t.dataset
+   choose(row.key||row.ref,!!row.ref)
+  }
+ })
+}
+el('plot').addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.dataset.key){
+  e.preventDefault()
+  const key=e.target.dataset.key
+  choose(key)
+  el('plot').querySelector('[data-key="'+key+'"]').focus()
+ }
+})
+for(const id of ['bits','zone','order'])el(id).onchange=render
+for(const id of ['cap','q'])el(id).oninput=render
+el('reset').onclick=()=>{clear();render()}
+el('method').innerHTML=['peak','far','near','full','neg'].flatMap(m=>[4,6].map(b=>`<option>${m+b}</option>`)).join('')
+for(const id of ['method','kind','ratio'])el(id).onchange=histogram
+el('refit').onchange=effects
+el('anchor').onchange=external
+window.addEventListener('resize',plot)
+render()
+histogram()
+effects()
+timing()
+
+</script>
+</body>
+</html>

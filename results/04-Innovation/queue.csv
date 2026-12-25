@@ -1,0 +1,87 @@
+﻿順序,工作,命令,相依工作,最低可用顯存 MiB,輸出
+1,pilot,final06.coordinate_train pilot,,16500,runs/final06/thesis/coordinates/pilot.json
+2,prepare-1221,final06.coordinate_train prepare 1221,pilot,16500,"runs/final06/thesis/coordinates/inputs/seed-1221.json,runs/final06/thesis/coordinates/inputs/seed-1221.npz"
+3,prepare-1222,final06.coordinate_train prepare 1222,pilot,16500,"runs/final06/thesis/coordinates/inputs/seed-1222.json,runs/final06/thesis/coordinates/inputs/seed-1222.npz"
+4,prepare-1223,final06.coordinate_train prepare 1223,pilot,16500,"runs/final06/thesis/coordinates/inputs/seed-1223.json,runs/final06/thesis/coordinates/inputs/seed-1223.npz"
+5,fit-cr1221x,final06.coordinate_train fit 1221 xy,prepare-1221,16500,runs/final06/thesis/coordinates/training/cr1221x.json
+6,pack-cr1221x,final06.coordinate_train pack 1221 xy,fit-cr1221x,10500,"runs/final06/thesis/coordinates/models/cr1221x/model.json,runs/final06/thesis/coordinates/models/cr1221x/runtime/SHA256SUMS"
+7,fit-cr1222x,final06.coordinate_train fit 1222 xy,prepare-1222,16500,runs/final06/thesis/coordinates/training/cr1222x.json
+8,pack-cr1222x,final06.coordinate_train pack 1222 xy,fit-cr1222x,10500,"runs/final06/thesis/coordinates/models/cr1222x/model.json,runs/final06/thesis/coordinates/models/cr1222x/runtime/SHA256SUMS"
+9,fit-cr1223x,final06.coordinate_train fit 1223 xy,prepare-1223,16500,runs/final06/thesis/coordinates/training/cr1223x.json
+10,pack-cr1223x,final06.coordinate_train pack 1223 xy,fit-cr1223x,10500,"runs/final06/thesis/coordinates/models/cr1223x/model.json,runs/final06/thesis/coordinates/models/cr1223x/runtime/SHA256SUMS"
+11,fit-cr1221j,final06.coordinate_train fit 1221 joint,prepare-1221,16500,runs/final06/thesis/coordinates/training/cr1221j.json
+12,pack-cr1221j,final06.coordinate_train pack 1221 joint,fit-cr1221j,10500,"runs/final06/thesis/coordinates/models/cr1221j/model.json,runs/final06/thesis/coordinates/models/cr1221j/runtime/SHA256SUMS"
+13,fit-cr1222j,final06.coordinate_train fit 1222 joint,prepare-1222,16500,runs/final06/thesis/coordinates/training/cr1222j.json
+14,pack-cr1222j,final06.coordinate_train pack 1222 joint,fit-cr1222j,10500,"runs/final06/thesis/coordinates/models/cr1222j/model.json,runs/final06/thesis/coordinates/models/cr1222j/runtime/SHA256SUMS"
+15,fit-cr1223j,final06.coordinate_train fit 1223 joint,prepare-1223,16500,runs/final06/thesis/coordinates/training/cr1223j.json
+16,pack-cr1223j,final06.coordinate_train pack 1223 joint,fit-cr1223j,10500,"runs/final06/thesis/coordinates/models/cr1223j/model.json,runs/final06/thesis/coordinates/models/cr1223j/runtime/SHA256SUMS"
+17,fit-cr1221s,final06.coordinate_train fit 1221 scale,prepare-1221,16500,runs/final06/thesis/coordinates/training/cr1221s.json
+18,pack-cr1221s,final06.coordinate_train pack 1221 scale,fit-cr1221s,10500,"runs/final06/thesis/coordinates/models/cr1221s/model.json,runs/final06/thesis/coordinates/models/cr1221s/runtime/SHA256SUMS"
+19,fit-cr1222s,final06.coordinate_train fit 1222 scale,prepare-1222,16500,runs/final06/thesis/coordinates/training/cr1222s.json
+20,pack-cr1222s,final06.coordinate_train pack 1222 scale,fit-cr1222s,10500,"runs/final06/thesis/coordinates/models/cr1222s/model.json,runs/final06/thesis/coordinates/models/cr1222s/runtime/SHA256SUMS"
+21,fit-cr1223s,final06.coordinate_train fit 1223 scale,prepare-1223,16500,runs/final06/thesis/coordinates/training/cr1223s.json
+22,pack-cr1223s,final06.coordinate_train pack 1223 scale,fit-cr1223s,10500,"runs/final06/thesis/coordinates/models/cr1223s/model.json,runs/final06/thesis/coordinates/models/cr1223s/runtime/SHA256SUMS"
+23,fit-cr1221o,final06.coordinate_train fit 1221 oks,prepare-1221,16500,runs/final06/thesis/coordinates/training/cr1221o.json
+24,pack-cr1221o,final06.coordinate_train pack 1221 oks,fit-cr1221o,10500,"runs/final06/thesis/coordinates/models/cr1221o/model.json,runs/final06/thesis/coordinates/models/cr1221o/runtime/SHA256SUMS"
+25,fit-cr1222o,final06.coordinate_train fit 1222 oks,prepare-1222,16500,runs/final06/thesis/coordinates/training/cr1222o.json
+26,pack-cr1222o,final06.coordinate_train pack 1222 oks,fit-cr1222o,10500,"runs/final06/thesis/coordinates/models/cr1222o/model.json,runs/final06/thesis/coordinates/models/cr1222o/runtime/SHA256SUMS"
+27,fit-cr1223o,final06.coordinate_train fit 1223 oks,prepare-1223,16500,runs/final06/thesis/coordinates/training/cr1223o.json
+28,pack-cr1223o,final06.coordinate_train pack 1223 oks,fit-cr1223o,10500,"runs/final06/thesis/coordinates/models/cr1223o/model.json,runs/final06/thesis/coordinates/models/cr1223o/runtime/SHA256SUMS"
+29,w8-grid,final06.coordinate_train grid,pilot,8200,"runs/final06/thesis/coordinates/coco/w8.json,runs/final06/thesis/coordinates/coco/w8.npz"
+30,compare-controls,final06.coordinate_results controls,w8-grid,0,runs/final06/thesis/coordinates/effects/controls.json
+31,score-cr1221x,final06.coordinate_train score 1221 xy,pack-cr1221x,6500,runs/final06/system/scores/compact-cr1221x/proof.json
+32,score-cr1222x,final06.coordinate_train score 1222 xy,pack-cr1222x,6500,runs/final06/system/scores/compact-cr1222x/proof.json
+33,score-cr1223x,final06.coordinate_train score 1223 xy,pack-cr1223x,6500,runs/final06/system/scores/compact-cr1223x/proof.json
+34,compare-xy,final06.coordinate_results xy,"compare-controls,score-cr1221x,score-cr1222x,score-cr1223x",0,runs/final06/thesis/coordinates/effects/xy.json
+35,score-cr1221j,final06.coordinate_train score 1221 joint,pack-cr1221j,6500,runs/final06/system/scores/compact-cr1221j/proof.json
+36,score-cr1222j,final06.coordinate_train score 1222 joint,pack-cr1222j,6500,runs/final06/system/scores/compact-cr1222j/proof.json
+37,score-cr1223j,final06.coordinate_train score 1223 joint,pack-cr1223j,6500,runs/final06/system/scores/compact-cr1223j/proof.json
+38,compare-joint,final06.coordinate_results joint,"compare-controls,score-cr1221j,score-cr1222j,score-cr1223j,score-cr1221x,score-cr1222x,score-cr1223x",0,runs/final06/thesis/coordinates/effects/joint.json
+39,score-cr1221s,final06.coordinate_train score 1221 scale,pack-cr1221s,6500,runs/final06/system/scores/compact-cr1221s/proof.json
+40,score-cr1222s,final06.coordinate_train score 1222 scale,pack-cr1222s,6500,runs/final06/system/scores/compact-cr1222s/proof.json
+41,score-cr1223s,final06.coordinate_train score 1223 scale,pack-cr1223s,6500,runs/final06/system/scores/compact-cr1223s/proof.json
+42,compare-scale,final06.coordinate_results scale,"compare-controls,score-cr1221s,score-cr1222s,score-cr1223s,score-cr1221x,score-cr1222x,score-cr1223x",0,runs/final06/thesis/coordinates/effects/scale.json
+43,score-cr1221o,final06.coordinate_train score 1221 oks,pack-cr1221o,6500,runs/final06/system/scores/compact-cr1221o/proof.json
+44,score-cr1222o,final06.coordinate_train score 1222 oks,pack-cr1222o,6500,runs/final06/system/scores/compact-cr1222o/proof.json
+45,score-cr1223o,final06.coordinate_train score 1223 oks,pack-cr1223o,6500,runs/final06/system/scores/compact-cr1223o/proof.json
+46,compare-oks,final06.coordinate_results oks,"compare-controls,score-cr1221o,score-cr1222o,score-cr1223o,score-cr1221x,score-cr1222x,score-cr1223x",0,runs/final06/thesis/coordinates/effects/oks.json
+47,fit-cr1221l,final06.coordinate_train fit 1221 low,prepare-1221,16500,runs/final06/thesis/coordinates/training/cr1221l.json
+48,pack-cr1221l,final06.coordinate_train pack 1221 low,fit-cr1221l,10500,"runs/final06/thesis/coordinates/models/cr1221l/model.json,runs/final06/thesis/coordinates/models/cr1221l/runtime/SHA256SUMS"
+49,fit-cr1222l,final06.coordinate_train fit 1222 low,prepare-1222,16500,runs/final06/thesis/coordinates/training/cr1222l.json
+50,pack-cr1222l,final06.coordinate_train pack 1222 low,fit-cr1222l,10500,"runs/final06/thesis/coordinates/models/cr1222l/model.json,runs/final06/thesis/coordinates/models/cr1222l/runtime/SHA256SUMS"
+51,fit-cr1223l,final06.coordinate_train fit 1223 low,prepare-1223,16500,runs/final06/thesis/coordinates/training/cr1223l.json
+52,pack-cr1223l,final06.coordinate_train pack 1223 low,fit-cr1223l,10500,"runs/final06/thesis/coordinates/models/cr1223l/model.json,runs/final06/thesis/coordinates/models/cr1223l/runtime/SHA256SUMS"
+53,fit-cr1221h,final06.coordinate_train fit 1221 high,prepare-1221,16500,runs/final06/thesis/coordinates/training/cr1221h.json
+54,pack-cr1221h,final06.coordinate_train pack 1221 high,fit-cr1221h,10500,"runs/final06/thesis/coordinates/models/cr1221h/model.json,runs/final06/thesis/coordinates/models/cr1221h/runtime/SHA256SUMS"
+55,fit-cr1222h,final06.coordinate_train fit 1222 high,prepare-1222,16500,runs/final06/thesis/coordinates/training/cr1222h.json
+56,pack-cr1222h,final06.coordinate_train pack 1222 high,fit-cr1222h,10500,"runs/final06/thesis/coordinates/models/cr1222h/model.json,runs/final06/thesis/coordinates/models/cr1222h/runtime/SHA256SUMS"
+57,fit-cr1223h,final06.coordinate_train fit 1223 high,prepare-1223,16500,runs/final06/thesis/coordinates/training/cr1223h.json
+58,pack-cr1223h,final06.coordinate_train pack 1223 high,fit-cr1223h,10500,"runs/final06/thesis/coordinates/models/cr1223h/model.json,runs/final06/thesis/coordinates/models/cr1223h/runtime/SHA256SUMS"
+59,fit-cr1221a,final06.coordinate_train fit 1221 agree,prepare-1221,16500,runs/final06/thesis/coordinates/training/cr1221a.json
+60,pack-cr1221a,final06.coordinate_train pack 1221 agree,fit-cr1221a,10500,"runs/final06/thesis/coordinates/models/cr1221a/model.json,runs/final06/thesis/coordinates/models/cr1221a/runtime/SHA256SUMS"
+61,fit-cr1222a,final06.coordinate_train fit 1222 agree,prepare-1222,16500,runs/final06/thesis/coordinates/training/cr1222a.json
+62,pack-cr1222a,final06.coordinate_train pack 1222 agree,fit-cr1222a,10500,"runs/final06/thesis/coordinates/models/cr1222a/model.json,runs/final06/thesis/coordinates/models/cr1222a/runtime/SHA256SUMS"
+63,fit-cr1223a,final06.coordinate_train fit 1223 agree,prepare-1223,16500,runs/final06/thesis/coordinates/training/cr1223a.json
+64,pack-cr1223a,final06.coordinate_train pack 1223 agree,fit-cr1223a,10500,"runs/final06/thesis/coordinates/models/cr1223a/model.json,runs/final06/thesis/coordinates/models/cr1223a/runtime/SHA256SUMS"
+65,fit-cr1221d,final06.coordinate_train fit 1221 dual,prepare-1221,16500,runs/final06/thesis/coordinates/training/cr1221d.json
+66,pack-cr1221d,final06.coordinate_train pack 1221 dual,fit-cr1221d,10500,"runs/final06/thesis/coordinates/models/cr1221d/model.json,runs/final06/thesis/coordinates/models/cr1221d/runtime/SHA256SUMS"
+67,fit-cr1222d,final06.coordinate_train fit 1222 dual,prepare-1222,16500,runs/final06/thesis/coordinates/training/cr1222d.json
+68,pack-cr1222d,final06.coordinate_train pack 1222 dual,fit-cr1222d,10500,"runs/final06/thesis/coordinates/models/cr1222d/model.json,runs/final06/thesis/coordinates/models/cr1222d/runtime/SHA256SUMS"
+69,fit-cr1223d,final06.coordinate_train fit 1223 dual,prepare-1223,16500,runs/final06/thesis/coordinates/training/cr1223d.json
+70,pack-cr1223d,final06.coordinate_train pack 1223 dual,fit-cr1223d,10500,"runs/final06/thesis/coordinates/models/cr1223d/model.json,runs/final06/thesis/coordinates/models/cr1223d/runtime/SHA256SUMS"
+71,score-cr1221l,final06.coordinate_train score 1221 low,pack-cr1221l,6500,runs/final06/system/scores/compact-cr1221l/proof.json
+72,score-cr1222l,final06.coordinate_train score 1222 low,pack-cr1222l,6500,runs/final06/system/scores/compact-cr1222l/proof.json
+73,score-cr1223l,final06.coordinate_train score 1223 low,pack-cr1223l,6500,runs/final06/system/scores/compact-cr1223l/proof.json
+74,compare-low,final06.coordinate_results low,"compare-controls,score-cr1221l,score-cr1222l,score-cr1223l,score-cr1221x,score-cr1222x,score-cr1223x",0,runs/final06/thesis/coordinates/effects/low.json
+75,score-cr1221h,final06.coordinate_train score 1221 high,pack-cr1221h,6500,runs/final06/system/scores/compact-cr1221h/proof.json
+76,score-cr1222h,final06.coordinate_train score 1222 high,pack-cr1222h,6500,runs/final06/system/scores/compact-cr1222h/proof.json
+77,score-cr1223h,final06.coordinate_train score 1223 high,pack-cr1223h,6500,runs/final06/system/scores/compact-cr1223h/proof.json
+78,compare-high,final06.coordinate_results high,"compare-controls,score-cr1221h,score-cr1222h,score-cr1223h,score-cr1221x,score-cr1222x,score-cr1223x",0,runs/final06/thesis/coordinates/effects/high.json
+79,score-cr1221a,final06.coordinate_train score 1221 agree,pack-cr1221a,6500,runs/final06/system/scores/compact-cr1221a/proof.json
+80,score-cr1222a,final06.coordinate_train score 1222 agree,pack-cr1222a,6500,runs/final06/system/scores/compact-cr1222a/proof.json
+81,score-cr1223a,final06.coordinate_train score 1223 agree,pack-cr1223a,6500,runs/final06/system/scores/compact-cr1223a/proof.json
+82,compare-agree,final06.coordinate_results agree,"compare-controls,score-cr1221a,score-cr1222a,score-cr1223a,score-cr1221x,score-cr1222x,score-cr1223x",0,runs/final06/thesis/coordinates/effects/agree.json
+83,score-cr1221d,final06.coordinate_train score 1221 dual,pack-cr1221d,6500,runs/final06/system/scores/compact-cr1221d/proof.json
+84,score-cr1222d,final06.coordinate_train score 1222 dual,pack-cr1222d,6500,runs/final06/system/scores/compact-cr1222d/proof.json
+85,score-cr1223d,final06.coordinate_train score 1223 dual,pack-cr1223d,6500,runs/final06/system/scores/compact-cr1223d/proof.json
+86,compare-dual,final06.coordinate_results dual,"compare-controls,score-cr1221d,score-cr1222d,score-cr1223d,score-cr1221x,score-cr1222x,score-cr1223x",0,runs/final06/thesis/coordinates/effects/dual.json

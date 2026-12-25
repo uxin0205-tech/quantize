@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>M04 整數模型比較</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f39;--muted:#516975;--line:#d7e3e3;--green:#006958;--wash:#e4f4ee;--accent:#c35725;--blue:#275f99;--silver:#f5f8f8}
+body{margin:0;background:#f1f5f4;color:var(--ink);font:14px/1.55 system-ui,"Noto Sans TC","Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1450px;margin:auto;padding:25px clamp(12px,2.8vw,45px) 48px}
+main>*+*{margin-top:16px}
+h1,h2,h3,p{margin:0}h1{font-weight:760;font-size:clamp(25px,3vw,34px);letter-spacing:-.04em;line-height:1.38}
+h2{font-size:18px;letter-spacing:.01em}h3{font-size:15px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+button,input,select{font:inherit;border:1px solid #bdcecf;border-radius:8px;padding:7px 10px;color:var(--ink);background:white;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover,button[aria-pressed=true]{color:var(--green);border-color:#528e80;background:var(--wash)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,.scroll:focus-visible{outline:3px solid #1e86ad;outline-offset:2px}
+button.solid{background:var(--green);border-color:var(--green);color:white}
+small,.muted,.note{color:var(--muted)}
+.note{font-size:13px}.note a{white-space:nowrap}
+header,.row,nav,.title,.actions,.legend,.exp{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.title,header,.row{justify-content:space-between}
+nav{gap:16px;font-weight:600;font-size:13px}
+.kicker{letter-spacing:.105em;color:var(--green);font-weight:700;font-size:12px;margin-bottom:5px}
+.icon{display:inline-grid;grid-template-columns:repeat(4,3px);gap:2px;align-items:end;margin-right:8px;vertical-align:baseline}
+.icon i{background:currentColor;border-radius:2px;height:13px}.icon i:nth-child(2){height:7px}.icon i:nth-child(3){height:10px}.icon i:nth-child(4){height:15px}
+.box{background:white;border:1px solid var(--line);border-radius:15px;min-width:0;box-shadow:0 1px 2px #12332604;padding:18px 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(365px,1fr);gap:16px;align-items:start}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.tools>label{flex:1 1 120px}
+.tools>.find{flex:2 1 165px}
+label{font-size:13px;font-weight:620;display:grid;gap:4px;min-width:0}
+label input,label select{font-size:14px;font-weight:450;width:100%;height:38px}
+input::placeholder{color:#718289}
+.actions{gap:6px}.actions button,.mini{padding:5px 9px;font-size:13px}
+.filter .actions{margin-top:12px}.filter #presets{margin-top:0}
+#risk{border-top:1px solid var(--line);padding-top:10px;margin:12px 0 0;font-size:13px}
+#risk .note{flex:2 1 330px;margin:0}
+#riskState{margin-left:8px;font-weight:500;color:var(--muted)}
+#riskResult{margin:9px 0 0;font-size:13px}
+.push{margin-left:auto}
+.n{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:550;background:var(--wash);color:var(--green);vertical-align:2px}
+.plotbox .tools{margin-top:10px}
+#plot{display:block;width:100%;height:323px;margin:6px 0 0}
+#plot text{fill:var(--muted);font-size:12px}
+#plot .tick{stroke:#dce7e4}
+#plot .point{cursor:pointer;stroke:#fff;stroke-width:1.35}
+#plot .point:hover,#plot .point:focus{stroke:var(--ink);stroke-width:3;outline:none}
+#plot .ring{pointer-events:none}
+.legend{font-size:12px;gap:5px 14px;min-height:22px}
+.legend span{display:flex;align-items:center;gap:5px}.legend i{width:9px;height:9px;border-radius:50%}
+#focus{background:var(--silver);border-radius:9px;padding:9px 11px;min-height:63px;margin:10px 0 8px;overflow-wrap:anywhere}
+#focus small{display:block;font-size:12px}
+#focus select{font-size:12px;padding:2px 5px;margin-left:8px;max-width:190px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ab label:first-child{color:var(--green)}.ab label:last-child{color:var(--blue)}
+.ab label select{font-size:13px}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;white-space:nowrap;font-size:13px}
+td,th{border-bottom:1px solid #e8eeee;padding:8px 10px;vertical-align:middle}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:640;color:var(--muted);font-size:12px}
+#compare td,#compare th{padding:6px 4px}#compare th{background:var(--silver)}
+#compare td:nth-child(2){font-weight:620;color:var(--green)}
+#compare td:nth-child(3){color:var(--blue)}
+.band{display:grid;gap:6px;margin:11px 0}
+.stat{padding:9px 11px;border-radius:9px;background:var(--silver);display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.stat strong{font-size:17px}.stat span{font-size:12px}.stat svg{width:100%;height:12px}
+.better{color:#00634c}.worse{color:#a04c1b}
+#same{font-size:12px;color:var(--blue);margin-top:7px}
+#filterNotice{color:#955017;font-size:13px}
+.pill{color:var(--muted);font-size:12px}
+#verify{display:grid;grid-template-columns:1fr minmax(315px,.92fr);gap:16px}
+code{font:13px/1.6 ui-monospace,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+pre{border-radius:9px;background:#133b42;color:#ecfffa;margin:9px 0 7px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{font-size:12px}#spec{table-layout:fixed}#spec td{font-size:12px;overflow-wrap:anywhere;white-space:normal;line-height:1.36;text-align:center;padding:8px 3px}
+#spec td:first-child{text-align:left;color:var(--muted)}#spec th{text-align:center;padding:8px 1px}
+#spec td code{font-size:12px}
+#caption{margin:7px 0 0}
+details{margin:8px 0}
+details p+p{margin-top:7px}summary{color:var(--green);font-weight:620}details[open] summary{margin-bottom:8px}
+.scroll{overflow:auto;max-height:540px;min-width:0;overscroll-behavior-x:contain;margin-top:13px}
+#results th{position:sticky;top:0;background:#edf4f2;z-index:1}
+#results td:first-child,#results th:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 #e1eceb;text-align:left;z-index:1}
+#results th:first-child{background:#edf4f2;z-index:2}
+#results tr.selected td{background:#e6f5ee}#results tr.control td{background:#edf4ff}
+#results tr:hover td{background:#f1f6f5}
+#results th button,#results td button.link{background:none;border:none;padding:0;font-weight:inherit}
+#results td button.link{font:600 13px monospace;color:var(--green)}
+#results td:first-child small{display:block;font-size:11px}#results td:first-child{min-width:150px;max-width:210px}
+#results button.ref{padding:2px 8px;font-size:12px}
+#zero{padding:28px;text-align:center}
+footer{font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.box{padding:15px}.tools{gap:8px}.ab{grid-template-columns:1fr}.filter .actions .push{flex-basis:100%}}
+@media(max-width:815px){.grid,#verify{grid-template-columns:1fr}.ab{grid-template-columns:1fr 1fr}.filter .tools>label{flex-basis:30%}.filter .tools>.find{flex-basis:60%}.grid{gap:12px}#plot{height:285px}#compare td{font-size:13px}}
+@media(max-width:510px){.box{padding:13px}.filter .tools>label{flex-basis:41%}.filter .tools>.find{flex-basis:60%}nav{gap:11px;font-size:12px}main{padding-top:16px}main>*+*{margin-top:12px}#plot{height:246px}#focus select{display:block;margin:6px 0 0;max-width:100%}#results td:first-child{min-width:132px}h2{font-size:17px}.note{font-size:12px}.ab{gap:6px}.ab select{padding-left:4px}#compare td,#compare th{font-size:12px;padding:6px 2px}.stat .push{margin:0}.stat strong{font-size:15px}td,th{padding:7px}#spec td code{font-size:11px}.tools>label{min-width:0}.tools select{padding-left:6px}.filter button{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="kicker"><span class="icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MAMBAPOSE　/　04</div>
+ <h1>四區整數模型比較</h1><p class="muted" id="summary"></p></div>
+ <nav><a href="m04-adaptive.html">權重研究</a><a href="m04-activation.html">矩陣輸入</a><a href="m04-deployment-profiles.csv">設定 CSV</a><a href="m04-deployment-pairs.csv">配對 CSV</a></nav>
+</header>
+<section class="box filter">
+ <div class="tools">
+   <label>實驗系列<select id="group"></select></label>
+   <label>四區權重位元<select id="width"></select></label>
+   <label>模型上限 MB<input id="cap" type="number" min="0" step="0.1" placeholder="不限"></label>
+   <label>跨層上限 MB / 人<input id="limit" type="number" min="0" step="0.1" placeholder="不限"></label>
+   <label class="find">找設定或方法<input type="search" id="q" placeholder="例如 nl_x、peak6、5447"></label>
+   <button id="reset">清除篩選</button>
+ </div>
+ <div class="actions"><span class="note">快速比較</span><span class="actions" id="presets"></span><span id="filterNotice" class="push" role="status"></span></div>
+ <details id="risk">
+  <summary>依 W8 容許損失和單檔容量篩選<span id="riskState"></span></summary>
+  <div class="tools">
+    <label>AP 最多少幾分<input id="apLoss" type="number" min="0" step="0.1" placeholder="不限"></label>
+    <label>PCK10 最多少幾分<input id="pckLoss" type="number" min="0" step="0.1" placeholder="不限"></label>
+    <label>單檔上限 MB<input id="fileCap" type="number" min="0" step="0.1" placeholder="不限"></label>
+    <p class="note">以所有設定相對 W8 的同時區間下界篩選。兩種分數合計以 95% 為估計目標。單檔上限只計算 .qms。上方模型上限仍套用於原套件。</p>
+  </div>
+  <p id="riskResult" aria-live="polite"></p>
+ </details>
+</section>
+<div class="grid" id="chart">
+<section class="box plotbox">
+ <div class="row"><h2>容量與表現 <span id="count" class="n"></span></h2><div class="actions"><button class="mini" id="zoom" aria-pressed="false">距最佳值 5 以內</button><button id="front" class="mini" aria-pressed="false">只看最佳取捨</button></div></div>
+ <div class="tools"><label>橫軸 · 越左越省<select id="x"></select></label><label>縱軸<select id="y"></select></label></div>
+ <svg id="plot" role="group" aria-label="可選取模型的比較散佈圖"></svg>
+ <div class="legend" id="legend"></div>
+ <div id="focus" aria-live="polite"></div>
+ <p class="note" id="rule"></p>
+</section>
+<section class="box">
+ <div class="row"><h2>兩個設定差多少</h2><div class="actions"><button class="mini" id="swap">交換 A、B</button><button class="mini" id="w8">B 設為 W8</button></div></div>
+ <div class="ab"><label>A　比較對象<select id="one"></select></label><label>B　參考對象<select id="two"></select></label></div>
+ <table id="compare"></table>
+ <div id="same"></div><div class="band" id="bands"></div>
+ <p class="note">按影像配對重抽 1,000 次的逐項 95% 區間。線段跨過中線時，這批資料無法確認差異。反覆試驗與任選配對均屬探索，未校正多重比較。</p>
+</section>
+</div>
+<section class="box" id="verify">
+ <div>
+  <div class="row"><h2 id="variant">設定 A</h2><a id="guide" href="m04-low-reproduce.md">研究說明</a></div>
+  <table id="spec"></table>
+  <p id="caption" class="note"></p>
+ </div>
+ <div>
+  <div id="single" hidden>
+   <div class="row"><h3 id="singleBytes"></h3><div class="actions"><a href="m04-library.md">使用說明</a><a href="../release_adaptive/m04-library-adaptive.zip" download>下載嚴格版套件</a></div></div>
+   <div class="row"><span>用內建樣本驗證 A</span><button class="mini" id="copyVerify">複製指令</button></div>
+   <pre><code id="singleCmd"></code></pre>
+   <div class="row"><span id="zipSize">只匯出 A，包含推論程式</span><button class="mini" id="copyExport">複製指令</button></div>
+   <pre><code id="exportCmd"></code></pre>
+   <p class="note">單檔大小指解碼前的 .qms。嚴格版已檢查自訂 GPU 核心的機器指令。圖表中的速度、常駐記憶體和原套件大小取自研究版。<a href="integer-audit.md">查看整數除法及重播成本</a></p>
+  </div>
+  <details>
+   <summary>重現研究版的驗證</summary>
+   <p class="note">研究版使用整數張量。GPU 編譯器可能在整數除法中引入浮點指令。若限制機器指令請使用嚴格版。</p>
+   <div class="row"><button class="mini" id="copy">複製指令</button><a id="zip" download>下載研究版</a></div>
+   <pre><code id="cmd"></code></pre>
+  </details>
+  <p class="note">在專案根目錄使用 MambaPose 的 Python 環境和 CUDA 執行。容量包含一份權重、索引、必要常數與表格。多設定 ZIP 另含程式和驗證樣本。</p>
+ </div>
+</section>
+<section class="box">
+ <div class="row"><h2>篩選結果 <span class="n" id="num"></span></h2><a href="#chart">回比較圖 ↑</a></div>
+ <p class="note">點選名稱設為 A。用表中的 B 按鈕指定參考對象。點欄名可排序。相同權重與特徵在不同套件中可能有不同的儲存大小。</p>
+ <div class="scroll" tabindex="0" role="region" aria-label="可左右捲動的所有模型指標"><table id="results"><thead></thead><tbody></tbody></table></div>
+ <p id="zero" hidden>沒有符合條件的設定。請放寬上限或清除篩選。</p>
+</section>
+<footer class="box">
+ <details><summary>怎麼看各項指標</summary>
+  <p>COCO val2017 共有 5,000 張影像，所有版本都在相同的 104,125 個人物框上評分。AP、PCK 採百分制。CrowdPose test 有 8,000 張圖、29,122 人和 260,523 個可評估關節。PCK10 的容許誤差是人物框較長邊的 10%，PCK05 是 5%。</p>
+  <p id="groupHelp"></p>
+  <p id="limitsHelp"></p>
+  <p>棒球影片共 294 幀與 1,207 個人物框，沒有關節真值。偏移以原圖像素表示，參考為 W8 的 4,828 個肘腕點。高分點採 W8 分數至少 0.5。</p>
+  <p>MB 為一百萬 bytes，MiB 為 1,048,576 bytes。矩陣輸入與跨層資料分別加總一次前向各位置的欄位大小，不宜相加當成實際顯存或傳輸量。原本使用 INT32 的跨層資料以相同的 164 處邊界估算。</p>
+  <p>延遲為 RTX 5090 上獨占測量時，每批預熱 6 次後 48 次整批時間的中位數，不含模型載入、偵測與裁切。不同套件在分開的時段量測，微小差異未必能重現。額外峰值是相對推論前額外配置的 CUDA 記憶體。</p>
+  <p>所有網路從已對齊的 UINT8 RGB 人物裁切開始，以整數輸出。可用 INT16 保存敏感值，定點對齊和累加仍使用 INT32 或 INT64。訓練、外部幾何轉換和評分會用到浮點。低位元索引在 GPU 上按需還原，權重位元數描述儲存格式。</p>
+ </details>
+ <details><summary>資料來源與重現</summary><p><a href="m04-low-reproduce.md">低位元實驗流程</a>　<a href="m04-adaptive-reproduce.md">主實驗流程</a>　<a href="m04-resident.md">常駐權重驗證</a>　<a href="m04-library.md">完整單檔</a></p><p id="provenance"></p></details>
+</footer>
+</main>
+<script type="application/json" id="data">__REPORT_DATA__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const data=JSON.parse($('data').textContent)
+const rows=data.rows.map((d,i)=>({...d,i}))
+const find=id=>rows.find(d=>d.id===id)
+const count=n=>n.toLocaleString('en-US')
+const groups={
+ resident:['原始與主研究','#29506c','m04-resident'],
+ inputs:['壓縮矩陣輸入','#3873ba','m04-activation'],
+ 'two-bit':['2 位元選表','#ae581d','m04-two-bit'],
+ scale6:['6 位元倍率','#007e66','m04-scale6'],
+ narrow:['跨層特徵','#9f3b69','m04-narrow'],
+ twin:['倍率配對','#7455a9','m04-twin'],
+ routing:['訓練選碼','#907115','m04-routing'],
+ levels:['調整碼值','#be4b72','m04-levels'],
+ switch:['相鄰碼','#196dac','m04-switch'],
+ six:['6 MB 選型','#994818','m04-six'],
+ combined:['組合實驗','#087e9e','m04-combined']
+}
+const xInfo={bytes:['研究模型 MB',1e6],stream_bytes:['嚴格單檔 MB',1e6],archive_bytes:['獨立 ZIP MB',1e6],operand:['矩陣輸入 MB / 人',1e6],boundary:['跨層 MB / 人',1e6],resident:['常駐 MiB',1048576],peak1:['額外峰值 MiB · 1 人',1048576],peak8:['額外峰值 MiB · 8 人',1048576],ms1:['單人 ms',1],ms8:['8 人 ms',1]}
+const yInfo={AP:'COCO AP',AP50:'COCO AP50',AP75:'COCO AP75',medium:'中型人物 AP',large:'大型人物 AP',test:'CrowdPose PCK10',strict:'CrowdPose PCK05',arms:'肘腕 PCK10',wrists:'手腕 PCK10',elbows:'手肘 PCK10',crowded_arms:'擁擠肘腕 PCK10',close:'接近兩格 PCK10',clear:'明顯領先 PCK10',val:'CrowdPose val PCK10',switch:'換格率 %',p95:'影片肘腕 P95 px',over10:'肘腕 > 10 px',confident:'高分肘腕 > 10 px'}
+const small=k=>k in xInfo||k.endsWith('_loss_upper')||['p95','over10','confident','switch'].includes(k)
+const val=(r,k)=>r[k]/(xInfo[k]?.[1]||1)
+const digits=k=>['over10','confident'].includes(k)?0:(k.endsWith('bytes')?4:3)
+const number=(x,n=3,signed=false)=>Math.abs(x)<.5*10**(-n)?(0).toFixed(n):(x<0?'−':signed?'+':'')+Math.abs(x).toFixed(n)
+const fmt=(d,k)=>Number.isFinite(d[k])?number(val(d,k),digits(k)):'—'
+const tag=d=>groups[d.group][0]+' · '+d.name
+const widths=d=>d.widths.split('').join(' / ')
+const present=k=>rows.every(d=>Number.isFinite(d[k]))
+const options=(id,entries)=>{$(id).replaceChildren(...entries.map(([v,t])=>new Option(t,v)))}
+const all=[['','全部']]
+options('group',[...all,...data.groups.filter(g=>rows.some(d=>d.group===g)).map(g=>[g,groups[g][0]])])
+options('width',[...all,...[...new Set(rows.map(r=>r.widths))].sort().map(w=>[w,w.split('').join(' / ')])])
+options('x',Object.entries(xInfo).filter(([k])=>present(k)).map(([k,v])=>[k,v[0]]))
+options('y',Object.entries(yInfo).map(([k,v])=>[k,v+(small(k)?' ↓':' ↑')]))
+for(const id of ['one','two']){
+ const opt=$(id)
+ for(const g of data.groups){
+  const subset=rows.filter(d=>d.group===g)
+  if(!subset.length)continue
+  const list=document.createElement('optgroup')
+  list.label=groups[g][0]
+  for(const v of subset)list.append(new Option((g==='resident'||g==='inputs'?groups[g][0]+' · ':'')+v.name,v.id))
+  opt.append(list)
+ }
+}
+const presets=[
+ ['4 MB 內','twin/reshared','two-bit/qat_adapt2',4,'','AP'],
+ ['5 MB 內','scale6/nl_x','scale6/ql_x',5,'2338','AP'],
+ ['6 MB 選型','six/b','six/w',0,'','AP','six'],
+ ['矩陣輸入','inputs/range8','inputs/std4',0,'','AP','inputs','operand'],
+ ['跨層特徵','narrow/cap9_5','narrow/compact',0,'','test','narrow','boundary'],
+ ['同時壓縮','combined/w2338_both','combined/w2338_base',0,'','AP','combined'],
+ ['成對選碼','routing/b_large','routing/g_large',0,'','test','routing'],
+ ['輸入相關性','levels/x_large','levels/w_large',0,'','AP','levels'],
+ ['改權重位置','switch/x_large','switch/w_large',0,'','AP','switch'],
+ ['維持精度','resident/balanced','resident/w8',0,'','AP','resident']
+]
+const fallback=find('combined/w2338_both')||find('inputs/compact')||rows[1]
+$('one').value=fallback.id
+$('two').value=rows[0].id
+$('summary').textContent=(data.preview?'局部預覽　':'')+rows.length+' 個套件設定，對應 '+data.distinct+' 組正式評分。固定人框比較精度、容量與影片偏移。'
+$('provenance').textContent='模型依部署套件和設定區分。'+(rows.length-data.distinct)+' 個設定沿用已核對的相同正式結果。配對表含 '+count(data.bounds.AP.length)+' 組比較。由逐人關節輸出重算 PCK10，對照其中 '+data.matched_test+' 組既有差值區間。'
+$('groupHelp').textContent='分組依 W8 選格質量。第二名超過第一名 90% 為接近兩格，共 '+count(data.points.close)+' 點。第二名不超過第一名一半為明顯領先，共 '+count(data.points.clear)+' 點。擁擠肘腕採擁擠指數至少 0.8，含 '+count(data.points.crowded_arms)+' 點。'
+let sort='AP',descending=true,front=false,zoom=false,visible=[]
+const candidate=()=>find($('one').value)
+const control=()=>find($('two').value)
+function select(d,target='one'){
+ $(target).value=d.id
+ refresh()
+}
+function bands(a,b,k){
+ if(a.i===b.i)return [0,0]
+ const i=Math.max(a.i,b.i),j=Math.min(a.i,b.i)
+ const [lo,hi]=data.bounds[k][i*(i-1)/2+j]
+ return a.i===i?[lo,hi]:[-hi,-lo]
+}
+function diff(a,b,k){
+ const delta=val(a,k)-val(b,k)
+ const className=Math.abs(delta)<.5*10**(-digits(k))?'':(delta<0)===small(k)?'better':'worse'
+ return '<span class="'+className+'">'+number(delta,digits(k),true)+'</span>'
+}
+function stripe(a,b,k,label){
+ const [lo,hi]=bands(a,b,k)
+ const t=a[k]-b[k]
+ const max=Math.max(Math.abs(t),Math.abs(lo),Math.abs(hi),.001)*1.08
+ const c=x=>150+x*150/max
+ const color=lo>0?'#006958':hi<0?'#ae581d':'#4c6b7a'
+ return '<div class="stat"><span>'+label+' 差值</span><strong style="color:'+color+'">'+number(t,3,true)+'</strong><span class="push">95% ['+number(lo,3,true)+', '+number(hi,3,true)+']</span><svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H300 M150 0V12" stroke="#b3c9c9"/><path d="M'+c(lo)+' 6H'+c(hi)+'" stroke="'+color+'" stroke-width="3" stroke-linecap="round"/><circle cx="'+c(t)+'" cy="6" r="3.6" fill="'+color+'"/></svg></div>'
+}
+function compare(){
+ const a=candidate(),b=control()
+ const fields=['AP','test','p95','bytes','stream_bytes','archive_bytes','operand','boundary','resident','ms1','ms8']
+ if(!fields.includes($('y').value))fields.splice(3,0,$('y').value)
+ if(!fields.includes($('x').value))fields.push($('x').value)
+ $('compare').innerHTML='<thead><tr><th>項目</th><th>A</th><th>B</th><th>A − B</th></tr></thead><tbody>'+fields.filter(present).map(k=>'<tr><td>'+(k==='operand'?'矩陣 MB':k==='boundary'?'跨層 MB':k==='p95'?'肘腕 P95 px':k==='test'?'PCK10':xInfo[k]?.[0]||yInfo[k])+'</td><td>'+fmt(a,k)+'</td><td>'+fmt(b,k)+'</td><td>'+diff(a,b,k)+'</td></tr>').join('')+'</tbody>'
+ $('bands').innerHTML=stripe(a,b,'AP','AP')+stripe(a,b,'test','PCK10')
+ $('same').textContent=a===b?'兩邊選擇相同。':a.same===b.same?'兩個設定共用同一份正式評分。':a.payload===b.payload?'兩個設定的原始整數權重相同。':''
+ $('variant').textContent='A　'+tag(a)
+ $('guide').href=groups[a.group][2]+'.md'
+ $('zip').href='../release_adaptive/'+a.package+'-adaptive.zip'
+ $('cmd').textContent=a.command
+ $('single').hidden=!a.stream_profile
+ $('singleBytes').textContent=a.stream_profile?'嚴格版單檔 '+count(a.stream_bytes)+' bytes':''
+ $('singleCmd').textContent=a.stream_profile?'python -B release_adaptive/m04-library/stream_infer.py --verify --profile '+a.stream_profile:''
+ $('riskResult').textContent='A 相對 W8 的損失上界估計為 AP '+number(a.AP_loss_upper)+' 分、PCK10 '+number(a.test_loss_upper)+' 分。負值表示區間全在 W8 之上。'
+ $('zipSize').textContent=a.stream_profile?'獨立 ZIP 含程式 '+count(a.archive_bytes)+' bytes':''
+ $('exportCmd').textContent=a.stream_profile?'python -B release_adaptive/m04-library/export_profile.py --profile '+a.stream_profile+' --out m04-'+a.stream_profile+'.zip':''
+ for(const id of ['copy','copyVerify','copyExport'])$(id).textContent='複製指令'
+ const tr=(key,values)=>'<tr><td>'+key+'</td>'+values.map(s=>'<td><code>'+s+'</code></td>').join('')+'</tr>'
+ $('spec').innerHTML='<thead><tr><th>四區</th><th>骨幹</th><th>SS2D</th><th>Transformer</th><th>讀出</th></tr></thead><tbody>'+tr('權重位元',a.widths.split(''))+tr('方法',a.weight.split('_'))+tr('輸入',a.inputs.split('_'))+tr('跨層',a.features==='int32'?Array(4).fill('INT32'):a.features.split('_'))+'</tbody>'
+ $('caption').textContent=count(a.bytes)+' bytes，'+(a.storage==='rANS'?'含 rANS 無損編碼。':'採原始打包位元串。')+(a.same!==a.id?' 與 '+tag(find(a.same))+' 共用相同 COCO 評分。':'')
+}
+$('limitsHelp').textContent='容許損失以 W8 減各模型的分數計算。兩個資料集各用 1,000 次影像重抽，取所有設定相對 W8 的最大標準化絕對偏離的第 97.5 百分位。兩項倍率為 AP '+number(data.limits.AP.critical)+'、PCK10 '+number(data.limits.test.critical)+'。篩選不重估倍率。這是探索性估計，沒有包含重訓或多次看過資料造成的差異。下方表格可點欄名排序。'
+function matches(){
+ const g=$('group').value,w=$('width').value,q=$('q').value.trim().toLowerCase()
+ const cap=$('cap').value===''?Infinity:+$('cap').value
+ const limit=$('limit').value===''?Infinity:+$('limit').value
+ const extra=['apLoss','pckLoss','fileCap']
+ const [ap,pck,file]=extra.map(k=>$(k).value===''?Infinity:+$(k).value)
+ $('riskState').textContent=extra.filter(k=>$(k).value!=='').map(k=>({apLoss:'AP ≤ ',pckLoss:'PCK10 ≤ ',fileCap:'單檔 ≤ '})[k]+$(k).value+(k==='fileCap'?' MB':' 分')).join(' · ')
+ return rows.filter(d=>d.AP_loss_upper<=ap&&d.test_loss_upper<=pck&&(file===Infinity||d.stream_bytes<=file*1e6+.00001)&&(!g||d.group===g)&&(!w||w===d.widths)&&d.bytes<=cap*1e6+.00001&&d.boundary<=limit*1e6+.00001&&[d.id,groups[d.group][0],d.widths,d.weight,d.inputs,d.features,d.storage].join(' ').toLowerCase().includes(q))
+}
+function best(subset,x,y){
+ // Keep exact ties so the user can inspect all equivalent profiles.
+ const sign=small(y)?1:-1
+ return subset.filter(d=>!subset.some(p=>p[x]<=d[x]&&p[y]*sign<=d[y]*sign&&(p[x]<d[x]||p[y]!==d[y])))
+}
+function display(d,cluster=[]){
+ const x=$('x').value,y=$('y').value
+ if(!d){$('focus').textContent='放寬條件後可點選圓點查看設定。';return}
+ const box=$('focus')
+ box.innerHTML='<strong>'+tag(d)+'</strong><small>'+widths(d)+'　·　'+xInfo[x][0]+' '+fmt(d,x)+'　·　'+yInfo[y]+' '+fmt(d,y)+'</small>'
+ if(cluster.length>1){
+  const list=document.createElement('select')
+  list.setAttribute('aria-label','切換鄰近設定')
+  list.append(new Option('鄰近 '+cluster.length+' 個設定',''))
+  for(const item of cluster)list.append(new Option(tag(item),item.id))
+  list.onchange=()=>{if(list.value)select(find(list.value))}
+  box.firstChild.after(list)
+ }
+}
+function plot(){
+ const x=$('x').value,y=$('y').value,svg=$('plot'),a=candidate(),b=control()
+ const w=Math.max(240,svg.clientWidth),h=svg.clientHeight,l=43,u=17,r=w-18,z=h-28
+ svg.setAttribute('viewBox','0 0 '+w+' '+h)
+ const fitted=best(visible,x,y)
+ $('legend').innerHTML=data.groups.filter(g=>visible.some(d=>d.group===g)).map(g=>'<span><i style="background:'+groups[g][1]+'"></i>'+groups[g][0]+'</span>').join('')
+ $('rule').textContent='點圓點選 A，橘圈表示 A，藍圈表示 B。折線連接目前篩選中，沒有其他設定同時在兩軸持平或更好且至少一項更好的點。'
+ if(!visible.length){svg.innerHTML='<text x="50%" y="50%" text-anchor="middle">沒有符合條件的設定</text>';display(null);return}
+ const scale=(k,lo,hi)=>{
+   const v=visible.map(d=>val(d,k))
+   let min=Math.min(...v),max=Math.max(...v)
+   const pad=max-min>0?(max-min)*.075:Math.max(.02,max*.02)
+   min=Math.max(0,min-pad);max+=pad
+   return {min,max,at:d=>lo+(val(d,k)-min)*(hi-lo)/(max-min),places:Math.max(0,Math.min(5,Math.ceil(Math.log10(5/(max-min)))+1))}
+ }
+ const sx=scale(x,l,r),sy=scale(y,z,u)
+ let markup=''
+ for(let i=0;i<=4;i++){
+   const yy=z-(z-u)*i/4
+   markup+='<path class="tick" d="M'+l+' '+yy+' H'+r+'"/><text x="'+(l-7)+'" y="'+(yy+4)+'" text-anchor="end">'+(sy.min+(sy.max-sy.min)*i/4).toFixed(sy.places)+'</text>'
+ }
+ const n=w<400?3:5
+ for(let i=0;i<=n;i++){
+   const xx=l+(r-l)*i/n
+   markup+='<path class="tick" stroke-dasharray="2 5" d="M'+xx+' '+u+'V'+z+'"/><text x="'+xx+'" y="'+(z+19)+'" text-anchor="'+(i===n?'end':'middle')+'">'+(sx.min+(sx.max-sx.min)*i/n).toFixed(sx.places)+'</text>'
+ }
+ const coords=d=>sx.at(d)+','+sy.at(d)
+ markup+='<polyline points="'+fitted.sort((p,q)=>p[x]-q[x]).map(coords).join(' ')+'" fill="none" stroke="#47796e" stroke-width="1.3" stroke-dasharray="5 4"/>'
+ const focusOrder=v=>v===a?2:v===b?1:0
+ for(const d of [...visible].sort((p,q)=>focusOrder(p)-focusOrder(q))){
+  const pos='cx="'+sx.at(d)+'" cy="'+sy.at(d)+'"'
+  if(d===a||d===b)markup+='<circle class="ring" '+pos+' r="'+(d===a?10:13)+'" fill="none" stroke="'+(d===a?'#c35725':'#275f99')+'" stroke-width="2.2"/>'
+  markup+='<circle class="point" data-i="'+d.i+'" tabindex="0" role="button" aria-label="'+tag(d)+'" '+pos+' r="'+(d===a?6:5)+'" fill="'+groups[d.group][1]+'"><title>'+tag(d)+' · '+fmt(d,y)+'</title></circle>'
+ }
+ svg.innerHTML=markup
+ const show=d=>display(d,visible.filter(v=>Math.hypot(sx.at(v)-sx.at(d),sy.at(v)-sy.at(d))<12))
+ for(const dot of svg.querySelectorAll('.point')){
+  const d=rows[+dot.dataset.i]
+  dot.onmouseenter=dot.onfocus=()=>show(d)
+  dot.onclick=()=>select(d)
+  dot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(d);svg.querySelector('[data-i="'+d.i+'"]')?.focus()}}
+ }
+ show(visible.includes(a)?a:fitted[0])
+}
+const labels={AP_loss_upper:'AP 損失上界',test_loss_upper:'PCK10 損失上界',name:'套件設定',widths:'四區權重位元',...Object.fromEntries(Object.entries(xInfo).map(([k,v])=>[k,v[0]])),...yInfo}
+function table(){
+ const fields=[...new Set(['name','widths',$('x').value,$('y').value,'AP','test','p95','bytes','stream_bytes','archive_bytes','AP_loss_upper','test_loss_upper','boundary','operand','ms1','ms8','resident','peak1','peak8','AP50','AP75','medium','large','val','strict','arms','crowded_arms','close','clear','switch','over10','confident'])].filter(k=>k==='name'||k==='widths'||present(k))
+ const el=$('results')
+ el.tHead.innerHTML='<tr>'+fields.map((k,i)=>'<th '+(sort===k?'aria-sort="'+(descending?'descending':'ascending')+'"':'')+'><button data-k="'+k+'">'+labels[k]+(sort===k?(descending?' ↓':' ↑'):'')+'</button></th>'+(i===0?'<th>對照</th>':'')).join('')+'</tr>'
+ const a=candidate(),b=control()
+ const sorted=[...visible].sort((d,e)=>{
+  const order=sort==='name'?d.id.localeCompare(e.id):sort==='widths'?d.widths.localeCompare(e.widths):(d[sort]??0)-(e[sort]??0)
+  return (descending?-order:order)||d.bytes-e.bytes||d.i-e.i
+ })
+ el.tBodies[0].innerHTML=sorted.map(d=>'<tr class="'+(d===a?'selected':d===b?'control':'')+'"><td><button class="link" data-a="'+d.i+'">'+d.name+'</button><small>'+groups[d.group][0]+' · '+d.storage+'</small></td><td><button class="ref" aria-label="以 '+tag(d)+' 為 B" data-b="'+d.i+'">B</button></td><td>'+widths(d)+'</td>'+fields.slice(2).map(k=>'<td>'+fmt(d,k)+'</td>').join('')+'</tr>').join('')
+ $('zero').hidden=visible.length>0
+}
+$('results').onclick=e=>{
+ const el=e.target.closest('button')
+ if(!el)return
+ if(el.dataset.k){
+   const k=el.dataset.k
+   descending=k===sort?!descending:!small(k)&&k!=='name'&&k!=='widths'
+   sort=k;table()
+ }else{
+   const b=el.dataset.b!==undefined
+   select(rows[+(b?el.dataset.b:el.dataset.a)],b?'two':'one')
+   $('chart').scrollIntoView({block:'start'})
+ }
+}
+function refresh(){
+ const x=$('x').value,y=$('y').value
+ visible=matches()
+ if(zoom&&visible.length){
+   const sign=small(y)?1:-1,top=Math.min(...visible.map(d=>d[y]*sign))
+   const amount=['over10','confident'].includes(y)?50:5
+   visible=visible.filter(d=>d[y]*sign<=top+amount)
+ }
+ if(front)visible=best(visible,x,y)
+ $('front').setAttribute('aria-pressed',front)
+ $('zoom').setAttribute('aria-pressed',zoom)
+ $('zoom').textContent=['over10','confident'].includes(y)?'距最佳值 50 點內':'距最佳值 5 以內'
+ $('count').textContent=$('num').textContent=visible.length+' / '+rows.length
+ const outside=[['A',candidate()],['B',control()]].filter(([k,d])=>!visible.includes(d)).map(v=>v[0])
+ $('filterNotice').textContent=outside.length?outside.join(' 和 ')+' 在篩選範圍外，保留比較。':''
+ plot();compare();table()
+}
+function clear(){
+ for(const id of ['group','width','cap','limit','q','apLoss','pckLoss','fileCap'])$(id).value=''
+ front=false;zoom=false
+}
+for(const [name,a,b,cap,width,metric,group='',x='bytes'] of presets){
+ if(!find(a)||!find(b))continue
+ const btn=document.createElement('button')
+ btn.textContent=name
+ btn.onclick=()=>{
+  clear()
+  $('one').value=a;$('two').value=b;$('width').value=width
+  $('cap').value=cap||'';$('y').value=metric;$('group').value=group;$('x').value=x
+  zoom=!!cap; sort=metric;descending=true
+  refresh()
+ }
+ $('presets').append(btn)
+}
+$('swap').onclick=()=>{const old=$('one').value;$('one').value=$('two').value;$('two').value=old;refresh()}
+$('w8').onclick=()=>select(rows[0],'two')
+$('front').onclick=()=>{front=!front;refresh()}
+$('zoom').onclick=()=>{zoom=!zoom;refresh()}
+$('reset').onclick=()=>{clear();refresh()}
+for(const [button,field] of [['copy','cmd'],['copyVerify','singleCmd'],['copyExport','exportCmd']])$(button).onclick=async()=>{
+ const s=$(field).textContent
+ try{await navigator.clipboard.writeText(s);$(button).textContent='已複製'}
+ catch{const range=document.createRange();range.selectNodeContents($(field));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);$(button).textContent='已選取，請複製'}
+}
+for(const id of ['x','y','group','width','one','two'])$(id).onchange=()=>{
+ if(id==='y'){sort=$('y').value;descending=!small(sort)}
+ refresh()
+}
+for(const id of ['cap','limit','q','apLoss','pckLoss','fileCap'])$(id).oninput=refresh
+let resize
+window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(plot,80)})
+refresh()
+</script>
+</body>
+</html>

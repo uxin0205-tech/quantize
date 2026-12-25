@@ -1,0 +1,23 @@
+__pycache__/
+*.bin
+*.npz
+*.pt
+runs/
+release/
+release_regions/
+.cache/
+.ruff_cache/
+.pytest_cache/
+.venv/
+.env
+.env.*
+.aws/
+.codex/
+.agents/
+*.qms
+*.pyc
+/release_adaptive/
+/release_final06/
+/deploy/
+# Local intermediate reports. The reviewed evidence is in results/quantization.zip.
+/docs/

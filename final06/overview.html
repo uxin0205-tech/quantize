@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>整數量化實驗總表｜S16 × MambaPose</title>
+<style>
+:root{--ink:#132e3e;--paper:#fff;--bg:#f4f6f5;--muted:#4c6270;--rule:#d9e2e0;--teal:#006e62;--soft:#e4f3ed;--rust:#a6471f;--dark:#102d3c;--light:#d8ebec;--guide:#89a7b4;--pale:#f1f6f6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--ink:#edfaf8;--paper:#122a34;--bg:#0e2029;--muted:#b1c9d1;--rule:#284654;--teal:#64e2be;--soft:#1c4643;--rust:#f3ac7b;--guide:#96acbc;--pale:#1c3641;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.65 "Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}a{color:var(--teal);text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,42px);line-height:1.3;letter-spacing:-.035em;margin:14px 0 8px}h2{font-size:22px;line-height:1.4;margin-bottom:8px}h3{font-size:16px;margin:16px 0 6px}.container{max-width:1270px;width:93%;margin:auto}.hero{background:var(--dark);color:#fff;padding:32px 0}.hero p{color:var(--light)}.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:700;color:#8de1c6}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.hero a{color:#f2fffb;font-size:14px}.hero .row{gap:20px}nav{background:var(--paper);border-bottom:1px solid var(--rule)}nav a{text-decoration:none;padding:13px 0;font-weight:600}nav .row{gap:12px 26px}.panel{background:var(--paper);border:1px solid var(--rule);margin:20px 0;padding:clamp(15px,2vw,28px);border-radius:14px;min-width:0}.muted,small{font-size:13px;color:var(--muted)}.section-id{font:600 13px monospace;color:var(--teal);margin-right:12px}.lead{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(285px,1fr);gap:25px;margin-top:16px}.pick{padding:22px;background:var(--soft);border-radius:11px}.pick strong{color:var(--teal);font-size:38px;line-height:1.2}.pick h3{margin:0 0 10px;font-size:17px}.pick p{margin:7px 0}.name{overflow-wrap:anywhere;font-family:ui-monospace,monospace}.graph{min-width:0}#plot{width:100%;display:block;height:254px}svg text{fill:var(--muted);font:12px sans-serif}.fine{font-size:13px}button,select,input{color:var(--ink);background:var(--paper);font:inherit;border:1px solid var(--guide);border-radius:7px;padding:7px 11px;min-width:0;max-width:100%}button,select{cursor:pointer}input[type=range]{accent-color:var(--teal);width:100%;margin:6px 0;padding:0}output{font-weight:bold;color:var(--teal)}.note{background:var(--pale);padding:14px 18px;border-left:3px solid var(--teal);margin:14px 0}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.grid>*{min-width:0}.scroll{overflow:auto;margin:12px 0 6px;max-height:590px}table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;white-space:nowrap;text-align:right}th,td{padding:9px 12px;border-bottom:1px solid var(--rule)}th{font-size:12px;font-weight:600;color:var(--muted);background:var(--pale);position:sticky;top:0}tr:hover td{background:var(--pale)}tr.highlight td{background:var(--soft);font-weight:600}th:first-child,td:first-child,.left{text-align:left}.metric{color:var(--teal);font-weight:bold}.small-id{display:block;font:12px/1.5 ui-monospace,monospace;color:var(--muted)}.controls{margin:16px 0;font-size:14px}summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin-top:12px}footer{padding:10px 0 32px;font-size:13px;color:var(--muted)}#paper{display:none}.nowrap{white-space:nowrap}
+@media(max-width:830px){.grid,.lead{grid-template-columns:1fr;gap:12px}.container{width:95%}nav .row{gap:0 16px;font-size:13px}.hero .row{gap:9px 16px}.hero{padding:22px 0}.hero .container{width:91%}.eyebrow{font-size:11px}.panel{margin:14px 0}.pick{padding:15px}h2{font-size:19px}.controls label{max-width:100%}th,td{padding:8px}}
+@page{size:A4;margin:0}
+@media print{
+:root{--ink:#102d3c;--muted:#436072;--rule:#d9e2e0;--teal:#006e62;--soft:#e4f3ed;--paper:white;--bg:white;--pale:#f0f5f6;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#screen{display:none}#paper{display:block}.sheet{width:210mm;height:296.8mm;padding:14mm 15mm 14mm;position:relative;break-after:page;font-size:10pt;line-height:1.6}.sheet:last-child{break-after:auto}.cap{font-size:9pt;letter-spacing:.09em;color:var(--teal);font-weight:bold;display:flex;justify-content:space-between;border-bottom:2px solid var(--teal);padding-bottom:3mm;margin-bottom:6mm}.sheet h1{font-size:21pt;margin:0 0 4mm}.sheet h2{font-size:13pt;margin:5mm 0 2mm}.sheet h3{font-size:11pt}.sheet p{margin:2mm 0}.sheet .summary{font-size:11pt;line-height:1.65}.sheet .note{margin:4mm 0;padding:3mm 4mm}.sheet .scroll{max-height:none;overflow:visible;margin:3mm 0}.sheet table{font-size:9pt}.sheet th{position:static;font-size:8.5pt}.sheet th,.sheet td{padding:1.55mm 1.7mm}.sheet .appx table{font-size:8.25pt}.sheet .appx td{padding:1.9mm 1.2mm}.sheet .appx td:first-child{font-family:monospace}.sheet footer{position:absolute;bottom:9mm;left:15mm;right:15mm;border-top:1px solid var(--rule);padding:2mm 0 0;display:flex;justify-content:space-between;font-size:8pt}.sheet small{font-size:8.7pt}.sheet .metric{font-weight:700}
+}
+</style></head>
+<body><div id="screen">
+<header class="hero"><div class="container">
+<div class="row between"><span class="eyebrow">SYSTEM 06　 /　6080a77　 /　2026.12.22</span>
+<div class="row"><a href="summary.pdf">PDF 摘要</a><a href="quantization-06.xlsx">Excel 工作簿</a><a href="REPORT.md">文字報告</a></div></div>
+<h1>YOLO 與 MambaPose 整數量化</h1>
+<p>43 組整數串接　·　COCO val2017 共 5,000 張　·　原版 Pose AP 70.941　·　原版 F1 89.592</p>
+</div></header>
+<nav><div class="container row"><a href="#choose">組合選擇</a><a href="#all">完整排名</a><a href="#compare">方法比較</a><a href="#lut">查表壓縮</a><a href="#tasks">球與球棒</a><a href="#details">實驗明細</a></div></nav>
+<main class="container">
+<section class="panel" id="choose">
+<h2><span class="section-id">01</span>在檔案容量內，哪一組 AP 最高？</h2>
+<p>建議先看平衡版。兩個模型合計 22.813 MB，Pose AP 70.663，比最高分整數組合少 4.548 MB，低 0.072 分。兩者都可直接用現有影片程式。</p>
+<div class="lead"><div class="graph">
+<div class="row between"><label for="limit">兩個 QMS 檔案的容量上限</label><output id="amount" for="limit">23.0 MB</output></div>
+<input aria-label="兩模型容量上限 MB" type="range" id="limit" min="16" max="32" value="23" step="0.1">
+<svg id="plot" role="img" aria-label="模型檔案大小與 Pose AP 關係圖"></svg>
+<div class="row between fine"><span id="legend"></span><label><input id="range" type="checkbox"> 顯示所有分數</label></div>
+</div><aside id="pick" class="pick" aria-live="polite"></aside></div>
+<p class="muted">依實際 bytes 判定是否符合容量，1 MB = 1,000,000 bytes。折線代表各容量可取得的最高實測 AP，含相近或重疊的點。只比較檔案與準確度，未用檔案大小推估速度或顯存。</p>
+</section>
+<section class="panel" id="all"><div class="row between"><h2><span class="section-id">02</span>完整系統排名</h2><a href="csv/system.csv">下載全部分數</a></div>
+<p>YOLO 依 0.25 門檻產生人框，MambaPose 逐人估計 17 個關節。相同 S16 共用同一批框。差值與區間皆相對官方原版，固定人框的分析另列。</p>
+<div class="row controls"><input id="search" type="search" aria-label="搜尋組合" placeholder="搜尋組合、位元或方法"><select id="stage" aria-label="實驗分類"><option value="">兩輪全部</option><option>第一輪</option><option>第二輪</option><option>換 S16</option><option>換 M04</option><option>雙模型</option></select>
+<select id="sort" aria-label="排序方式"><option value="AP">Pose AP 最高</option><option value="F1">F1 最高</option><option value="bytes">檔案最小</option><option value="wrists">手腕 PCK 最高</option></select>
+<label><input id="only" type="checkbox"> 限容量內</label><span class="muted" id="found"></span></div>
+<div id="rank"></div>
+<p class="muted">依序為 S16 骨幹／特徵融合／人框／球與球棒，以及 M04 骨幹／SS2D／Transformer／讀出頭。手腕 PCK 採全部有標註手腕，距離門檻為標註面積平方根的 0.1 倍。</p></section>
+<section class="panel" id="compare"><h2><span class="section-id">03</span>換一邊，另一邊固定</h2>
+<div class="grid"><div><h3>YOLO 只換特徵融合區</h3><p class="muted">固定 M04 6／4／6／7，YOLO 位元固定 6／4／6／6。</p><div id="ys"></div>
+<p>T4 比 LSQ4 高 3.074 AP。更換量化方式也影響檢出人框數，這些漏檢或框位置變化都會傳到姿態評分。</p></div>
+<div><h3>MambaPose 換前三區</h3><p class="muted">固定 S16 精簡版和 10,750 個人框。M04 讀出頭維持 W8。</p><div id="ms"></div>
+<p>前三區全用 SD4 時 AP 為 57.629。只在 SS2D 使用 SD4 可回到 69.088。單區開發結果也顯示骨幹最敏感。</p></div></div>
+<h3>在相同影像上比較差異</h3><div id="effects"></div><p class="muted">前者減後者。以 5,000 張影像配對重抽 1,000 次，取第 2.5 與 97.5 百分位。區間跨 0 時，差異方向仍有不確定性。含事後比較，未校正多重檢定。</p>
+<details><summary>代號與訓練方式</summary><p>W4 是均勻 4 位元。LSQ4 學習步長。SD4 使用零和正負二次冪，LSSD4 學習 SD4 的尺度。T4 用分區碼表。F4 用特徵加權。M4 針對 SS2D 時間特性校正。向量 QAT 使用 1,558 個樣本更新權重分組倍率，490 個樣本挑選輪次，訓練 8 輪、392 步。</p></details></section>
+<section class="panel" id="lut"><h2><span class="section-id">04</span>精確還原的混合查表</h2>
+<p>每段用 INT16 儲存中心值，用 INT8 儲存差值。依取值範圍選區塊長度，無法縮小的表維持原精度。執行時逐項驗證還原值。</p>
+<div id="memory"></div><div class="note">10,750 個人框和逐人輸出核對一致，兩組 AP 都為 70.186。節省的是登記查表的張量空間，模型檔大小不變。另做的 256 階敏感度試驗會改變表值，請在實驗明細分開看。</div></section>
+<section class="panel" id="tasks"><h2><span class="section-id">05</span>球與球棒的獨立結果</h2>
+<p>BBAT 驗證集 683 張，MLB 測試集 408 張。這兩項任務無法由人體 Pose AP 推算。平衡版缺少這套單類人框版本的球與球棒測試。</p><div id="bbat"></div></section>
+<section class="panel" id="details"><div class="row between"><h2><span class="section-id">06</span>實驗明細</h2><a id="save"></a></div>
+<div class="row controls"><select id="sheet" aria-label="選擇工作表"></select><input aria-label="搜尋明細" id="query" placeholder="搜尋工作表" type="search"><span id="count" class="muted"></span></div>
+<p id="about"></p><div id="rows"></div>
+<p class="muted">Excel 另收錄每一輪訓練、全部關節、工作清單與 1,035 組兩兩比較。歷史成績中可能有多次引用相同模型。</p></section>
+<footer>第 06 組　／　2026-12-22 彙整　／　兩輪已結束。重算已保存的匹配結果，未重新訓練。<br>模型推論採整數路徑，可用 INT32 或 INT64 累加。座標還原、訓練與評分可使用浮點。</footer>
+</main></div>
+<div id="paper"></div>
+<script id="measured" type="application/json">__MEASURED__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("measured").textContent),R=D.runs,all=Object.values(R).filter(r=>r.bytes), $=id=>document.getElementById(id);
+const esc=x=>String(x??"—").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const f=(x,n=3)=>x==null?"—":x.toFixed(n), signed=x=>x==null?"—":(x>0?"+":"")+f(x),fmt=x=>x.toLocaleString("en-US"),mb=r=>f(r.bytes/1e6),ci=(a,b)=>"["+signed(a)+", "+signed(b)+"]";
+const label=s=>'<span class="small-id">'+esc(s)+'</span>', metric=s=>'<b class="metric">'+s+'</b>';
+function table(head,rows,highlight=()=>false){
+return '<div class="scroll"><table><thead><tr>'+head.map(s=>"<th>"+esc(s)+"</th>").join("")+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(highlight(i)?"highlight":"")+'">'+row.map(s=>"<td>"+s+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>"}
+const Y=[["T4 分區碼表","compact"],["F4 特徵加權","ynf4"],["W4 均勻","ynw4"],["LSQ4","ynlsq4"],["SD4","ynsd4"],["LSSD4","ynlssd4"]], M=[["T4 分區碼表","table4"],["F4 特徵加權","feature4"],["W4 均勻","uniform4"],["LSQ4","lsq4"],["SD4","msd4"],["LSSD4","mlssd4"]];
+function methods(ys){return table(["方法","Pose AP","F1","人框數"],(ys?Y:M).map(([name,key])=>{let r=R[ys?key+"-w6467":"compact-"+key];return [name,metric(f(r.AP)),f(r.F1),fmt(r.boxes)]}))}
+$("ys").innerHTML=methods(true);$("ms").innerHTML=methods(false);
+const effects=[["YOLO　T4 與 LSQ4","compact-w6467 / ynlsq4-w6467"],["YOLO　等權框座標與原精簡版","yequal-w6467 / compact-w6467"],["M04　T4 與 LSQ4","compact-table4 / compact-lsq4"],["M04　向量 QAT 與訓練前","compact-mvector / compact-mstart"],["M04　距離加權與錯位對照","compact-mspatial / compact-mroll"],["向量 QAT　加上門檻框校準與未加","ygate-mvector / compact-mvector"]];
+function effectTable(){return table(["比較","AP 差","95% 配對區間","方向"],effects.map(([title,k])=>{const d=D.pairs[k].AP;return [title,signed(d.delta),ci(...d.CI95),d.CI95[0]>0?"前者較高":d.CI95[1]<0?"後者較高":"區間含 0"]}))}
+$("effects").innerHTML=effectTable();
+function memory(){return table(["列管表值","原始 bytes","混合 bytes","減少 bytes","節省"],["YOLO","MambaPose","合計"].map(name=>{const group=D.sheets["查表儲存"].rows.filter(r=>name==="合計"||r[0]===name),sum=i=>group.reduce((s,r)=>s+r[i],0),a=sum(7),b=sum(8);return [name,fmt(a),fmt(b),fmt(a-b),metric(f(100*(1-b/a),2)+"%")]}),i=>i===2)}
+$("memory").innerHTML=memory();
+function bbat(short=false){return table(["YOLO","球 AP","球棒 AP","MLB 球 F1","抓到","誤報","漏球"],D.sheets["球與球棒"].rows.filter(t=>!short||["w8","compact","parent","yfour","ynf4"].includes(t[0])).map(r=>[esc(r[1]),...r.slice(3,6).map(n=>f(n)),...r.slice(6,9)]))}
+$("bbat").innerHTML=bbat();
+const limit=()=>Number($("limit").value)*1e6;
+function ranking(){
+ const field=$("sort").value,q=$("search").value.trim().toLowerCase();
+ const visible=all.filter(r=>r.group.includes($("stage").value)&&(!$("only").checked||r.bytes<=limit())&&[r.id,...[D.y[r.y],D.m[r.m]].flatMap(m=>[m.label,m.bits,m.key])].join(" ").toLowerCase().includes(q)).sort((a,b)=>field==="bytes"?a.bytes-b.bytes:b[field]-a[field]);
+ $("found").textContent=visible.length+" / 43 組";
+ $("rank").innerHTML=visible.length?table(["組合 ID","S16","M04","Pose AP","差原版","差值 95% 區間","F1","手腕 PCK","人框","MB","省下","輪次"],visible.map(r=>{
+ let a=D.y[r.y],b=D.m[r.m];return [esc(r.id),esc(a.label)+label(a.bits),esc(b.label)+label(b.bits),metric(f(r.AP)),signed(r.dAP),ci(r.lo,r.hi),f(r.F1),f(r.wrists),fmt(r.boxes),mb(r),f(r.saving,2)+"%",esc(r.group)]}),i=>visible[i].id===$("pick").dataset.name):"沒有符合條件的組合。";
+}
+function graph(){
+ const cap=limit(),eligible=all.filter(r=>r.bytes<=cap).sort((a,b)=>b.AP-a.AP),r=eligible[0],min=$("range").checked?56:69,top=min===69?71.18:72;
+ $("amount").textContent=f(cap/1e6,1)+" MB";
+ $("pick").dataset.name=r?.id||"";
+ $("pick").innerHTML=r?'<h3>容量內最高 Pose AP</h3><strong>'+f(r.AP)+'</strong>　'+mb(r)+' MB<p class="name">'+esc(r.id)+'</p><p>YOLO　'+esc(D.y[r.y].label)+' '+D.y[r.y].bits+'<br>M04　'+esc(D.m[r.m].label)+' '+D.m[r.m].bits+'</p><p>比原版 '+signed(r.dAP)+' AP<br>95% 區間 '+ci(r.lo,r.hi)+'</p><p>F1 '+f(r.F1)+'　·　比雙 W8 小 '+f(r.saving,2)+'%</p>':'<h3>目前沒有符合容量的組合</h3><p>最小組合為 16,139,792 bytes，將上限提高到 16.2 MB 即可納入。</p>';
+ const w=$("plot").clientWidth,h=254,x=v=>34+(w-52)*(v-16)/16,y=v=>18+(h-49)*(top-v)/(top-min);
+ const supported=all.filter(z=>z.AP>=min);
+ const text=(a,b,s,anchor="middle")=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+s+'</text>';
+ const line=(a,b,c,d,color,dash="")=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+ let body='<rect fill="var(--soft)" x="34" width="'+Math.max(0,x(cap/1e6)-34)+'" y="18" height="'+(h-49)+'"/>';
+ for(let v=min;v<=top;v+=min===69 ? .5 : 4)body+=line(34,y(v),w-18,y(v),"var(--rule)")+text(29,y(v)+4,v,"end");
+ for(let v=16;v<=32;v+=w<470?4:2)body+=text(x(v),h-10,v);
+ body+=text(34,12,"Pose AP","start")+text(w-18,12,"QMS MB","end")+line(34,y(R.reference.AP),w-18,y(R.reference.AP),"var(--rust)","5 4")+text(w-22,y(R.reference.AP)-5,"原版 70.941","end");
+ let prev;
+ for(const pt of supported.filter(p=>p.front).sort((a,b)=>a.bytes-b.bytes)){
+   if(prev)body+=line(x(prev.bytes/1e6),y(prev.AP),x(pt.bytes/1e6),y(prev.AP),"var(--teal)")+line(x(pt.bytes/1e6),y(prev.AP),x(pt.bytes/1e6),y(pt.AP),"var(--teal)");
+   prev=pt;
+ }
+ const dot=(z,size,color)=>'<circle cx="'+x(z.bytes/1e6)+'" cy="'+y(z.AP)+'" r="'+size+'" fill="'+color+'"><title>'+esc(z.id)+' · '+mb(z)+' MB · AP '+f(z.AP)+'</title></circle>';
+ for(const z of supported)body+=dot(z,z.front?4:3,z.front?"var(--teal)":"var(--guide)");
+ if(r)body+=dot(r,6,"var(--rust)")+text(x(r.bytes/1e6)+(r.bytes/1e6<24?8:-8),y(r.AP)+21,f(r.AP),r.bytes/1e6<24?"start":"end");
+ $("plot").innerHTML=body;
+ $("legend").textContent="圖中 "+supported.length+" 組　·　容量內 "+eligible.length+" 組　·　橘點為首選";
+ ranking();
+}
+for(const key of ["limit","range"])$(key).addEventListener("input",graph);
+for(const key of ["sort","search","stage","only"])$(key).addEventListener("input",ranking);
+window.addEventListener("resize",graph);
+function details(){
+ const k=$("sheet").value,v=D.sheets[k],q=$("query").value.toLowerCase();
+ const rows=v.rows.filter(r=>r.join(" ").toLowerCase().includes(q));
+ $("count").textContent=rows.length+" / "+v.rows.length+" 筆";
+ $("about").textContent=D.about[k];$("save").href="csv/"+D.files[k]+".csv";$("save").textContent="下載本表 CSV";
+ $("rows").innerHTML=table(v.headers,rows.map(r=>r.map(n=>typeof n==="number"?(Number.isInteger(n)?fmt(n):f(n)):esc(n))));
+}
+for(const k of Object.keys(D.sheets))$("sheet").add(new Option(k,k));
+$("sheet").value="逐區比較";$("sheet").onchange=()=>{$("query").value="";details()};$("query").oninput=details;
+graph();details();
+function printPages(){
+ let page=0;
+ const section=(k,h,desc,content)=>'<article class="sheet"><div class="cap"><span>SYSTEM 06　 /　 '+k+'</span><span>YOLO　×　MambaPose</span></div><h1>'+h+'</h1><p class="summary">'+desc+'</p>'+content+'<footer><span>6080a77　·　COCO val2017　·　2026.12.22</span><span>'+String(++page).padStart(2,"0")+'　 /　06</span></footer></article>';
+ const h=s=>"<h2>"+s+"</h2>",p=s=>"<p>"+s+"</p>",note=s=>'<div class="note">'+s+'</div>';
+ const keylist=["w8-w6467","balanced-w6467","yequal-w6467","compact-w6467","ygate-mvector","compact-mvector","yfour-mchoice","w8-w8"];
+ function summary(keys){return table(["組合 ID","Pose AP","差原版","95% 配對區間","F1","MB","省下"],keys.map(k=>{let r=R[k];return [k,metric(f(r.AP)),signed(r.dAP),ci(r.lo,r.hi),f(r.F1),mb(r),f(r.saving,2)+"%"]}),i=>keys[i]==="balanced-w6467")}
+ let out=section("實驗總結","整數姿態系統的準確度與容量","原版 Pose AP 70.941，F1 89.592。兩輪合計 43 組完整整數串接。最高 AP 是 70.735，最小的兩模型組合為 16.140 MB。",
+ note("<b>建議先採用平衡版</b>　S16 用 7／4／7／7，M04 用 6／4／6／7。合計 22.813 MB，AP 70.663。比最高分的整數組合少 4.548 MB，AP 低 0.072 分。兩者可在現有影片程式直接使用。")+
+ h("依使用情境挑選")+summary(keylist)+
+ '<small>容量為兩個 QMS 檔的實際 bytes 除以 1,000,000。節省比例相對 W8＋W8 的 31,137,597 bytes。差值以未四捨五入的分數計算。未以模型容量推估執行速度。</small>'+
+ h("容量低於 19 MB 時")+p("ygate-mvector 取得 70.320 AP，保留原精簡版 YOLO 的 compact-mvector 為 70.319，兩組實際相差約 0.002 分，配對區間含 0。若重視減少校準步驟，可優先保留原精簡版 YOLO。這兩組目前透過 B1 評估程式載入。")+
+ h("驗證範圍")+p("S16 逐張偵測 5,000 張影像，人物分數門檻 0.25。M04 逐人使用 Joint4、保留關節信心值與原版 OKS NMS。相同 YOLO 共用已核對的偵測結果。")+
+ p("第一輪 20 組，第二輪 23 組。第二輪佇列 74 項已完成，其中 7 項沿用既有輸出。核對了 14 個 S16 與 26 個 M04 設定的 QMS 檔，以已保存的匹配資料重算 AP 及 F1。"));
+ out+=section("量化方法","哪種 4 位元方法最適合？","以下固定另一個模型與其餘分區，比較同一測試集的完整 Pose AP。兩個模型都顯示，碼表的選擇會大幅影響量化結果。",
+ h("01　YOLO 特徵融合區，固定 M04 6／4／6／7")+methods(true)+
+ p("T4 比 LSQ4 高 3.074 AP，且多保留 2,110 個人框。框的數量與位置都會影響後段姿態，單憑檢出數無法判定正確率。")+
+ h("02　MambaPose 前三區，固定精簡版 S16")+methods(false)+
+ p("骨幹、SS2D 與 Transformer 改用同一類 4 位元方法，讀出頭固定 W8。SD4 全套用為 57.629，限制在 SS2D、其餘兩區用 T4 可回到 69.088。")+
+ note("W4 為均勻投影，LSQ4 學習尺度。SD4 使用零與正負二次冪，LSSD4 另學習尺度。T4 依區域分布建立碼表，F4 根據輸入特徵加權。LSQ4 和 SD4 組合使用已有權重。"));
+ const qat=D.sheets["倍率訓練"].rows.filter(r=>["vector","fit-pair","mvector","mspatial","mroll"].includes(r[0]));
+ out+=section("校準與訓練","量化訓練有沒有帶來提升？","M04 的 4 位元向量 QAT 由 70.214 升至 70.319。差異方向仍有不確定性。3 位元設定則由 68.134 升至 69.179，增加 1.045 分。",
+ h("01　M04 分組倍率訓練")+table(["位元","方法","開發 AP","串接 AP","保留輪次","更新步數"],qat.map(v=>[v[1],v[2],f(v[3]),f(v[4]),v[5],v[9]]))+
+ p("固定精簡版 S16。每組 8 輪，1,558 個裁切用來更新倍率，另有 490 個裁切挑選輪次。開發 AP 使用另一批 1,461 個裁切。4 位元訓練以 T4／M4／F4／W8 為起點，M4 對 SS2D 做時間校正。")+
+ h("02　同圖配對效果")+effectTable()+
+ '<small>前者減後者，影像配對重抽樣 1,000 次，種子 1213。含事後比較，未調整多重檢定。區間含 0 表示差異方向未確定，不代表方法等效。</small>'+
+ h("03　YOLO 人框頭校準")+p("只調分類時，門檻加權讓原圖開發人框 AP 從 59.343 降到 35.745。只調框座標可保留 59.253。正式串接的等權座標校準為 70.600，門檻加權 70.533，空間錯位 70.588。")+
+ note("現階段最清楚的改善來自分區碼表。更複雜的門檻加權、關節距離加權仍需獨立資料確認。"));
+ out+=section("查表與其他任務","查表節省 67,063 bytes，輸出一致","YOLO sigmoid 與 MambaPose 非線性表按分段範圍儲存 INT16 中心值和 INT8 差值。M04 的 tanh、注意力 exp、掃描順序與 Softplus 掃描節點保留 INT16。",
+ memory()+p("與 compact-table4 比對，5,000 張影像的 10,750 個人框及逐人座標、信心、選格完全相同，兩者 AP 都為 70.186。表格只計登記查表的張量資料。QMS 檔案大小不變。")+
+ h("球與球棒獨立評估")+bbat(true)+
+ p("BBAT 683 張，以 AP50–95 評估。MLB 408 張，球門檻 0.275。平衡版缺少同條件的球與球棒測試，不能由人體 AP 推估。")+
+ h("其他評分方式")+p("固定原版 10,880 個人框時，M04 全 W8 為 70.763，6／4／6／7 為 70.705。早期 104,125 個外部框的 W8 成績為 71.927，僅供 M04 獨立比較。")+
+ p("無人工標註的 294 幀影片中，精簡版 S16 加上先前 3 位元 M04 共檢出 1,222 人次。對照原系統的關節誤差中位數 1.08 px、P90 為 4.13 px。這是影片輸出一致性。")+
+ note("矩陣輸入使用分組 INT8，敏感狀態及部分查表使用 INT16，累加可放寬為 INT32 或 INT64。模型推論經整數檢查，訓練、座標還原與統計評分可用浮點。"));
+ const ranked=all.slice().sort((a,b)=>b.AP-a.AP);
+ for(const i of [0,22]){
+   out+=section("完整串接排名","Pose AP 排名　"+(i+1)+"–"+Math.min(i+22,43),"原版 Pose AP 70.941。排序採未四捨五入的 AP，兩輪使用相同評分方式。",'<div class="appx">'+table(["組合 ID","S16 位元","M04 位元","AP","差原版","F1","人框","MB"],ranked.slice(i,i+22).map(r=>[r.id,D.y[r.y].bits,D.m[r.m].bits,metric(f(r.AP)),signed(r.dAP),f(r.F1),fmt(r.boxes),mb(r)]))+'</div>'+
+ p("S16 分區依序為骨幹、特徵融合、人框、球與球棒。M04 依序為骨幹、SS2D、Transformer 和讀出頭。各組配置及模型檔案位置收錄於 Excel 的「模型索引」。")+
+ '<small>人框數為進入 M04 的裁切總數。ylut-mlut 是驗證儲存格式的獨立執行，與 compact-table4 的輸出一致。</small>');
+ }
+ $("paper").innerHTML=out;
+}
+printPages();
+</script></body></html>
