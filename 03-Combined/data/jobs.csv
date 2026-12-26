@@ -1,0 +1,165 @@
+﻿序號,階段,工作,資源,指令,依賴
+1,01-yolo,ball-compact,限額共用,research06.shared ball-compact final06.extension_ball compact,
+2,01-yolo,ball-ygate,限額共用,research06.shared ball-ygate final06.extension_ball ygate,ball-compact
+3,01-yolo,ball-yequal,限額共用,research06.shared ball-yequal final06.extension_ball yequal,ball-compact
+4,01-yolo,ball-yroll,限額共用,research06.shared ball-yroll final06.extension_ball yroll,ball-compact
+5,01-yolo,ball-ylut,限額共用,research06.shared ball-ylut final06.extension_ball ylut,ball-compact
+6,01-yolo,ball-research,限額共用,research06.shared ball-research final06.extension_ball research,ball-compact
+7,01-yolo,ball-merge,CPU,final06.extension_ball merge,"ball-compact,ball-ygate,ball-yequal,ball-yroll,ball-ylut,ball-research"
+8,02-lut,lut-s16,限額共用,research06.shared lut-s16 research06.tables s16 audit,
+9,02-lut,lut-m04,限額共用,research06.shared lut-m04 research06.tables m04 audit,
+10,02-lut,pose-score-1222-vector,限額共用,research06.shared pose-score-1222-vector final06.extension_pose score 1222 vector,
+11,02-lut,pose-score-1223-vector,限額共用,research06.shared pose-score-1223-vector final06.extension_pose score 1223 vector,
+12,02-lut,pilot,空卡,final06.coordinate_train pilot,
+13,03-crop,roi-capture,限額共用,research06.shared roi-capture research06.yolo capture,
+14,03-crop,train-roi1221e,CPU,research06.yolo train 1221 equal,roi-capture
+15,03-crop,train-roi1221c,CPU,research06.yolo train 1221 crop,roi-capture
+16,03-crop,train-roi1221s,CPU,research06.yolo train 1221 shuffle,roi-capture
+17,03-crop,train-roi1222e,CPU,research06.yolo train 1222 equal,roi-capture
+18,03-crop,train-roi1222c,CPU,research06.yolo train 1222 crop,roi-capture
+19,03-crop,train-roi1222s,CPU,research06.yolo train 1222 shuffle,roi-capture
+20,03-crop,train-roi1223e,CPU,research06.yolo train 1223 equal,roi-capture
+21,03-crop,train-roi1223c,CPU,research06.yolo train 1223 crop,roi-capture
+22,03-crop,train-roi1223s,CPU,research06.yolo train 1223 shuffle,roi-capture
+23,04-main,pack-roi1221e,限額共用,research06.shared pack-roi1221e research06.yolo pack 1221 equal,train-roi1221e
+24,04-main,pack-roi1221c,限額共用,research06.shared pack-roi1221c research06.yolo pack 1221 crop,train-roi1221c
+25,04-main,pack-roi1221s,限額共用,research06.shared pack-roi1221s research06.yolo pack 1221 shuffle,train-roi1221s
+26,04-main,pack-roi1222e,限額共用,research06.shared pack-roi1222e research06.yolo pack 1222 equal,train-roi1222e
+27,04-main,pack-roi1222c,限額共用,research06.shared pack-roi1222c research06.yolo pack 1222 crop,train-roi1222c
+28,04-main,pack-roi1222s,限額共用,research06.shared pack-roi1222s research06.yolo pack 1222 shuffle,train-roi1222s
+29,04-main,pack-roi1223e,限額共用,research06.shared pack-roi1223e research06.yolo pack 1223 equal,train-roi1223e
+30,04-main,pack-roi1223c,限額共用,research06.shared pack-roi1223c research06.yolo pack 1223 crop,train-roi1223c
+31,04-main,pack-roi1223s,限額共用,research06.shared pack-roi1223s research06.yolo pack 1223 shuffle,train-roi1223s
+32,04-main,detect-roi1221e,限額共用,research06.shared detect-roi1221e research06.yolo detect 1221 equal,pack-roi1221e
+33,04-main,crops-roi1221e,CPU,research06.yolo crops 1221 equal,detect-roi1221e
+34,04-main,score-roi1221e,限額共用,research06.shared score-roi1221e research06.yolo score 1221 equal,crops-roi1221e
+35,04-main,detect-roi1221c,限額共用,research06.shared detect-roi1221c research06.yolo detect 1221 crop,pack-roi1221c
+36,04-main,crops-roi1221c,CPU,research06.yolo crops 1221 crop,detect-roi1221c
+37,04-main,score-roi1221c,限額共用,research06.shared score-roi1221c research06.yolo score 1221 crop,crops-roi1221c
+38,04-main,detect-roi1221s,限額共用,research06.shared detect-roi1221s research06.yolo detect 1221 shuffle,pack-roi1221s
+39,04-main,crops-roi1221s,CPU,research06.yolo crops 1221 shuffle,detect-roi1221s
+40,04-main,score-roi1221s,限額共用,research06.shared score-roi1221s research06.yolo score 1221 shuffle,crops-roi1221s
+41,04-main,detect-roi1222e,限額共用,research06.shared detect-roi1222e research06.yolo detect 1222 equal,pack-roi1222e
+42,04-main,crops-roi1222e,CPU,research06.yolo crops 1222 equal,detect-roi1222e
+43,04-main,score-roi1222e,限額共用,research06.shared score-roi1222e research06.yolo score 1222 equal,crops-roi1222e
+44,04-main,detect-roi1222c,限額共用,research06.shared detect-roi1222c research06.yolo detect 1222 crop,pack-roi1222c
+45,04-main,crops-roi1222c,CPU,research06.yolo crops 1222 crop,detect-roi1222c
+46,04-main,score-roi1222c,限額共用,research06.shared score-roi1222c research06.yolo score 1222 crop,crops-roi1222c
+47,04-main,detect-roi1222s,限額共用,research06.shared detect-roi1222s research06.yolo detect 1222 shuffle,pack-roi1222s
+48,04-main,crops-roi1222s,CPU,research06.yolo crops 1222 shuffle,detect-roi1222s
+49,04-main,score-roi1222s,限額共用,research06.shared score-roi1222s research06.yolo score 1222 shuffle,crops-roi1222s
+50,04-main,detect-roi1223e,限額共用,research06.shared detect-roi1223e research06.yolo detect 1223 equal,pack-roi1223e
+51,04-main,crops-roi1223e,CPU,research06.yolo crops 1223 equal,detect-roi1223e
+52,04-main,score-roi1223e,限額共用,research06.shared score-roi1223e research06.yolo score 1223 equal,crops-roi1223e
+53,04-main,detect-roi1223c,限額共用,research06.shared detect-roi1223c research06.yolo detect 1223 crop,pack-roi1223c
+54,04-main,crops-roi1223c,CPU,research06.yolo crops 1223 crop,detect-roi1223c
+55,04-main,score-roi1223c,限額共用,research06.shared score-roi1223c research06.yolo score 1223 crop,crops-roi1223c
+56,04-main,detect-roi1223s,限額共用,research06.shared detect-roi1223s research06.yolo detect 1223 shuffle,pack-roi1223s
+57,04-main,crops-roi1223s,CPU,research06.yolo crops 1223 shuffle,detect-roi1223s
+58,04-main,score-roi1223s,限額共用,research06.shared score-roi1223s research06.yolo score 1223 shuffle,crops-roi1223s
+59,04-main,compare-roi,CPU,research06.analysis,"score-roi1221e,score-roi1221c,score-roi1221s,score-roi1222e,score-roi1222c,score-roi1222s,score-roi1223e,score-roi1223c,score-roi1223s"
+60,04-main,w8-grid,限額共用,research06.shared w8-grid final06.coordinate_train grid,pilot
+61,04-main,compare-controls,CPU,final06.coordinate_results controls,w8-grid
+62,04-main,prepare-1221,空卡,final06.coordinate_train prepare 1221,pilot
+63,04-main,prepare-1222,空卡,final06.coordinate_train prepare 1222,pilot
+64,04-main,prepare-1223,空卡,final06.coordinate_train prepare 1223,pilot
+65,04-main,fit-cr1221x,空卡,final06.coordinate_train fit 1221 xy,prepare-1221
+66,04-main,pack-cr1221x,空卡,final06.coordinate_train pack 1221 xy,fit-cr1221x
+67,04-main,score-cr1221x,限額共用,research06.shared score-cr1221x final06.coordinate_train score 1221 xy,pack-cr1221x
+68,04-main,fit-cr1222x,空卡,final06.coordinate_train fit 1222 xy,prepare-1222
+69,04-main,pack-cr1222x,空卡,final06.coordinate_train pack 1222 xy,fit-cr1222x
+70,04-main,score-cr1222x,限額共用,research06.shared score-cr1222x final06.coordinate_train score 1222 xy,pack-cr1222x
+71,04-main,fit-cr1223x,空卡,final06.coordinate_train fit 1223 xy,prepare-1223
+72,04-main,pack-cr1223x,空卡,final06.coordinate_train pack 1223 xy,fit-cr1223x
+73,04-main,score-cr1223x,限額共用,research06.shared score-cr1223x final06.coordinate_train score 1223 xy,pack-cr1223x
+74,04-main,compare-xy,CPU,final06.coordinate_results xy,"compare-controls,score-cr1221x,score-cr1222x,score-cr1223x"
+75,04-main,pose-score-1221-xy,限額共用,research06.shared pose-score-1221-xy final06.extension_pose score 1221 xy,score-cr1221x
+76,04-main,pose-score-1222-xy,限額共用,research06.shared pose-score-1222-xy final06.extension_pose score 1222 xy,score-cr1222x
+77,04-main,pose-score-1223-xy,限額共用,research06.shared pose-score-1223-xy final06.extension_pose score 1223 xy,score-cr1223x
+78,04-main,fit-cr1221o,空卡,final06.coordinate_train fit 1221 oks,prepare-1221
+79,04-main,pack-cr1221o,空卡,final06.coordinate_train pack 1221 oks,fit-cr1221o
+80,04-main,score-cr1221o,限額共用,research06.shared score-cr1221o final06.coordinate_train score 1221 oks,pack-cr1221o
+81,04-main,fit-cr1222o,空卡,final06.coordinate_train fit 1222 oks,prepare-1222
+82,04-main,pack-cr1222o,空卡,final06.coordinate_train pack 1222 oks,fit-cr1222o
+83,04-main,score-cr1222o,限額共用,research06.shared score-cr1222o final06.coordinate_train score 1222 oks,pack-cr1222o
+84,04-main,fit-cr1223o,空卡,final06.coordinate_train fit 1223 oks,prepare-1223
+85,04-main,pack-cr1223o,空卡,final06.coordinate_train pack 1223 oks,fit-cr1223o
+86,04-main,score-cr1223o,限額共用,research06.shared score-cr1223o final06.coordinate_train score 1223 oks,pack-cr1223o
+87,04-main,compare-oks,CPU,final06.coordinate_results oks,"compare-controls,score-cr1221o,score-cr1222o,score-cr1223o,score-cr1221x,score-cr1222x,score-cr1223x"
+88,04-main,pose-score-1221-oks,限額共用,research06.shared pose-score-1221-oks final06.extension_pose score 1221 oks,score-cr1221o
+89,04-main,pose-score-1222-oks,限額共用,research06.shared pose-score-1222-oks final06.extension_pose score 1222 oks,score-cr1222o
+90,04-main,pose-score-1223-oks,限額共用,research06.shared pose-score-1223-oks final06.extension_pose score 1223 oks,score-cr1223o
+91,04-main,pose-compare,CPU,final06.extension_pose compare,"pose-score-1222-vector,pose-score-1223-vector,pose-score-1221-xy,pose-score-1222-xy,pose-score-1223-xy,pose-score-1221-oks,pose-score-1222-oks,pose-score-1223-oks"
+92,04-main,fit-cr1221j,空卡,final06.coordinate_train fit 1221 joint,prepare-1221
+93,04-main,pack-cr1221j,空卡,final06.coordinate_train pack 1221 joint,fit-cr1221j
+94,04-main,score-cr1221j,限額共用,research06.shared score-cr1221j final06.coordinate_train score 1221 joint,pack-cr1221j
+95,04-main,fit-cr1222j,空卡,final06.coordinate_train fit 1222 joint,prepare-1222
+96,04-main,pack-cr1222j,空卡,final06.coordinate_train pack 1222 joint,fit-cr1222j
+97,04-main,score-cr1222j,限額共用,research06.shared score-cr1222j final06.coordinate_train score 1222 joint,pack-cr1222j
+98,04-main,fit-cr1223j,空卡,final06.coordinate_train fit 1223 joint,prepare-1223
+99,04-main,pack-cr1223j,空卡,final06.coordinate_train pack 1223 joint,fit-cr1223j
+100,04-main,score-cr1223j,限額共用,research06.shared score-cr1223j final06.coordinate_train score 1223 joint,pack-cr1223j
+101,04-main,compare-joint,CPU,final06.coordinate_results joint,"compare-controls,score-cr1221j,score-cr1222j,score-cr1223j,score-cr1221x,score-cr1222x,score-cr1223x"
+102,04-main,fit-cr1221s,空卡,final06.coordinate_train fit 1221 scale,prepare-1221
+103,04-main,pack-cr1221s,空卡,final06.coordinate_train pack 1221 scale,fit-cr1221s
+104,04-main,score-cr1221s,限額共用,research06.shared score-cr1221s final06.coordinate_train score 1221 scale,pack-cr1221s
+105,04-main,fit-cr1222s,空卡,final06.coordinate_train fit 1222 scale,prepare-1222
+106,04-main,pack-cr1222s,空卡,final06.coordinate_train pack 1222 scale,fit-cr1222s
+107,04-main,score-cr1222s,限額共用,research06.shared score-cr1222s final06.coordinate_train score 1222 scale,pack-cr1222s
+108,04-main,fit-cr1223s,空卡,final06.coordinate_train fit 1223 scale,prepare-1223
+109,04-main,pack-cr1223s,空卡,final06.coordinate_train pack 1223 scale,fit-cr1223s
+110,04-main,score-cr1223s,限額共用,research06.shared score-cr1223s final06.coordinate_train score 1223 scale,pack-cr1223s
+111,04-main,compare-scale,CPU,final06.coordinate_results scale,"compare-controls,score-cr1221s,score-cr1222s,score-cr1223s,score-cr1221x,score-cr1222x,score-cr1223x"
+112,04-main,fit-cr1221a,空卡,final06.coordinate_train fit 1221 agree,prepare-1221
+113,04-main,pack-cr1221a,空卡,final06.coordinate_train pack 1221 agree,fit-cr1221a
+114,04-main,score-cr1221a,限額共用,research06.shared score-cr1221a final06.coordinate_train score 1221 agree,pack-cr1221a
+115,04-main,fit-cr1222a,空卡,final06.coordinate_train fit 1222 agree,prepare-1222
+116,04-main,pack-cr1222a,空卡,final06.coordinate_train pack 1222 agree,fit-cr1222a
+117,04-main,score-cr1222a,限額共用,research06.shared score-cr1222a final06.coordinate_train score 1222 agree,pack-cr1222a
+118,04-main,fit-cr1223a,空卡,final06.coordinate_train fit 1223 agree,prepare-1223
+119,04-main,pack-cr1223a,空卡,final06.coordinate_train pack 1223 agree,fit-cr1223a
+120,04-main,score-cr1223a,限額共用,research06.shared score-cr1223a final06.coordinate_train score 1223 agree,pack-cr1223a
+121,04-main,compare-agree,CPU,final06.coordinate_results agree,"compare-controls,score-cr1221a,score-cr1222a,score-cr1223a,score-cr1221x,score-cr1222x,score-cr1223x"
+122,04-main,fit-cr1221d,空卡,final06.coordinate_train fit 1221 dual,prepare-1221
+123,04-main,pack-cr1221d,空卡,final06.coordinate_train pack 1221 dual,fit-cr1221d
+124,04-main,score-cr1221d,限額共用,research06.shared score-cr1221d final06.coordinate_train score 1221 dual,pack-cr1221d
+125,04-main,fit-cr1222d,空卡,final06.coordinate_train fit 1222 dual,prepare-1222
+126,04-main,pack-cr1222d,空卡,final06.coordinate_train pack 1222 dual,fit-cr1222d
+127,04-main,score-cr1222d,限額共用,research06.shared score-cr1222d final06.coordinate_train score 1222 dual,pack-cr1222d
+128,04-main,fit-cr1223d,空卡,final06.coordinate_train fit 1223 dual,prepare-1223
+129,04-main,pack-cr1223d,空卡,final06.coordinate_train pack 1223 dual,fit-cr1223d
+130,04-main,score-cr1223d,限額共用,research06.shared score-cr1223d final06.coordinate_train score 1223 dual,pack-cr1223d
+131,04-main,compare-dual,CPU,final06.coordinate_results dual,"compare-controls,score-cr1221d,score-cr1222d,score-cr1223d,score-cr1221x,score-cr1222x,score-cr1223x"
+132,04-main,fit-cr1221l,空卡,final06.coordinate_train fit 1221 low,prepare-1221
+133,04-main,pack-cr1221l,空卡,final06.coordinate_train pack 1221 low,fit-cr1221l
+134,04-main,score-cr1221l,限額共用,research06.shared score-cr1221l final06.coordinate_train score 1221 low,pack-cr1221l
+135,04-main,fit-cr1222l,空卡,final06.coordinate_train fit 1222 low,prepare-1222
+136,04-main,pack-cr1222l,空卡,final06.coordinate_train pack 1222 low,fit-cr1222l
+137,04-main,score-cr1222l,限額共用,research06.shared score-cr1222l final06.coordinate_train score 1222 low,pack-cr1222l
+138,04-main,fit-cr1223l,空卡,final06.coordinate_train fit 1223 low,prepare-1223
+139,04-main,pack-cr1223l,空卡,final06.coordinate_train pack 1223 low,fit-cr1223l
+140,04-main,score-cr1223l,限額共用,research06.shared score-cr1223l final06.coordinate_train score 1223 low,pack-cr1223l
+141,04-main,compare-low,CPU,final06.coordinate_results low,"compare-controls,score-cr1221l,score-cr1222l,score-cr1223l,score-cr1221x,score-cr1222x,score-cr1223x"
+142,04-main,fit-cr1221h,空卡,final06.coordinate_train fit 1221 high,prepare-1221
+143,04-main,pack-cr1221h,空卡,final06.coordinate_train pack 1221 high,fit-cr1221h
+144,04-main,score-cr1221h,限額共用,research06.shared score-cr1221h final06.coordinate_train score 1221 high,pack-cr1221h
+145,04-main,fit-cr1222h,空卡,final06.coordinate_train fit 1222 high,prepare-1222
+146,04-main,pack-cr1222h,空卡,final06.coordinate_train pack 1222 high,fit-cr1222h
+147,04-main,score-cr1222h,限額共用,research06.shared score-cr1222h final06.coordinate_train score 1222 high,pack-cr1222h
+148,04-main,fit-cr1223h,空卡,final06.coordinate_train fit 1223 high,prepare-1223
+149,04-main,pack-cr1223h,空卡,final06.coordinate_train pack 1223 high,fit-cr1223h
+150,04-main,score-cr1223h,限額共用,research06.shared score-cr1223h final06.coordinate_train score 1223 high,pack-cr1223h
+151,04-main,compare-high,CPU,final06.coordinate_results high,"compare-controls,score-cr1221h,score-cr1222h,score-cr1223h,score-cr1221x,score-cr1222x,score-cr1223x"
+152,04-main,pose-crowds,CPU,final06.extension_pose crowds,"pose-score-1222-vector,pose-score-1223-vector,pose-score-1221-xy,pose-score-1222-xy,pose-score-1223-xy,pose-score-1221-oks,pose-score-1222-oks,pose-score-1223-oks,compare-xy,compare-oks,compare-joint,compare-scale,compare-agree,compare-dual,compare-low,compare-high"
+153,04-main,timing-s16,空卡,research06.tables s16 timing,lut-s16
+154,04-main,timing-m04,空卡,research06.tables m04 timing,lut-m04
+155,04-main,stream-run-w8-w8-1,空卡,final06.extension_stream run w8-w8 1,
+156,04-main,stream-run-balanced-w6467-1,空卡,final06.extension_stream run balanced-w6467 1,
+157,04-main,stream-run-compact-w6467-1,空卡,final06.extension_stream run compact-w6467 1,
+158,04-main,stream-run-balanced-w6467-2,空卡,final06.extension_stream run balanced-w6467 2,
+159,04-main,stream-run-compact-w6467-2,空卡,final06.extension_stream run compact-w6467 2,
+160,04-main,stream-run-w8-w8-2,空卡,final06.extension_stream run w8-w8 2,
+161,04-main,stream-run-compact-w6467-3,空卡,final06.extension_stream run compact-w6467 3,
+162,04-main,stream-run-w8-w8-3,空卡,final06.extension_stream run w8-w8 3,
+163,04-main,stream-run-balanced-w6467-3,空卡,final06.extension_stream run balanced-w6467 3,
+164,04-main,stream-summary,CPU,final06.extension_stream summary,"stream-run-w8-w8-1,stream-run-balanced-w6467-1,stream-run-compact-w6467-1,stream-run-balanced-w6467-2,stream-run-compact-w6467-2,stream-run-w8-w8-2,stream-run-compact-w6467-3,stream-run-w8-w8-3,stream-run-balanced-w6467-3"

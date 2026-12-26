@@ -1,11 +1,15 @@
-__pycache__/
-*.bin
-*.npz
+# Local experiment runtime, datasets, caches, deployment binaries and live reports
+/.work/
+/.cache/
+/research06
+/03-Combined/deployment/current
+/03-Combined/live.html
+**/__pycache__/
+*.pyc
+*.qms
 *.pt
-runs/
-release/
-release_regions/
-.cache/
+*.npz
+*.bin
 .ruff_cache/
 .pytest_cache/
 .venv/
@@ -14,10 +18,3 @@ release_regions/
 .aws/
 .codex/
 .agents/
-*.qms
-*.pyc
-/release_adaptive/
-/release_final06/
-/deploy/
-# Local intermediate reports. The reviewed evidence is in results/quantization.zip.
-/docs/

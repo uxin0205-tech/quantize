@@ -1,2 +1,7 @@
-# Preserve the original bytes when comparing the published files to the archive.
-results/** -text
+# Preserve the bytes checked by the historical experiment manifests.
+**/code/** -text
+*.csv -text
+*.png binary
+*.json -text
+*.html -text
+*.md -text

@@ -1,0 +1,13 @@
+# YOLO 程式怎麼讀
+
+[回到 YOLO](../README.md) · [執行環境與路徑](../../03-Combined/code/README.md)
+
+| 研究步驟 | 建議先看 | 可回答的問題 |
+|---|---|---|
+| 1. 原始整數網路 | [s16_integer.py](01-baseline/s16_integer.py) | 骨幹與輸出頭的整數運算如何實作？ |
+| 2. 分區壓縮 | [s16_search.py](02-quantization/s16_search.py)、[s16_study.py](02-quantization/s16_study.py) | 怎樣找出四區配置？ |
+| 3. 人框 QAT | [yolo.py](03-crop-qat/yolo.py) | `capture` 取特徵，`fit_layer` 比較等權、正確尺度與錯配，`train` 更新權重與倍率。 |
+| 4. 串接驗證 | [system_detect.py](04-evaluation/system_detect.py)、[analysis.py](04-evaluation/analysis.py) | 如何在相同 5,000 張圖片上重算人框與姿態分數？ |
+| 5. 誤差診斷 | [geometry.py](04-evaluation/geometry.py)、[roi_paths.py](04-evaluation/roi_paths.py) | 邊界變化經裁切與座標映回後造成多少影響？ |
+
+本機以 YOLO 虛擬環境讀取偵測器。完整串接的姿態評分使用 MambaPose 環境。分組校準與碼表搜尋程式放在[共用方法](../../03-Combined/code/02-comparisons/)。

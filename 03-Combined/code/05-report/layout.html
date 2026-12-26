@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>整數量化研究 · S16 與 M04</title>
+<style>
+:root{--ink:#162e41;--green:#006e61;--muted:#506678;--line:#d8e2e4;--soft:#f3f7f7;--accent:#a34920}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f8;color:var(--ink);font:16px/1.75 "Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+main{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1360px;margin:auto;min-height:100vh}
+aside{padding:38px 22px 28px 16px;position:sticky;top:0;align-self:start}
+.logo{font:700 15px/1.4 system-ui;letter-spacing:.1em;color:var(--green)}
+aside h2{font-size:22px;margin:8px 0 24px;letter-spacing:.03em}
+nav{display:grid;gap:5px}
+nav a{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:15px;border-radius:7px;font-weight:600;padding:10px 12px;text-decoration:none;white-space:nowrap}
+nav a span{font:13px/1.2 ui-monospace,monospace;color:#557a77}
+nav a.active{background:#153448;color:white}
+nav a.active span{color:#83e2d2}
+nav a:not(.active):hover,button:hover{background:#e1efed}
+a{color:var(--green);text-underline-offset:4px}
+article{padding:28px clamp(22px,4vw,66px) 64px;background:#fff;min-width:0;border-inline:1px solid var(--line)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{color:var(--muted);font-size:13px}
+header{padding-bottom:19px;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:36px}
+button,input,select{font:inherit;color:var(--ink);background:white;border:1px solid #b9cacc;border-radius:7px;padding:6px 12px;cursor:pointer}
+input{cursor:text;min-width:130px;max-width:100%}
+header button+button{margin-left:6px}
+h1{font-size:clamp(26px,3vw,40px);line-height:1.35;letter-spacing:.01em;margin:12px 0 16px}
+h2{font-size:22px;margin:34px 0 12px;line-height:1.5}
+h3{font-size:18px;margin:21px 0 10px}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--green);font-weight:700;margin-top:28px}
+p{margin:10px 0 16px;overflow-wrap:anywhere}
+.lead{font-size:17px;color:#395262;max-width:54em}
+small,.note{font-size:14px;color:var(--muted)}
+section+section{border-top:2px solid var(--line);margin-top:38px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(216px,100%),1fr));gap:10px;margin:20px 0}
+.topics a{padding:14px;background:#f0f6f7;text-decoration:none;color:var(--muted);border:1px solid #d3e4e5;border-radius:8px;font-size:14px}
+.topics a:hover{background:#e2f2ee}
+.topics b{display:block;color:var(--green);font-size:17px;margin-bottom:4px}
+.auxiliary{border-top:1px solid var(--line);margin:16px 0 2px;padding:12px 10px 0;color:var(--muted);font-size:13px}
+.summary-plot{display:block;width:100%;margin:18px auto;border:1px solid var(--line);border-radius:8px}
+.card{padding:17px 18px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.card:first-child{color:white;background:#113847;border-color:#113847}
+.card:first-child small{color:#c5eae1}
+.card b{display:block;font:650 clamp(23px,2.6vw,34px)/1.5 system-ui;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.card small{display:block;font-size:13px}
+em{font-style:normal;font-weight:700;color:var(--green)}
+strong{font-weight:700}
+.wrap{overflow:auto;margin:14px 0 18px}
+table{border-collapse:collapse;font-size:14px;line-height:1.55;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e1e8eb;text-align:right;white-space:nowrap;padding:10px 12px}
+th{background:#edf3f5;color:#294356}
+td:first-child,th:first-child{text-align:left}
+tbody tr:nth-child(even){background:#f8fafb}
+tbody tr.chosen{background:#def3ed;color:#005b4b;font-weight:700}
+tbody tr:hover{background:#eaf6f4}
+details{border:1px solid var(--line);border-radius:9px;padding:0 18px;margin:12px 0;min-width:0}
+summary{font-size:16px;cursor:pointer;font-weight:600;padding:14px 0;color:#20465a;overflow-wrap:anywhere}
+summary::marker{color:var(--green)}
+details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:16px;color:var(--green)}
+details[open]{padding-bottom:10px}
+details p,li{font-size:15px}
+details h2{font-size:19px}
+details h3{font-size:16px}
+details img{max-width:100%;max-height:540px;display:block;margin:18px auto}
+td.prose,th.prose{text-align:left;white-space:normal;min-width:160px;overflow-wrap:anywhere}
+code{font:90% ui-monospace,monospace;overflow-wrap:anywhere;background:#eef3f5;padding:.11em .24em;border-radius:3px}
+pre{background:#eef3f5;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.call{border-left:4px solid var(--green);padding:14px 20px;background:#edf7f4;margin:20px 0}
+.call p{margin:2px 0}
+.warn{background:#fff2e6;border-color:var(--accent)}
+.progress{height:8px;display:flex;background:#e8eef0;border-radius:4px;overflow:hidden;margin:10px 0}
+.progress span{background:var(--green)}
+.charts{padding:14px 20px 18px;background:var(--soft);border-radius:10px;margin:18px 0}
+.chart{display:grid;grid-template-columns:82px 1fr 104px;align-items:center;gap:9px;margin:16px 0;font-size:14px}
+.bar{display:flex;height:34px;border-radius:4px;overflow:hidden}
+.bar i{background:#20435d;display:flex;align-items:center;justify-content:center;color:white;font-size:13px;font-style:normal}
+.bar i+i{background:#08786b}
+.chart strong{text-align:right}
+.estimate{display:grid;grid-template-columns:130px 1fr 202px;align-items:center;gap:12px;font-size:14px;margin:12px 0}
+.estimate span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.axis{position:relative;height:24px}
+.axis:before,.axis i,.axis b{position:absolute;content:"";display:block}
+.axis:before{left:50%;top:-6px;height:36px;border-left:1px dashed #70868d}
+.axis i{top:11px;border-top:3px solid #428780}
+.axis b{top:7px;border:5px solid #0d3744;border-radius:50%;transform:translateX(-50%)}
+@media(max-width:1040px){
+.estimate{grid-template-columns:1fr auto;gap:6px;font-size:13px}
+.axis{grid-area:2/1/3/-1}
+.axis:before{top:0;height:24px}}
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:20px}
+#records{max-height:465px}
+#records thead th{position:sticky;top:0;z-index:1}
+#records td:first-child{position:sticky;left:0;z-index:0;background:white}
+#records th:first-child{left:0;z-index:2}
+#records .chosen td:first-child{background:#def3ed}
+.footnote{font-size:12px;line-height:1.7;color:#577082;margin:30px 10px}
+:focus-visible{outline:3px solid #da8734;outline-offset:3px}
+@media(max-width:850px){
+.auxiliary{display:none}
+main{display:block}aside{padding:10px 12px;background:#f5f7f8;z-index:5;border-bottom:1px solid var(--line)}
+aside h2,.logo,.footnote{display:none}nav{display:flex;overflow-x:auto;gap:2px}nav a{padding:8px 10px;font-size:14px;gap:6px}nav span{display:none}
+article{padding:15px 16px;border:0}header{gap:8px;padding-bottom:12px}.kicker{margin-top:20px}
+section{scroll-margin-top:65px}
+}
+@media(max-width:560px){
+.cards{grid-template-columns:1fr;gap:7px;margin:16px 0}.card{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 14px}.card small{grid-column:1/-1}
+th,td{padding:9px 8px;font-size:13px}details{padding:0 11px}summary{font-size:15px}.lead,body{font-size:15px}.chart{grid-template-columns:61px 1fr 82px;gap:4px;font-size:13px}.bar i{font-size:0}.charts{padding:8px}.call{padding:12px}header button{padding:5px 10px}
+}
+@page{size:A4;margin:14mm}
+@media print{
+main,article,body{display:block;background:white;padding:0;border:0;font-size:10pt;color:#132331}
+header button,aside,.filters,footer{display:none}section:not([hidden])+section{break-before:page;border:0;margin-top:0}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+h1,h2,h3,summary{break-after:avoid}details{border:0;padding:0}
+.wrap,#records{max-height:none;overflow:visible}table{font-size:8pt}td,th{font-size:8pt;padding:5px;white-space:normal;overflow-wrap:anywhere}
+tr,img,.card,.charts{break-inside:avoid}details p,li,p{font-size:10pt}#records tr>*{position:static!important}table{table-layout:fixed}
+td.prose,th.prose{min-width:0}
+}
+</style>
+</head>
+<body><main>
+<aside><div class="logo">S16 &nbsp; / &nbsp; M04</div><h2>整數量化研究</h2><nav aria-label="章節">@@NAV@@</nav><div class="footnote">第 06 組 · system 6080a77<br>COCO val2017 · 5,000 張<br>B1 · Joint4 · 門檻 0.25</div></aside>
+<article>
+<header><span>@@DATE@@　台北時間</span><div><button id="all">全文閱讀</button><button id="print">列印 / 存成 PDF</button></div></header>
+@@SECTIONS@@
+<footer><span>單檔離線報告 · 成績與工作狀態以頁首產生時間為準</span><a href="#home">回到總覽 ↑</a></footer>
+</article></main>
+<script>
+const sections=[...document.querySelectorAll('section')], links=[...document.querySelectorAll('nav a')];
+const all=document.querySelector('#all');
+function view(){
+ const id=location.hash.slice(1), full=id==='all';
+ const current=sections.find(x=>x.id===id)||sections[0];
+ sections.forEach(x=>x.hidden=!full && x!==current);
+ links.forEach(a=>{a.classList.toggle('active',!full&&a.hash==='#'+current.id);if(a.classList.contains('active'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ all.textContent=full?'返回總覽':'全文閱讀';
+ if(!full){let active=links.find(a=>a.hash==='#'+current.id); if(active)active.scrollIntoView({block:'nearest',inline:'nearest'})}
+ window.scrollTo(0,0)
+}
+all.onclick=()=>location.hash=location.hash==='#all'?'home':'all';
+window.addEventListener('hashchange',view);view();
+const q=document.querySelector('#q'),limit=document.querySelector('#limit'),rank=document.querySelector('#rank'),body=document.querySelector('#records tbody'),items=[...body.rows];
+function filter(){
+ let n=0;
+ items.sort((a,b)=>rank.value==='mb'?Number(a.dataset.mb)-Number(b.dataset.mb):Number(b.dataset[rank.value])-Number(a.dataset[rank.value]));
+ for(const row of items){
+ row.hidden=!row.textContent.toLowerCase().includes(q.value.trim().toLowerCase())||Number(row.dataset.mb)>Number(limit.value);
+ if(!row.hidden)n++;
+ body.appendChild(row)}
+ document.querySelector('#count').textContent=n+' / 68 組';
+}
+[q,limit,rank].forEach(el=>el.addEventListener('input',filter));filter();
+document.querySelector('#print').onclick=()=>window.print();
+</script></body></html>

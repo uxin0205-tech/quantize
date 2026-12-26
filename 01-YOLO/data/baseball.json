@@ -1,0 +1,21 @@
+{
+  "added": [
+    "yequal-w6467",
+    "research-w6467",
+    "yroll-w6467",
+    "ygate-w6467",
+    "ygate-mvector",
+    "ygate-mspatial",
+    "ylut-mlut",
+    "ygate-mstart"
+  ],
+  "same_outputs_as_compact": {
+    "compact": true,
+    "ygate": true,
+    "yequal": true,
+    "yroll": true,
+    "ylut": true,
+    "research": false
+  },
+  "csv": "98c4c041186c522c0ab6cf8ef535fddc03253139919b5b7d6dc0e90c6bf9c386"
+}
