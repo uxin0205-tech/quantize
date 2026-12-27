@@ -1,0 +1,217 @@
+﻿method,bits,category,explanation,regions,parent,fit_context,source_sha256
+a3,3,碼表再校正,從 N3 出發，做 4 輪特徵校正，連碼表一起更新。,neck,n3,,5f9d17796a42bc8a18cfb0eba11cfba0e61a1a15f31bd17a83ff21cde8cc09ff
+a4,4,碼表再校正,從 N4 出發，做 4 輪特徵校正，連碼表一起更新。,backbone detect neck pose,n4,,e1d5a6b720b6f0e665a95c006f2d6cfc47621f3321914efcede9cd7ef748d9e9
+b4,4,輸入特徵校正,只看 BBAT 全圖。等距格，固定步階。,backbone detect neck pose,,,a82ae82120509de5e7d64f1b657c133be380185a0b960ee1068d53558840be98
+b5,5,輸入特徵校正,只看 BBAT 全圖。等距格，固定步階。,backbone detect neck pose,,,d4fcc988306ad5d1e44f475c2da717020e326609d65b74626014c32144b2404a
+b6,6,輸入特徵校正,只看 BBAT 全圖。等距格，固定步階。,backbone neck pose,,,5c2e65c7d02d0af202684ead811d4fd7f197a7b77b5ecc55514aecd33adb390a
+c3,3,組內相關性校正,由 W3 出發，固定步階，按組內輸入的相關性修正權重碼 16 步。,neck,w3,,60e5a17b799aa7bf099155d9f7326c0ea3288064aed102318a9d7cce870505b4
+c4,4,組內相關性校正,由 W4 出發，固定步階，按組內輸入的相關性修正權重碼 16 步。,backbone detect neck pose,,,5dd0680675caa90f6023619ecbd534d98fff9f6c48bc3bc98858a9296bc04ae3
+c5,5,組內相關性校正,由 W5 出發，固定步階，按組內輸入的相關性修正權重碼 16 步。,backbone detect neck pose,,,b87a0c53bab5d862baed80bdfbf68b1c38cf2056c2dc0f6b4553f88d3c0221f9
+c6,6,組內相關性校正,由 W6 出發，固定步階，按組內輸入的相關性修正權重碼 16 步。,backbone detect neck pose,,,9475150433dd55fdff48a57446701e7d2925fb53636cfd775ed7094c15bfa39d
+c7,7,組內相關性校正,由 W7 出發，固定步階，按組內輸入的相關性修正權重碼 16 步。,backbone detect pose,w7,,11d869407863f0bf3823c9ef626e45f981de865c34babb817e5390e6cf9be782
+d4,4,輸入特徵校正,只看各輸入自己的能量。等距格，連分組倍率一起調。,backbone detect neck pose,,,56dfd61cbf6b4d4f49d787379aa2093988c3b6b0f0dcde89347e885bd8f6cd81
+d5,5,輸入特徵校正,只看各輸入自己的能量。等距格，連分組倍率一起調。,backbone detect neck pose,,,b8b98eb5bda7e552a09b91d3c404233de7416a3f3487acd64629276bf33cfa2f
+d6,6,輸入特徵校正,只看各輸入自己的能量。等距格，連分組倍率一起調。,backbone neck pose,,,7f21b627c650d3f76ad2928a95c0ee61023ab66823e89bb1c42604aa5d791652
+e3,3,碼表再校正,從 N3 出發，做 4 輪特徵校正，保持原有碼表當對照。,neck,n3,,a48e32e4da9231a2708d1c2ba7db9cce5da4393d2d3bb22840a7e3d2e62423f5
+e4,4,碼表再校正,從 N4 出發，做 4 輪特徵校正，保持原有碼表當對照。,backbone detect neck pose,n4,,d391ded6c708a2f8eff7ddd6ac415c01e9acc355a1a84dc0226c8b2f21436e4c
+exact,2,三元量化,整張量搜尋最小重建誤差，只保留負值、零、正值。,neck,,,7ddbe7ac08aa85968038f6070133cf630eef02f046c21fef9aa2e4cfe9a9b54e
+f4,4,輸入特徵校正,全圖和物體附近各占一半。等距格，固定步階。,backbone detect neck pose,,,5f4620b334b81dbe0768e3fe99a19d26e009e09feee62b39c30bcdd4391bd1e5
+f5,5,輸入特徵校正,全圖和物體附近各占一半。等距格，固定步階。,backbone detect neck pose,,,95e18a955710111450d3d56e04fb26cbb823b6f927afc4d86251b1729f392401
+f6,6,輸入特徵校正,全圖和物體附近各占一半。等距格，固定步階。,backbone neck pose,,,0de41ddcb52b8a8898a1ce81c5463d188007631c5d762d7f2936707e06d6abc7
+filter,2,三元量化,分別對各輸出濾波器選門檻，只保留負值、零、正值。,neck,,,95f38ee9a4bf230c3327e74785c606324feab8abacaa7c418054179013e735fc
+g3,3,輸入特徵校正,只統計全圖。等距格，固定步階。,neck,,,9abef6135809355f8c390ade0a8002be4a1e5e251d8624c7d98327465a4aad2d
+g4,4,輸入特徵校正,只統計全圖。等距格，固定步階。,backbone detect neck pose,,,8014113c31883be3998c1bdfa2d190b2198fd214ca6d10ffae8f1832cce7418f
+g5,5,輸入特徵校正,只統計全圖。等距格，固定步階。,backbone detect neck pose,,,d3850fd8c0184e4ded8d8655b041f24081c1d81d50b1ae424f393beb59406b56
+g6,6,輸入特徵校正,只統計全圖。等距格，固定步階。,backbone neck pose,,,269d870392e94527de023133dffb14ded7cb71f16a77d54772825790766ed4d0
+h3,3,跨組誤差修正,從 J3 的等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,neck,j3,,408731479c277757466db8e745f82fbbcaf576f10b1f78ef848c592fff243478
+h4,4,跨組誤差修正,從 J4 的等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,j4,,72b0e48519540abc3636a7748b99cf3448704d82e176961b978260bb3fbe77a8
+h5,5,跨組誤差修正,從 J5 的等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,j5,,992485930b22d216bb3567d4bba6b79cf288fd3d51aef0cbb132ccd00f0b59ad
+h6,6,跨組誤差修正,從 J6 的等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,j6,,2c02f0b9c61c1e2965a6ee204e8456cea674234daed4150710707ff333730545
+i3,3,跨組誤差修正,從 E3 的非等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,neck,e3,,00c945ebeb21f7063a0c777ab81e8fd64a6956059e2223c02a21a6b8857538c1
+i4,4,跨組誤差修正,從 E4 的非等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,e4,,13d64dcb153f88d9d420b4960e4d74f696cdbadab6a2ef25d3cc3d0db4dae802
+j3,3,輸入特徵校正,全圖和物體附近各占一半。等距格，連分組倍率一起調。,neck,,,c625a082e48e22527df324f55183f2ac48689f8ec75f5d177f9f242213af2138
+j4,4,輸入特徵校正,全圖和物體附近各占一半。等距格，連分組倍率一起調。,backbone detect neck pose,,,2526b0df1d1d528fbefba9538f07a2af803e9c2f49463f8f572e2e1190b46b46
+j5,5,輸入特徵校正,全圖和物體附近各占一半。等距格，連分組倍率一起調。,backbone detect neck pose,,,0c9be4dbddf231950748bd544f877685dd87b0796176444e8e821f3cb9ba2f19
+j6,6,輸入特徵校正,全圖和物體附近各占一半。等距格，連分組倍率一起調。,backbone detect neck pose,,,4f806d1f8a48d8bccad91d21a0a7625930787d9c5d94b28c5a3e65c8ed882fa3
+l3,3,跨組誤差修正,從 N3 的非等距格出發，按全圖的輸入統計，輪流補償其他組的量化誤差。,neck,n3,,60e8ff5490028f3bffcb30a3fb91e9facfe5c9f7ca967f8d1ca09af64ee534ea
+l4,4,跨組誤差修正,從 N4 的非等距格出發，按全圖的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,n4,,9b6ad33b207a28dc39b6450b7c4ab6cfc40e8f79027c447fb09a5a1f58a7feeb
+l5,5,跨組誤差修正,從 N5 的非等距格出發，按全圖的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,n5,,7064db2bca6582eeebb7c3d8fa6cdf20f3db1d05b50b990082c72fdb535f52ab
+l6,6,跨組誤差修正,從 N6 的非等距格出發，按全圖的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,n6,,59cad9e4af525b790c0dac1f1df616c3d4aa60cfd70c3391f42fdf7f80534afb
+lsq4,4,等距碼與可學步階,凍結原權重，擬合分組步階 24 步，逐組保留誤差較小的整數結果。,backbone detect neck pose,,,a3065fabb88b74344cf9695a47aeca242f003c977024e622292a5662ebf272c4
+lsq5,5,等距碼與可學步階,凍結原權重，擬合分組步階 24 步，逐組保留誤差較小的整數結果。,backbone detect neck pose,,,29e3cdc59e3f517f7d97b11425936e1c027c80a9438719e774e93bbeeebe12cf
+lssd4,4,二次冪碼,用零與 ±1、2、4、8、16、32、64 表示格點，兩個代碼指向零。再擬合步階 24 步。,neck,,,e09be268601763bd809521603c3e6cb26d9451ad782e9bef62e615ce1512374f
+n3,3,輸入特徵校正,全圖和物體附近各占一半。按區域學非等距碼表與分組倍率。,neck,,,54cd2aef2e19c55c7d226f9fc8641dc9dbde2115e280f9d6dc3c776199c7bd0d
+n4,4,輸入特徵校正,全圖和物體附近各占一半。按區域學非等距碼表與分組倍率。,backbone detect neck pose,,,65aaf75af3fc7465a8c9f1de94ad89ad087f8bd8093c27b19b30fa3fc5a2d733
+n5,5,輸入特徵校正,全圖和物體附近各占一半。按區域學非等距碼表與分組倍率。,backbone detect neck pose,,,f37dc2faeea3eb7c25dd5c2278939d8524897d82e8b0ea112e693f85845d8a11
+n6,6,輸入特徵校正,全圖和物體附近各占一半。按區域學非等距碼表與分組倍率。,backbone detect neck pose,,,ce4da46138cfdd2f9dd0b0670fa70e076d78ce6b51b1741e26c3401fff83610a
+p3,3,跨組誤差修正,從 G3 的等距格出發，按全圖的輸入統計，輪流補償其他組的量化誤差。,neck,g3,,d42072646e6205c8e4218182f000f0a163fe9447e68c9275b0cdb77c7947038c
+p4,4,跨組誤差修正,從 G4 的等距格出發，按全圖的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,g4,,d1aa7340837c4d4c0e3e9c5e3430bd0b9402843be90a3555970672037f8b9ef1
+p5,5,跨組誤差修正,從 G5 的等距格出發，按全圖的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,g5,,87d3e562f253c10f225fdf3189a5b8eb73ac672af543299b5f861f9281fce1cc
+p6,6,跨組誤差修正,從 G6 的等距格出發，按全圖的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,g6,,dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea
+p7,7,跨組誤差修正,從 G7 的等距格出發，按全圖的輸入統計，輪流補償其他組的量化誤差。,backbone detect pose,g7,,d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4
+paper,2,三元量化,用原始三元法的近似門檻，只保留負值、零、正值。,neck,,,ad1d8f5c6f1b5606b427c0fa985f8b304eaf6a6bb31150956b471cebed3923a5
+r4,4,輸入特徵校正,依訊號強度平衡來源。等距格，連分組倍率一起調。,backbone detect neck pose,,,47fcd4eefa5b50f8bde3014a8f38c239fd60f61211d635ef081cad7d4b32c287
+r5,5,輸入特徵校正,依訊號強度平衡來源。等距格，連分組倍率一起調。,backbone detect neck pose,,,fd59ac046734b392d83c209a0905b67c6994af6896b9c304d5f10ebb744a3a9f
+r6,6,輸入特徵校正,依訊號強度平衡來源。等距格，連分組倍率一起調。,backbone detect neck pose,,,238ea6634defb4cd46a23ef96e8af64f388db2b5da5eee5ae8088542aef9d543
+sd4,4,二次冪碼,用零與 ±1、2、4、8、16、32、64 表示格點，兩個代碼指向零。使用初始步階。,neck,,,f74780efdac053801936bfbd0a53a02f59f5a8fa8d30f33caed6ef97c1afa061
+t3,3,跨組誤差修正,從 N3 的非等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,neck,n3,,accec01d24ebd9c65ec92191de735f32d7a99608afdde1e95f2efac0a92dbbb4
+t4,4,跨組誤差修正,從 N4 的非等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,n4,,a8719b1bf8d96b078b590fcf1b3aab831e38a797803515c492060771b472fb53
+t5,5,跨組誤差修正,從 N5 的非等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,n5,,e543b2aa2cd04f6a6822d6273f37795f8d122b0236953745d0e0a11b1943ff7e
+t6,6,跨組誤差修正,從 N6 的非等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,n6,,b52dad808dfcc9c2b913ed6b1450ea39771935c597e58ea6f70bce3d4961eb40
+t7,7,跨組誤差修正,從 N7 的非等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,backbone detect pose,n7,,d3391f61778070ab725281dec4c3d0ba3ef762f06fb9f87cbd51c195db08a0cf
+u3,3,跨組誤差修正,從 A3 的非等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,neck,a3,,133190b0f4e528c9dee348ac43ad49b9920ae99e5702ebcbb42bcd6add40236a
+u4,4,跨組誤差修正,從 A4 的非等距格出發，按全圖和物體附近各半的輸入統計，輪流補償其他組的量化誤差。,backbone detect neck pose,a4,,f70bd15f970f06e0971df6fa9fbce21c7979bcf3f2dd9175fdaa9a51b75efeaa
+w3,3,等距量化,每組選尺度，將權重取整到 3 位元的有號整數格。,neck,,,0ed049f844e070c1f7dc1670bd89a0c3e19fc973835ca1debfe4ce52801a75a9
+w4,4,等距量化,每組選尺度，將權重取整到 4 位元的有號整數格。,backbone detect neck pose,,,6bb746759e42066a360882e8b773306af4cfd592b4ad93ebda3c764d4726d637
+w5,5,等距量化,每組選尺度，將權重取整到 5 位元的有號整數格。,backbone detect neck pose,,,966a3f914469eac9e5997a07aabce7543d51696eda03314ac5a3028b0394160d
+w6,6,等距量化,每組選尺度，將權重取整到 6 位元的有號整數格。,backbone detect neck pose,,,648e34215113e4575cb1c0a6b9fa620d429a57b2db2e112a9574e72790363772
+w7,7,等距量化,每組選尺度，將權重取整到 7 位元的有號整數格。,backbone detect pose,,,7868b4f2e0bccb77351698c2a9ba298d140b2b4e2576c052c76f96d1f555d45d
+w8,8,整數基準,以分組倍率還原 8 位元權重，作為該模型的整數對照。,backbone detect neck pose,,,70759d4ad9fbf91237dca445383c6cdae6cdf7f7eb41048aae1c0f9d096eb148
+x0bb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,backbone,p6,p6_t4_t6_p6,38d9ef61269873501d78b332559affd33242b993e1213cc66171d5b1edf44cad
+x0bd,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,detect,t6,p6_t4_t6_p6,49cf29949b0b6c3d6a016173f1b441eb368e756cd6cfd1a5d543ed5f67b97df3
+x0bn,4,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,neck,t4,p6_t4_t6_p6,cb79e4f32d94967439c19ffbee898cf03bc8bff004fb9ba5c54d23db0dd276dc
+x0bp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,pose,p6,p6_t4_t6_p6,3a89f49e90ab7f4d59ceb9b05ed50c0f4198522142d2a227d503ce24ba322ec7
+x0db,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,backbone,p6,p6_t4_t6_p6,fb68f55a33eb3ad620788800d4aed59969c50ffc4629173c3ebe79dab617cbf5
+x0dd,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,detect,t6,p6_t4_t6_p6,9ad5230d2910dce8e470b5a7d16a2373bc731d2c527530f61f9afffa184dcfc2
+x0dn,4,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,neck,t4,p6_t4_t6_p6,b83defa4526220679b6790bfd91d5da390ba9700a6285defe820e7d5895a8a90
+x0dp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,pose,p6,p6_t4_t6_p6,dc6c32ebe8a33639de3ab8d84ed4353afc54bd43a4e671306d9ce078c719a293
+x0gb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,backbone,p6,p6_t4_t6_p6,c9d8e9de8b4eac1250eb689ee13cd9160107937b8a145c11134ca21c0fde871d
+x0gd,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,detect,t6,p6_t4_t6_p6,def87a5b1697cd1287dced287b3bcd0baec60d66af5a2b705aded81d2239d66b
+x0gn,4,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,neck,t4,p6_t4_t6_p6,54992ebb5c2c200b028c380246116853d60d20c877f83f2d80ab7b3f2f890952
+x0gp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,pose,p6,p6_t4_t6_p6,b2d7d9a8763e1c51b98f2507f4bb66ebd2cb6144c899a7dcdbb01d2940c6fed7
+x0mb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,backbone,p6,p6_t4_t6_p6,23adf593b19ed6d8b42ed6ae6941d24b0cc6997bbdcb8b712cc0552099dbc9fc
+x0md,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,detect,t6,p6_t4_t6_p6,db9ef563ed164dac8f1ef15d3107a4cc4b9eddc1811253df23f80f20f06ba805
+x0mn,4,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,neck,t4,p6_t4_t6_p6,61f361619de54fddab79ad84ea3faef7bff9b05cd318e0580973409fb9b2ba28
+x0mp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,pose,p6,p6_t4_t6_p6,70997202b1dec739ee3f41263240362aa42a3d78de1b4680c3c794f17a0e53f7
+x0rb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,backbone,p6,p6_t4_t6_p6,ca4f53ff5178bc6e0c8558b88e4431f8d125fbbcf6cf5891ba285fecfd90c171
+x0rd,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,detect,t6,p6_t4_t6_p6,c97c2d9834a4045bbc67eb6722939658fb7e21e09d3f4b7a8d5d46f1999e323e
+x0rn,4,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,neck,t4,p6_t4_t6_p6,e5e8a7a37f9d3afc2d6cbbf723536b1743e1e551dfd9f8f6ae644a535c8755fd
+x0rp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,pose,p6,p6_t4_t6_p6,d591d96450f0027d14fa8b1da6bd8e145e4d638f2155faa091507aa685dca41e
+x1bb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,backbone,t6,t6_n6_l5_j6,d267f1d5d0efc12bf4bafdb969054bf9f394945ff4457bc4e94f055d6424d987
+x1bd,5,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,detect,l5,t6_n6_l5_j6,467aef302079d0cae634717c212b8efabfd7991ec8497340dabefda9658d781d
+x1bn,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,neck,n6,t6_n6_l5_j6,6ad9f0cd9a24188a779ebec1c2276d299b1e98b73e809ec21528e33594477ca3
+x1bp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,pose,j6,t6_n6_l5_j6,9a7a706464205025e2ca23acb310c0737c3e800449e1c76c4a7cf931b881779a
+x1db,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,backbone,t6,t6_n6_l5_j6,507d9acc10fcf64c941c95ebe1d9f4acc19ca4dbb435bc8e28ebe348abb2c081
+x1dd,5,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,detect,l5,t6_n6_l5_j6,12192e30441efb42d5815edcbbf38ae12415bd9922037687addfbc7082168ae6
+x1dn,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,neck,n6,t6_n6_l5_j6,25495a11d77757065886b8024994b7450d192df200aa7a49ecfd995e0d2f63ea
+x1dp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,pose,j6,t6_n6_l5_j6,3fe9ed051f776a124c7e1a6478d8ee8d824585e368068fb4c4e96a965fffb185
+x1gb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,backbone,t6,t6_n6_l5_j6,019d7a2e4aef36b3c16ec48eb8153be58a7b1969a1107a5436b4214ad0a7b383
+x1gd,5,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,detect,l5,t6_n6_l5_j6,f91c218a1ed0635220fec66296d72907d062fcc9efc6ca7c3c373de920cde73f
+x1gn,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,neck,n6,t6_n6_l5_j6,33ba8e2045126e6a6d9b7309dd302642b913d4c891f4c13bc06fc779cea8b153
+x1gp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,pose,j6,t6_n6_l5_j6,062cb0265e7b43a78ff491cdf53c0c8fd61348a68b5816dcb054bdc86d74d122
+x1mb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,backbone,t6,t6_n6_l5_j6,28bb0f52f5c93791062084926a9eb5cb1fb09dbb8fd1fb69f333a8ca68a210dd
+x1md,5,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,detect,l5,t6_n6_l5_j6,9240cdb3d3d54975bdaa43214810186e254a82e39b34e9c1c656c42799c2f54f
+x1mn,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,neck,n6,t6_n6_l5_j6,301587ec7d56102249c4178d03cade16cdd06e096c9399cd34524f68e13b3456
+x1mp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,pose,j6,t6_n6_l5_j6,130862e94a12270763fe320cc80055e762b02be60aaad50b1a97caad9bcd925c
+x1rb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,backbone,t6,t6_n6_l5_j6,d78a3913439580efbb462224e0850164554819aa64af500f26aff223b30014ce
+x1rd,5,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,detect,l5,t6_n6_l5_j6,af51fc6c55ac58b15e331bad274ca98911e6c2f8557a54dd09f40ea4eaadd6d2
+x1rn,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,neck,n6,t6_n6_l5_j6,81ccc0d1718aa015f431c550296b46932b4f92c04456bb594a48748215e5b52a
+x1rp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,pose,j6,t6_n6_l5_j6,489fbe2fb14c68b4b669d354674592a61019ce2d6bac7589f6f38e4222f12d97
+x2bb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,backbone,p6,p6_t3_t6_t6,38d9ef61269873501d78b332559affd33242b993e1213cc66171d5b1edf44cad
+x2bd,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,detect,t6,p6_t3_t6_t6,89832cc0e5e12f560f2f32d54c79f45023e3f5ffdd16ce477989842290dfac3e
+x2bn,3,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,neck,t3,p6_t3_t6_t6,a4516183cb4e6b5bcd987ab83451395fca9fcb59a93db4cd8bb0e02071f34394
+x2bp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 35%。只改偏差。只套用檢核資料預測會改善的通道。,pose,t6,p6_t3_t6_t6,5cd2a20468f999fc8fb8647535bd2b81fd9911946f82b487abf805299c563854
+x2db,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,backbone,p6,p6_t3_t6_t6,fb68f55a33eb3ad620788800d4aed59969c50ffc4629173c3ebe79dab617cbf5
+x2dd,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,detect,t6,p6_t3_t6_t6,e923599c0d573f4f77877dd06075db1ea3762beedc0f43779485423a5cbc398a
+x2dn,3,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,neck,t3,p6_t3_t6_t6,e8583a85db78d31566e149d53dfe0a4f6404a0e2e0f9c8bdebe693ad17770acd
+x2dp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。不篩選通道。,pose,t6,p6_t3_t6_t6,aededd1641ea4634e4f0399ad00040530025b4a045cb36ce8b47936d53d02ed7
+x2gb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,backbone,p6,p6_t3_t6_t6,c9d8e9de8b4eac1250eb689ee13cd9160107937b8a145c11134ca21c0fde871d
+x2gd,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,detect,t6,p6_t3_t6_t6,8feb52075b2df0dca89eb63d827d2cfac5ac686f509c295e18682951ee90b806
+x2gn,3,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,neck,t3,p6_t3_t6_t6,aefd679dd37953a38de0c6f39eb4dd7ec004e7b41ccdcac975e22a8f31c55320
+x2gp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 50%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,pose,t6,p6_t3_t6_t6,99004c0f52738bdf544712201548cdb9952e54bdf0d6b9367d2dc936b39340e9
+x2mb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,backbone,p6,p6_t3_t6_t6,23adf593b19ed6d8b42ed6ae6941d24b0cc6997bbdcb8b712cc0552099dbc9fc
+x2md,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,detect,t6,p6_t3_t6_t6,fc34388bf2428f625e835c977823a9b5042319b93634fff048d379e2447622ba
+x2mn,3,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,neck,t3,p6_t3_t6_t6,676c29c080cf11039d8dd4ffd0f5f07974243b4d67bc3006e338a2e2329d64ee
+x2mp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 25%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,pose,t6,p6_t3_t6_t6,07c272e756543f6ac16d19847a6e318fce43f829fcf4f184f2c0c97fde7d375d
+x2rb,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,backbone,p6,p6_t3_t6_t6,ca4f53ff5178bc6e0c8558b88e4431f8d125fbbcf6cf5891ba285fecfd90c171
+x2rd,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,detect,t6,p6_t3_t6_t6,605a059836610af7d91582ba5698b2c8862ca1be1e1d66deb45bb23b2ffdeb06
+x2rn,3,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,neck,t3,p6_t3_t6_t6,60de8dba28ed63e4c75769085fdcd65372d2595c7b45cd68a5c81bc08b958022
+x2rp,6,教師殘差校正,以 W8 與學生的輸出差為目標，修正量取 85%。重新調整權重和偏差。只套用檢核資料預測會改善的通道。,pose,t6,p6_t3_t6_t6,6e8af2c0011249c7bf570899269f4913e188b3930fa003f8b57f5b6cc16eecb1
+y0hd,5,輸出頭校正,從 L5 出發，參考 W8 的高信心位置，以 18% 的修正強度重算權重與偏差。,detect,l5,t6_n6_l5_j6,089159d6e0219a78803bd307e98b89cf2b9170917256faea427dbdb05b573be5
+y0hp,6,輸出頭校正,從 J6 出發，參考 W8 的高信心位置，以 18% 的修正強度重算權重與偏差。,pose,j6,t6_n6_l5_j6,319b965d8b4ff235baa955233bf09137234f73708bc722adae0b32c10ecc0a0b
+y0jd,5,輸出頭校正,從 L5 出發，參考 W8 的高信心位置，以 35% 的修正強度重算權重與偏差。,detect,l5,t6_n6_l5_j6,bb1b87f230fb7ea28bf6d18e77b2bc87ac4a6abb510418b7cdccae5d5ac852eb
+y0jp,6,輸出頭校正,從 J6 出發，參考 W8 的高信心位置，以 35% 的修正強度重算權重與偏差。,pose,j6,t6_n6_l5_j6,219aee41577453321098a7b5a230f16708bd5e9c7e96a0b6eb0fd785a1816cbd
+y0kd,5,輸出頭校正,從 L5 出發，參考 W8 的混合位置，以 18% 的修正強度重算權重與偏差。,detect,l5,t6_n6_l5_j6,3ed85ad28705e8c4eccdf5fcbf9d4eb49506d23c51dd870d5de8d8effee89992
+y0kp,6,輸出頭校正,從 J6 出發，參考 W8 的混合位置，以 18% 的修正強度重算權重與偏差。,pose,j6,t6_n6_l5_j6,7447c14f15e157a127b81290dc024b1d2a0ebd73f09b0d5677b83b88ab527014
+y0ld,5,輸出頭校正,從 L5 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差。,detect,l5,t6_n6_l5_j6,8fd03bc56123668ae8d9bdf08d97083f52161bac56fd30ba7880f99858aa8341
+y0lp,6,輸出頭校正,從 J6 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差。,pose,j6,t6_n6_l5_j6,66c53450d2bd1ede5938a1d08d1b61c8d53f1f05b7c25c48b2a05dbcdd419038
+y0rd,5,輸出頭校正,從 L5 出發，參考 W8 的混合位置，以 70% 的修正強度重算權重與偏差。,detect,l5,t6_n6_l5_j6,33ba099ac1664281b592cd6b94e5e065767272bc10b71c35b66a31c4f0b694ac
+y0rp,6,輸出頭校正,從 J6 出發，參考 W8 的混合位置，以 70% 的修正強度重算權重與偏差。,pose,j6,t6_n6_l5_j6,6f389e6890a022ccafa4f280d36ae073f3195e51cfe55ecbd9616cec0f6ccd0c
+y0td,5,輸出頭校正,從 L5 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差，限分類分支。,detect,l5,t6_n6_l5_j6,21cea6aea36fa81c4cbf71bd6ba15796052211cfe7d18a0e7f2a3e6766eb5268
+y0tp,6,輸出頭校正,從 J6 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差，限分類分支。,pose,j6,t6_n6_l5_j6,7c8c15086e59e63a9482c4b80aaa37118cbe36441a3d0a024de05e97ad0e9655
+y1hd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 18% 的修正強度重算權重與偏差。,detect,t6,p6_t4_t6_p6,b9705cc66093d3f4a2516cea9a4a3be1683c5897e1be192ec1628fc863abf570
+y1hp,6,輸出頭校正,從 P6 出發，參考 W8 的高信心位置，以 18% 的修正強度重算權重與偏差。,pose,p6,p6_t4_t6_p6,799849e867b8b61c508cbcd5fd97d7ef490b0b6547f7cc2beebc08589771b43f
+y1jd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 35% 的修正強度重算權重與偏差。,detect,t6,p6_t4_t6_p6,73ecc3d7e131a12fd922a092f1fc79ccce25579b8fecf872c7afd8e0e0ffeb50
+y1jp,6,輸出頭校正,從 P6 出發，參考 W8 的高信心位置，以 35% 的修正強度重算權重與偏差。,pose,p6,p6_t4_t6_p6,bfe6d97916812dc591b2d628a6e4ec0cd782d9a242e77dae5a628e524f7b140d
+y1kd,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 18% 的修正強度重算權重與偏差。,detect,t6,p6_t4_t6_p6,910502b5c372c91c959dff53ea1ec517df52f90fefbee4e5aa7bb8abfeb6d17c
+y1kp,6,輸出頭校正,從 P6 出發，參考 W8 的混合位置，以 18% 的修正強度重算權重與偏差。,pose,p6,p6_t4_t6_p6,03a158a83cd3d770695f2c5f30090ae0a7f4b3cc6efa60076b8cac05d86684a8
+y1ld,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差。,detect,t6,p6_t4_t6_p6,84dc0c9a9e618e828211b24a85b70c1aed85a32be7b2f50257319c1ddd77325e
+y1lp,6,輸出頭校正,從 P6 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差。,pose,p6,p6_t4_t6_p6,bcccbf63df03d2ff57169680fa6dac32077631ef047c394e4a9b956deb8ca185
+y1rd,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 70% 的修正強度重算權重與偏差。,detect,t6,p6_t4_t6_p6,8875bdd33bf9d96f8526a638f3136ac1a9588f0dddfd3545463749a040a0826e
+y1rp,6,輸出頭校正,從 P6 出發，參考 W8 的混合位置，以 70% 的修正強度重算權重與偏差。,pose,p6,p6_t4_t6_p6,f1b07b60ed9c760c512d146b8d9d9a0eef70a5139a1be2dc80172e70a7fef1f8
+y1td,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差，限分類分支。,detect,t6,p6_t4_t6_p6,9096253f4441ced18d7f6856810a6cae6d1ce65c998f34e099cb1aa56de0a6b3
+y1tp,6,輸出頭校正,從 P6 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差，限分類分支。,pose,p6,p6_t4_t6_p6,4a6f65360a7c14c7cb3bc53f898ceb9368be7191e49607bee38163814c964365
+y2hd,7,輸出頭校正,從 P7 出發，參考 W8 的高信心位置，以 18% 的修正強度重算權重與偏差。,detect,p7,p7_t4_p7_p7,04429e09b8b2bb28e8ec66833dd92481b1336ebb9ef8296a7ac1b90b386ba008
+y2hp,7,輸出頭校正,從 P7 出發，參考 W8 的高信心位置，以 18% 的修正強度重算權重與偏差。,pose,p7,p7_t4_p7_p7,e12bc43521e1ae4f468b947559f2ab26913b7457278a8982b8370dbccf3ae80f
+y2jd,7,輸出頭校正,從 P7 出發，參考 W8 的高信心位置，以 35% 的修正強度重算權重與偏差。,detect,p7,p7_t4_p7_p7,65835f91929ed5b4a9c95acefd5a72ef0488376f6a11c72d8b58ee0cd9ba3086
+y2jp,7,輸出頭校正,從 P7 出發，參考 W8 的高信心位置，以 35% 的修正強度重算權重與偏差。,pose,p7,p7_t4_p7_p7,32f15e2a1cf8aa89ee0dc8ea8ebaf721c3386b90e029b5bd32b679db16f20a54
+y2kd,7,輸出頭校正,從 P7 出發，參考 W8 的混合位置，以 18% 的修正強度重算權重與偏差。,detect,p7,p7_t4_p7_p7,f7a76744fc8f9a86a71e458062b5586c0bf202f85a291da476f222189b8146e4
+y2kp,7,輸出頭校正,從 P7 出發，參考 W8 的混合位置，以 18% 的修正強度重算權重與偏差。,pose,p7,p7_t4_p7_p7,bb7de35e870ae852d328664cc0380fe2a9b3869a27405ce6056130f0b49b19ff
+y2ld,7,輸出頭校正,從 P7 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差。,detect,p7,p7_t4_p7_p7,f96d95fdb398f0eee1cc534a8c770c968f44c66b8a34253641f33e592b484e1a
+y2lp,7,輸出頭校正,從 P7 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差。,pose,p7,p7_t4_p7_p7,48af8431bc886a4b085e7c7abbb95601e7f818f48cdb78e7359e437d8310ceca
+y2rd,7,輸出頭校正,從 P7 出發，參考 W8 的混合位置，以 70% 的修正強度重算權重與偏差。,detect,p7,p7_t4_p7_p7,69c34dac04ef93041ef08c4f81fea8943bec4eafa3681c3eddf75f6d80198c62
+y2rp,7,輸出頭校正,從 P7 出發，參考 W8 的混合位置，以 70% 的修正強度重算權重與偏差。,pose,p7,p7_t4_p7_p7,8e4531819b45a2b557381c006bcff417484596c6648ce25babfa4d09182ece98
+y2td,7,輸出頭校正,從 P7 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差，限分類分支。,detect,p7,p7_t4_p7_p7,38885edd536cb2a8de11f2f62681cadfad948b0b7a2482b9f53565adb092836e
+y2tp,7,輸出頭校正,從 P7 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差，限分類分支。,pose,p7,p7_t4_p7_p7,33ab391fa26644536631f5d94afe3e759aee5e2906f4b609c62e70152e5861fe
+y3hd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 18% 的修正強度重算權重與偏差。,detect,t6,p6_t3_t6_t6,d989314295a20c0835dc9032745273ba7a09400d2f068b3dad359242c7703c8b
+y3hp,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 18% 的修正強度重算權重與偏差。,pose,t6,p6_t3_t6_t6,a77ca40a18a16057a3515bea4144ba9e6f9327a6d83bb4b33664e2860c3fca09
+y3jd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 35% 的修正強度重算權重與偏差。,detect,t6,p6_t3_t6_t6,dafed1150db31483056d1c3f5efe4a8e67a49ca5444a613bfe4a9a461e5a4887
+y3jp,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 35% 的修正強度重算權重與偏差。,pose,t6,p6_t3_t6_t6,1d7b4c362f848e2b3dc964f9e7abd9b6edcdce807e2a43cd10b5c2f45153e073
+y3kd,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 18% 的修正強度重算權重與偏差。,detect,t6,p6_t3_t6_t6,d8501178fb6f94eb5668b4b1b2659ab480feba82a3c7d71a09831fbbe00bed52
+y3kp,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 18% 的修正強度重算權重與偏差。,pose,t6,p6_t3_t6_t6,31c5ddcf70025b140fb3928f1de174abc664b721464c758f23f6ce77f3c8bce5
+y3ld,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差。,detect,t6,p6_t3_t6_t6,f0bd7576c1f2ce0df4b1d46f1cf1499444ff2f215a10c29b3f626bf38e99e119
+y3lp,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差。,pose,t6,p6_t3_t6_t6,4ea3e9096b203aad58edaa12ad7299d441554587ddad60af0832504fa36546fe
+y3rd,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 70% 的修正強度重算權重與偏差。,detect,t6,p6_t3_t6_t6,a3b3d9b328b8c9012dbe692cc9b15434d8aa566aba791a0c8b5b685e42592a94
+y3rp,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 70% 的修正強度重算權重與偏差。,pose,t6,p6_t3_t6_t6,13e532471d4c0ffd924d0bf5daf444c7037447881166dfeda1f00aca524c0441
+y3td,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差，限分類分支。,detect,t6,p6_t3_t6_t6,9d3acb8855325f3f7ec086455a2c83acb5d9b46d89ae7c587789ceac37e60075
+y3tp,6,輸出頭校正,從 T6 出發，參考 W8 的混合位置，以 35% 的修正強度重算權重與偏差，限分類分支。,pose,t6,p6_t3_t6_t6,a3cf9db02b9b45b5348cd1654aca442778324079117b31fcb99065b7f63295c6
+z0bd,5,輸出頭校正,從 L5 出發，參考 W8 的高信心位置，以 70% 的修正強度只調偏差。,detect,l5,t6_n6_l5_j6,233fa99e845a3a6e3f2057f9df0e51df3180c661a990a912c38cc23bea7a5176
+z0bp,6,輸出頭校正,從 J6 出發，參考 W8 的高信心位置，以 70% 的修正強度只調偏差。,pose,j6,t6_n6_l5_j6,9c69584efe4cda61977eab0c5dcb8c9906acbeaf6b75b864586164daf5e4bc07
+z0cd,5,輸出頭校正,從 L5 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差，限分類分支。,detect,l5,t6_n6_l5_j6,cb72aa4efa25388eff9d06ea75f272f42b3bceb211d4d13a06277a1fda3b4174
+z0cp,6,輸出頭校正,從 J6 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差，限分類分支。,pose,j6,t6_n6_l5_j6,03c3ff68857f1fc80138d4bc7ca2d9f1abbca8e35d834c13f68c95e6251e376c
+z0fd,5,輸出頭校正,從 L5 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差。,detect,l5,t6_n6_l5_j6,487754c8b317d10db08f71b2d922e59b96b40b4645092b069c6889c760ec481b
+z0fp,6,輸出頭校正,從 J6 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差。,pose,j6,t6_n6_l5_j6,2c7e6a5f74b1100969e5f122d98f9ec67b6b9168706f6bce8debd6d95ee1f6fc
+z0sd,5,輸出頭校正,從 L5 出發，參考 W8 的高信心位置，以 100% 的修正強度重算權重與偏差。,detect,l5,t6_n6_l5_j6,cd73f466a8da0d7b0c40c6d78075d0435690a5716aadf8c2271895159b1f9550
+z0sp,6,輸出頭校正,從 J6 出發，參考 W8 的高信心位置，以 100% 的修正強度重算權重與偏差。,pose,j6,t6_n6_l5_j6,098b64e7a77d2cf99b592b23858dd625c5f4a2fdf2b47c87be61bf8335a0141c
+z0ud,5,輸出頭校正,從 L5 出發，參考 W8 的全部位置，以 70% 的修正強度重算權重與偏差。,detect,l5,t6_n6_l5_j6,0e131b5f40a5a57d04b098f10f436a16aaf988c04594221ec6f8e00a21f57491
+z0up,6,輸出頭校正,從 J6 出發，參考 W8 的全部位置，以 70% 的修正強度重算權重與偏差。,pose,j6,t6_n6_l5_j6,d2644c06b6dc5f7f87476ba79591aecd97830adaf36aff2b69013173120b3388
+z1bd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 70% 的修正強度只調偏差。,detect,t6,p6_t4_t6_p6,acd121a36164689c05142f9b812013073a6c006f187898dcd4a8c253f076f0aa
+z1bp,6,輸出頭校正,從 P6 出發，參考 W8 的高信心位置，以 70% 的修正強度只調偏差。,pose,p6,p6_t4_t6_p6,8539bfdc3254fe57811a41a7173a3a86e012c33dd6ad187399c06ab656498f7d
+z1cd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差，限分類分支。,detect,t6,p6_t4_t6_p6,4249049494b1d98d30c65bfb1fb28ad4f33cb68279773ba46148c3020da6c028
+z1cp,6,輸出頭校正,從 P6 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差，限分類分支。,pose,p6,p6_t4_t6_p6,f09124c32476b6f2df4258f8c1dfafbdf92148e9e4547425f0322f72b0f7d233
+z1fd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差。,detect,t6,p6_t4_t6_p6,40d9a9aded57e435553c9fbb61be1c8fde1cad96ad49e17ac3a721fa1c0cf809
+z1fp,6,輸出頭校正,從 P6 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差。,pose,p6,p6_t4_t6_p6,4f228958024756cf10d3db41abdc024673e493ad551c56cd64e1a5d8ded543b7
+z1sd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 100% 的修正強度重算權重與偏差。,detect,t6,p6_t4_t6_p6,a7ed0d74bba948ff09b8cd9627b86f8a83f63aebc1139c2f54a9bdaaa2e0a7df
+z1sp,6,輸出頭校正,從 P6 出發，參考 W8 的高信心位置，以 100% 的修正強度重算權重與偏差。,pose,p6,p6_t4_t6_p6,de464d29a70215559cc42ed4b540e24231fa391567a2acffa5275c7dcbfff153
+z1ud,6,輸出頭校正,從 T6 出發，參考 W8 的全部位置，以 70% 的修正強度重算權重與偏差。,detect,t6,p6_t4_t6_p6,b59ad9ca97613d40073aaa761ff3ae37f76c1e601b9d3e54cc34e67bb370c375
+z1up,6,輸出頭校正,從 P6 出發，參考 W8 的全部位置，以 70% 的修正強度重算權重與偏差。,pose,p6,p6_t4_t6_p6,fc61d86e96f5fb8fd98d2ba3662dcf198908de65ec8550fe53c9f91ad49871e4
+z2bd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 70% 的修正強度只調偏差。,detect,t6,p6_t3_t6_t6,374d3a81aa163b73ef07b941b3e9bb2f1932933f30ca907e27ede49ddcfaa224
+z2bp,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 70% 的修正強度只調偏差。,pose,t6,p6_t3_t6_t6,f49c75cd13bb1f31b1dbd81060e1672ee4e068ee948d43515720e7a467dc69c8
+z2cd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差，限分類分支。,detect,t6,p6_t3_t6_t6,978c3564ce81b74ef7813f560f91c3a3359870e3f94228dabeb11d58124d55eb
+z2cp,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差，限分類分支。,pose,t6,p6_t3_t6_t6,282320a274c3832a2488fde2132efa7b2810f8bf571d658fae82e9506b9a227f
+z2fd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差。,detect,t6,p6_t3_t6_t6,cd5fa7537bfcbce69f83498de7ca90470c38935367e0889254f1cc8a387870b0
+z2fp,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差。,pose,t6,p6_t3_t6_t6,c145ed3d0454add68a692f7c1a21ae5c83e37d39e25de97f5bbaf3ba8bcbc343
+z2sd,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 100% 的修正強度重算權重與偏差。,detect,t6,p6_t3_t6_t6,8609fccef46ae810ace195748c9ac29fb2facad4db218f33c2d3a886695bb313
+z2sp,6,輸出頭校正,從 T6 出發，參考 W8 的高信心位置，以 100% 的修正強度重算權重與偏差。,pose,t6,p6_t3_t6_t6,27a56ea5e623d6547cf0ddf0f3e540afa87db0ca960f71353bdc76c7fb6b3d8e
+z2ud,6,輸出頭校正,從 T6 出發，參考 W8 的全部位置，以 70% 的修正強度重算權重與偏差。,detect,t6,p6_t3_t6_t6,66f9ec27d7eba4250a4019ea2119fec284116290f2e5f59ab64e14572ce96cbb
+z2up,6,輸出頭校正,從 T6 出發，參考 W8 的全部位置，以 70% 的修正強度重算權重與偏差。,pose,t6,p6_t3_t6_t6,6ba2ac437e01adf82e946bf6fe64633cde670a5f0ad2488e419b394e14f04f7a
+z3bd,7,輸出頭校正,從 T7 出發，參考 W8 的高信心位置，以 70% 的修正強度只調偏差。,detect,t7,p7_t4_t7_t7,c705ee41b4bff16043e09dfa281ed57e88d4a772862d21d8195fdad57dc07eab
+z3bp,7,輸出頭校正,從 T7 出發，參考 W8 的高信心位置，以 70% 的修正強度只調偏差。,pose,t7,p7_t4_t7_t7,53ececfa02a1c20b298439bcc766fd29459325a69ca02b1453008b1284767471
+z3cd,7,輸出頭校正,從 T7 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差，限分類分支。,detect,t7,p7_t4_t7_t7,bbd63b80e002f26c5fa1efc94188e11753cefe431e5271eb6c84c60abeedf08f
+z3cp,7,輸出頭校正,從 T7 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差，限分類分支。,pose,t7,p7_t4_t7_t7,546d7156db554e7277857e3b6296ba8646bec80f6af1af5af50ef25a354f6c29
+z3fd,7,輸出頭校正,從 T7 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差。,detect,t7,p7_t4_t7_t7,0f474d4e5d9b18a1510bce8e5d033cec368c67c718ee02c7fd9a09ab2f3f2677
+z3fp,7,輸出頭校正,從 T7 出發，參考 W8 的高信心位置，以 70% 的修正強度重算權重與偏差。,pose,t7,p7_t4_t7_t7,d93ccfded50a890ffc0e7e823571c3ef47a7eaf17234bf33d5d7ba5866f5ac2c
+z3sd,7,輸出頭校正,從 T7 出發，參考 W8 的高信心位置，以 100% 的修正強度重算權重與偏差。,detect,t7,p7_t4_t7_t7,c52b88784b42531815c552af8d027c12078404dcadfdbedd0eab14d76bf7f2ed
+z3sp,7,輸出頭校正,從 T7 出發，參考 W8 的高信心位置，以 100% 的修正強度重算權重與偏差。,pose,t7,p7_t4_t7_t7,9101fad452cb763f51bbb0373e9b6808c1e72ed85d41a7b5bea5a2b04dafeadd
+z3ud,7,輸出頭校正,從 T7 出發，參考 W8 的全部位置，以 70% 的修正強度重算權重與偏差。,detect,t7,p7_t4_t7_t7,c50a5d00003db0dc38ba01a3b3fe7dabf2695b6f12c4c06bdfc5d05809a2343a
+z3up,7,輸出頭校正,從 T7 出發，參考 W8 的全部位置，以 70% 的修正強度重算權重與偏差。,pose,t7,p7_t4_t7_t7,e2bf1e918c668d18a9bb00fa17d10727abd372aa2cee4d1193e411125ff71a3e

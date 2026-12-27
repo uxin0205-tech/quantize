@@ -1,0 +1,309 @@
+﻿method,bits,category,explanation,regions,parent,fit_context,source_sha256
+a3,3,輸入特徵校正,只用增強裁切。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,ed605f356f6aee07ecf0f9bc6fb1671e0d65892d0e33cb3c3cd6eeaedd35dcf6
+a4,4,輸入特徵校正,只用增強裁切。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,378bb5cb4576acb41fef699b752fa90e30d215b79e7c333ec243f99c2be827ff
+a5,5,輸入特徵校正,只用增強裁切。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,98199ab74eba8e049abed6c70028d9a4dfe8a682d14d8628bc1b5ecacf76cdb7
+b3,3,可學步階與特徵校正,擬合步階 24 步，考慮組內輸入的相關性。接著再修正跨組誤差。,backbone readout ss2d transformer,,,ea3681e5d9aa34f05d7813d7fd14caaf027e76f75df3f8ac2d1b66195bf8737e
+b4,4,可學步階與特徵校正,擬合步階 24 步，考慮組內輸入的相關性。接著再修正跨組誤差。,backbone readout ss2d transformer,,,0bf7d8f0d50209e296f465799ee444f9430cbdaf17abb542e090e978b6143dbe
+b5,5,可學步階與特徵校正,擬合步階 24 步，考慮組內輸入的相關性。接著再修正跨組誤差。,backbone readout ss2d transformer,,,a246f9d92c687dbcdb7b4d796fe9058bc55e3f73c68c60e33d4cca4ad2e0bdba
+c128g4,4,改變分組,設定分組上限參數 128，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,a8c3e664398dd3c63c9df274b4ac5aefa68a7eb9d73ccf63e6ed71abbd91bc52
+c16g3,3,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,c09aaaba52926c276e5e191b3973a7653616e078d39b2604f9211bace5206635
+c16g4,4,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,44833a777b3a7a30b4cd71f481e8bd13a160b4757be323fa26c0ebaa474f9730
+c16g5,5,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,13cfb4ed206150d24eda137958499ce931faac7a7ccd05825746163eb043ca86
+c192g4,4,改變分組,設定分組上限參數 192，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,65e85c657a9b39b426799709d417d39be1ecce6728f5a5956f386072027e6f89
+c256g4,4,改變分組,設定分組上限參數 256，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,894ebac72215dbafd80fda4c340323574bae835d2ea7e2769d558f95120e8a2e
+c3,3,組內相關性校正,由 W3 出發，固定步階，按組內輸入的相關性修正權重碼 16 步。,backbone readout ss2d transformer,w3,,aa5a09a9f36ed361a522fde2c0fb55c0012274c9ebd4c7728993a55ea1542726
+c32g3,3,改變分組,設定分組上限參數 32，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,f47be5c26d171e6300545eace0f3ae9aa7508ab6e2a634104813029f22e37753
+c32g4,4,改變分組,設定分組上限參數 32，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,a19c70fb3b1d8a0239b80d572fd1cd32717857651e65094f10c2f172942598b7
+c4,4,組內相關性校正,由 W4 出發，固定步階，按組內輸入的相關性修正權重碼 16 步。,backbone readout ss2d transformer,,,bbb2430e242b7f06bdce4a14976b5e70815d67b4a628404caf271319ac01eaf4
+c5,5,組內相關性校正,由 W5 出發，固定步階，按組內輸入的相關性修正權重碼 16 步。,backbone readout ss2d transformer,,,2a712c4d27c1d9adbbc3d58dd72bdc200cda009bd74bf77ffa9786c595ce238b
+c6,6,組內相關性校正,由 W6 出發，固定步階，按組內輸入的相關性修正權重碼 16 步。,backbone readout ss2d transformer,,,c9b0dc9ce054ec9e322ba1a4b15dcfeb5b476d0a67902362791986952c12377b
+c64g4,4,改變分組,設定分組上限參數 64，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,7970a4b12f20ed8013add2c7ec9a2faa6e740ef43a8bcf09286edc5455e4902b
+c7,7,組內相關性校正,由 W7 出發，固定步階，按組內輸入的相關性修正權重碼 16 步。,backbone readout ss2d transformer,w7,,f52e27576c82c6adfa4427f4566ec78718559541c370b2bbdcdb9fac271b8348
+c8g3,3,改變分組,設定分組上限參數 8，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,9ec6ff9940f54de86fb78ce6d372cef041be70bfcb75488b674e0d49ff3d77bf
+c8g4,4,改變分組,設定分組上限參數 8，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,3b844e81cd059174f7d9f58d06607131ce2d4c0904e04741b6aea49c45ce2ea4
+c96g4,4,改變分組,設定分組上限參數 96，按通道、卷積核及可整除長度分組，再做組內輸入校正。,backbone ss2d transformer,,,31c082e527f3db46bf76901c88232ccf92de80ec0332875ea7015650652937c1
+d3,3,SS2D 時序校正,從 T3 出發，只取各時間點本身的敏感度，時序校正比重 70%。,ss2d,t3,,950e83d886067fce98994360b618815f3ec4a601a19fb973d4490b1a937c35ed
+d4,4,SS2D 時序校正,從 T4 出發，只取各時間點本身的敏感度，時序校正比重 70%。,ss2d,t4,,c034bd4bda64206c561e201571bf01cdee22596d6dc07881fee8f18ca25200c0
+d5,5,SS2D 時序校正,從 T5 出發，只取各時間點本身的敏感度，時序校正比重 70%。,ss2d,t5,,1961659333a5a9e06185520a4ab03677b20bfa187002109b8053207a2a13bcb1
+d6,6,SS2D 時序校正,從 T6 出發，只取各時間點本身的敏感度，時序校正比重 70%。,ss2d,t6,,6c296a0ce6d6e4ec2059171afddf916201857d2ed4d0f369af24d8be67dd0120
+e3,3,可學步階與特徵校正,擬合步階 24 步，只看各輸入的能量。保留組內結果。,backbone readout ss2d transformer,,,ba70c29e960c11568b6610ac67e1888ee359e4002bc2c98ce82c0de0fda821f0
+e4,4,可學步階與特徵校正,擬合步階 24 步，只看各輸入的能量。保留組內結果。,backbone readout ss2d transformer,,,3777c741033b84a01c13a2ec47c91e57cf3b77e931dc947c3e2c44827120f89b
+e5,5,可學步階與特徵校正,擬合步階 24 步，只看各輸入的能量。保留組內結果。,backbone readout ss2d transformer,,,198f5530af1435ac553ec6ecfac499c19b191da1787add937908967732f0e496
+exact,2,三元量化,整張量搜尋最小重建誤差，只保留負值、零、正值。,backbone readout ss2d transformer,,,c40777290c7a1ab35bace0c14482ec66168984e59a5865f9cbc5a1a951e4af1d
+f3,3,輸入特徵校正,重點位置占 75%，一般統計占 25%。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,3860f9c91a447631aad01204f61f2e63caa006b0d4c20d9e4ebec5f546d5c64f
+f4,4,輸入特徵校正,重點位置占 75%，一般統計占 25%。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,6851fd93792229cc749077dc3006d47cd48524c6254bc307b5dad25ba85bfe5c
+f5,5,輸入特徵校正,重點位置占 75%，一般統計占 25%。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,5c2d473f5765cbcb354be923f58edd593cc91b56407eae1a84216fca52a4dc46
+f6,6,輸入特徵校正,重點位置占 75%，一般統計占 25%。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,19463d26c4eb0ded031e981be505b1826d6fb5c9b5ac373c8ee9a2ed9892ddd3
+f7,7,輸入特徵校正,重點位置占 75%，一般統計占 25%。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,ac0861e5562f53483e40c15094d85304d27ea1e7011568e8460725012390b2b5
+filter,2,三元量化,分別對各輸出濾波器選門檻，只保留負值、零、正值。,backbone readout ss2d transformer,,,557752f93a2c31c37eabc227f4a59a8024ede0b43c0644d008c2b6cc78308aef
+g3,3,輸入特徵校正,重點位置占 75%，一般統計占 25%。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,0a18f7ed9d67e5557ce4023bd38d575068d46a4483dbc1ea97b7ac0882f659db
+g4,4,輸入特徵校正,重點位置占 75%，一般統計占 25%。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,330492f19260f4e9f9cbb2b2ac2834cd8aa0a5f81e2b3ad650577ee2bb824d8f
+g5,5,輸入特徵校正,重點位置占 75%，一般統計占 25%。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,94bc46e7d72ac34f8a4ba4482d90dfbb4e671d766648cc1494e4db712558c7c1
+g6,6,輸入特徵校正,重點位置占 75%，一般統計占 25%。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,3bed9dc588a990d651ef03fa3777cf3535b08c136085233f656c866c7d635d92
+h128g4,4,改變分組,設定分組上限參數 128，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,053d91921b5873605296397788f311a717f0efa6e8edc173c7628c879a33b90e
+h16g3,3,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,85ead5c6c42b120cb8784e4976efbc725b5c4c0d0f7cf9ade80c9a8325388155
+h16g4,4,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,a177124b703c7f5264084b1743c9256891c8d46215c859a47953009fb7ff4a63
+h16g5,5,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,4606c593896f82a7b10d7a51bfc867af10414abbac67f2a85ef0da86f0ed4912
+h192g4,4,改變分組,設定分組上限參數 192，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,07affab11407f493ea53a9af23c04857b9088ab0fcaae44dc62273811d75e96a
+h256g4,4,改變分組,設定分組上限參數 256，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,450f50fa5a7ef4e9de5d8bd4c605207b76e5225b090c1f5f9ea7ee668be4a447
+h3,3,輸入特徵校正,原圖和增強裁切各半。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,caab8a46e2a0c89106d72046430987c29e497a8861d11009303cf9e27e052809
+h32g3,3,改變分組,設定分組上限參數 32，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,7a3ef7686def18fb17a55f557db75ddc873c2a751652e7a02e4da8c0b1544271
+h32g4,4,改變分組,設定分組上限參數 32，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,1be8d01c82171170a3309bf23f39d66f27c6ea780ed996cf040ea6699da6a153
+h4,4,輸入特徵校正,原圖和增強裁切各半。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,1670965c96af6c017d4c8e15757316f59b7232c7f5c5c219ff7ef30ed98828b6
+h5,5,輸入特徵校正,原圖和增強裁切各半。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,73665d3f80aa803e2b0bd537594709ba55a6bde07308f1f33915b2a09ef001ca
+h6,6,輸入特徵校正,原圖和增強裁切各半。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,6015d9f988e4b27f852cd39813f7cd1eb38d5175ceed904010f520146a969289
+h64g4,4,改變分組,設定分組上限參數 64，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,f5a3e68d2cc3e63216ed4b6bb8132a7d08082e945ca1b3a3bcbb2428bd75ee04
+h7,7,輸入特徵校正,原圖和增強裁切各半。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,59fb235a3ad12eebc04f2a38eff31c8c3ab0cc47e5c7a310c076cf13e4872760
+h8g3,3,改變分組,設定分組上限參數 8，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,027d9da51f70716884bd6eba3ec1bd113ac44d562ddd5a5542aac006124ed10e
+h8g4,4,改變分組,設定分組上限參數 8，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,4a5276a76fe9917793c56c91c94a168d7de73f321582eda0afbe03cc3e76e671
+h96g4,4,改變分組,設定分組上限參數 96，按通道、卷積核及可整除長度分組，再做等距跨組修正。,backbone ss2d transformer,,,786dfe74b1cd86383b21898de36c4c91bb86269b21aa8dd3bb7e6b6d2ce0ff84
+i3,3,輸入特徵校正,只在查詢、鍵和值的投影按用途校正，其他層沿用一般統計。用非等距碼表調整權重與倍率，再做跨組誤差修正。,transformer,,,06276cd57a93c4f9c8612dc741201c588d4d5c915b7fbe8f13bbaf07c3504755
+i4,4,輸入特徵校正,只在查詢、鍵和值的投影按用途校正，其他層沿用一般統計。用非等距碼表調整權重與倍率，再做跨組誤差修正。,transformer,,,86f50eb0c6cad53621e802c5f7da3f4064f5a431b3fa1919cb09cec3f19a6e14
+i5,5,輸入特徵校正,只在查詢、鍵和值的投影按用途校正，其他層沿用一般統計。用非等距碼表調整權重與倍率，再做跨組誤差修正。,transformer,,,eacd8727cc96848730fc62060707797d5268ca40eb3487a3bf2b04b02a9be9a2
+j3,3,輸入特徵校正,原圖和增強裁切各半。用等距格調整權重與倍率，保留組內結果。,backbone readout ss2d transformer,,,f31447655e9cc0fe7cc30cb1bcca20448d2249d2b83836f53ea3c58da16c919b
+j4,4,輸入特徵校正,原圖和增強裁切各半。用等距格調整權重與倍率，保留組內結果。,backbone readout ss2d transformer,,,459772f40fca6c6be8a16b1c9fbc8d139f000e14e7c21294731fb3838e49849c
+j5,5,輸入特徵校正,原圖和增強裁切各半。用等距格調整權重與倍率，保留組內結果。,backbone readout ss2d transformer,,,fdd9794e3e32264eb3ad3e2306c30ef9ef008a5f010def6d67151ad1898014fa
+k3,3,輸入特徵校正,按查詢、鍵和值的注意力用途分別校正，其他層用重點位置。用等距格調整權重與倍率，再做跨組誤差修正。,transformer,,,f2949cfe030b1fbc1368c6e1489f0c7ce70d03c8432e9b483b1820ca3945f121
+k4,4,輸入特徵校正,按查詢、鍵和值的注意力用途分別校正，其他層用重點位置。用等距格調整權重與倍率，再做跨組誤差修正。,transformer,,,b4064f77204a2bb57d9f8f0bb9ddbd9e19c6561ca22d232729c80a98af3531dd
+k5,5,輸入特徵校正,按查詢、鍵和值的注意力用途分別校正，其他層用重點位置。用等距格調整權重與倍率，再做跨組誤差修正。,transformer,,,cd9861eedec0df5cab30bd252347b1a9f1597b978cf1f2d11bf1c35b0cb064ba
+l3,3,可學步階與特徵校正,擬合步階 24 步，考慮組內輸入的相關性。保留組內結果。,backbone readout ss2d transformer,,,6629cef7c620d836d390eddf0096352d6270986faddb8f7942c44da479e4dbd4
+l4,4,可學步階與特徵校正,擬合步階 24 步，考慮組內輸入的相關性。保留組內結果。,backbone readout ss2d transformer,,,6ffd7acdfd26bb61d2bfbfc010cd77c2ca0d7dc0202000838ff63e600acc308d
+l5,5,可學步階與特徵校正,擬合步階 24 步，考慮組內輸入的相關性。保留組內結果。,backbone readout ss2d transformer,,,55ccc6da7b011032f5f48367aec0e1cd5229c92275b13e8cbed6edad022834b4
+lsq4,4,等距碼與可學步階,凍結原權重，擬合分組步階 24 步，逐組保留誤差較小的整數結果。,backbone readout ss2d transformer,,,7750c80c2eb80318124911a9b8c88614f87c604fd33dce742794cb0fce7540da
+lsq5,5,等距碼與可學步階,凍結原權重，擬合分組步階 24 步，逐組保留誤差較小的整數結果。,backbone readout ss2d transformer,,,342dbed1e05355272f7e627ab2576ace5093c0aace57371f0bb0cc577797f466
+lssd4,4,二次冪碼,用零與 ±1、2、4、8、16、32、64 表示格點，兩個代碼指向零。再擬合步階 24 步。,backbone readout ss2d transformer,,,d9a92693caba99add652269e29c42fa7a3cac76a35a5ee9ea0340cafe94710d6
+lt0d,8,量化感知訓練,更新讀出整數碼。共 8 輪，配合選格機率蒸餾。,readout,w8,t3_t3_t3_w8,3b2b9a410ec089d8374d54a99399bdfa729532347baa88f870beab1ab2475b1e
+lt0m,8,量化感知訓練,更新讀出整數碼。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,readout,w8,t3_t3_t3_w8,db8d988a5ef2fd2daef5e409504b6894bbffe05706bea289c12136ba6e8c3677
+lt0s,8,量化感知訓練,更新讀出整數碼及選格器。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,readout,w8,t3_t3_t3_w8,ec0200219afe2a2b7ffee245b620bfdcca16d7d1099b0b60eceacaa0f943576f
+lt0v,8,量化感知訓練,更新讀出整數碼。共 8 輪，以向量對齊為目標。,readout,w8,t3_t3_t3_w8,4da5f69af845cdac2807e26fc770dc1e66db14d768ee924c5aa9eb36423da811
+lt1d,8,量化感知訓練,更新讀出整數碼。共 8 輪，配合選格機率蒸餾。,readout,w8,t4_t4_t4_w8,42a96309ef14043c7812cf8887aff648443c308e4920bb4f1ea95449637bd2da
+lt1m,8,量化感知訓練,更新讀出整數碼。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,readout,w8,t4_t4_t4_w8,614b9cea2056ce46746a7d3a1c36a95aca6cd752aefe34c5962c4ff33918c0e9
+lt1s,8,量化感知訓練,更新讀出整數碼及選格器。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,readout,w8,t4_t4_t4_w8,cad76dce6ad41ac67e43098d205f27add3ef6284f84a776e1609e99ee705fa64
+lt1v,8,量化感知訓練,更新讀出整數碼。共 8 輪，以向量對齊為目標。,readout,w8,t4_t4_t4_w8,b6d87565e638653ae7e7cd11f3c82f1e1470a5bcb4899bdd2b6097ce4b94c44d
+lt2d,8,量化感知訓練,更新讀出整數碼。共 8 輪，配合選格機率蒸餾。,readout,w8,b5_b5_b5_w8,ba7829cc3d7beb444bde3518613f9b7cfaa94ea295c1cd9a85df7e224e1cd415
+lt2m,8,量化感知訓練,更新讀出整數碼。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,readout,w8,b5_b5_b5_w8,4a55c5fd8473d7eb983c12bf11506074deb8a241b08c394ffbd59d634c19f833
+lt2s,8,量化感知訓練,更新讀出整數碼及選格器。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,readout,w8,b5_b5_b5_w8,eb7a1db72d82e555bed840f0a86ec583cb9ca2bb5f015727d745914f20f20c08
+lt2v,8,量化感知訓練,更新讀出整數碼。共 8 輪，以向量對齊為目標。,readout,w8,b5_b5_b5_w8,890a7c56c8dafbf0851d7bb21efbf5eaa12f70c12d3674f66688b71d61c6a356
+m3,3,SS2D 時序校正,從 T3 出發，考慮誤差在不同時間的關係，時序校正比重 95%。,ss2d,t3,,d05fc071c27ef78ab5e2cf60bfb4c3410df40b9c859dccd693d92f4ad284a3de
+m4,4,SS2D 時序校正,從 T4 出發，考慮誤差在不同時間的關係，時序校正比重 95%。,ss2d,t4,,79a8a183a7fe58ca3461545552ec2f47fea5f336c14c5c5c891c73df51dd22a6
+m5,5,SS2D 時序校正,從 T5 出發，考慮誤差在不同時間的關係，時序校正比重 95%。,ss2d,t5,,fcb9d04a993f4e3ffce0a91020cad90b9fca130d5a9aa9c2c0bca1891d87edf5
+m6,6,SS2D 時序校正,從 T6 出發，考慮誤差在不同時間的關係，時序校正比重 95%。,ss2d,t6,,140ec006b9577133b43a8d4d5accd6f9f5b497d27b1ebf92d6340542268cf435
+n3,3,輸入特徵校正,原圖和增強裁切各半。用非等距碼表調整權重與倍率，保留組內結果。,backbone readout ss2d transformer,,,7ba36d76b3bb46f7053be890850270066abe8dda88c5d457a8eb653df2a307c4
+n4,4,輸入特徵校正,原圖和增強裁切各半。用非等距碼表調整權重與倍率，保留組內結果。,backbone readout ss2d transformer,,,612a71fdf8424d77a565c0acd45e36135e72e9f995f354596d1e406e24d4c07b
+n5,5,輸入特徵校正,原圖和增強裁切各半。用非等距碼表調整權重與倍率，保留組內結果。,backbone readout ss2d transformer,,,430c845fbabb6ca15a44d7bd795d064cde79ade7d56cfe5f8f14f5067af4fb07
+n6,6,輸入特徵校正,原圖和增強裁切各半。用非等距碼表調整權重與倍率，保留組內結果。,backbone readout ss2d transformer,,,4ebbaa808bda91f887f0f81270316e027763903aa7d6e06f7c9660d22f982528
+n7,7,輸入特徵校正,原圖和增強裁切各半。用非等距碼表調整權重與倍率，保留組內結果。,backbone readout ss2d transformer,,,a40c08eb80d2ed48ac18068313c52d020f6db1e11307a7869b3625495263b253
+o3,3,SS2D 時序校正,從 T3 出發，考慮誤差在不同時間的關係，時序校正比重 35%。,ss2d,t3,,0c228bbe983413cd0d8d527e44a5e8f717932bff2f8899c7614a6547cf98c36f
+o4,4,SS2D 時序校正,從 T4 出發，考慮誤差在不同時間的關係，時序校正比重 35%。,ss2d,t4,,c6c8d334b9b5a0a7f2b7e40d95430739828dff382bbeeda08355ebeeb8353ba0
+o5,5,SS2D 時序校正,從 T5 出發，考慮誤差在不同時間的關係，時序校正比重 35%。,ss2d,t5,,b693c0f18901e8053fa862242a586c1dae818a8e7c01bc34a22d886ac9463831
+o6,6,SS2D 時序校正,從 T6 出發，考慮誤差在不同時間的關係，時序校正比重 35%。,ss2d,t6,,5326ed4da81af7abdd840ced4498a5082502ee2d695b0f3bddb9d229eb915bbc
+p3,3,輸入特徵校正,只用原始裁切。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,78c4b512e4a161ab8e68591856244d87d756d487f7725bd2d9a38bd367fc16f2
+p4,4,輸入特徵校正,只用原始裁切。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,2a76c1ee939b43b33cf6951f687b0e23ec7de799cbdf531f7a1e6fc6f2e835f8
+p5,5,輸入特徵校正,只用原始裁切。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,f5b09fe3561003f9b9d4f68ebd66cdbd80a194b11c46495f0541a60cd6445369
+p6,6,輸入特徵校正,只用原始裁切。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,3cd643198a1b5b6790b2e25f6966076650e58ba5fb8fc0975d2cb99bfb9c979a
+p7,7,輸入特徵校正,只用原始裁切。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,8f96bd2edb165872b833996a68b3d556771204e6946fcce60909bc95ee2a8d10
+paper,2,三元量化,用原始三元法的近似門檻，只保留負值、零、正值。,backbone readout ss2d transformer,,,0f49b95cc0fe1ae6956e4d65a7ae89fa55f8c04d5f9b920c6beb316e795663be
+q3,3,輸入特徵校正,按查詢、鍵和值的注意力用途分別校正，其他層用重點位置。用非等距碼表調整權重與倍率，再做跨組誤差修正。,transformer,,,d7d56f080062da4952eb7f02ee8968f22035aeb7e5f349bc17043d7af9bad316
+q4,4,輸入特徵校正,按查詢、鍵和值的注意力用途分別校正，其他層用重點位置。用非等距碼表調整權重與倍率，再做跨組誤差修正。,transformer,,,d6024c73cc99d669eed52566533f60139f0f548287ca60b638c4f4ff92980d16
+q5,5,輸入特徵校正,按查詢、鍵和值的注意力用途分別校正，其他層用重點位置。用非等距碼表調整權重與倍率，再做跨組誤差修正。,transformer,,,29685cb325c299a8123f90228c9fe4e7ca46a73111e6441f13ad7da729a776c8
+q6,6,輸入特徵校正,按查詢、鍵和值的注意力用途分別校正，其他層用重點位置。用非等距碼表調整權重與倍率，再做跨組誤差修正。,transformer,,,630465386cc55f833aae88b84d9cd02887a7bcc93d933caeeac72a41ba5d1a31
+q7,7,輸入特徵校正,按查詢、鍵和值的注意力用途分別校正，其他層用重點位置。用非等距碼表調整權重與倍率，再做跨組誤差修正。,transformer,,,708aef136b827eac040bc160fddf847ee1bf2a10f6e3123a58c4ad5f069a795e
+qa0mb,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,backbone,t3,t3_t3_t3_w8,68513a4b7e729e83945a876ac0607cef7bee4053fd91b8c6696b560d10ea1023
+qa0ms,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,ss2d,t3,t3_t3_t3_w8,063037786c1310d9ee15cbda7f290d00e49e14e515fd9bb02a9580d2bb86ebd6
+qa0mt,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,transformer,t3,t3_t3_t3_w8,d4bec82d6436251c093168a620ebb83a9e30cb2171df59350d6a43c010f565b7
+qa0rb,3,量化感知訓練,聯合更新前三區的倍率，只對當步反傳。共 8 輪，以向量對齊為目標。,backbone,t3,t3_t3_t3_w8,62c4743204494bafafddbeba244425e93ef2ffce7c7261a11422bd6e4c310fe5
+qa0rs,3,量化感知訓練,聯合更新前三區的倍率，只對當步反傳。共 8 輪，以向量對齊為目標。,ss2d,t3,t3_t3_t3_w8,3eb22ad8091d3764e88e2e7b8c53050a8cb93665c87b6e4b1c66b701a879933a
+qa0rt,3,量化感知訓練,聯合更新前三區的倍率，只對當步反傳。共 8 輪，以向量對齊為目標。,transformer,t3,t3_t3_t3_w8,fc6345292e5f65e175e46ca15239cb3c434112de53df2115924efae4e05cf175
+qa0vb,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,backbone,t3,t3_t3_t3_w8,286a2fd46ecb96cbaa336c7d4008e442dfac13c09f855709a66f935f668ad937
+qa0vs,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,ss2d,t3,t3_t3_t3_w8,af4eb26884bd8b77c81eb518b01733d8f6ffc525c2b45cd9c0b3cd425c0764cf
+qa0vt,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,transformer,t3,t3_t3_t3_w8,b9167632697400723e982f096fbb3dd7ba5b91d74822085f416fc7a2633cc85f
+qb0pb,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,backbone,t3,t3_t3_t3_w8,80a37f4f2c397423018c1a482177b1185bc91d261425ec91f809a62d0cf58744
+qb0ps,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,ss2d,t3,t3_t3_t3_w8,c89fd284fad434b196f9c7e0929d9ffeff079f3dd4a02c321c73f54c115f3b67
+qb0pt,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,transformer,t3,t3_t3_t3_w8,80dc93ed0eda38d2eb140d154ec5eb8ce6c4dfb248349b144153c16d5a56d50d
+qb0vb,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,backbone,t3,t3_t3_t3_w8,b0bc125b3472ecdd3facb07ecfff5de998b2d58e6679290bce54181f21400b97
+qb0vs,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,ss2d,t3,t3_t3_t3_w8,78bb6a047799d5149363b7f09be280192aff3076f16ba176d8e2b06230406b79
+qb0vt,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,transformer,t3,t3_t3_t3_w8,79bc8c79992988019de909fade878ba6d3bb79bc5a9004c965a7340fcb5534fe
+qc0vb,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,backbone,t4,t4_t4_t4_w8,7f8578420eccc4cc030f3f9e1ec7a219c12252a53e02d0e21d82cee3935752a4
+qc0vs,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,ss2d,t4,t4_t4_t4_w8,3164a90e15297077dbcd880af7e1a282fb65f3c8d00a8be94e14907b44b7ce3b
+qc0vt,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,transformer,t4,t4_t4_t4_w8,9a1345fc64e034712c7b043571d34a4b42a9518522254b2aa49c407b2b1116d4
+qc1vb,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,backbone,t4,t4_t3_t5_w8,8f514246bccebb751112a836aba6ab2376ea7d6e00c2e9c5627487e6535ea47d
+qc1vs,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,ss2d,t3,t4_t3_t5_w8,fd55d41fa55233916455c5f1f937ab2283870d2365ee4ea3f9b878c100a8d5e3
+qc1vt,5,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,transformer,t5,t4_t3_t5_w8,fd79dcb8822a3c8da9b21e9e6bd2913a0f571f2feef2f81dfd0ff3420fda84f0
+qc2vb,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,backbone,t4,t4_s4_f3_w8,a0a22e8f194c0d4b1add1ba0893b127b29b40b436aa81d25f8e4bfe2d04bd6ed
+qc2vs,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,ss2d,s4,t4_s4_f3_w8,529bfa64a29390dba3eb40120fbd72bd05ecc03d9c9916fb8c1a70ad7a634524
+qc2vt,3,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,transformer,f3,t4_s4_f3_w8,3324b2cb6921282f4a9bafe27757fb7956815cbc03bd9ddc31742453e40c52fa
+qc3vb,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,backbone,t4,t4_t128g4_t4_w8,9b9fc1ef404c54f959842e73bc84827559b6e55bba533ae60437b19137ecf6e4
+qc3vs,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,ss2d,t128g4,t4_t128g4_t4_w8,0924c8e83980dcb46936848a7e3a835c11e16177e53aa686234ab2ca79819067
+qc3vt,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,transformer,t4,t4_t128g4_t4_w8,1db62bfe54314bf398575f98caf74fee6602b91594d09b8cf8e78b0d27710914
+qc4vb,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,backbone,t16g4,t16g4_d4_q6_w8,b1ca653b288127dc57260cffc79302b7231be360fda9eb494eca2cd0cf06981e
+qc4vs,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,ss2d,d4,t16g4_d4_q6_w8,813b49c0d338c74e73cf4ec091ed92c3a6b3f5cdeea2ec21f2ec799c16a1cd51
+qc4vt,6,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,transformer,q6,t16g4_d4_q6_w8,570ab1bb81c2f82fe84e55e26e89a9c5687683621e0bdf1c02ca096df80028ac
+qc5vb,4,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,backbone,t16g4,t16g4_t5_q6_w8,136823748c866672f2cf52f238b8179eb4215cfff9fa5d52f38cedb0e4eb8fba
+qc5vs,5,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,ss2d,t5,t16g4_t5_q6_w8,65848f0da0e858abf43fa1eb4e69a57f6b0ecb1080100d82abd676438360f63b
+qc5vt,6,量化感知訓練,聯合更新前三區的倍率，沿掃描序列反傳。共 8 輪，以向量對齊為目標。,transformer,q6,t16g4_t5_q6_w8,630465386cc55f833aae88b84d9cd02887a7bcc93d933caeeac72a41ba5d1a31
+r3,3,輸入特徵校正,將重點位置循環移位，檢查對準位置有沒有幫助。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,4e597eb0895351e68c38b818809434d2f273c1d659d7fe3e56d465356d597236
+r4,4,輸入特徵校正,將重點位置循環移位，檢查對準位置有沒有幫助。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,545fa3088c40ad862a178715e9b506e4ba04289b648ce797b4a1e9463b4348a2
+r5,5,輸入特徵校正,將重點位置循環移位，檢查對準位置有沒有幫助。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,eea6c6cde791be6a0c529b9b6a767c313e4ed1772462e81935845cd112608377
+s3,3,SS2D 時序校正,從 T3 出發，考慮誤差在不同時間的關係，時序校正比重 70%。,ss2d,t3,,c5cbc15435e3f08c57d7fb6f7815f3098fae1644838b73c00ee9ec1d5a5dd37d
+s4,4,SS2D 時序校正,從 T4 出發，考慮誤差在不同時間的關係，時序校正比重 70%。,ss2d,t4,,3355c11dfa924234e44e5c219ba2f92f8fc0e89051015470c3887dae993d4be5
+s5,5,SS2D 時序校正,從 T5 出發，考慮誤差在不同時間的關係，時序校正比重 70%。,ss2d,t5,,66bb24e2ef1ecaea783cf62201dff95d8cf3509ed0390ce0097a355e738b74c6
+s6,6,SS2D 時序校正,從 T6 出發，考慮誤差在不同時間的關係，時序校正比重 70%。,ss2d,t6,,8b1867d028b5c14eb9253ecba0d1e0ec85026945cfe7d573279849974ce19dbe
+sd4,4,二次冪碼,用零與 ±1、2、4、8、16、32、64 表示格點，兩個代碼指向零。使用初始步階。,backbone readout ss2d transformer,,,0fbcc84801013082c6abcf91b7286da24a483909964d660d8b2b14ff1e4533b1
+ss0c,3,SS2D 倍率訓練,更新方向投影倍率 6 輪。保留後續位置的梯度。,ss2d,t3,t3_t3_t3_w8,3fa028d67ab09560dd1052528af6397b9181da331538cfbc7afd753f02d3e8bc
+ss0d,3,SS2D 倍率訓練,更新方向投影倍率 6 輪。截斷後續位置的梯度。,ss2d,t3,t3_t3_t3_w8,ad0f331527937b8d8ec9d3d9f43e1153194ca34ffd25f6a93b811681109292ff
+ss0j,3,SS2D 倍率訓練,更新方向與輸出投影倍率 6 輪。保留後續位置的梯度。,ss2d,t3,t3_t3_t3_w8,f312b8debfb1bc35af6f263db902a868b17cd70c0e163a77a0fdc214d76069fa
+ss0l,3,SS2D 倍率訓練,更新方向與輸出投影倍率 6 輪。截斷後續位置的梯度。,ss2d,t3,t3_t3_t3_w8,dd738f7a503106324936464e2ad1c0dd76c122d51c2c01e7763c2a2a836f0042
+ss0o,3,SS2D 倍率訓練,更新輸出投影倍率 6 輪。保留後續位置的梯度。,ss2d,t3,t3_t3_t3_w8,bf20e709cfeac462f798534938f07ee527e802717709705758463aeae58b39b8
+ss1c,4,SS2D 倍率訓練,更新方向投影倍率 6 輪。保留後續位置的梯度。,ss2d,t4,t4_t4_t4_w8,575d977a23ec6b13cb3df5a6cdfa54963c043b40f550dbe9083752efcad131a6
+ss1d,4,SS2D 倍率訓練,更新方向投影倍率 6 輪。截斷後續位置的梯度。,ss2d,t4,t4_t4_t4_w8,59a87d3bfd2a7e07025ccee1cfb2b5de244f424acb7f88649a12488efed8d13f
+ss1j,4,SS2D 倍率訓練,更新方向與輸出投影倍率 6 輪。保留後續位置的梯度。,ss2d,t4,t4_t4_t4_w8,1e9710fac535141fc81cf1e741ad94f29c99cddf101305340cfdf45cd07e0ced
+ss1l,4,SS2D 倍率訓練,更新方向與輸出投影倍率 6 輪。截斷後續位置的梯度。,ss2d,t4,t4_t4_t4_w8,b3037e7fc55190512e13261b5fd5d0051b040c93ff47051c5a69af244c1c0b2b
+ss1o,4,SS2D 倍率訓練,更新輸出投影倍率 6 輪。保留後續位置的梯度。,ss2d,t4,t4_t4_t4_w8,203740637f207aff19003b36546cf4ca90b7756feb7342ff02ae2f1934ad6afd
+ss2c,3,SS2D 倍率訓練,更新方向投影倍率 6 輪。保留後續位置的梯度。,ss2d,t3,t4_t3_t5_w8,968d180bf0a48ce1b49a0983720e92c937d1857394f873634c3014ce2139c06b
+ss2d,3,SS2D 倍率訓練,更新方向投影倍率 6 輪。截斷後續位置的梯度。,ss2d,t3,t4_t3_t5_w8,dd1d374f36289891fc755745660d9dc843c0fb16d1b6b4ff129def6767b70a4a
+ss2j,3,SS2D 倍率訓練,更新方向與輸出投影倍率 6 輪。保留後續位置的梯度。,ss2d,t3,t4_t3_t5_w8,f6e462b06e36c626b32b5b85977f9e5df4b8f9926e93079d5c660540bb0a0ee0
+ss2l,3,SS2D 倍率訓練,更新方向與輸出投影倍率 6 輪。截斷後續位置的梯度。,ss2d,t3,t4_t3_t5_w8,fdae68256237f9c4db3a847da3b2cd33beaa8e55bf6ce8a5a0b8bbb9077adc28
+ss2o,3,SS2D 倍率訓練,更新輸出投影倍率 6 輪。保留後續位置的梯度。,ss2d,t3,t4_t3_t5_w8,38a7d862a82b5b9912a93daf5e3f74bb7e0cc002c43167c1c7d739835174f77f
+t128g4,4,改變分組,設定分組上限參數 128，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,4553d1b3d8724b8b965626bf77efa9e994f2e05c0f5039fe193eeaedf23f1c66
+t16g3,3,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,baeab5ec5631f174e65fc74ec732ba4641869f6304517901d253bc03a73c3fc4
+t16g4,4,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,15b68a47e2f9ca92f138956bf1e7a6103d67cf602fec646eb20ac74864dd395b
+t16g5,5,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,1a7cd0e8e914c64eeac05397b3e58496263627ef1297914e7dbef1b456ee10d9
+t192g4,4,改變分組,設定分組上限參數 192，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,40ef9166fa5289611db37416bf0e524af290a43ef79a46ae19dfd47183778810
+t256g4,4,改變分組,設定分組上限參數 256，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,54893967c58f6b35ab711b860e10535220e2df1ab903803272f18a41b9962737
+t3,3,輸入特徵校正,原圖和增強裁切各半。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,df7d19ffd0bc72b3c6b6aeb411acb09ea51e7533a07de137ac48c63b9aa1be9e
+t32g3,3,改變分組,設定分組上限參數 32，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,25b2af61693217d46050f3803e31c98c61a644fc4442e5c2983d0604f08ea5c3
+t32g4,4,改變分組,設定分組上限參數 32，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,228a5262a683ec29d42ef92e141aeca7cf10f1b861ba546ac484ba003c853177
+t4,4,輸入特徵校正,原圖和增強裁切各半。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,95a9b02d494bb52bb91dde265d5029e86f9b59489e224571751b92acbe829b6d
+t5,5,輸入特徵校正,原圖和增強裁切各半。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,d188b0b70d50a3aa183a4f06a8732f7375714f3c48565456f6ade452c28008b5
+t6,6,輸入特徵校正,原圖和增強裁切各半。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,4caf66c4252b0823dfd2bbbfd95b37fd72b6510867a5d47b1b4ee9c0dda9909e
+t64g4,4,改變分組,設定分組上限參數 64，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,bf504f677197bf7738243f1c4ed0fdd01f1d8c58bfc2da840df52b616823391b
+t7,7,輸入特徵校正,原圖和增強裁切各半。用非等距碼表調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,541d91224d790c20ff9b449ec0887773c80ce6254398c8c77c89a28f4d2ca4cc
+t8g3,3,改變分組,設定分組上限參數 8，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,87139822d7bcbac0d5a185db0a47edc3a7edac87994ffd781c5748f7914ec434
+t8g4,4,改變分組,設定分組上限參數 8，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,bcfc36d7a291797b0472443584e86cb876daec7439edb2813c2b04cd0f5d592d
+t96g4,4,改變分組,設定分組上限參數 96，按通道、卷積核及可整除長度分組，再做非等距跨組修正。,backbone ss2d transformer,,,b90bf9dc6d5b0442e36e418498afb7bbef0dc7dd8b58fe26d89ca72e17ef7786
+tb0d,3,量化感知訓練,從讀出反推 Transformer 倍率。共 8 輪，配合選格機率蒸餾。,transformer,t3,t3_t3_t3_w8,d9df65c0410f74fd13cfdd1ff8e14f522b7bb49aa5e8c90ace5c902f58e22d51
+tb0m,3,量化感知訓練,從讀出反推 Transformer 倍率。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,transformer,t3,t3_t3_t3_w8,bd57da3be181c6e62d61846a8d7e9e483482e28470f54be90458b338ba108835
+tb0q,3,量化感知訓練,從讀出反推 Transformer 倍率，包含 QKV 投影。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,transformer,t3,t3_t3_t3_w8,ed8e2ac98767c65e65faff76c6b3cb12aa628c99acbe63663fc68232261dd9f1
+tb0v,3,量化感知訓練,從讀出反推 Transformer 倍率。共 8 輪，以向量對齊為目標。,transformer,t3,t3_t3_t3_w8,c52b8b42060dfc5bdb8ba4cd3e1500e84bcda6de4bb13157029d64d0aa2400e2
+tb1d,4,量化感知訓練,從讀出反推 Transformer 倍率。共 8 輪，配合選格機率蒸餾。,transformer,t4,t4_t4_t4_w8,ebdbd05ebcc0f861bf4327aba73355d76dda4442f0098e36ba420083d858d878
+tb1m,4,量化感知訓練,從讀出反推 Transformer 倍率。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,transformer,t4,t4_t4_t4_w8,7632f55330f6cae8a8996b31788d937cc48cf2e555d03fc363d97e6090c7d39f
+tb1q,4,量化感知訓練,從讀出反推 Transformer 倍率，包含 QKV 投影。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,transformer,t4,t4_t4_t4_w8,ff9ae21316c0e358110b35f62e73525534fe536c55de9d655da2684f34fda41c
+tb1v,4,量化感知訓練,從讀出反推 Transformer 倍率。共 8 輪，以向量對齊為目標。,transformer,t4,t4_t4_t4_w8,bd937e13925b3e8f7cdf1f6167107fa2a35c9de1e59f104c071a0148dd718fba
+tb2d,5,量化感知訓練,從讀出反推 Transformer 倍率。共 8 輪，配合選格機率蒸餾。,transformer,b5,b5_b5_b5_w8,b907de6b3d96605cc215d8bc22e6e224ea94777a33a12746220fad9972357c1e
+tb2m,5,量化感知訓練,從讀出反推 Transformer 倍率。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,transformer,b5,b5_b5_b5_w8,b907de6b3d96605cc215d8bc22e6e224ea94777a33a12746220fad9972357c1e
+tb2q,5,量化感知訓練,從讀出反推 Transformer 倍率，包含 QKV 投影。共 8 輪，配合選格機率蒸餾，依候選格的接近程度加權。,transformer,b5,b5_b5_b5_w8,1e9915d7866cb9280d7d8b26fb7797a95cfc3d06b6156ec0267c8f8ed385a03c
+tb2v,5,量化感知訓練,從讀出反推 Transformer 倍率。共 8 輪，以向量對齊為目標。,transformer,b5,b5_b5_b5_w8,def587b719c86f2700e1af069ad0950adefc51fde43d23035f8cc24164cc9c14
+u3,3,SS2D 時序校正,從 T3 出發，以一般輸入統計作為相同更新次數的對照，時序校正比重 0%。,ss2d,t3,,16674df028e9e8f7f6683ccfd94b5c7c5a553fce8efc76191daec99347eb8546
+u4,4,SS2D 時序校正,從 T4 出發，以一般輸入統計作為相同更新次數的對照，時序校正比重 0%。,ss2d,t4,,860622c5444be09a282e0621219caaba775771b68372382aa46e59db4ae60f3c
+u5,5,SS2D 時序校正,從 T5 出發，以一般輸入統計作為相同更新次數的對照，時序校正比重 0%。,ss2d,t5,,2b826f30a07b45222354cbf4e75cf94b359a4a7779d8b725f9da129acfcad068
+u6,6,SS2D 時序校正,從 T6 出發，以一般輸入統計作為相同更新次數的對照，時序校正比重 0%。,ss2d,t6,,840694925e4fbafeb5585383f4041f4361791609febc5301510a6abdf9fbe071
+v3,3,輸入特徵校正,將重點位置循環移位，檢查對準位置有沒有幫助。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,714005ea9ff89d5eaec8b3a3b0566d0baf3534627e4f5f5473c939c0ff8a4556
+v4,4,輸入特徵校正,將重點位置循環移位，檢查對準位置有沒有幫助。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,879c66a90a89d5990d8a7728ef263e845ecaf004fbcc2d9b31027b96b49e627d
+v5,5,輸入特徵校正,將重點位置循環移位，檢查對準位置有沒有幫助。用等距格調整權重與倍率，再做跨組誤差修正。,backbone readout ss2d transformer,,,b4dfcadc27800fe15ab6c125519dc46972603d44bd2867feeb5c28e8e42aa6b9
+w128g4,4,改變分組,設定分組上限參數 128，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,ff3546542926b9dea4c81cf22d27185c8903c63ee9c56cedc141f034e62a8c06
+w16g3,3,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,2b1a5891517492bd79483fcf01ac71d34d9c77630d026311014534e2d37a944b
+w16g4,4,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,a9f001a6d24c063ba8e4b44340e1a30417b5189ba517a7c8f91bdd73b0a5c597
+w16g5,5,改變分組,設定分組上限參數 16，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,733d522f5936cc69bbed62673b6b02f6b071ab1492cfa09c81a613c49b22f8bc
+w192g4,4,改變分組,設定分組上限參數 192，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,e539a45f8023df0ed3c77022c15a4c84e3cdd3f2100a7b86bc9991e3ae4ffa8a
+w256g4,4,改變分組,設定分組上限參數 256，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,c76e9f76fec9eaf4e14974cd4f382af6ebaf6b36dc5ec41dd597818ac10d7223
+w3,3,等距量化,每組選尺度，將權重取整到 3 位元的有號整數格。,backbone readout ss2d transformer,,,ad2418859c2cff0969815dcfc54b5a81c56ca8344420a9c89c4646d1c01752b8
+w32g3,3,改變分組,設定分組上限參數 32，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,e09d28c50a644ff4b16b6364e9b0ce41c77b0bfc7525f7ecc313c71ac3982fbd
+w32g4,4,改變分組,設定分組上限參數 32，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,6333fc20812ad773d560cc91793cebc2ed6007e67f2ba1ea5e29db8dfc052a42
+w4,4,等距量化,每組選尺度，將權重取整到 4 位元的有號整數格。,backbone readout ss2d transformer,,,b2f3f46a60975aea225bef2c775e725b84f297ab2942ab461fa392f4df8f7a95
+w5,5,等距量化,每組選尺度，將權重取整到 5 位元的有號整數格。,backbone readout ss2d transformer,,,e7537b72d176363cd1294db08007aa274fd18e698e26a4f2f0cb8d1facecad80
+w6,6,等距量化,每組選尺度，將權重取整到 6 位元的有號整數格。,backbone readout ss2d transformer,,,09b6dc9befd2ed2d76bef0973eb6529bdcb7bd5e880b489c1bb59ecb2d90a015
+w64g4,4,改變分組,設定分組上限參數 64，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,c790a1c2b04ab6444d0ca098927ff01ae77e28f45e166656a2bff14ce64a170f
+w7,7,等距量化,每組選尺度，將權重取整到 7 位元的有號整數格。,backbone readout ss2d transformer,,,278b284007ef3c606f69698659cd4625949f70e8b5f6d4d6400c5beb57bbb053
+w8,8,整數基準,以分組倍率還原 8 位元權重，作為該模型的整數對照。,backbone readout ss2d transformer,,,753b4c24b7a470a98b2b433060c923072208c4268c554c53ff64b2c2f3d1ef85
+w8g3,3,改變分組,設定分組上限參數 8，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,366535f2165cad27940d96873d959fd4d23d6551577e05923290eca12093bb5b
+w8g4,4,改變分組,設定分組上限參數 8，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,48535fb4cb73c68881d581e8a40bf4590ef0c54efb3616a798b19f3460d60898
+w96g4,4,改變分組,設定分組上限參數 96，按通道、卷積核及可整除長度分組，再做等距取整。,backbone ss2d transformer,,,5424cb8e20efb3c4b74f89e86f3a5764e0bd9026a7a0aab92cd936a6562063f9
+y0a,8,讀出向量校正,用 W8 校正查詢與格子向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,t3_t3_t3_w8,6d186a884cc82921cba7822a71dfda827708a928899227eb5ee030965897e7d4
+y0b,8,讀出向量校正,用 W8 校正查詢與格子向量，等權，修正強度 100%，正則係數 0.1。,readout,w8,t3_t3_t3_w8,746dff42d95d155af9a8afc3e2bf5ce9b3390ae7d4429f099f89320080d8a85b
+y0h,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 100%，正則係數 0.1。,readout,w8,t3_t3_t3_w8,abe50bd3881c8c392c3043663bca3ed8719e126cf397e1af695d218b2a8cfc84
+y0m,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 50%，正則係數 0.1。,readout,w8,t3_t3_t3_w8,965f318322d5060fe3095b7bfd5678e4ffb633af192a38fecdd694731b2a0066
+y0q,8,讀出向量校正,用 W8 校正查詢向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,t3_t3_t3_w8,716612c6931ba7db2c76443c4db4dae0f422c62e092d68f7df0701610a3252b2
+y0r,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 50%，正則係數 0.5。,readout,w8,t3_t3_t3_w8,6c39362e9a69d5d4fe27b9fc81d75755657f479ee93531986e94b01286140553
+y0s,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 50%，正則係數 0.02。,readout,w8,t3_t3_t3_w8,e1ae59af81a1413898781485a8e2437cbb9348b17225a40d0926d9ad20d3bbfa
+y0v,8,讀出向量校正,用 W8 校正格子向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,t3_t3_t3_w8,5b6a5b15d835add065a282a67530845bc972fa1706ee57f941e32a925894754b
+y0w,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 25%，正則係數 0.1。,readout,w8,t3_t3_t3_w8,2be884ea0117af718f1c2de101cba955cb2fae73bc3166cfb69c8e26f7837f0e
+y1a,8,讀出向量校正,用 W8 校正查詢與格子向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,t4_t4_t4_w8,cdf8199631e42e94e9d334181cfcceaff4fc4708609efca36ab31a8198c20806
+y1b,8,讀出向量校正,用 W8 校正查詢與格子向量，等權，修正強度 100%，正則係數 0.1。,readout,w8,t4_t4_t4_w8,64576b0d5e16169764d012bc0bb5dc3d2ac1f9fc0f824fa2e0fb06d9921209e7
+y1h,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 100%，正則係數 0.1。,readout,w8,t4_t4_t4_w8,adaafa5ed38d4e0dd208d68d754d54ba91ba5ff557bd329cb5bc0e0299631ee8
+y1m,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 50%，正則係數 0.1。,readout,w8,t4_t4_t4_w8,7f030eb56d3ac5e469555b37500d0fb5f7ac959e390d3dc3c42aabfbd2b3751c
+y1q,8,讀出向量校正,用 W8 校正查詢向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,t4_t4_t4_w8,ceb29f3b3bfbdeb58be820ca6ced3090b30f790077c613a36437ac9dd0d635d5
+y1r,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 50%，正則係數 0.5。,readout,w8,t4_t4_t4_w8,80bdfe8054000eeef46fe21894c74730cd176709c7ce17a0b795e05eeeee714a
+y1s,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 50%，正則係數 0.02。,readout,w8,t4_t4_t4_w8,5e40bc7c284bf05964faeab57d2748c1bf2fe6bb661e80da93e84c1a8c564d65
+y1v,8,讀出向量校正,用 W8 校正格子向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,t4_t4_t4_w8,83330d1faf91522f6e3686feb90ad8f3bca2605d3013c6324e1b223a64cd43e1
+y1w,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 25%，正則係數 0.1。,readout,w8,t4_t4_t4_w8,90229f90ce6d8722378202ccf5e1b488e17808399e4c221986ea62e763dcec99
+y2a,8,讀出向量校正,用 W8 校正查詢與格子向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,b5_b5_b5_w8,9e2fbff374e38e8206aa9317f84fa75a4a1bf35026c236b732d3c38d4c5ae3f9
+y2b,8,讀出向量校正,用 W8 校正查詢與格子向量，等權，修正強度 100%，正則係數 0.1。,readout,w8,b5_b5_b5_w8,fc11c65ee9f03743338f1a5fccb9d9bb7d2dc444eaf7cf9594c83c2ac072b21e
+y2h,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 100%，正則係數 0.1。,readout,w8,b5_b5_b5_w8,d8bba10607c240a336244656a786bdf8dda5e10c1d669feb3e871ede3e251d36
+y2m,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 50%，正則係數 0.1。,readout,w8,b5_b5_b5_w8,8c0d9e73d6cf17bcaa2545ec8dbf4f8a0eb80a98c20717221bd1130be8181582
+y2q,8,讀出向量校正,用 W8 校正查詢向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,b5_b5_b5_w8,3218d861ca9f1019d5497f1333a85483a968f49d36e647bab78e88caefec5c40
+y2r,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 50%，正則係數 0.5。,readout,w8,b5_b5_b5_w8,4616026e979441aa67f037addb46105d88043ccbb78a6b6dd13640d5f111e091
+y2s,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 50%，正則係數 0.02。,readout,w8,b5_b5_b5_w8,d3dda8ec5d10133fcee62e7bee9aa8c0c039327afebf46fc1be2da9cdcba2fae
+y2v,8,讀出向量校正,用 W8 校正格子向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,b5_b5_b5_w8,b08bebb5ed09da0f0949cb914281c2d726e00368bfdd0b828d7de78973d9024f
+y2w,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 25%，正則係數 0.1。,readout,w8,b5_b5_b5_w8,04a8a89d1625d4dd4b2b419286272405397ace0a3c2e1f70339c4a0727795740
+yr0h,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 100%，正則係數 0.1。,readout,w8,t6_a4_n6_w8,48eaeb2fb7ae2fea0ab1156fb7ff6de2888c6e6223e682b5cf78332be7af8385
+yr0q,8,讀出向量校正,用 W8 校正查詢向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,t6_a4_n6_w8,29ec32083b04f24acdb3855b77f3f1127f31274df4643f9617df5e1dd2374d71
+yr0w,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 25%，正則係數 0.1。,readout,w8,t6_a4_n6_w8,2213aef05baf96ef8d10fea7aa8321065011e120a12c2a65b6a01cd165341ffa
+yr1h,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 100%，正則係數 0.1。,readout,w8,t4_t5_h6_w8,22d0b74d214c0c412de987a60d16152c1ac8863559577f2ebf8aea526a16ede9
+yr1q,8,讀出向量校正,用 W8 校正查詢向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,t4_t5_h6_w8,2408365ed264740cbf6e5f75d5740214b600118b88d3decb99250261dd60bbf8
+yr1w,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 25%，正則係數 0.1。,readout,w8,t4_t5_h6_w8,b69f9a38fd70005093a65d4a808d0b558018fde262f78391b39f3b5ff8118602
+yr2h,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 100%，正則係數 0.1。,readout,w8,f4_t4_f3_w8,7de9a922a5220a5b371969f24e52bde9f10936c607b343e03f0abbbaa6239d92
+yr2q,8,讀出向量校正,用 W8 校正查詢向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,f4_t4_f3_w8,4b8cfd80834e317d37d26ef1690c57125303a2a408baea4883b425afed7d1c93
+yr2w,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 25%，正則係數 0.1。,readout,w8,f4_t4_f3_w8,d908893ae3646155f178d26097bf3b35762f627d345518399631c91c7acc1c31
+yr3h,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 100%，正則係數 0.1。,readout,w8,t4_t3_t5_w8,3d25dc2b5a4a4069979e393de4841eb813ecadfdea5798c288be142fe4fcbac4
+yr3q,8,讀出向量校正,用 W8 校正查詢向量，等權，修正強度 50%，正則係數 0.1。,readout,w8,t4_t3_t5_w8,42cab9337bb1da8645a3408612916452a8e04d51dd30ebf1eebcac36110e8b67
+yr3w,8,讀出向量校正,用 W8 校正查詢與格子向量，按候選格分數差加權，修正強度 25%，正則係數 0.1。,readout,w8,t4_t3_t5_w8,cbd03b298ff87146f7965c32a3fd3f85e5734863b605e0e61972c13c86a2e04b
+z0a,3,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 50%，同時更新偏差。,transformer,t3,t3_t3_t3_w8,b1762bfa02e8431dcde508b962b41c264c8ca402c5697333aa00581dcfef5cb0
+z0b,3,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 100%，同時更新偏差。,transformer,t3,t3_t3_t3_w8,df791b019eae6108da0a8a2c2753eafbf770f7afd69bad33806547766f76cbf0
+z0c,3,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 50%，固定偏差。,transformer,t3,t3_t3_t3_w8,7e3a96908c7c6cb046ad44b126b0e93dd3d144e660bed4dd57a1af41b120b1fa
+z0d,3,Transformer 殘差校正,以 W8 的局部輸出校正中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,t3,t3_t3_t3_w8,431c77c31aa6fe2fea84438b29307521a6485060a1ed4740af739d9731aae31d
+z0e,3,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,t3,t3_t3_t3_w8,c42b005a8a858e1d47e77b791cbb930d2acd5ee9d567c373eb37bd223f1dbead
+z0f,3,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正輸出投影，強度 50%，同時更新偏差。,transformer,t3,t3_t3_t3_w8,61485efdbfa123478a57aac7cce20e8dd2587c6ae1a221515364c30b9fa984d2
+z0g,3,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,t3,t3_t3_t3_w8,dfd888650e9c0c168cfea2cde57af9b4f44acdb2b36d5baeff23596d68785cdc
+z0h,3,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,t3,t3_t3_t3_w8,ee9a9d5059216a728368a6eda4ee91ab756b003b032d8796adedb1d14a3dc883
+z0i,3,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 100%，同時更新偏差。,transformer,t3,t3_t3_t3_w8,421ec63b7dcdf300e7308796a0b584855cd574f2a87794eb31c0dc99b5fcd61f
+z0j,3,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正中間投影，強度 50%，同時更新偏差。,transformer,t3,t3_t3_t3_w8,69afa2092daaf3de527a2c6e6da42d25e6f67f74696c3eb61571ded11c5b0cb2
+z1a,4,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 50%，同時更新偏差。,transformer,t4,t4_t4_t4_w8,dd8296197e43b63d730a88e68e9004e813c24c721f5a0c97ca6d67ce07380412
+z1b,4,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 100%，同時更新偏差。,transformer,t4,t4_t4_t4_w8,94ae706b72c772a0dbd0d47c37941f05d1e469ed7d6719c1d95bef180303223a
+z1c,4,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 50%，固定偏差。,transformer,t4,t4_t4_t4_w8,fb6f429430ecae83c2ff77f3e38c138c3aa0d812aeef67ef2a37e300d8f47fe4
+z1d,4,Transformer 殘差校正,以 W8 的局部輸出校正中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,t4,t4_t4_t4_w8,c3fa186d7a091a61d7c4ce23f86f1eeab6aa255d4958e8865981f57514cae6e0
+z1e,4,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,t4,t4_t4_t4_w8,ec804f7b3ed323e1b6609503423f8c3e6690697ec96bff2da3ffd044020aacd1
+z1f,4,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正輸出投影，強度 50%，同時更新偏差。,transformer,t4,t4_t4_t4_w8,27b3cdddcd99b20342db72c00bc37bfb2331bb05e0e8d8f1de0fea1c6b4a23d7
+z1g,4,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,t4,t4_t4_t4_w8,15f52e7abcfa395676131126ae437b95c528406e07a1953b874021904cd64119
+z1h,4,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,t4,t4_t4_t4_w8,6470340dccf0ad6d0755e9f2d8f8b7031a063b41ddbb1a8d0cad1951848c4a05
+z1i,4,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 100%，同時更新偏差。,transformer,t4,t4_t4_t4_w8,468c367f9a0403378dbd3370268609bff49a60728a49b67df717e5a6e4654910
+z1j,4,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正中間投影，強度 50%，同時更新偏差。,transformer,t4,t4_t4_t4_w8,678a103eacd032a7dd42f921cc8be72459c423bc1dfa29521fe90004821730bc
+z2a,5,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 50%，同時更新偏差。,transformer,b5,b5_b5_b5_w8,08b8b56d7c3e7815fe9b93a0df42462d62a5fd13725764e78999e9526c3ef3f4
+z2b,5,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 100%，同時更新偏差。,transformer,b5,b5_b5_b5_w8,afc6018ca6c04f5d541ae50ebd2755ba00f798a6527b149e762040d83318e0b0
+z2c,5,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 50%，固定偏差。,transformer,b5,b5_b5_b5_w8,2345e020a3a81928c39cc32abe6f912043edc0bcb7280953fed2b7bd015590b3
+z2d,5,Transformer 殘差校正,以 W8 的局部輸出校正中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,b5,b5_b5_b5_w8,568fa2dc52ca731984427ce38724332e6ce2c3617a7e31818fc6f7ae8a211082
+z2e,5,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,b5,b5_b5_b5_w8,d6d0630cd281ce6a364842470982214cd3b42646c4e6e067f94eaabee1ca1a7f
+z2f,5,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正輸出投影，強度 50%，同時更新偏差。,transformer,b5,b5_b5_b5_w8,387c8e60cf1045f8b6f079d7cfec7504f1d463baee08a95c2a8dd29165b80ec2
+z2g,5,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,b5,b5_b5_b5_w8,d79ff1c0b92529ba9d461b1842344ab02a2abcf24114b46aae9a26033ebafb16
+z2h,5,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,b5,b5_b5_b5_w8,9cd0cb60b738bae40187ae9f799750e406105a50d674d1a80a46d435f04d270b
+z2i,5,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 100%，同時更新偏差。,transformer,b5,b5_b5_b5_w8,8b1b3cbd6e59fa66a2135264445483510f2dd81a550caa055adba4a57ed8470a
+z2j,5,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正中間投影，強度 50%，同時更新偏差。,transformer,b5,b5_b5_b5_w8,1ab8fc71b021e1cbedcd099a2ec114eaab63eb0d95b743ecede5306ec9d46810
+zb0a,6,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 50%，同時更新偏差。,transformer,n6,t6_a4_n6_w8,70ee8c9f04badc3b6c8fc5e30b3255fadc00214f8078176b22b1f5bb26dbb922
+zb0e,6,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,n6,t6_a4_n6_w8,9333d350d595893954b34ef525efe63305f039299cd4516131b7ed8ff085c870
+zb0g,6,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,n6,t6_a4_n6_w8,74260a41d7db13c6a70ce3d2d955b3e5f12aa456ddbdc195110b0c45bd549ec1
+zb0h,6,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,n6,t6_a4_n6_w8,58a2bad77d2ef9f2a708bc3f06d9927b81baa769c4d8746144a5af97f1a610e6
+zb0i,6,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 100%，同時更新偏差。,transformer,n6,t6_a4_n6_w8,570fc35453f718d5be75134b344fe3bae77177209322b4995519d84c03821588
+zb1a,6,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 50%，同時更新偏差。,transformer,h6,t4_t5_h6_w8,38823cd82a372dad60b329dc3139382142ef42761466e9444fc1b6516e1e6936
+zb1e,6,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,h6,t4_t5_h6_w8,e2f5be06a68933a48d97c44b5e0c79b231f1bd90322a61d36c91724d637816db
+zb1g,6,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,h6,t4_t5_h6_w8,8df7d3bda932c212a13f2dad9f3b9b96690585dc434b887ec6c4cf6f8ff83868
+zb1h,6,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,h6,t4_t5_h6_w8,b40cef255ef3a1d0ecdc9bd63f33a534cb0fc24891a4f2ae0301531d766f3376
+zb1i,6,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 100%，同時更新偏差。,transformer,h6,t4_t5_h6_w8,ae51c7651b6fe263fdd7d714ff454b51b5f5d603a5ff1b9ece432a2ff670b8c9
+zb2a,3,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 50%，同時更新偏差。,transformer,f3,f4_t4_f3_w8,490bee4628ae6d9dd1954e3baab01548f85140c90d79532d3bb00cf3f79ec687
+zb2e,3,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,f3,f4_t4_f3_w8,031372ebf0426281946cc66d9c1e5277cecf6f6bb825cbab38551dd24a43354b
+zb2g,3,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,f3,f4_t4_f3_w8,bc748888c36dfb34e937ef9328f45f9d9ceee80bcfb7672e0471178c31eafc97
+zb2h,3,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,f3,f4_t4_f3_w8,8793fe4cb3efba23f195f99ac18cf674b5cff57d28c43d3ded07c208ad91c2a3
+zb2i,3,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 100%，同時更新偏差。,transformer,f3,f4_t4_f3_w8,c04271e2c50fa4844bced42c55870f9ab9001d11d4e7bfa0303f758f6b7136f2
+zb3a,5,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入，強度 50%，同時更新偏差。,transformer,t5,t4_t3_t5_w8,87bead44e4d72279c809f867ac66c7b6ab80a2875ed203192c98bb02ad1713ba
+zb3e,5,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,t5,t4_t3_t5_w8,a07cf08dd7d90e89aa05ea976f23974cdb6dd8e5d0089f1e5e825c197d97d16b
+zb3g,5,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,t5,t4_t3_t5_w8,43066d2fcdc86dc83049d79a2d8d4bea260a822a33dc94cac6d1981c6d25c355
+zb3h,5,Transformer 殘差校正,以 W8 的局部輸出校正影像嵌入、中間投影、輸出投影，強度 50%，同時更新偏差。,transformer,t5,t4_t3_t5_w8,d02d47459c7821584a8739b3ab8312f841bcd8eb51ed9ab66cc7e9f479c65e74
+zb3i,5,Transformer 殘差校正,以 W8 的殘差相加後的輸出校正影像嵌入、中間投影、輸出投影，強度 100%，同時更新偏差。,transformer,t5,t4_t3_t5_w8,a54afeaf298bfc5cd3578c50aaac6566c2f40abe0f55c105b6fef8cf82d99781

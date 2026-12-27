@@ -5,30 +5,17 @@ from pathlib import Path
 
 from study_pdf import GREEN, GREY, INK, LEFT, RULE, WIDTH, Book, W, cr
 
+from .guide import reading_order
 from .overview import PDF, C, M, Y, decimal, judgment, load_report, options, signed
 
 
 class Report(Book):
-    def __init__(self, study, path):
+    def __init__(self, study, path, *, primer=None):
         super().__init__(study, path)
         self.doc = study
-        self.pages = (
-            self.overview,
-            self.method,
-            self.fusion,
-            self.people,
-            self.repair,
-            self.grid,
-            self.cell,
-            self.ochuman,
-            self.pairs,
-            self.lookup,
-            self.hardware,
-            self.shifts,
-            self.placement,
-            self.conclusion,
-        )
-        if study.preview:
+        if not study.preview:
+            self.pages = tuple(reading_order(self, primer))
+        else:
             self.pages = (self.overview, self.method, self.lookup, self.prior)
             if study.has(C + "/dictionary.svg"):
                 self.pages += (self.hardware,)
@@ -53,7 +40,9 @@ class Report(Book):
         self.label(
             W - LEFT,
             28,
-            f"SYSTEM  6080a77     /     {note}",
+            "YOLO   ×   MambaPose      /      整數量化"
+            if not self.doc.preview
+            else note,
             8.7,
             GREY,
             True,
@@ -102,8 +91,8 @@ class Report(Book):
     def overview(self):
         d = self.doc
         self.begin(
-            "研究總覽",
-            "YOLO 與 MambaPose 的整數量化",
+            "03　兩者串接   /   彙整排名",
+            "相近容量下，哪些配置值得保留？",
             "YOLO 先找人，MambaPose 再逐人估計 17 個關節。固定 COCO val2017 全部 5,000 張、人物信心門檻 0.25、單張推論與 Joint4，原始串接 Pose AP 為 70.941。",
         )
         self.cards(
@@ -116,9 +105,9 @@ class Report(Book):
         self.plot(C, "frontier")
         self.notice(d.ranking())
         self.paragraph(d.peak(), 9.5, GREY, 8)
-        self.heading("這份報告怎麼看")
+        self.heading("如何比較只跑一次和訓練三次的配置？")
         self.paragraph(
-            "先讀第 2 頁的量化方法與共同條件。第 3 至 5 頁看 YOLO，第 6 至 8 頁看 MambaPose，第 9 頁看一起替換兩個模型的效果。第 10 至 13 頁檢查差值表與電路，第 14 頁整理論文能支持的結論。"
+            "已封裝的單一模型列實測分數。相同方法訓練三次時，保留每次結果，先算平均再比較。建議先圈出容量範圍，再檢查人框、球與球棒和三次間的波動。"
             if not d.preview
             else "這是內部排版預覽，採用第一階段實測資料。"
         )
@@ -203,8 +192,8 @@ class Report(Book):
             "權重與步階需要一起學嗎？",
             "保持 6/4/6/6 與原始骨幹、偏置和輸出頭。固定 192 張擬合圖、64 張檢核圖與教師，訓練融合區 42 個矩陣。每次 4 輪、404 次更新，使用最後一輪。",
         )
-        self.plot(Y, "fusion")
         self.plot(Y, "primary")
+        self.plot(Y, "transitions")
         self.notice(self.doc.yolo_message())
         self.heading("只學步階也可能改變整數碼")
         self.paragraph(
@@ -260,14 +249,14 @@ class Report(Book):
             "先用舊讀法重跑，9 份參數檔完全相同。再只修正讀法，T4 融合區有 15.24% 的權重換碼，人物區域的正規化重建誤差從 4.796% 降至 4.680%。四個 AP 差的區間都涵蓋零。局部重建較準，未必會反映在最終任務上。"
         )
         self.notice(
-            "這 14 步是事後補測。正式 COCO 評分使用獨立標註，舊分數描述舊模型。上兩頁的 15 組融合區模型都沿用同一舊 T6 人框頭，沒有把它們重新訓練成重校正版。"
+            "這 14 步是事後補測。正式 COCO 評分使用獨立標註，舊分數描述舊模型。前述 15 組融合區模型都沿用同一舊 T6 人框頭，沒有把它們重新訓練成重校正版。"
         )
         self.finish()
 
     def grid(self):
         self.begin(
             "02　MambaPose   /   權重訓練",
-            "等距與非等距分別從相同整數碼開始",
+            "固定各自的量化起點，比較九種訓練",
             "固定精簡版 YOLO 的 10,750 個人框。前三區共 53 個矩陣，讀出固定 W8。每種方法訓練 8 輪、392 步，保留每次訓練而不挑種子。",
         )
         self.plot(M, "grid")
@@ -284,11 +273,11 @@ class Report(Book):
         d = self.doc
         self.begin(
             "02　MambaPose   /   格寬機制",
-            "格寬是更新幅度，推論不多一張表",
-            "每個權重的更新單位取訓練前碼值和左右相鄰碼的平均距離，端點只取單邊。對照使用同一矩陣的平均格寬。骨幹在所有非等距組都使用平均格寬。",
+            "用格寬調整更新幅度，推論時無需另存",
+            "格寬取原碼值與左右鄰碼的平均距離，端點取單邊。對照和骨幹均用矩陣平均格寬。",
         )
-        self.plot(M, "grid-spacing")
         self.plot(M, "updates")
+        self.plot(M, "transitions")
         effects = d.contrasts
         self.notice(
             f"探索性比較的 SS2D 平均效果為 {signed(effects['mamba', 'SS2D']['mean'])} 點，Transformer 為 {signed(effects['mamba', 'Transformer']['mean'])} 點。兩區交互作用為 {judgment(effects['mamba', 'interaction'])}。"

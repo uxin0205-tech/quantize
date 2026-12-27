@@ -814,6 +814,10 @@ def generate(doc, source, pdf):
             tab.append(node.extract())
         if legacy:
             tab.append(legacy)
+    if not doc.preview:
+        from .guide_web import decorate
+
+        decorate(dom, doc)
     ids = [x["id"] for x in dom.select("[id]")]
     if len(set(ids)) != len(ids):
         raise ValueError(("Duplicate ID", {k for k in ids if ids.count(k) > 1}))

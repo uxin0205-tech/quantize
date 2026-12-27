@@ -1,0 +1,214 @@
+"""Check the four-region report from public files only. No GPU or training data."""
+
+import csv
+import io
+import math
+from collections import Counter, defaultdict
+from statistics import mean, median
+
+Y, M, C = "01-YOLO", "02-MambaPose", "03-Combined"
+REGIONS = {
+    Y: ("backbone", "neck", "detect", "pose"),
+    M: ("backbone", "ss2d", "transformer", "readout"),
+}
+METRICS = (
+    "ball_AP",
+    "ball_F1",
+    "bat_AP",
+    "bat_F1",
+    "endpoints",
+    "person_AP",
+    "mlb_AP",
+    "mlb_F1",
+)
+
+
+def require(condition, *where):
+    if not condition:
+        raise ValueError(("Invalid quantization evidence", *where))
+
+
+def near(a, b):
+    require(math.isclose(float(a), float(b), rel_tol=0, abs_tol=1e-8), a, b)
+
+
+def selection(area, read):
+    y = area == Y
+    trials = read(area, "development")
+    methods = read(area, "method-key")
+    by_key = {r["key"]: r for r in trials}
+    by_name = {r["method"]: r for r in methods}
+    counts = (
+        len(by_key),
+        len({r["payload_sha256"] for r in trials}),
+        sum(bool(r["second_sha256"]) for r in trials),
+    )
+    require(
+        len(trials) == len(by_key)
+        and counts == ((449, 447, 31) if y else (1180, 1170, 82)),
+        area,
+        counts,
+    )
+    require(
+        len(by_name) == len(methods)
+        and set(by_name) == {k for t in by_key for k in t.split("_")},
+        area,
+        "code index",
+    )
+    w8 = by_key["w8_w8_w8_w8"]
+    tiers = defaultdict(list)
+    for k, r in by_key.items():
+        names = [r[z] for z in REGIONS[area]]
+        require(
+            k == "_".join(names)
+            and r["bits"] == "/".join(by_name[n]["bits"] for n in names),
+            k,
+        )
+        for name, zone in zip(names, REGIONS[area], strict=True):
+            code = by_name[name]
+            require(
+                zone in code["regions"].split()
+                and code["explanation"]
+                and len(code["source_sha256"]) == 64,
+                k,
+                zone,
+            )
+        if y:
+            drops = [max(0.0, float(w8[m]) - float(r[m])) for m in METRICS]
+            near(r["loss"], mean(drops) + 0.35 * max(drops))
+        other = r["mirror_loss" if y else "confirmation_AP"]
+        require(bool(other) == bool(r["second_sha256"]), k)
+        if not r["tier"]:
+            require(not r["decision"] and not r["rank"], k)
+            continue
+        require(int(r["model_bytes"]) <= int(r["limit_bytes"]), k)
+        if y:
+            score = 0.65 * float(r["loss"]) + 0.35 * float(other)
+        else:
+            require(r["saturations"] == r["confirmation_saturations"] == "0", k)
+            score = (float(r["AP"]) + float(other)) / 2
+        near(score, r["decision"])
+        tiers[r["tier"]].append((score if y else -score, int(r["model_bytes"]), k))
+    expected = (
+        {"balanced": 13, "compact": 16}
+        if y
+        else {"balanced": 14, "compact": 14, "small": 13}
+    )
+    require({k: len(v) for k, v in tiers.items()} == expected, area, "finalists")
+    for items in tiers.values():
+        for i, (_, _, key) in enumerate(sorted(items), 1):
+            require(int(by_key[key]["rank"]) == i, area, key, i)
+    require(
+        min(tiers["balanced"])[2] == ("t7_t4_t7_p7" if y else "f6_f4_f6_c7"),
+        area,
+        "choice",
+    )
+    tests = read(area, "region-tests")
+    require(len(tests) == (38 if y else 171), area, "controlled comparisons")
+    groups = defaultdict(list)
+    for r in tests:
+        if r["zone"]:
+            fixed = r["fixed"].split("_")
+            require(
+                fixed.index("?") == REGIONS[area].index(r["zone"])
+                and r["fixed"].replace("?", r["method"]) == r["key"],
+                area,
+                r["key"],
+            )
+        if r["metric"] != "loss":
+            near(r["score"], r[r["metric"]])
+        groups[r["design"], r["zone"], r["fixed"], r["prefer"]].append(r)
+    for group, rows in groups.items():
+        ordered = sorted(rows, key=lambda r: int(r["rank"]))
+        scores = [float(r["score"]) for r in ordered]
+        require(
+            [int(r["rank"]) for r in ordered] == list(range(1, len(rows) + 1))
+            and scores == sorted(scores, reverse=group[-1] == "max"),
+            group,
+        )
+
+
+def matrices(area, read):
+    rows = read(area, "weight-matrices")
+    summary = read(area, "weight-regions")
+    hist = read(area, "weight-histogram")
+    total = sum(int(r["n"]) for r in rows)
+    require(
+        len({r["matrix"] for r in rows}) == len(rows)
+        and (len(rows), total) == ((153, 19774528) if area == Y else (63, 13077468)),
+        area,
+    )
+    require(
+        tuple(r["zone"] for r in summary) == REGIONS[area] and len(hist) == 4 * 48, area
+    )
+    for r in summary:
+        z = r["zone"]
+        group = [v for v in rows if v["zone"] == z]
+        bins = [v for v in hist if v["zone"] == z]
+        n = int(r["n"])
+        require(
+            len(group) == int(r["matrices"])
+            and sum(int(v["n"]) for v in group) == n == sum(int(v["n"]) for v in bins),
+            z,
+        )
+        require(len(bins) == 48 and len(set(r["t4_grid"].split())) == 16, z)
+        for j, b in enumerate(bins):
+            near(b["left"], j / 4 - 6)
+            near(b["right"], (j + 1) / 4 - 6)
+            near(b["share_pct"], 100 * int(b["n"]) / n)
+        near(r["share_pct"], 100 * n / total)
+        for key in ("near_zero", "tail"):
+            near(r[key + "_pct"], 100 * sum(int(v[key]) for v in group) / n)
+        near(
+            r["tail_energy_pct"],
+            100
+            * sum(float(v["w8_tail_energy"]) for v in group)
+            / sum(float(v["w8_energy"]) for v in group),
+        )
+        for name, value in r.items():
+            if name.startswith("median_") and value:
+                near(value, median(float(v[name[7:]]) for v in group))
+
+
+def check(root, archive):
+    def read(area, name):
+        file = name + ".csv"
+        folder = (
+            "guide"
+            if area + "/guide/" + file in archive.namelist()
+            else ("checks" if area == C else "1227")
+        )
+        raw = (root / area / "data" / file).read_bytes()
+        require(raw == archive.read(f"{area}/{folder}/{file}"), area, file)
+        return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+
+    for area in REGIONS:
+        selection(area, read)
+        matrices(area, read)
+    scores = {r["id"]: float(r["Pose_AP"]) for r in read(C, "AP")}
+    pairs = read(C, "path-pairs")
+    counts = Counter(r["family"] for r in pairs)
+    require(
+        counts == {"cross": 5, "yolo": 9, "mamba": 6, "joint": 5}
+        and len({r["contrast"] for r in pairs}) == 25,
+        counts,
+    )
+    radius = {}
+    for r in pairs:
+        a, b = (
+            sum(scores[k] for k in r[key].split(" | ")) for key in ("plus", "minus")
+        )
+        d = a - b
+        near(d, r["delta_Pose_AP"])
+        k = r["family"]
+        require(
+            int(r["family_size"]) == counts[k]
+            and int(r["draws"]) == 10000
+            and int(r["image_seed"]) == 1213,
+            k,
+        )
+        half = radius.setdefault(k, float(r["simultaneous_high95"]) - d)
+        require(half > 0 and float(r["low95"]) <= float(r["high95"]), k)
+        near(r["simultaneous_high95"], d + half)
+        near(r["simultaneous_low95"], d - half)
+    print("已核對 1,629 筆開發配置、216 個矩陣、單區實驗排名和 25 項串接差值。")

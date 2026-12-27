@@ -10,7 +10,7 @@ from .overview import C, M, Study, decimal, signed
 
 DOCUMENTS = OUT / "reading"
 LINKS = (
-    "[**14 頁研究摘要**](03-Combined/summary.pdf) · [離線互動報告](index.html)"
+    "[**四區圖解與研究結果 PDF**](03-Combined/summary.pdf) · [離線互動報告](index.html)"
     " · [Excel 實驗表](03-Combined/study.xlsx) · [75 次 QAT](03-Combined/data/QAT.csv)"
     " · [完整研究資料包](03-Combined/data/study.zip)"
 )
@@ -57,9 +57,9 @@ def replace(text, name, body):
 def main_text(d):
     return "\n\n".join(
         (
-            "## 1227 後續研究結果",
+            "### 實驗結果總覽",
             (
-                "已完成 [215 個步驟](03-Combined/data/1227/jobs.csv)與另外 14 步校正補測。"
+                "已完成 [215 個步驟](03-Combined/data/1227/jobs.csv) 與另外 14 步校正補測。"
                 "共 181 筆 COCO 姿態評分，含 178 筆整數串接、2 筆固定原版人框及原版對照。"
                 "另有 22 筆 OCHuman 外部評分。兩套資料分開比較。"
             ),
@@ -73,7 +73,53 @@ def main_text(d):
             "**兩者串接**　" + d.combined_message(),
             d.summary_line()
             + " [所有預定比較及逐種子差值](03-Combined/data/1227/contrasts.csv) · [獨立整理的創新與限制](03-Combined/innovation/)",
-            "下面保留第一階段的結果。上方報告已將後續實驗與舊資料合併，請勿把兩階段的累計數字再相加。",
+            "表中已整合原有與後續實驗，相同起點僅計一次。",
+        )
+    )
+
+
+def training_text(fits):
+    """Count a run once even though each fit has one record for each region."""
+    rows = []
+    for arm, title in M_NAMES.items():
+        subset = [r for r in fits if r["arm"] == arm]
+        values = []
+        for seed in ("1221", "1222", "1223"):
+            parts = [x for x in subset if str(x["seed"]) == seed]
+            if (
+                len(parts) != 3
+                or {x["zone"] for x in parts} != {"backbone", "ss2d", "transformer"}
+                or any(
+                    len({x[k] for x in parts}) != 1
+                    for k in (
+                        "qms",
+                        "bytes",
+                        "initial_nmse",
+                        "final_nmse",
+                        "confirmation_AP",
+                    )
+                )
+            ):
+                raise ValueError(("Missing or different training region", arm, seed))
+            values.append(parts[0])
+        before, after, gt, size = (
+            mean(float(r[k]) for r in values)
+            for k in ("initial_nmse", "final_nmse", "confirmation_AP", "bytes")
+        )
+        rows.append(
+            [title, f"{before:.5f}", f"{after:.5f}", decimal(gt), decimal(size / 1e6)]
+        )
+    return "\n\n".join(
+        (
+            "<details>\n<summary>訓練檢核與標註框 AP，分開看每個方法學到了什麼</summary>",
+            (
+                "每列是三次訓練的平均。向量誤差為檢核資料上兩組輸出相對於 W8 教師的正規化均方誤差之和，越低越好。"
+                "標註框 AP 用另外 586 張影像的 1,654 個人工標註框，沒有經過 YOLO，無法直接與原系統 70.941 比高低。"
+                "容量只計 MambaPose 的封裝。"
+            ),
+            table(["方法", "初始向量誤差", "第 8 輪誤差", "標註框 AP", "M04 MB"], rows),
+            "[各次訓練與分區統計](data/grid-fit.csv) · [各區權重更新](figures/updates.svg) · [換碼與初始位置](figures/transitions.svg)",
+            "</details>",
         )
     )
 
@@ -121,7 +167,8 @@ def pose_text(d):
                 "對每個模組額外計算的主效應與交互作用列為探索。"
             ),
             "![SS2D 和 Transformer 分別使用局部格寬的效果](figures/factorial.svg)",
-            "[格寬與模型設計](code/08-grid-qat/) · [三次訓練分數](data/grid-results.csv) · [各區權重更新](figures/updates.svg) · [換碼與初始位置](figures/transitions.svg) · [定位門檻](figures/oks-bands.svg)",
+            "[格寬與模型設計](code/08-grid-qat/) · [三次訓練分數](data/grid-results.csv) · [定位門檻](figures/oks-bands.svg)",
+            training_text(d.rows(M, "grid-fit")),
             "下圖保留早期量化與座標監督結果。3 位元座標實驗和上表的 4 位元權重實驗分開判讀。",
         )
     )
@@ -158,7 +205,7 @@ def joint_text(d):
         )
     return "\n\n".join(
         (
-            "## 1227 完整比較",
+            "### 完整比較",
             (
                 "同一種做法跑 3 次時，表內使用 3 份 AP 的平均。容量以兩個實際封裝的十進位 MB 表示。"
                 "原始系統單獨列為參考。最高觀察值不作為更換預設模型的唯一理由。"

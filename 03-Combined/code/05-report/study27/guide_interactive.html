@@ -1,0 +1,227 @@
+<style id="region-style">
+#home #lesson-intro{padding-top:4px}
+.lesson-title{font-weight:750;color:var(--ink);line-height:1.4}
+.guide-route,.guide-shortcuts,.guide-downloads{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.guide-downloads a,.guide-route a,.guide-route button,.guide-shortcuts button{
+  background:#fff;text-decoration:none;line-height:1.55;color:#136358;padding:7px 12px;border:1px solid #b6d2cc;
+  border-radius:6px;font-size:14px;font-weight:600;margin:0}
+.guide-downloads a:first-child{background:#006b5e;color:white;border-color:#006b5e}
+.guide-route a:hover,.guide-shortcuts button:hover,.guide-downloads a:hover,.guide-route button:hover{border-color:#137b68;box-shadow:0 2px 6px #13374617}
+.guide-shortcuts button{font-size:14px}
+.guide-route .jump-lab{border-color:#c6b194;background:#fff5ea;color:#8f441e}
+.lesson{padding:21px 0 12px;border-top:1px solid #cbdfe0;scroll-margin-top:96px}
+.lesson .lesson-count{letter-spacing:.1em;color:#146f64;font-weight:650;font-size:13px}
+.lesson h2{font-size:24px;font-weight:720;line-height:1.5;letter-spacing:-.03em;color:#152e42;margin:5px 0 16px}
+.lesson h3{color:#046e5d;margin:22px 0 8px;font-size:18px}
+.lesson p{margin:11px 0 16px}
+.lesson p strong{color:#00675d}
+.lesson .lesson-lead{color:#344f64;font-size:17px;line-height:1.85}
+.lesson .takeaway{background:#fff7ec;border-left:3px solid #ac5620;padding:12px 16px;color:#813e1b;font-size:15px;margin:22px 0 13px}
+.lesson .wrap{margin:18px 0 24px;border-radius:8px}
+.lesson .wrap :is(th,td){font-variant-numeric:tabular-nums;padding:11px 13px}
+.lesson .wrap th{background:#15384a;color:white}
+.lesson .wrap tr:nth-child(even) td{background-color:#f4f8f8}
+.lesson .study-figure{overflow:auto;border:1px solid #d7e3e6;border-radius:8px;margin:14px 0 26px;padding:4px}
+.lesson .study-figure img{display:block;max-width:none;max-height:none;min-width:750px;width:100%;height:auto;margin:0}
+.lesson .study-figure:focus-visible{outline:3px solid #b36125;outline-offset:2px}
+.guide-lab{background:#f3f8f8;border:1px solid #ccdedf;padding:clamp(14px,2vw,24px);margin:16px 0 32px;border-radius:12px;scroll-margin-top:100px}
+.guide-lab h2{color:#17384b;line-height:1.4;margin:0 0 10px;font-size:22px}
+.guide-lab p,.guide-lab label{font-size:15px;margin:7px 0 10px;color:#375369}
+.guide-lab .tip{font-size:14px;color:#4c697b}
+.guide-lab select{max-width:100%;min-width:0;width:100%;margin:4px 0 12px;border:1px solid #b5cccd;border-radius:6px;padding:10px;
+background:#fff;color:#113446;font-size:15px;font-weight:600;line-height:1.6}
+.guide-lab .zone-set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:6px 0 14px}
+.guide-lab .zone-set button{margin:0;min-width:0;text-align:left;display:grid;gap:5px;padding:12px 15px;font-size:15px;background:white;line-height:1.5;
+ color:#416174;border:1px solid #aecac6;border-radius:8px;white-space:normal;overflow-wrap:anywhere}
+.guide-lab .zone-set button b{font-size:17px;color:inherit}
+.guide-lab .zone-set button[aria-pressed=true]{background:#116e62;color:white;border-color:#116e62}
+.guide-lab .zone-set button:hover{box-shadow:0 0 0 2px #43928088}
+.guide-lab .guide-fix{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.guide-fix input[type="checkbox"]{min-width:0;flex:0 0 17px;width:17px;height:17px;accent-color:var(--green);margin:0}
+.guide-lab .guide-result{font-weight:650;color:var(--ink)}
+.guide-lab .guide-result b{color:var(--green)}
+.guide-lab .wrap{margin:10px 0;background:white;max-height:440px;overflow:auto;overscroll-behavior:auto}
+.guide-lab table{margin:0;font-size:14px;width:100%}
+.guide-lab :is(th,td){font-variant-numeric:tabular-nums;padding:9px 11px;white-space:nowrap}
+.guide-lab th{position:sticky;top:0;background:#17384b;color:white;z-index:1}
+.guide-lab td:first-child,.guide-lab th:first-child{position:sticky;left:0;background:#eff5f5;z-index:1}
+.guide-lab th:first-child{background:#17384b;z-index:2}
+.guide-lab td:first-child{font-weight:600}
+.guide-lab button.pick{margin:0;background:white;color:#0a6056;border:1px solid #97c5bd;font-size:14px;
+ border-radius:6px;padding:5px 10px;white-space:nowrap}
+.guide-lab button.pick:hover{background:#e4f5ef}
+.guide-lab .pick:disabled{cursor:default;opacity:1;color:white;background:#147567}
+.guide-lab tr.now td{background-color:#dbedea;color:#074b44;font-weight:600}
+.guide-lab button[disabled]{opacity:.55;cursor:default}
+.guide-lab .guide-guide{color:#8b4619;background:#fff7ef;padding:9px 13px;border-radius:5px;margin:16px 0}
+.guide-lab .guide-path{padding:8px 12px;border-left:3px solid #629d95;overflow-wrap:anywhere}
+.guide-lab .guide-action{color:#124a47;border-left:3px solid #7daba1;padding-left:12px;line-height:1.6;margin-bottom:16px}
+.guide-lab .guide-key{background:white;color:var(--ink);padding:10px 14px;font-size:15px;border:1px solid #ccdfe1;border-radius:6px;margin:10px 0 15px}
+.guide-key summary{color:#10645b;cursor:pointer;font-weight:650}
+.guide-key dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;line-height:1.65;margin:12px 0 4px}
+.guide-key dt{font-weight:700;color:#105b55}
+.guide-key dd{margin:0}
+.guide-key dt,.guide-key dd{overflow-wrap:anywhere}
+.guide-key dt{max-width:95px}
+.guide-old{margin-top:24px;scroll-margin-top:94px}
+.guide-more{padding:20px 0;margin-top:12px;border-top:1px solid var(--line)}
+.guide-more>a{font-weight:700;font-size:17px}
+.guide-evidence{font-size:14px;color:var(--muted);margin:14px 0 16px}
+body :is(.guide-route,.guide-shortcuts,.guide-lab,.guide-downloads) :is(a,button,input,select):focus-visible{outline:3px solid #b75e26;outline-offset:3px}
+@media(max-width:760px){
+ .lesson h2{font-size:21px}.lesson .lesson-lead{font-size:16px}
+ .lesson .study-figure img{min-width:730px}
+ .lesson .study-figure:before{content:"左右滑動看完整圖表";display:block;padding:4px 8px;font-size:12px;color:var(--muted);position:sticky;left:0}
+ .guide-lab .zone-set{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guide-lab .zone-set button{padding:9px 10px;font-size:14px}
+ .guide-lab .zone-set button b{font-size:15px}
+ .guide-route button,.guide-shortcuts button{font-size:13px;padding:7px 9px}
+ .guide-lab .wrap{max-height:360px}
+}
+@media print{
+ .guide-route,.guide-downloads,.guide-lab,.guide-more,.guide-old:not([open]){display:none}
+ .lesson{break-inside:auto;padding:6px 0}
+ .lesson .study-figure img{min-width:0}.lesson .study-figure:before{display:none}
+ .lesson .study-figure{break-inside:avoid;overflow:hidden}
+}
+</style>
+<script id="region-controller">
+(() => {
+  "use strict";
+  function put(tag, parent, value, cls) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (value !== null) node.textContent = value;
+    parent.append(node);
+    return node;
+  }
+  const pretty = key => key.toUpperCase().split("_").join(" / ");
+  const score = (v, d=3) => v === null ? "—" : Number(v).toFixed(d);
+  document.querySelectorAll("[data-guide-scroll]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const target = document.getElementById(button.dataset.guideScroll);
+      if (target.tagName === "DETAILS") target.open = true;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:"start"});
+    });
+  });
+  for (const root of document.querySelectorAll(".guide-lab")) {
+    const cfg = JSON.parse(root.querySelector(".candidate-data").textContent);
+    const find = sel => root.querySelector(sel);
+    const rows = cfg.records;
+    const record = new Map(rows.map(r=>[r.k,r]));
+    const yolo = cfg.group === "yolo";
+    const tags = yolo ? ["骨幹","融合區","人框","球與球棒"] : ["骨幹","SS2D","Transformer","讀出"];
+    const first = yolo ? "原圖損失" : "開發 AP";
+    const second = yolo ? "翻轉損失" : "確認 AP";
+    const valueLabel = yolo ? "加權損失" : "平均 AP";
+    const chooser = find("select");
+    const only = find('input[type="checkbox"]');
+    const track = [];
+    let key = cfg.start;
+    let zone = 1;
+    const back = find(".guide-back");
+    const zones = tags.map((title,i) => {
+      const el = put("button",find(".zone-set"),null);
+      el.type="button";
+      el.addEventListener("click",()=>{zone=i;draw()});
+      return el;
+    });
+    const headings = ["方法","位元",first+(yolo ? " ↓":" ↑"),"相對起點",second,valueLabel,"封裝 MB"];
+    if (yolo) headings.push("人框 AP","球 AP","球棒 AP","MLB 球 F1");
+    for (const label of headings) put("th",find("thead tr"),label).scope="col";
+    for (const {k,b} of rows) {
+      const opt = put("option",chooser,pretty(k)+"   ·   "+b);
+      opt.value = k;
+    }
+    function move(newKey, i=zone, same=only.checked) {
+      if(!record.has(newKey)) throw Error("Missing measured policy");
+      if (key!==newKey || zone!==i || same!==only.checked) track.push([key,zone,only.checked]);
+      key=newKey;
+      zone=i;
+      only.checked=same;
+      draw();
+    }
+    chooser.addEventListener("change",()=>move(chooser.value));
+    only.addEventListener("change",draw);
+    back.addEventListener("click",()=>{
+      if (!track.length) return;
+      [key,zone,only.checked]=track.pop();
+      draw();
+    });
+    for(const b of find(".guide-shortcuts").querySelectorAll("[data-key]")){
+      b.addEventListener("click",()=>move(b.dataset.key,Number(b.dataset.zone),false));
+    }
+    find(".guide-reset").addEventListener("click",()=>{
+      track.length=0;
+      key=cfg.start;
+      zone=1;
+      only.checked=false;
+      draw();
+    });
+    function draw(){
+      const base=record.get(key), parts=key.split("_");
+      const pattern=parts.map((s,i)=>i===zone?"?":s.toUpperCase()).join(" / ");
+      chooser.value=key;
+      back.disabled=!track.length;
+      zones.forEach((btn,i)=>{
+        btn.replaceChildren();
+        put("span",btn,(i+1)+"　"+tags[i]);
+        put("b",btn,parts[i].toUpperCase()+"  ·  "+base.b.split("/")[i]+" 位元");
+        btn.setAttribute("aria-pressed", String(zone===i));
+      });
+      const candidates=rows.filter(r=>{
+        const p=r.k.split("_");
+        return (!only.checked || base.b===r.b) && p.every((s,i)=>i===zone||s===parts[i]);
+      });
+      candidates.sort((a,b)=>(yolo?1:-1)*(a.a-b.a)||a.n-b.n||a.k.localeCompare(b.k));
+      const headline=find(".guide-result");
+      headline.textContent="只換 "+tags[zone]+"　";
+      put("b",headline,pattern);
+      put("span",headline,"　共 "+candidates.length+" 筆，含目前起點。");
+      const action=find(".guide-action");
+      action.replaceChildren();
+      put("strong",action,parts[zone].toUpperCase()+"　");
+      put("span",action,cfg.methods[parts[zone]]);
+      const definitions=find(".guide-key dl");
+      definitions.replaceChildren();
+      const body=find("tbody");
+      body.replaceChildren();
+      for(const r of candidates){
+        const tr=put("tr",body,null,r.k===key?"now":"");
+        const token=r.k.split("_")[zone];
+        const method=token.toUpperCase();
+        put("dt",definitions,method);
+        put("dd",definitions,cfg.methods[token]);
+        const pick=put("button",put("td",tr,null),method+(r.k===key?" ✓":" →"),"pick");
+        pick.type="button";
+        pick.disabled=r.k===key;
+        pick.title=pretty(r.k);
+        pick.setAttribute("aria-label",pick.disabled?"目前起點 "+method:"套用 "+method+" 並固定其餘三區");
+        pick.addEventListener("click",()=>{move(r.k);zones[zone].focus({preventScroll:true})});
+        const delta=r.a-base.a;
+        const cells=[r.b.split("/")[zone],score(r.a,4),
+          (delta>0?"+":"")+score(delta,4),score(r.c,4),score(r.s,4),score(r.n/1e6)];
+        if(yolo) cells.push(...r.extra.map(x=>score(x)));
+        for(const v of cells) put("td",tr,v);
+      }
+      find(".wrap").scrollTop=0;
+      const best=candidates[0];
+      const metricText=first+(yolo?"越低越好":" 越高越好");
+      let explanation = candidates.length===1 ?
+        "只有起點這一筆。這個條件下沒有可比較的替代組合，不能由此宣稱最佳。" :
+        metricText+"。目前候選中，"+best.k.split("_")[zone].toUpperCase()+" 的"+first+(yolo?"為 ":" 為 ")+score(best.a,4)+"，排第一。";
+      if (yolo && key.endsWith("_t4_t7_p7") && zone===0 && candidates.length===2)
+        explanation+=" 納入翻轉圖後 T7 的加權損失較低，選擇會逆轉。";
+      if (!yolo && key.endsWith("_f6_c7") && key.startsWith("f6_") && zone===1 && candidates.some(r=>r.k==="f6_d4_f6_c7") && candidates.some(r=>r.k==="f6_f4_f6_c7"))
+        explanation+=" 進到第二批後，F4 平均高於 D4。";
+      if (!yolo && key==="f6_f4_n6_w8" && zone===3)
+        explanation+=" N6 配 C7 的結果沒有紀錄。可按「回到 F6 比讀出」看另一條路。";
+      find(".guide-guide").textContent=explanation;
+      const history=[...track.map(x=>x[0]),key].filter((v,i,a)=>!i||v!==a[i-1]);
+      find(".guide-path").textContent=(history.length>4?"最近四步　":"這次選擇　")+history.slice(-4).map(pretty).join("　→　");
+    }
+    draw();
+  }
+})();
+</script>

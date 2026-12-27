@@ -1,66 +1,100 @@
-# YOLO × MambaPose 整數量化
+# YOLO × MambaPose 如何做四區整數量化
 
 <!-- study27 files -->
-[**5 頁結論與圖表**](03-Combined/summary.pdf) · [離線互動報告](index.html) · [33 組 QAT 對照表](03-Combined/data/QAT.csv) · [完整研究資料包](03-Combined/data/study.zip)
+[**看圖解 PDF**](03-Combined/summary.pdf) · [下載後離線試換一區](index.html) · [主要訓練對照](03-Combined/data/QAT.csv) · [實驗資料包](03-Combined/data/study.zip)
 <!-- end study27 files -->
 
-從 [**01　YOLO**](01-YOLO/) 找人，交給 [**02　MambaPose**](02-MambaPose/) 預測關節，最後看 [**03　兩者串接**](03-Combined/) 的精度、速度與容量。每一類先列結論，再放圖表、實驗步驟和程式入口。
+[**01　YOLO 怎麼選骨幹、融合區與兩個輸出頭**](01-YOLO/)　→　[**02　MambaPose 怎麼分開測 SS2D 與 Transformer**](02-MambaPose/)　→　[**03　兩個模型接起來值不值得**](03-Combined/)
 
-**目前的部署基準為平衡版。** YOLO 採 7/4/7/7，MambaPose 採 6/4/6/7。兩份權重共 22.813 MB，比雙 W8 小 26.74%。串接 Pose AP 為 **70.663**，比原版 70.941 低 0.278。第一階段的整數版最高為 70.735。
+<!-- guide intro -->
+## YOLO 和 MambaPose 實際做了哪些量化？
 
-[兩個模型的 4 位元方法對照圖](03-Combined/figures/methods.svg)把原有 W4、LSQ4、SD4、特徵加權與分布碼表排在一起。固定另一個模型後，在同一欄內比較。
+從同一套姿態系統出發，把 YOLO 和 MambaPose 各分成四區，測試不同的權重位元與量化方法，再用 5,000 張 COCO 影像測完整串接。現在採用的組合是 **YOLO 7/4/7/7 加 MambaPose 6/4/6/7**，Pose AP 為 **70.663**，比原系統 70.941 低 0.278 點。兩份權重共 22.813 MB，比雙 W8 小 26.74%。
 
-**只剩 18 至 19 MB，先壓哪邊？** [容量分配圖](03-Combined/figures/allocation.svg)從同一套精簡版出發。將 YOLO 全改成 T4 得 69.690。保留精簡版 YOLO、將 MambaPose 前三區改成 B4 得 70.136，還少用 47,810 B。把第一階段 19 個對照一起納入後，差值區間仍含零。[如何解讀這個取捨](03-Combined/README.md#相近容量下先壓哪個模型)
+![兩個模型的四區、各區方法和人框到 17 個關節的路徑](03-Combined/figures/how-it-works.svg)
 
-**1227 校正資料更正。** 已修正 YOLO 校正時的人物多邊形讀取，逐筆核對去重後的 2,032 個人框，並完成[14 步補測](03-Combined/data/1227/calibration-jobs.csv)。原權重和重校正後的 Pose AP 分別為平衡版 70.663、70.550，精簡版 70.561、70.529。四個人框及姿態 AP 的[差值區間](01-YOLO/figures/recalibration.svg)都含零。歷史成績仍與當時的權重綁定。
+### 哪些是原本就有的？
 
-**查表研究。** [指定版怎麼讀](03-Combined/figures/lookup.svg)可以直接試算，執行 `python3 quantize.py lookup logistic 150` 即可。指定版維持 145,443 B。用 [1、2、4 埠電路](03-Combined/figures/ports.svg)測量，等效 BRAM 節省 29.89%。另做 [77 組儲存對照](03-Combined/figures/sharing.svg)，容許翻轉時可縮到 45,382 B，再容許[算術右移](03-Combined/figures/shift.svg)可縮到 41,958 B。這些檔案逐值還原 105,143 格，尚未量測整機功耗。
+沿用原系統的模型、資料流程和評分程式。從原有的 yolo_quantize 載入等距、二次冪和可學步階量化器，讓兩個模型都能用 W4、LSQ4、SD4、LSSD4 做對照。
 
-| 想找什麼 | 先讀 | 直接看程式 |
+### 實驗中多做了什麼？
+
+逐區比較碼值如何分配、哪些輸入值得優先保護、不同組的誤差能否相互補償。再把候選放回整個模型，做容量篩選、第二次驗證和量化感知訓練。最後分別檢查人框、球類、關節、權重容量與查表成本。
+
+### 這次重讀紀錄又補了什麼？
+
+核對 YOLO 的 449 筆和 MambaPose 的 1,180 筆開發配置，從整數檔重算 216 個矩陣的分布與局部誤差，並重做串接的影像配對比較。這些是對既有實驗的分析，配置筆數包含共用權重的紀錄。
+
+> 實際搜尋保留多個候選再組合。下文逐區解說時，每一欄都標出固定條件。只有完整配置通過的測試，才能算該組合的成績。
+<!-- /guide -->
+
+<!-- guide basics -->
+## 同樣是 4 位元，方法差在哪裡？
+
+每個權重只能用 16 種代碼表示。先用代碼找出數值，再乘上該組共用的步階。例如用整數單位表示，目標是 37，步階是 10，最近的等距碼是 4，還原為 40。若步階改成 9，同一個碼就還原為 36。
+
+![等距、二次冪和依區域學得的 4 位元碼表](03-Combined/figures/code-values.svg)
+
+| 方法 | 改什麼 | 實際操作 |
 |---|---|---|
-| YOLO 融合區怎麼量化？人框、球與球棒各有何取捨？ | [量化方法與人框 QAT](01-YOLO/README.md) | [偵測與裁切](01-YOLO/code/) |
-| SS2D 和 Transformer 要分開處理嗎？座標監督有幫助嗎？ | [分區量化與座標 QAT](02-MambaPose/README.md) | [狀態、訓練與選格](02-MambaPose/code/) |
-| 整個系統該用哪一組？查表省多少？ | [串接評分與部署](03-Combined/README.md) | [串接、查表與評分](03-Combined/code/) |
+| W4 | 固定等距格 | 選分組步階，取最近整數，限制在 −8 到 7 |
+| LSQ4 | 學步階 | 原權重固定，擬合步階 24 步，保留較佳整數投影 |
+| SD4 | 改碼值 | 零和正負二次冪，最遠到 ±64，零有兩個代碼 |
+| LSSD4 | 改碼值並學步階 | 沿用 SD4，再擬合分組步階 24 步 |
+| J4、H4 | 考慮輸入特徵 | 等距格，H4 再用其他組的誤差修正當前組 |
+| N4、T4 | 學非等距碼表 | 每區共用一張碼表，T4 再做跨組修正 |
+
+**PTQ** 用現有模型與校正資料決定量化參數。**QAT** 在前向就模擬部署會遇到的取整，讓模型在這個限制下繼續學習。表中的 LSQ4 只短程擬合尺度，後文另列放開權重和步階的訓練。
+
+> 字母是本研究的簡寫。F4 在 YOLO 表示固定步階的特徵校正，在 MambaPose 則用重點位置加權的非等距碼表。位元數相同，操作仍可不同。
+<!-- /guide -->
+
+<!-- guide scores -->
+## 三種分數，各回答一個問題
+
+**最終看 Pose AP。** 每張影像先由 YOLO 找出人物，再裁成 192 × 256，交給 MambaPose 預測 17 個關節，映回原圖評分。發現人、裁切正確與關節位置都會影響結果。
+
+| 要回答的問題 | 固定的輸入 | 判斷方式 |
+|---|---|---|
+| YOLO 換一區，哪個任務受影響？ | 棒球、人物與 MLB 開發資料 | 綜合損失越低越好，人框 AP 越高越好 |
+| 同一個人框內，哪個姿態模型準？ | 567 張圖、1,461 個標註框 | 標註框 AP 越高越好 |
+| 兩個模型放在一起如何？ | COCO val2017 全部 5,000 張 | 用 YOLO 預測框算完整 Pose AP |
+
+![分辨人框、標註框姿態、串接姿態三類數字](03-Combined/figures/scoring.svg)
+
+### 怎麼知道是某一區造成的？
+
+先固定其餘三區，再只換一區。如果比較的是 MambaPose，還要固定 YOLO 給出的同一批人框。換 YOLO 時則固定姿態模型，讓每個偵測器各自產生人框，漏掉的人也會影響最後分數。
+
+### 怎麼決定留哪個？
+
+先在指定容量內選候選，再做第二次檢查。YOLO 另外看水平翻轉，MambaPose 另外看 586 張影像、1,654 個標註框。最後才看 5,000 張的完整串接、三次訓練的差異和其他任務的代價。
+
+### 四個數字沒告訴你的事
+
+四個數字只代表矩陣權重位元。特徵主要用動態 INT8，SS2D 狀態、部分函數表和座標用 INT16，累加與定點縮放依需要用更寬的整數。訓練時的梯度、離線分析和評分另計。已稽核的整數推論核心不保留浮點權重。
+
+> 固定標註框可隔離定位能力。早期固定外部人框的 71.927 和開發階段約 79 的 AP，都不能拿來與 70.941 排名。
+<!-- /guide -->
+
+## 依序看三個實驗
+
+| 章節 | 先看這個例子 | 接著核對 |
+|---|---|---|
+| [01　YOLO](01-YOLO/) | 骨幹原圖選 P7，為什麼翻轉後改選 T7？ | [四區排名](01-YOLO/figures/one-region.svg) · [10 種融合區方法](01-YOLO/history/fusion.csv) |
+| [02　MambaPose](02-MambaPose/) | 三個單區第一名合在一起，為什麼輸給三區 T4？ | [固定條件](02-MambaPose/data/region-tests.csv) · [SS2D 的兩批資料](02-MambaPose/figures/selection.svg) |
+| [03　一起評估](03-Combined/) | 換同一個姿態模型，為什麼兩個 YOLO 的結果方向相反？ | [配對圖](03-Combined/figures/paired-path.svg) · [查表怎麼省 31.53%](03-Combined/figures/lookup.svg) |
+
+**想自己試換一區**，下載 [index.html](index.html) 後在瀏覽器開啟。進入 YOLO 或 MambaPose，選一區看候選，再把其中一個設為新起點。表中只顯示實際測過的配置。
+
+## 後續實驗與完成狀態
 
 <!-- study27 results -->
-![68 組串接模型的姿態精度、權重大小與吞吐量](03-Combined/figures/comparison.png)
-
-## 1227 後續研究進行中
-
-YOLO 已完成 [15 次完整串接與 16 次球類測試](01-YOLO/README.md)。人物加權三次平均 **70.779**，只學權重 **70.723**，聯合訓練 **70.659**。人物加權的 71.244 是單次成績，三個種子之間變動較大，且 MLB 棒球 F1 比聯合訓練少 3.166 點。既有部署基準維持不變。
-
-先固定 [215 個步驟](03-Combined/data/1227/jobs.csv)和[各項主要比較](03-Combined/data/1227/plan.json)，依序評估下列問題。前一階段的 PDF 與離線報告保留當時的版本。新增訓練、封裝與評分分開計步，215 步中有 42 次正式 QAT。
-
-| 分類 | 研究問題 | 目前可讀的資料 |
-|---|---|---|
-| YOLO | 只調步階、只調權重、兩者一起學，或額外按人物位置加權，哪一種比較好？ | 4 項[主要比較](01-YOLO/figures/primary.svg)的區間都涵蓋零。5 種方法相對原 LSQ4 都回升約 3 點，[在寬鬆的定位門檻下改善較多](01-YOLO/figures/oks-bands.svg)。 |
-| MambaPose | SS2D 和 Transformer 需要不同的更新幅度嗎？遮擋時，人體尺度監督有用嗎？ | [OCHuman 22 次評分](02-MambaPose/README.md)與[5,712 對同人關節](02-MambaPose/figures/paired-sides.svg)已完成。精簡版三次平均差 −0.007，95% 區間 [−0.057, +0.080]。5 種模式通過短測，[9 種同位元對照](02-MambaPose/code/08-grid-qat/)已啟動訓練階段。 |
-| 兩者串接 | 同時換兩個模型的效果能相加嗎？差值查表需要多少 FPGA 資源？ | [模型交叉實驗](03-Combined/code/02-comparisons/combination.py)已規劃。[查表電路](03-Combined/code/03-lookup-tables/fpga/)已完成多埠、時序、壓縮與記憶體配置的對照。 |
-
-本機執行 `python3 quantize.py status` 可讀目前處理到哪一步。GitHub 上的[進度紀錄](03-Combined/data/1227/status.json)反映上傳當時的狀態。
+YOLO 已完成 [5 種融合區 QAT 各 3 次](01-YOLO/README.md)及 [14 步校正補測](03-Combined/data/1227/calibration-jobs.csv)。MambaPose 的 [9 種等位元 QAT](02-MambaPose/code/08-grid-qat/) 另列訓練、封裝與串接評分。兩個模型各自確認後，再做交叉驗證。詳見[進度紀錄](03-Combined/data/1227/status.json)。
 <!-- end study27 results -->
 
-## 1227 第一階段結果
+## 論文、資料與程式
 
-主佇列共 164 步，執行 116 步、沿用 48 步。另完成 20 步追加驗證。重算 [124 筆串接 Pose AP](03-Combined/data/AP.csv)，涵蓋原版、模型比較、訓練與控制組。以下差值均為 AP 點數。
+[研究貢獻與反例](03-Combined/innovation/) · [評分及實驗方法](03-Combined/methods.md) · [完整串接成績](03-Combined/data/AP.csv) · [部署檔案說明](03-Combined/deployment/) · [程式入口與重建步驟](03-Combined/code/)
 
-| 研究問題 | 觀察 | 怎麼判讀 |
-|---|---|---|
-| YOLO 人框如何訓練？ | 9 組既有 QAT 中，裁切加權比等權高 0.050。另做 108 組分折訓練及 12 組全訓練資料擬合。 | 拿掉種子 1223，增益降至 −0.0004。新增的 15 組投影只評估人框。 |
-| MambaPose 如何降低定位誤差？ | 8 種監督各訓練 3 次，人體尺度平均 69.249，向量基準 69.174。 | 8 個校正區間皆含零。人體尺度是待驗證的候選方法。 |
-| 同時修改兩個模型有效嗎？ | 12 次交叉評分，兩項監督同時更換提高 0.060，交互作用 −0.045。 | 仍無法確認兩個方法會互相增強。 |
-| INT16 基準加 INT8 差值省多少？ | 25 張表中 9 張適合壓縮。含標頭從 212,418 B 減到 145,443 B。 | 查表省 31.53%，10,639 個人框與 180,863 組關節輸出一致。原始權重大小不變，GPU 未加速。 |
-
-測試方法和信賴區間見[論文方法](03-Combined/methods.md)及[創新與消融](03-Combined/innovation/)。後續研究沿用相同的 06 組模型與評分方式。
-
-## 怎麼看完整報告
-
-下載 [單檔報告 index.html](index.html) 後用瀏覽器開啟。可離線篩選模型、展開每次訓練、看論文方法與配對區間。在 GitHub 上直接閱讀三個分類的 README 也能看到圖表。
-
-以 system `6080a77`、5,000 張 COCO val2017、人物門檻 0.25、B1、Joint4 為共同基準。早期固定外部人框得到的 71.927 使用不同輸入，不能與串接 AP 混排。
-
-## 使用模型與查進度
-
-- **本機部署**只看 `03-Combined/deployment/current/`。兩個模型、差值查表與讀取範例都在同一處。詳見[部署說明](03-Combined/deployment/README.md)。
-- **1227 完成紀錄**見[主佇列](03-Combined/data/progress.csv)、[追加驗證](03-Combined/data/followup.csv)與[記錄時間](03-Combined/data/snapshot.json)。原始資料集、虛擬環境與訓練快取留在本機。
-- **本機核對**可執行 `python3 quantize.py status` 與 `python3 quantize.py verify`，不需要 GPU。[程式入口與重建步驟](03-Combined/code/README.md)說明各目錄的使用方式。
+本機可用 `python3 quantize.py status` 查進度，`python3 quantize.py verify` 驗證資料。程式與權重身分記錄在[模型核對程式](03-Combined/code/04-queue/protocol.py)，原始影像、權重、環境及訓練快取留在本機。

@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup
 from final06.protocol import ROOT, read, sha, write
 
 from .control import OUT
+from .guide import FULL_PAGES, ORDER
 from .share import SHARE, C, M, Y
 from .summary import DOCUMENTS
 
@@ -98,6 +99,8 @@ def inspect(site, final):
             len(doc.select("a[download]")) != 3
             or len(doc.select(".earlier")) != 6
             or doc.select(".preview-only")
+            or len(doc.select(".guide-lab")) != 2
+            or len(doc.select(".lesson")) != len(ORDER)
         ):
             raise ValueError(
                 "Expected the three integrated downloads and six historical panels"
@@ -109,8 +112,8 @@ def inspect(site, final):
             env={**os.environ, "LC_ALL": "C"},
             text=True,
         )
-        if not re.search(r"(?m)^Pages:\s+14\s*$", count):
-            raise ValueError("Expected fourteen pages")
+        if not re.search(rf"(?m)^Pages:\s+{FULL_PAGES}\s*$", count):
+            raise ValueError(f"Expected {FULL_PAGES} pages")
     subprocess.run(
         [sys.executable, "-B", "quantize.py", "verify"], cwd=site, check=True
     )

@@ -398,6 +398,8 @@ def verify_publication():
             archive.namelist()
         ):
             raise ValueError("資料包清單不完整")
+        guide = BOOK / "code/05-report/study27/verify_guide.py"
+        runpy.run_path(str(guide))["check"](ROOT, archive)
         for name in ("AP", "QAT", "effects"):
             if (
                 archive.read(f"03-Combined/checks/{name}.csv")

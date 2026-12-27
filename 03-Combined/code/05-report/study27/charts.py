@@ -502,6 +502,28 @@ def mamba(rows, fits, effects):
         "使用同一份精簡版 YOLO 人框。前兩項比較等距量化，後三項比較非等距量化。",
         "五組主要比較各採 99% 區間。最後一項檢驗保留相同格寬分布，改變格寬與權重的對應位置時有何差異。",
     )
+    mamba_updates(fits)
+    write_figure(
+        M,
+        "factorial",
+        contrast_plot(
+            "哪一區會受格寬影響？",
+            "固定碼表和訓練預算，在兩種另一區的設定下分別計算差值後取平均。單位為串接 Pose AP 點。",
+            [
+                (name, effects["mamba", key])
+                for key, name in (
+                    ("SS2D", "SS2D 平均效果"),
+                    ("Transformer", "Transformer 平均效果"),
+                    ("interaction", "兩區的交互作用"),
+                )
+            ],
+            "此為探索性的配對 95% 區間。交互作用等於同時改兩區的效果，減去兩區單獨改變的效果總和。",
+        ),
+    )
+
+
+def mamba_updates(fits):
+    """Inspect the frozen integers before COCO scoring, independent of final AP."""
     by_arm = groups(fits)
     items = []
     for k, name in M_NAMES.items():
@@ -546,23 +568,6 @@ def mamba(rows, fits, effects):
                 "固定碼值組保留整數碼，只學倍率。讀出層固定 W8，不參與這九組訓練。",
             ],
             height=42,
-        ),
-    )
-    write_figure(
-        M,
-        "factorial",
-        contrast_plot(
-            "哪一區會受格寬影響？",
-            "固定碼表和訓練預算，在兩種另一區的設定下分別計算差值後取平均。單位為串接 Pose AP 點。",
-            [
-                (name, effects["mamba", key])
-                for key, name in (
-                    ("SS2D", "SS2D 平均效果"),
-                    ("Transformer", "Transformer 平均效果"),
-                    ("interaction", "兩區的交互作用"),
-                )
-            ],
-            "此為探索性的配對 95% 區間。交互作用等於同時改兩區的效果，減去兩區單獨改變的效果總和。",
         ),
     )
 
