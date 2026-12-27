@@ -398,6 +398,13 @@ def mamba(doc):
                 paragraph(doc.external_message(), "call"),
                 image(doc, M, "ochuman"),
                 image(doc, M, "occlusion"),
+                details(
+                    "遮擋組有更多難定位的關節嗎？改比同一人的左右兩側",
+                    paragraph(
+                        "將同一人的左腕配右腕，其他部位也一樣。只取一側可見、另一側標註為遮擋的配對。這項探索可排除兩邊的人物和部位組成不同，但左右動作與標註難度仍可能有差別。"
+                    )
+                    + image(doc, M, "paired-sides"),
+                ),
             ]
         )
     return "".join(out)

@@ -27,7 +27,7 @@ YOLO 已完成 [15 次完整串接與 16 次球類測試](01-YOLO/README.md)。�
 | 分類 | 研究問題 | 目前可讀的資料 |
 |---|---|---|
 | YOLO | 只調步階、只調權重、兩者一起學，或額外按人物位置加權，哪一種比較好？ | 4 項[主要比較](01-YOLO/figures/primary.svg)的區間都涵蓋零。5 種方法相對原 LSQ4 都回升約 3 點，[在寬鬆的定位門檻下改善較多](01-YOLO/figures/oks-bands.svg)。 |
-| MambaPose | SS2D 和 Transformer 需要不同的更新幅度嗎？遮擋時，人體尺度監督有用嗎？ | [格寬與分布](02-MambaPose/figures/grid-spacing.svg)已核對。[9 種同位元對照](02-MambaPose/code/08-grid-qat/)及 [OCHuman 外部測試](02-MambaPose/code/05-evaluation/ochuman/)的設計已固定。 |
+| MambaPose | SS2D 和 Transformer 需要不同的更新幅度嗎？遮擋時，人體尺度監督有用嗎？ | [OCHuman 精簡版](02-MambaPose/README.md)三次平均差 −0.007，95% 區間 [−0.057, +0.080]。[9 種同位元對照](02-MambaPose/code/08-grid-qat/)的設計已固定。 |
 | 兩者串接 | 同時換兩個模型的效果能相加嗎？差值查表需要多少 FPGA 資源？ | [模型交叉實驗](03-Combined/code/02-comparisons/combination.py)已規劃。[查表電路](03-Combined/code/03-lookup-tables/fpga/)已完成多埠、時序、壓縮與記憶體配置的對照。 |
 
 本機執行 `python3 quantize.py status` 可讀目前處理到哪一步。GitHub 上的[進度紀錄](03-Combined/data/1227/status.json)反映上傳當時的狀態。

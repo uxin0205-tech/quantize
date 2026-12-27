@@ -89,6 +89,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 ../mambapose/.venv/bin/python -B -m study27.thresholds yolo
 ../mambapose/.venv/bin/python -B -m study27.bands yolo
 ../mambapose/.venv/bin/python -B -m study27.external_results
+../mambapose/.venv/bin/python -B -m study27.paired_sides
 ../mambapose/.venv/bin/python -B -m study27.inspect_pose
 ../mambapose/.venv/bin/python -B -m study27.estimate mamba
 ../mambapose/.venv/bin/python -B -m study27.coverage mamba
@@ -116,6 +117,8 @@ python3 -B -m study27.web
 核對指令需要當時的 Triton 快取。程式會逐一重讀不同的 `.cubin`，比對當時的 SASS 摘要與指令統計。這涵蓋有留下紀錄的自訂 Triton 核心。未涵蓋無法展開的供應商函式、訓練、影像處理及評分。模型檔的位元配置、推論時的型別及機器指令分開核對，三者的範圍不同。
 
 **重算評分**　`study27.replay` 在 CPU 逐段檢查整數輸出與模型識別碼，依原裁切的中心和尺寸還原關節位置，再於暫存目錄執行原評分器。每份都核對所有關節、逐圖比對陣列和完整分數。原系統 70.941 以當時的原始預測重算。實驗期間可用 `--partial --dataset COCO` 或 `--partial --dataset OCHuman` 分開核對已完成的評分，或用 `--one n27p1222-w6467` 核對單一 COCO 組合。此步驟會重跑去重與評分，不重跑整個模型。
+
+另以 [同一人的左右關節](../../../../02-MambaPose/code/05-evaluation/ochuman/SIDES.md)做事後配對。此處只用已驗證的 OCHuman 人工標註框輸出，無需新增訓練。
 
 **逐人檢查**　[達標門檻分析](../../02-comparisons/THRESHOLDS.md)拆開新增或流失的人和兩邊都有配對的人。每個模型的 42 個對照都要在 OKS 0.75 重現原逐人分析，另外檢查其他 9 個定位門檻。此處計算姿態去重前的達標人數，正式 AP 沿用完整評分。
 

@@ -480,10 +480,11 @@
 02-MambaPose/code/05-evaluation/ochuman/README.md,study27/EXTERNAL.md,39cdbcd330c634841c1bd5ddf1b83c95f276d01c370a2c2cbe961fc02580a1fb
 02-MambaPose/code/08-grid-qat/README.md,study27/POSE.md,5532d7c4462d05d9caf8c79decc315d8fe5a9559360605a4e3c9ad649fbafef3
 01-YOLO/code/05-fusion-qat/README.md,study27/PROTOCOL.md,62863f66a56cbc8cd1a5dd49248825a41ea14eb957be40e19d85b05b5afea8ab
+02-MambaPose/code/05-evaluation/ochuman/SIDES.md,study27/SIDES.md,28d93bf2a98afc031bebcc3f6a9f83b0537abd8df570d9614805a01055d3dd7b
 03-Combined/code/02-comparisons/THRESHOLDS.md,study27/THRESHOLDS.md,15b58a6a976d925d6fe7b67cfa04521e63fc6566b8361e7143c9ba2768767cf9
 03-Combined/code/02-comparisons/TRANSITIONS.md,study27/TRANSITIONS.md,492903213d8031c8d6013cafc17946079ff67cd30d50fce58af8e378f01ef6b2
 03-Combined/code/04-queue/study27/__init__.py,study27/__init__.py,9eeccf6fd3ad598e2cc3ffde920a8487e48fcb00f4b54c1b7adf9ddc0806a7bb
-03-Combined/code/05-report/study27/archive.py,study27/archive.py,0fbd9698e512dd7d2dfca3d0fb91000dbfae41153ca207875a55dacd45505338
+03-Combined/code/05-report/study27/archive.py,study27/archive.py,af785683f85012d552196445bcca9ef800688ebf9a8dd498d9b93a06b7734d63
 01-YOLO/code/05-fusion-qat/attention.py,study27/attention.py,8f198826e7ee6baed26932ed9ab7fadb6406c6d2c62305419ae62e4b37569442
 03-Combined/code/02-comparisons/bands.py,study27/bands.py,608831292f09d30d8d3090a24cd60db5a6d330bf4c36ca86f5fa0c073cb9a4a0
 01-YOLO/code/05-fusion-qat/baseball.py,study27/baseball.py,aea8807a3e23ee82d4bbd9939c06ddf9f17c93ebef2cfc19c34bd07cce886bdf
@@ -560,6 +561,7 @@
 02-MambaPose/code/05-evaluation/ochuman/outer.py,study27/outer.py,1fd4315a4efef764f410538096d70f20200b9203b222c43e683e7c156b2d53bd
 03-Combined/code/05-report/study27/overview.py,study27/overview.py,f0f7514cb37bf786db8b4b7e96622c527eaf8c2f96770f1c1df34ecb66d08709
 03-Combined/code/02-comparisons/paired_results.py,study27/paired_results.py,ce77af6116a660ac2319ed9fd6dd4af09fbfa4408f6d8c8ecc562517e2aafe8a
+02-MambaPose/code/05-evaluation/ochuman/paired_sides.py,study27/paired_sides.py,281a8980da10d65a0d789c4b92b6e0a6eee3eb7e800602e5cbc825ee80bf9d22
 01-YOLO/code/05-fusion-qat/person_results.py,study27/person_results.py,a2338e591b2597070adac1292b37b522bea5493df1cfe7e4d313c13192c7d091
 01-YOLO/code/05-fusion-qat/plan.py,study27/plan.py,5a5cc1343a65d38961265abb009f27d1903c40d5a601071b5cc5479ad59c165e
 02-MambaPose/code/08-grid-qat/pose_fit.py,study27/pose_fit.py,9c4a1217b38521e8a2a0f6ddce86829bb98146eaab354a0876b4131dc376ce68
@@ -577,9 +579,9 @@
 03-Combined/code/02-comparisons/transitions.py,study27/transitions.py,96875b95d9b12c1795b08b4ec5634d02004b2a50b031cca406bd3a6d840afdb7
 03-Combined/code/02-comparisons/trials.py,study27/trials.py,52ce1970dde14f7612caa127cf6cddb1e7dfab2b8f16e0199e2a618b4ded4610
 03-Combined/code/02-comparisons/uncertainty.py,study27/uncertainty.py,5a5d743bd0be317fcd72831aac472dbc207565197006a13c6d55aaaf7d6b73df
-03-Combined/code/05-report/study27/verify_report.py,study27/verify_report.py,0921f6d19946161569004991bf35fee49be0e36ce49ca50508adb7e092ebca1c
-03-Combined/code/05-report/study27/web.py,study27/web.py,d4c3baa5db999f162c7d091574e5becbed75c9d93bbfffbb23f22fe5aed6ee56
-03-Combined/code/05-report/study27/workbook.py,study27/workbook.py,ccb72ce78e6db08d08b4c2ff463641f3d8071b9d7d36fa6f5a4e6e9a4d6b3530
+03-Combined/code/05-report/study27/verify_report.py,study27/verify_report.py,1bfb4bbf195aad03950beb3684ee403070f508e7f4ef54c14079b2043f579142
+03-Combined/code/05-report/study27/web.py,study27/web.py,088511ca10af1fa7bb8f4eca405a266115969ebf3ff529c1e487ed32149e7a6f
+03-Combined/code/05-report/study27/workbook.py,study27/workbook.py,b5b4745bbb2fee2c166390ca60235c6e128a34e4b281e01af2d2e188a8be0794
 03-Combined/code/05-report/study_pdf.py,study_pdf.py,81ae7deda924378167972c1295c43757375d18580754ca30ce884edaac789bcd
 03-Combined/code/05-report/study_plots.py,study_plots.py,ea765ea6ad4eda356f564a2826e8a126c6bf7b0f7957c9fc21677b13285c841b
 03-Combined/code/shared/baseline/verify_results.py,verify_results.py,942fbad5f78b6065662707a83de1961b5334bd335bcd2782ba7e492128b74da6

@@ -94,12 +94,12 @@
 93,external,cpu,external crop compact,done,2d3dc102a7cd962e7ad7c89da91a952a7972bd871557bec47967854ad6cf24ea,,9.5,,,2026-12-27T20:27:52+08:00,2026-12-27T20:28:01+08:00
 94,external,mambapose,external pose compact vector,done,2a4940c3da374e538ae933f4a3f316f67c985b79779b5ca627e3abdb747e6552,1,647.0,150.2,206.0,2026-12-27T20:28:11+08:00,2026-12-27T20:38:59+08:00
 95,external,mambapose,external pose compact cr1221s,done,fe090d9a90ae39b2bf0e6ed59eb6364c052df424b594314d9058278d10fab225,1,649.2,150.2,206.0,2026-12-27T20:39:09+08:00,2026-12-27T20:49:58+08:00
-96,external,mambapose,external pose compact site1222v,running,,,,,,,
-97,external,mambapose,external pose compact cr1222s,pending,,,,,,,
-98,external,mambapose,external pose compact site1223v,pending,,,,,,,
-99,external,mambapose,external pose compact cr1223s,pending,,,,,,,
-100,external,mambapose,external pose compact w6467,pending,,,,,,,
-101,external,yolo,external detect balanced,pending,,,,,,,
+96,external,mambapose,external pose compact site1222v,done,63b828e513590c0b8ced4c96c44e6cba2835b9fa615b43d0bebbe818c2a4c14b,1,650.5,150.2,206.0,2026-12-27T20:50:08+08:00,2026-12-27T21:00:58+08:00
+97,external,mambapose,external pose compact cr1222s,done,e49d4315958e763c805b0abeb3d412d6a740d7e0b372f0f637132dc50b877a20,1,647.6,150.2,206.0,2026-12-27T21:01:09+08:00,2026-12-27T21:11:56+08:00
+98,external,mambapose,external pose compact site1223v,done,0f417a9d15804ca74342650d85ee801e0e2b9f47beac4d6bd31da481998ee19c,1,646.8,150.2,206.0,2026-12-27T21:12:06+08:00,2026-12-27T21:22:53+08:00
+99,external,mambapose,external pose compact cr1223s,done,6d596ad9622cd1df80216921b05f39fc084878451e07169169c4e3cd26922334,1,646.1,150.2,206.0,2026-12-27T21:23:03+08:00,2026-12-27T21:33:50+08:00
+100,external,mambapose,external pose compact w6467,done,9e485ebfafc9dfc79e5de1fcf9927ea22df7186cd272443d106cbe95af49508b,1,666.4,154.1,228.0,2026-12-27T21:34:00+08:00,2026-12-27T21:45:06+08:00
+101,external,yolo,external detect balanced,running,,,,,,,
 102,external,cpu,external crop balanced,pending,,,,,,,
 103,external,mambapose,external pose balanced vector,pending,,,,,,,
 104,external,mambapose,external pose balanced cr1221s,pending,,,,,,,

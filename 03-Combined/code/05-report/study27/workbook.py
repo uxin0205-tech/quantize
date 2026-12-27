@@ -125,6 +125,12 @@ def build(base=DATA, preview=False):
             table(m / "ochuman.csv"),
             "det=人框來源 pose=姿態模型 arm=對照 seed=種子 boxes=人框數 person_AP=人框~AP AP=Pose~AP AP50 AP75 AR visible_pck=可見~PCK occluded_pck=遮擋~PCK visible_n=可見關節 occluded_n=遮擋關節",
         )
+        add(
+            "02 左右配對",
+            "同一人同部位，一側可見另一側被遮擋。兩側的 PCK 差各由人體尺度減向量監督。最後比較遮擋側增益減可見側增益。只對全部配對列探索區間。",
+            table(m / "paired-sides.csv"),
+            "part=部位 pairs=配對數 images=影像數 people=人數 visible_left=左側可見 visible_right=右側可見 visible_vector=可見向量 visible_scale=可見尺度 visible_gain=可見增益 occluded_vector=遮擋向量 occluded_scale=遮擋尺度 occluded_gain=遮擋增益 difference=兩側增益差 low95=95%下限 high95=95%上限",
+        )
         add_updates("02", m)
     add(
         "03 方法彙整",

@@ -445,6 +445,86 @@ def check_bands(root, area, draw_bytes, score_bytes, points=None):
     print(f"{region} 正式 AP 的 {size} 項門檻比較與共同誤差半寬均已核對。")
 
 
+def check_sides(root, z, read_table):
+    effect = read_table(M, "paired-sides", 7)
+    total = effect[0]
+    source = root / M / "code/05-evaluation/ochuman/SIDES.md"
+    if (
+        digest(source.read_bytes()) != total["design_sha256"]
+        or digest(z.read(f"{M}/audit/external.json")) != total["observations_sha256"]
+    ):
+        raise ValueError("Wrong paired-joint sources")
+    sizes = {
+        "全部": 5712,
+        "肩": 1075,
+        "肘": 1433,
+        "腕": 1213,
+        "髖": 752,
+        "膝": 732,
+        "踝": 507,
+    }
+    detail = read_table(M, "paired-side-counts", 42)
+    matrix = {(r["part"], r["side"], r["seed"]): r for r in detail}
+    if len(matrix) != 42 or {r["part"] for r in effect} != set(sizes):
+        raise ValueError("Unexpected paired-joint groups")
+    cols = ("both", "vector_only", "scale_only", "neither")
+    for r in effect:
+        part = r["part"]
+        n = sizes[part]
+        near(n, r["pairs"])
+        near(n, int(r["visible_left"]) + int(r["visible_right"]))
+        for side in ("visible", "occluded"):
+            group = [matrix[part, side, k] for k in KEYS]
+            for g in group:
+                if (
+                    int(g["pairs"]) != n
+                    or sum(int(g[c]) for c in cols) != n
+                    or any(int(g[c]) < 0 for c in cols)
+                ):
+                    raise ValueError("Broken paired-joint contingency table")
+                if part == "全部":
+                    for c in cols:
+                        near(
+                            g[c],
+                            sum(
+                                int(matrix[p, side, g["seed"]][c])
+                                for p in sizes
+                                if p != part
+                            ),
+                        )
+            for mode in ("scale", "vector"):
+                hits = sum(int(g["both"]) + int(g[mode + "_only"]) for g in group)
+                near(r[side + "_" + mode], 100 * hits / (n * len(KEYS)))
+            near(
+                r[side + "_gain"],
+                float(r[side + "_scale"]) - float(r[side + "_vector"]),
+            )
+        near(r["difference"], float(r["occluded_gain"]) - float(r["visible_gain"]))
+    images = records(z.read(f"{M}/audit/paired-side-images.csv"), 2231)
+    if [int(r["image_id"]) for r in images] != list(range(1, 2232)):
+        raise ValueError("Unexpected matched image order")
+    near(sum(int(r["pairs"]) for r in images), 5712)
+    near(sum(int(r["pairs"]) > 0 for r in images), 1924)
+    near(total["images"], 1924)
+    near(total["people"], 2613)
+    for side in ("visible", "occluded"):
+        for k in KEYS:
+            row = matrix["全部", side, k]
+            values = [int(r[f"{side}_{k}"]) for r in images]
+            if any(
+                abs(v) > int(r["pairs"]) for v, r in zip(values, images, strict=True)
+            ):
+                raise ValueError("Matched net count exceeds number of pairs")
+            near(sum(values), int(row["scale_only"]) - int(row["vector_only"]))
+    sample = records(z.read(f"{M}/audit/paired-side-draws.csv"), 10000)
+    if [int(v["draw"]) for v in sample] != list(range(1, 10001)):
+        raise ValueError("Missing paired-joint resamples")
+    quantiles(
+        [float(v["difference"]) for v in sample], 95, total["low95"], total["high95"]
+    )
+    print("OCHuman 同人左右關節共 5,712 對，已核對逐種子命中數、逐圖差值與配對區間。")
+
+
 def check(root, page):
     combined = root / C
     data = combined / "data"
@@ -529,6 +609,7 @@ def check(root, page):
         )
         check_intervals(z, read_table)
         check_evidence(z, read_table, read_json)
+        check_sides(root, z, read_table)
         points = by_id(read_table(C, "oks-ap", 181), "id")
         for key, r in points.items():
             raw = saved["COCO", key]
