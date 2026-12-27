@@ -516,8 +516,8 @@
 03-Combined/code/05-report/study27/guide_interactive.html,study27/guide_interactive.html,88e84659c7d0419787ec1974bf1b98bf9acdba2c5af11c2b79619f18a37b74b2
 03-Combined/code/05-report/study27/guide_methods.py,study27/guide_methods.py,cb7bd7a5671e7e877437993f8d8514998692c59aaefb9d6c3ef1c7f20095611e
 03-Combined/code/05-report/study27/guide_pdf.py,study27/guide_pdf.py,7f3a32c84201eb5c0314bea71992c7f898cadfb4377cb6f4b7a471855181b432
-03-Combined/code/05-report/study27/guide_sheets.py,study27/guide_sheets.py,7bd12d6ce7cff426a41bd12f9edfbfc5f35f47abac44470c9b031778a79f85ff
-03-Combined/code/05-report/study27/guide_web.py,study27/guide_web.py,635e82d8adef69e2dc97d0fa289bcf9b99a2f5ff4afab938c2c883e2432dddf1
+03-Combined/code/05-report/study27/guide_sheets.py,study27/guide_sheets.py,7142ef423fa800fc52dbac9fafc33894f4443017dc1c18b88d3fb194a1071caf
+03-Combined/code/05-report/study27/guide_web.py,study27/guide_web.py,a9bb4e1970a78ce0449de62a73dc4d1ad429256e24a30f735f9fd4190939ead7
 03-Combined/code/03-lookup-tables/fpga/MATCHED.md,study27/hardware/MATCHED.md,62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55
 03-Combined/code/03-lookup-tables/fpga/PORTS.md,study27/hardware/PORTS.md,a2aa893cd91763b263a2159a20c69eda38440e60916f0b8607647a421d906277
 03-Combined/code/03-lookup-tables/fpga/SHAPES.md,study27/hardware/SHAPES.md,1cef4649461f46a2fde4cc31d99811bdb6c6c80d1d9ac26175700c376f92f7f8
@@ -595,7 +595,7 @@
 03-Combined/code/02-comparisons/transitions.py,study27/transitions.py,96875b95d9b12c1795b08b4ec5634d02004b2a50b031cca406bd3a6d840afdb7
 03-Combined/code/02-comparisons/trials.py,study27/trials.py,52ce1970dde14f7612caa127cf6cddb1e7dfab2b8f16e0199e2a618b4ded4610
 03-Combined/code/02-comparisons/uncertainty.py,study27/uncertainty.py,5a5d743bd0be317fcd72831aac472dbc207565197006a13c6d55aaaf7d6b73df
-03-Combined/code/05-report/study27/verify_guide.py,study27/verify_guide.py,35974a65d07fff7e157d0d4b6fec028197d14c23ff1eddccb4e33524932b54f0
+03-Combined/code/05-report/study27/verify_guide.py,study27/verify_guide.py,bda09730031c69bcfd7a56ff4a1d1d192c6ebfda6ab2229748a43db748380847
 03-Combined/code/05-report/study27/verify_report.py,study27/verify_report.py,b91bdede09e3941ed0722dcd6e430f2eef6809b4e9e1fd4967f7317d6a48ceee
 03-Combined/code/05-report/study27/web.py,study27/web.py,854cb4a5e7c23bcbe7f60c2e8cb4e89238313264b192e8a494ae81707d221cd4
 03-Combined/code/05-report/study27/weight_evidence.py,study27/weight_evidence.py,85ab93199b4cf2b059924792f9c71509706e6c86482253c9de6bdff8d6cffed2

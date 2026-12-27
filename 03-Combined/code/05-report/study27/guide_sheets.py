@@ -256,6 +256,35 @@ def coordinates(add, project=PROJECT):
     )
 
 
+def matched(project=PROJECT):
+    """One row per declared seed. Do not calculate an effect from missing cells."""
+    src = project / C / "data/1227/pairs.csv"
+    if not src.is_file():
+        return []
+    data = table(src)
+    observations = {
+        (r["family"], int(r["seed"]), r["condition"]): float(r["AP"]) for r in data
+    }
+    if len(observations) != len(data):
+        raise ValueError("Multiple scores per planned cell")
+    rows = []
+    for fam, name in (("lsq4", "同位元"), ("deployment", "部署取捨")):
+        for s in (1221, 1222, 1223):
+            rows.append(
+                {
+                    "family": name,
+                    "seed": s,
+                    **{
+                        cond: observations.pop((fam, s, cond), None)
+                        for cond in ("baseline", "yolo", "mamba", "both")
+                    },
+                }
+            )
+    if observations:
+        raise ValueError("Unknown design cell")
+    return rows
+
+
 def primer(project=PROJECT):
     from .workbook import make_tab
 
@@ -326,5 +355,13 @@ def primer(project=PROJECT):
         shared,
         "key=配置名稱 ybits=YOLO~位元 mbits=姿態位元 ap=Pose~AP 差原版 mb=容量~MB 人框數 person=人框~AP ball=球~AP bat=球棒~AP mlb=MLB~球~F1 yolo=YOLO~配置 pose=姿態配置",
     )
+    pairs = matched(project)
+    if pairs:
+        add(
+            "03 雙模型替換",
+            "同位元從兩邊的 LSQ4 開始，部署取捨從 6/4/6/6 和 6/4/6/7 開始。起點共用，空白為尚未驗證的格子。各欄為串接 Pose AP。",
+            pairs,
+            "family=對照 seed=種子 baseline=起點 yolo=只換~YOLO mamba=只換姿態 both=都換",
+        )
     paired(add, project)
     return {"runs": data}, tabs, notes

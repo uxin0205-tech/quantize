@@ -16,7 +16,7 @@ from bs4 import BeautifulSoup
 from final06.protocol import ROOT
 
 from .guide import NAMES, ORDER, PROJECT, SITES, chapters
-from .guide_sheets import training
+from .guide_sheets import matched, training
 from .share import C, M, Y
 
 TITLES = {
@@ -277,6 +277,89 @@ def progress(rows, read):
     return "".join(html)
 
 
+def compare_models(rows):
+    text = [
+        '<div class="lesson-progress lesson" id="pair-progress" tabindex="-1">',
+        "<h2>各自補訓之後，接在一起還有效嗎？</h2>",
+        '<p class="lesson-lead">每列固定種子，先保留兩邊原來的模型，再只換 YOLO、只換姿態，最後都換。下表列的是 5,000 張的串接 Pose AP。兩個起點各自跨三列共用。</p>',
+        '<div class="wrap" tabindex="0" role="region" aria-label="雙模型替換"><table><thead><tr>',
+        "".join(
+            '<th scope="col">' + t + "</th>"
+            for t in ("對照", "種子", "起點", "只換 YOLO", "只換姿態", "都換")
+        ),
+        "</tr></thead><tbody>",
+    ]
+    for row in rows:
+        text.append(
+            "<tr><td>"
+            + escape(row["family"])
+            + "</td><td>"
+            + str(row["seed"])
+            + "</td>"
+        )
+        for k in ("baseline", "yolo", "mamba", "both"):
+            x = row[k]
+            text.append("<td>" + ("—" if x is None else f"{x:.3f}") + "</td>")
+        text.append("</tr>")
+    text.extend(
+        [
+            "</tbody></table></div>",
+            "<p><strong>同位元</strong>從兩邊的 LSQ4 出發。替換的 YOLO 在融合區聯合學習權重和步階，MambaPose 則在前三區聯合學習。</p>",
+            "<p><strong>部署取捨</strong>從 YOLO 6/4/6/6 與 MambaPose 6/4/6/7 出發。換上相同的補訓 YOLO，姿態端改用 4/4/4/8 的兩區局部格寬組。這裡位元與方法一起改變。</p>",
+            '<p class="takeaway">破折號表示未完成。四格齊全後，將「都換」減掉兩個只換一邊的成績，再加回起點。差值能看出同時替換的效果是否偏離兩個單獨效果的總和。</p></div>',
+        ]
+    )
+    return "".join(text)
+
+
+def interim_status(dom, project):
+    """Separate the latest queue from earlier counts in the offline snapshot."""
+    root = project / C / "data/1227"
+    status = json.loads((root / "status.json").read_bytes())
+    jobs = (root / "jobs.csv").read_bytes()
+    if hashlib.sha256(jobs).hexdigest() != status["jobs_sha256"]:
+        raise ValueError("Queue snapshot changed")
+    entries = list(csv.DictReader(io.StringIO(jobs.decode("utf-8-sig"))))
+    done = [r for r in entries if r["status"] == "done"]
+    if len(entries) != status["total"] or len(done) != status["counts"]["done"]:
+        raise ValueError("Mismatched queue counts")
+    header = dom.select_one("#queue h1")
+    header.string = "補訓、封裝和串接各做到哪一步？"
+    header.attrs["class"] = "lesson-title"
+    stamp = status["updated"][5:16].replace("T", " ")
+    panel = [
+        '<div class="lesson-progress" id="latest-jobs">',
+        f'<p class="lead">台北時間 {stamp} 匯出。下表是匯出時的進度，離線檔不會自行更新。</p>',
+        f'<div class="row">後續實驗　{len(done)} / {len(entries)} 步已完成</div>',
+        '<div class="wrap" tabindex="0" role="region" aria-label="後續實驗進度"><table><thead><tr><th>階段</th><th>完成</th><th>合計</th><th>實際內容</th></tr></thead><tbody>',
+    ]
+    for phase, title, work in (
+        ("train", "YOLO 補訓", "15 次訓練與 15 份整數封裝"),
+        ("score", "YOLO 串接", "偵測、裁切、姿態評分各 15 次"),
+        ("baseball", "YOLO 球類", "檢查補訓對球和球棒的影響"),
+        ("external", "遮擋驗證", "用 OCHuman 檢查跨資料的表現"),
+        ("probe", "MambaPose 短測", "確認整數前向與梯度運算"),
+        ("pose-train", "MambaPose 補訓", "學習率短測、27 次訓練及 27 份整數封裝"),
+        ("pose-score", "固定 YOLO", "同一批 10,750 個人物框，每次 5,000 張"),
+        ("combined", "雙模型替換", "兩組四格比較，另沿用 7 份既有評分"),
+    ):
+        count = sum(r["phase"] == phase for r in done)
+        total = sum(r["phase"] == phase for r in entries)
+        panel.append(
+            f"<tr><td>{title}</td><td>{count}</td><td>{total}</td><td>{work}</td></tr>"
+        )
+    panel.extend(
+        [
+            "</tbody></table></div>",
+            '<p>另有 14 步 YOLO 校正補測已完成，獨立計數。補訓成績在 <a href="#mamba">02　MambaPose</a>，兩邊換模型的結果在 <a href="#system">03　兩者串接</a>。</p></div>',
+            "<h2>原始對照的工作與核對紀錄</h2>",
+        ]
+    )
+    head = BeautifulSoup("".join(panel), "html.parser")
+    for child in reversed(list(head.contents)):
+        header.insert_after(child.extract())
+
+
 def decorate(dom, doc=None, project=PROJECT):
     # Keep all previously published filters, matched trials and raw evidence reachable.
     done = doc is not None
@@ -309,6 +392,7 @@ def decorate(dom, doc=None, project=PROJECT):
 
     guide = chapters(project)
     fits = training(project) if not done else []
+    pairs = matched(project) if not done else []
     for tab, site in SITES.items():
         sec = dom.select_one("#" + tab)
         if tab == "home":
@@ -346,6 +430,10 @@ def decorate(dom, doc=None, project=PROJECT):
             shortcuts.append(
                 '<button type="button" data-guide-scroll="pose-progress">已完成的補訓</button>'
             )
+        if tab == "system" and pairs:
+            shortcuts.append(
+                '<button type="button" data-guide-scroll="pair-progress">補訓後一起換</button>'
+            )
         caption = (
             EXTRA[tab]
             if not done
@@ -370,6 +458,8 @@ def decorate(dom, doc=None, project=PROJECT):
                 parts(sec, controls(site, data(site), data(site, "method-key")))
         if tab == "mamba" and fits:
             parts(sec, progress(fits, payload))
+        if tab == "system" and pairs:
+            parts(sec, compare_models(pairs))
         if tab == "home":
             parts(sec, '<div class="guide-route">' + shortcuts[-1] + "</div>")
         next_id, next_title = NEXT[tab]
@@ -459,6 +549,10 @@ def extended_zip(original, project, workbook):
         src = project / M / "data" / (name + ".csv")
         if src.exists():
             base[M + "/guide/" + src.name] = src.read_bytes()
+    for name in ("jobs.csv", "status.json", "calibration-jobs.csv", "pairs.csv"):
+        f = project / C / "data/1227" / name
+        if f.is_file():
+            base[C + "/guide/" + name] = f.read_bytes()
     base["study.xlsx"] = workbook
     base["README.md"] = (
         """# 四區量化與完整串接
@@ -516,7 +610,7 @@ def interim(source, pdf, dest, project=PROJECT):
     dom.select_one("article header span").string = "從量化入門到實測驗證"
     dom.select_one("footer span").string = "可離線閱讀　·　工作紀錄只計已核對的實驗"
     dom.select_one('nav a[href="#queue"]').contents[-1].replace_with("實驗紀錄")
-    dom.select_one("#queue h1").string = "原始對照的工作與核對紀錄"
+    interim_status(dom, project)
     decorate(dom, None, project)
     (dest / "index.html").write_text(str(dom), encoding="utf-8")
     (dest / "study.zip").write_bytes(archive)

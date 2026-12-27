@@ -247,15 +247,99 @@ def curves(read):
         )
 
 
+def check_matched(read):
+    """Only finished jobs may fill a cell. Reuse identical controls across seeds."""
+    tasks = read(C, "jobs")
+    completed = {r["task"]: r["sha256"] for r in tasks if r["status"] == "done"}
+    fitted = {r["tag"]: r["qms"] for r in read(M, "grid-fit")}
+    original = {r["id"]: r for r in read(Y, "fusion-results")}
+    pose_results = [r for r in read(M, "grid-results") if r["seed"]]
+    for rec in pose_results:
+        tag = rec["pose"]
+        job = "pose_fit pose " + rec["arm"] + " " + rec["seed"]
+        require(
+            tag == "p27" + rec["arm"] + rec["seed"]
+            and rec["id"] == "compact-" + tag
+            and rec["boxes"] == "10750"
+            and fitted[tag] == rec["pose_sha"]
+            and completed[job] == rec["scores_sha"]
+            and 0 < float(rec["AP"]) < 100,
+            job,
+        )
+        original[rec["id"]] = rec
+    require(
+        len({r["pose"] for r in pose_results})
+        == len(pose_results)
+        == sum(t.startswith("pose_fit pose ") for t in completed),
+        "MambaPose receipts",
+    )
+    pairs = read(C, "pairs")
+    cells = {(r["family"], r["seed"], r["condition"]): r for r in pairs}
+    require(len(cells) == len(pairs), "duplicate paired cell")
+    by_det, by_pose, unique = {}, {}, {}
+    for s in ("1221", "1222", "1223"):
+        for f, d, p, m in (
+            ("lsq4", "ynlsq4", "lsq4", "p27uj" + s),
+            ("deployment", "compact", "w6467", "p27db" + s),
+        ):
+            for cond in ("baseline", "yolo", "mamba", "both"):
+                det, pose = (
+                    ("n27j" + s if cond in ("yolo", "both") else d),
+                    (m if cond in ("mamba", "both") else p),
+                )
+                code = det + "-" + pose
+                job = "pose_fit pair " + det + " " + pose
+                cell = cells.pop((f, s, cond), None)
+                new = job in completed
+                if not new and code not in original:
+                    require(cell is None, "unexpected incomplete cell", s, f, cond)
+                    continue
+                require(
+                    cell
+                    and cell["code"] == code
+                    and cell["det"] == det
+                    and cell["pose"] == pose
+                    and cell["new"] == str(new),
+                    code,
+                )
+                if new:
+                    require(cell["scores_sha"] == completed[job], job)
+                else:
+                    prior = original[code]
+                    for k in ("scores_sha", "det_sha", "pose_sha", "matches", "boxes"):
+                        require(prior[k] == cell[k], code, k)
+                    near(prior["AP"], cell["AP"])
+                det_key = (cell["det_sha"], cell["detections_sha"], cell["boxes"])
+                result = (cell["scores_sha"], cell["AP"])
+                require(
+                    by_det.setdefault(det, det_key) == det_key
+                    and by_pose.setdefault(pose, cell["pose_sha"]) == cell["pose_sha"]
+                    and unique.setdefault(code, result) == result,
+                    code,
+                )
+    require(
+        not cells
+        and len({r["code"] for r in pairs if r["new"] == "True"})
+        == sum(t.startswith("pose_fit pair ") for t in completed),
+        "paired receipts",
+    )
+    print(
+        f"已比對 {len(pose_results)} 次固定人框評分和 {len(unique)} 份雙模型配對結果。"
+    )
+
+
 def check(root, archive):
     def read(area, name):
         file = name + ".csv"
         folder = (
             "guide"
             if area + "/guide/" + file in archive.namelist()
-            else ("checks" if area == C else "1227")
+            else ("checks" if area == C and name not in ("jobs", "pairs") else "1227")
         )
-        raw = (root / area / "data" / file).read_bytes()
+        local = root / area / "data"
+        if area == C and name in ("jobs", "pairs"):
+            local = local / "1227"
+        raw = (local / file).read_bytes()
         require(raw == archive.read(f"{area}/{folder}/{file}"), area, file)
         return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
 
@@ -263,6 +347,7 @@ def check(root, archive):
         selection(area, read)
         matrices(area, read)
     curves(read)
+    check_matched(read)
     read(C, "screening")
     runpy.run_path(str(Path(__file__).with_name("guide_diagnostic.py")))["verify"](root)
     scores = {r["id"]: float(r["Pose_AP"]) for r in read(C, "AP")}
