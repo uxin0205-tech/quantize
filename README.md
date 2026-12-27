@@ -1,6 +1,8 @@
 # YOLO × MambaPose 整數量化
 
+<!-- study27 files -->
 [**5 頁結論與圖表**](03-Combined/summary.pdf) · [離線互動報告](index.html) · [33 組 QAT 對照表](03-Combined/data/QAT.csv) · [完整研究資料包](03-Combined/data/study.zip)
+<!-- end study27 files -->
 
 從 [**01　YOLO**](01-YOLO/) 找人，交給 [**02　MambaPose**](02-MambaPose/) 預測關節，最後看 [**03　兩者串接**](03-Combined/) 的精度、速度與容量。每一類先列結論，再放圖表、實驗步驟和程式入口。
 
@@ -14,8 +16,9 @@
 |---|---|---|
 | YOLO 融合區怎麼量化？人框、球與球棒各有何取捨？ | [量化方法與人框 QAT](01-YOLO/README.md) | [偵測與裁切](01-YOLO/code/) |
 | SS2D 和 Transformer 要分開處理嗎？座標監督有幫助嗎？ | [分區量化與座標 QAT](02-MambaPose/README.md) | [狀態、訓練與選格](02-MambaPose/code/) |
-| 整個系統該用哪一組？查表省多少？ | [68 組評分與部署](03-Combined/README.md) | [串接、查表與評分](03-Combined/code/) |
+| 整個系統該用哪一組？查表省多少？ | [串接評分與部署](03-Combined/README.md) | [串接、查表與評分](03-Combined/code/) |
 
+<!-- study27 results -->
 ![68 組串接模型的姿態精度、權重大小與吞吐量](03-Combined/figures/comparison.png)
 
 ## 1227 後續研究進行中
@@ -31,6 +34,7 @@ YOLO 已完成 [15 次完整串接與 16 次球類測試](01-YOLO/README.md)。�
 | 兩者串接 | 同時換兩個模型的效果能相加嗎？差值查表需要多少 FPGA 資源？ | [模型交叉實驗](03-Combined/code/02-comparisons/combination.py)已規劃。[查表電路](03-Combined/code/03-lookup-tables/fpga/)已完成多埠、時序、壓縮與記憶體配置的對照。 |
 
 本機執行 `python3 quantize.py status` 可讀目前處理到哪一步。GitHub 上的[進度紀錄](03-Combined/data/1227/status.json)反映上傳當時的狀態。
+<!-- end study27 results -->
 
 ## 1227 第一階段結果
 
@@ -47,7 +51,7 @@ YOLO 已完成 [15 次完整串接與 16 次球類測試](01-YOLO/README.md)。�
 
 ## 怎麼看完整報告
 
-下載 [單檔報告 index.html](index.html) 後用瀏覽器開啟。可離線篩選 68 組模型、展開每次訓練、看論文方法與配對區間。在 GitHub 上直接閱讀三個分類的 README 也能看到圖表。
+下載 [單檔報告 index.html](index.html) 後用瀏覽器開啟。可離線篩選模型、展開每次訓練、看論文方法與配對區間。在 GitHub 上直接閱讀三個分類的 README 也能看到圖表。
 
 以 system `6080a77`、5,000 張 COCO val2017、人物門檻 0.25、B1、Joint4 為共同基準。早期固定外部人框得到的 71.927 使用不同輸入，不能與串接 AP 混排。
 

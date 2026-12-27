@@ -6,7 +6,11 @@
 
 ![完整串接的容量、Pose AP 和影片速度](figures/comparison.png)
 
-## 1　模型如何選
+<!-- study27 results -->
+1227 的 [2 組交叉比較](code/02-comparisons/combination.py)會沿用同一批影像和原先固定的 3 個訓練種子。[進度](data/1227/status.json)與以下第一階段結果分開記錄。
+<!-- end study27 results -->
+
+## 1　第一階段的部署選擇
 
 | 用途 | 組合 ID | Pose AP | 與原版差值 | 權重 MB |
 |---|---|---:|---:|---:|

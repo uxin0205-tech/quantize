@@ -10,9 +10,11 @@
 
 ![非等距碼表的局部格寬和權重分布](figures/grid-spacing.svg)
 
+<!-- study27 results -->
 已從原始整數封裝核對全部 53 個矩陣、12,994,160 個權重。這些數據說明分布特徵，能否改善姿態仍須看正式驗證。固定精簡版 YOLO 人框的結果沿用[原始校正版本](../01-YOLO/README.md)，便於隔離 MambaPose 的影響。
 
 [起始碼表與各格數量](data/grid-start.json) · [9 種控制組設計](code/08-grid-qat/) · [外部遮擋測試](code/05-evaluation/ochuman/)
+<!-- end study27 results -->
 
 ![MambaPose 量化與座標監督的配對差](figures/methods.png)
 

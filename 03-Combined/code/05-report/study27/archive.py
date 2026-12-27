@@ -130,6 +130,7 @@ def details():
         "PROTOCOL",
         "POSE",
         "EXTERNAL",
+        "SIDES",
         "CALIBRATION",
         "DIAGNOSTICS",
         "TRANSITIONS",

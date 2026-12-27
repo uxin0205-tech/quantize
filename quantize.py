@@ -222,9 +222,16 @@ def check_rom_studies(files):
     )
     diagnosis = BOOK / "code/05-report/study27/verify_report.py"
     evidence = runpy.run_path(str(diagnosis))
-    evidence["check_transitions"](ROOT, files, ("01-YOLO",))
+    areas = (
+        ("01-YOLO", "02-MambaPose")
+        if (ROOT / "02-MambaPose/data/transitions.json").exists()
+        else ("01-YOLO",)
+    )
+    evidence["check_transitions"](ROOT, files, areas)
     if not json.loads((RECORDS / "status.json").read_bytes())["complete"]:
         evidence["check_thresholds"](ROOT, "yolo")
+        if (ROOT / "02-MambaPose/data/thresholds.json").is_file():
+            evidence["check_thresholds"](ROOT, "mamba")
     cases = json.loads((RECORDS / "pipeline.json").read_bytes())
     reduced = read_table(RECORDS / "pipeline.csv")
     if (
@@ -269,7 +276,10 @@ def check_shift(files, spec, controls):
         if r["mode"] == r["parent"]:
             if parent["sha256"] != r["sha256"]:
                 raise ValueError("使用了不同的查表控制組")
-        elif int(r["forced"]) + int(r["additional"]) != n or int(r["rejection_tests"]) != 55:
+        elif (
+            int(r["forced"]) + int(r["additional"]) != n
+            or int(r["rejection_tests"]) != 55
+        ):
             raise ValueError("差值向量數目或反例測試有異動")
     print("已核對相同欄位長度下的 4 組右移與翻轉比較。")
 
@@ -300,24 +310,34 @@ def check_inputs():
         or len({r["pose_sha"] for r in outcomes.values()}) != 1
         or len(changes) != 4
         or {(r["before"], r["after"], r["metric"]) for r in changes}
-        != {(a, b, m) for a, b in (("balanced", "r27b"), ("compact", "r27c"))
-            for m in ("person", "pose")}
+        != {
+            (a, b, m)
+            for a, b in (("balanced", "r27b"), ("compact", "r27c"))
+            for m in ("person", "pose")
+        }
     ):
         raise ValueError("校正對照或姿態模型不符")
     jobs = read_table(RECORDS / "calibration-jobs.csv")
-    checks = {"detect": "detections_sha", "pose": "scores_sha",
-              "ball": "sports_sha256", "reference": "sports_sha256"}
+    checks = {
+        "detect": "detections_sha",
+        "pose": "scores_sha",
+        "ball": "sports_sha256",
+        "reference": "sports_sha256",
+    }
     for job, step in zip(jobs, info["schedule"], strict=True):
         key = checks.get(job["action"])
         if (
-            job["state"] != "done" or len(job["sha256"]) != 64
+            job["state"] != "done"
+            or len(job["sha256"]) != 64
             or any(job[k] != v for k, v in step.items())
             or (key and job["sha256"] != outcomes[job["input"]][key])
         ):
             raise ValueError("14 步校正補測紀錄不一致")
     for item in changes:
         metric = "person_AP" if item["metric"] == "person" else "AP"
-        diff = float(outcomes[item["after"]][metric]) - float(outcomes[item["before"]][metric])
+        diff = float(outcomes[item["after"]][metric]) - float(
+            outcomes[item["before"]][metric]
+        )
         if abs(diff - float(item["difference"])) > 1e-7:
             raise ValueError("校正前後 AP 差值錯置")
     for subset, n in (("train", 192), ("check", 64)):
@@ -527,6 +547,20 @@ def study_status():
     else:
         count = 0
     print(f"  另計 YOLO 人框校正補測　{count} / {addition['n']}")
+    if live and (file := STUDY / "closing.json").is_file():
+        state = json.loads(file.read_bytes())
+        label = {
+            "running": "執行中",
+            "stopped": "已中止，請檢查執行紀錄",
+            "generated": "已產生本機圖表與報告",
+            "verified": "整份報告已核對",
+            "published": "已上傳並核對遠端版本",
+        }[state["status"]]
+        step = state.get("active") or ""
+        print(f"  後續評分與報告　{label}　{step}".rstrip())
+        print(f"  最後記錄　{state['updated']}")
+        if state.get("outputs"):
+            print("  本機報告　.work/quantize/runs/final06/study27/share/index.html")
 
 
 def main():

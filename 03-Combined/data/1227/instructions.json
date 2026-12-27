@@ -1,0 +1,31 @@
+{
+  "profile": "n27s1221",
+  "shape": "224x672",
+  "entries": 91,
+  "tool": {
+    "machine": "72b12f80bae573270f5ef9cd5f1a2028e6b4ac71e99e8452e8146e251d89724f",
+    "tool": "1080bc909a3020761ff4c78a9b7bd9b4937bdb9c0978709cbe52381de612a1f2",
+    "checker": "a1243b295d05e6e999756b12d9248e00c8b41b364e9c0a99282293d952251e94"
+  },
+  "index": "ae0c7ec67fef3a460627f472ea268ceb17a7b2c4b33a5198fecc332ae6f6ffa2",
+  "functions": {
+    "_depth": 308,
+    "_matmul": 4,
+    "_product": 1996,
+    "_quotient": 123,
+    "_recode": 1,
+    "_silu": 1
+  },
+  "direct_equals_cached": true,
+  "controls": {
+    "new_binary": true,
+    "missing": true,
+    "corrupt": true,
+    "function": true,
+    "mma": true
+  },
+  "full_checks": 2433,
+  "old_driver": "6eddf2be4b54a11233f822a6c18673c003da1105c9583817d10f60b2b51ee148",
+  "new_driver": "7b97702d2e084b6f3459181a222013ba9db31fc7068679eb8be729e9621178eb",
+  "all_direct": false
+}

@@ -99,19 +99,19 @@
 98,external,mambapose,external pose compact site1223v,done,0f417a9d15804ca74342650d85ee801e0e2b9f47beac4d6bd31da481998ee19c,1,646.8,150.2,206.0,2026-12-27T21:12:06+08:00,2026-12-27T21:22:53+08:00
 99,external,mambapose,external pose compact cr1223s,done,6d596ad9622cd1df80216921b05f39fc084878451e07169169c4e3cd26922334,1,646.1,150.2,206.0,2026-12-27T21:23:03+08:00,2026-12-27T21:33:50+08:00
 100,external,mambapose,external pose compact w6467,done,9e485ebfafc9dfc79e5de1fcf9927ea22df7186cd272443d106cbe95af49508b,1,666.4,154.1,228.0,2026-12-27T21:34:00+08:00,2026-12-27T21:45:06+08:00
-101,external,yolo,external detect balanced,running,,,,,,,
-102,external,cpu,external crop balanced,pending,,,,,,,
-103,external,mambapose,external pose balanced vector,pending,,,,,,,
-104,external,mambapose,external pose balanced cr1221s,pending,,,,,,,
-105,external,mambapose,external pose balanced site1222v,pending,,,,,,,
-106,external,mambapose,external pose balanced cr1222s,pending,,,,,,,
-107,external,mambapose,external pose balanced site1223v,pending,,,,,,,
-108,external,mambapose,external pose balanced cr1223s,pending,,,,,,,
-109,external,mambapose,external pose balanced w6467,pending,,,,,,,
-110,external,yolo,external detect w8,pending,,,,,,,
-111,external,cpu,external crop w8,pending,,,,,,,
-112,external,mambapose,external pose w8 w8,pending,,,,,,,
-113,external,mambapose,external pose gt vector,pending,,,,,,,
+101,external,yolo,external detect balanced,done,9d33d90b0cc1dfee91ab49e461f0621aa904c2f93851a8fdec83d108ba0462ff,1,600.1,127.0,292.0,2026-12-27T21:45:16+08:00,2026-12-27T21:55:16+08:00
+102,external,cpu,external crop balanced,done,bccaed39c20bc5f2e25e935a838860bc0994cd49e4a890a15ca498fe3f89b6c6,,9.3,,,2026-12-27T21:55:16+08:00,2026-12-27T21:55:26+08:00
+103,external,mambapose,external pose balanced vector,done,9984f68b21f4bae61ace85e09ec0bc62753a1ba51d8e603da3d96756f0abbd95,1,652.7,150.2,206.0,2026-12-27T21:55:36+08:00,2026-12-27T22:06:29+08:00
+104,external,mambapose,external pose balanced cr1221s,done,d4eab95c6c557412930e3330e91dbf339d71a412fce7f2edf3156271e115c4ce,1,653.4,150.2,206.0,2026-12-27T22:06:39+08:00,2026-12-27T22:17:32+08:00
+105,external,mambapose,external pose balanced site1222v,done,97a2f45b32f17cecb6eb1a41bd7ab43262a27ad2e4889ebda9886d6c7d6a1928,1,653.4,150.2,206.0,2026-12-27T22:17:42+08:00,2026-12-27T22:28:36+08:00
+106,external,mambapose,external pose balanced cr1222s,done,61d2a45295e0a143018c9e2627de26242aba0b6f96c97161e16621589158c47b,1,654.2,150.2,206.0,2026-12-27T22:28:46+08:00,2026-12-27T22:39:40+08:00
+107,external,mambapose,external pose balanced site1223v,done,e2d3b56227d90a32d87888c05a91ec7c38fcf35fbe637ec8a313f2555a21dc8a,1,654.3,150.2,206.0,2026-12-27T22:39:50+08:00,2026-12-27T22:50:44+08:00
+108,external,mambapose,external pose balanced cr1223s,done,422adb63e525d2203a44650ecebb42204474a6d18e781747a13d37314fcb1d2d,1,653.8,150.2,206.0,2026-12-27T22:50:55+08:00,2026-12-27T23:01:48+08:00
+109,external,mambapose,external pose balanced w6467,done,ed07cd673f1f664ae11437fd0cd8354586743c66f3f97f8fd661a034ba6ad9a5,1,673.0,154.1,228.0,2026-12-27T23:01:59+08:00,2026-12-27T23:13:12+08:00
+110,external,yolo,external detect w8,done,bfd6f90da032f5d298f40ba5b50af9fae292ca73e303014e2edc9607a4ba5b4e,1,424.7,131.9,294.0,2026-12-27T23:13:22+08:00,2026-12-27T23:20:26+08:00
+111,external,cpu,external crop w8,done,2db742e2f9a8ca8d5fee481e86c24adf0388ecee950e4755b56b47f7a3477f1b,,9.4,,,2026-12-27T23:20:26+08:00,2026-12-27T23:20:36+08:00
+112,external,mambapose,external pose w8 w8,done,7a1d886c80d9635c9e9d7e7eaca6347637a7740f7599ae026a8cb214838f6965,1,439.1,157.9,230.0,2026-12-27T23:20:46+08:00,2026-12-27T23:28:05+08:00
+113,external,mambapose,external pose gt vector,running,,,,,,,
 114,external,mambapose,external pose gt cr1221s,pending,,,,,,,
 115,external,mambapose,external pose gt site1222v,pending,,,,,,,
 116,external,mambapose,external pose gt cr1222s,pending,,,,,,,

@@ -59,6 +59,8 @@ CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.cal_results
 
 ## 2　外部驗證、MambaPose 與串接
 
+下列指令列出各階段入口。若使用後面的單次佇列，請在 `pose_queue train` 後先做 MambaPose 權重核對，將固定人框評分、交叉評分與收尾一併交給 `study27.finish score`。這兩條路徑使用相同的評分程式，只需執行其中一條。
+
 ```bash
 python3 -B -m study27.outer
 CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.check_pose_grid
@@ -112,6 +114,8 @@ python3 -B -m study27.workbook
 python3 -B -m study27.archive
 python3 -B -m study27.book
 python3 -B -m study27.web
+python3 -B -m study27.summary
+python3 -B -m study27.bundle
 ```
 
 核對指令需要當時的 Triton 快取。程式會逐一重讀不同的 `.cubin`，比對當時的 SASS 摘要與指令統計。這涵蓋有留下紀錄的自訂 Triton 核心。未涵蓋無法展開的供應商函式、訓練、影像處理及評分。模型檔的位元配置、推論時的型別及機器指令分開核對，三者的範圍不同。
@@ -123,6 +127,30 @@ python3 -B -m study27.web
 **逐人檢查**　[達標門檻分析](../../02-comparisons/THRESHOLDS.md)拆開新增或流失的人和兩邊都有配對的人。每個模型的 42 個對照都要在 OKS 0.75 重現原逐人分析，另外檢查其他 9 個定位門檻。此處計算姿態去重前的達標人數，正式 AP 沿用完整評分。
 
 配對瀏覽器將原系統、固定原版人框及整數串接分開。探索比較以同一批影像重抽 10,000 次，分別產生 Pose AP 和 F1 的兩兩 95% 百分位區間。另以每次重抽後「各模型分數減去各自原始分數」的最大值減最小值，取這個範圍的第 95 百分位，提供各指標所有模型差的共同誤差半寬。這項全組檢視比逐對區間保守，僅作探索診斷。事前指定的主要比較仍使用各研究計畫中的校正區間。種子平均是三份獨立評分的平均，沒有合併模型輸出。
+
+## 4　將剩餘評分與本機報告接成單次工作
+
+完整工作區已完成 YOLO、補測、外部驗證、MambaPose 的訓練及封裝時，可使用 [finish.py](finish.py) 接手。先完成前述 YOLO 與 OCHuman 分析，以及 `inspect_pose`、`rom_binding mamba`、`transitions mamba`、`transition_plot mamba` 四項核對。從 Git 工作區建立的 `.work/quantize/` 內執行。
+
+```bash
+python3 -B -m study27.finish plan
+python3 -B -u -m study27.finish score
+```
+
+第一行只列出順序。第二行先做 27 次固定精簡版人框評分，再做 13 次交叉評分。它會核對已完成工作的雜湊及分段輸出，無須重新訓練。若 GPU 因他人使用或記憶體餘量不足而讓出，會回到原本的空卡條件重新等候。其他錯誤會停止這次工作。
+
+最後將 GPU 隱藏，逐項重算配對統計、整理稽核、產生圖表並組合完整資料包。只需重建收尾部分時，使用 `python3 -B -u -m study27.finish report`。這個入口先核對所有 215 步已完成。兩種入口都只建立本機成果，不會自行提交或推送 Git。
+
+從根目錄使用 `python3 quantize.py status` 查看工作進度。收尾資料在 `.work/quantize/runs/final06/study27/`。
+
+| 檔案 | 用途 |
+|---|---|
+| `closing.json` | 目前階段、已完成的指令與結果檔摘要 |
+| `share/index.html` | 可離線開啟的互動報告 |
+| `share/03-Combined/` | PDF、Excel 及 `data/study.zip` |
+| `publication.json` | 通過核對的獨立副本目錄與變更檔案清單 |
+
+[產生三份閱讀入口](../../05-report/study27/summary.py)和[組裝獨立副本](../../05-report/study27/bundle.py)使用既有研究表格。獨立副本會檢查程式清單、文件連結、PDF 頁數、離線資源和 `python3 quantize.py verify`，不複製模型、資料集或執行快取。
 
 **訓練種子的敏感度。** 配對影像區間固定三個種子等權。另做事後檢查，從三個實測種子等機率、有放回選三次，列舉 27 種順序，對同一次影像抽樣套用每個順序。對照兩側共用種子和影像。這能檢查結論對三次實測的相對比重有多敏感，無法代表未來重訓的真實分布。正式推論仍用原來的配對區間。
 
