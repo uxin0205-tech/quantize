@@ -92,65 +92,65 @@ pose-score-1223-oks,done,score-cr1223o
 pose-compare,done,pose-score-1222-vector pose-score-1223-vector pose-score-1221-xy pose-score-1222-xy pose-score-1223-xy pose-score-1221-oks pose-score-1222-oks pose-score-1223-oks
 fit-cr1221j,done,prepare-1221
 pack-cr1221j,done,fit-cr1221j
-score-cr1221j,running,pack-cr1221j
-fit-cr1222j,todo,prepare-1222
-pack-cr1222j,todo,fit-cr1222j
-score-cr1222j,todo,pack-cr1222j
-fit-cr1223j,todo,prepare-1223
-pack-cr1223j,todo,fit-cr1223j
-score-cr1223j,todo,pack-cr1223j
-compare-joint,todo,compare-controls score-cr1221j score-cr1222j score-cr1223j score-cr1221x score-cr1222x score-cr1223x
-fit-cr1221s,todo,prepare-1221
-pack-cr1221s,todo,fit-cr1221s
-score-cr1221s,todo,pack-cr1221s
-fit-cr1222s,todo,prepare-1222
-pack-cr1222s,todo,fit-cr1222s
-score-cr1222s,todo,pack-cr1222s
-fit-cr1223s,todo,prepare-1223
-pack-cr1223s,todo,fit-cr1223s
-score-cr1223s,todo,pack-cr1223s
-compare-scale,todo,compare-controls score-cr1221s score-cr1222s score-cr1223s score-cr1221x score-cr1222x score-cr1223x
-fit-cr1221a,todo,prepare-1221
-pack-cr1221a,todo,fit-cr1221a
-score-cr1221a,todo,pack-cr1221a
-fit-cr1222a,todo,prepare-1222
-pack-cr1222a,todo,fit-cr1222a
-score-cr1222a,todo,pack-cr1222a
-fit-cr1223a,todo,prepare-1223
-pack-cr1223a,todo,fit-cr1223a
-score-cr1223a,todo,pack-cr1223a
-compare-agree,todo,compare-controls score-cr1221a score-cr1222a score-cr1223a score-cr1221x score-cr1222x score-cr1223x
-fit-cr1221d,todo,prepare-1221
-pack-cr1221d,todo,fit-cr1221d
-score-cr1221d,todo,pack-cr1221d
-fit-cr1222d,todo,prepare-1222
-pack-cr1222d,todo,fit-cr1222d
-score-cr1222d,todo,pack-cr1222d
-fit-cr1223d,todo,prepare-1223
-pack-cr1223d,todo,fit-cr1223d
-score-cr1223d,todo,pack-cr1223d
-compare-dual,todo,compare-controls score-cr1221d score-cr1222d score-cr1223d score-cr1221x score-cr1222x score-cr1223x
-fit-cr1221l,todo,prepare-1221
-pack-cr1221l,todo,fit-cr1221l
-score-cr1221l,todo,pack-cr1221l
-fit-cr1222l,todo,prepare-1222
-pack-cr1222l,todo,fit-cr1222l
-score-cr1222l,todo,pack-cr1222l
-fit-cr1223l,todo,prepare-1223
-pack-cr1223l,todo,fit-cr1223l
-score-cr1223l,todo,pack-cr1223l
-compare-low,todo,compare-controls score-cr1221l score-cr1222l score-cr1223l score-cr1221x score-cr1222x score-cr1223x
-fit-cr1221h,todo,prepare-1221
-pack-cr1221h,todo,fit-cr1221h
-score-cr1221h,todo,pack-cr1221h
-fit-cr1222h,todo,prepare-1222
-pack-cr1222h,todo,fit-cr1222h
-score-cr1222h,todo,pack-cr1222h
-fit-cr1223h,todo,prepare-1223
-pack-cr1223h,todo,fit-cr1223h
-score-cr1223h,todo,pack-cr1223h
-compare-high,todo,compare-controls score-cr1221h score-cr1222h score-cr1223h score-cr1221x score-cr1222x score-cr1223x
-pose-crowds,todo,pose-score-1222-vector pose-score-1223-vector pose-score-1221-xy pose-score-1222-xy pose-score-1223-xy pose-score-1221-oks pose-score-1222-oks pose-score-1223-oks compare-xy compare-oks compare-joint compare-scale compare-agree compare-dual compare-low compare-high
+score-cr1221j,done,pack-cr1221j
+fit-cr1222j,done,prepare-1222
+pack-cr1222j,done,fit-cr1222j
+score-cr1222j,done,pack-cr1222j
+fit-cr1223j,done,prepare-1223
+pack-cr1223j,done,fit-cr1223j
+score-cr1223j,done,pack-cr1223j
+compare-joint,done,compare-controls score-cr1221j score-cr1222j score-cr1223j score-cr1221x score-cr1222x score-cr1223x
+fit-cr1221s,done,prepare-1221
+pack-cr1221s,done,fit-cr1221s
+score-cr1221s,done,pack-cr1221s
+fit-cr1222s,done,prepare-1222
+pack-cr1222s,done,fit-cr1222s
+score-cr1222s,done,pack-cr1222s
+fit-cr1223s,done,prepare-1223
+pack-cr1223s,done,fit-cr1223s
+score-cr1223s,done,pack-cr1223s
+compare-scale,done,compare-controls score-cr1221s score-cr1222s score-cr1223s score-cr1221x score-cr1222x score-cr1223x
+fit-cr1221a,done,prepare-1221
+pack-cr1221a,done,fit-cr1221a
+score-cr1221a,done,pack-cr1221a
+fit-cr1222a,done,prepare-1222
+pack-cr1222a,done,fit-cr1222a
+score-cr1222a,done,pack-cr1222a
+fit-cr1223a,done,prepare-1223
+pack-cr1223a,done,fit-cr1223a
+score-cr1223a,done,pack-cr1223a
+compare-agree,done,compare-controls score-cr1221a score-cr1222a score-cr1223a score-cr1221x score-cr1222x score-cr1223x
+fit-cr1221d,done,prepare-1221
+pack-cr1221d,done,fit-cr1221d
+score-cr1221d,done,pack-cr1221d
+fit-cr1222d,done,prepare-1222
+pack-cr1222d,done,fit-cr1222d
+score-cr1222d,done,pack-cr1222d
+fit-cr1223d,done,prepare-1223
+pack-cr1223d,done,fit-cr1223d
+score-cr1223d,done,pack-cr1223d
+compare-dual,done,compare-controls score-cr1221d score-cr1222d score-cr1223d score-cr1221x score-cr1222x score-cr1223x
+fit-cr1221l,done,prepare-1221
+pack-cr1221l,done,fit-cr1221l
+score-cr1221l,done,pack-cr1221l
+fit-cr1222l,done,prepare-1222
+pack-cr1222l,done,fit-cr1222l
+score-cr1222l,done,pack-cr1222l
+fit-cr1223l,done,prepare-1223
+pack-cr1223l,done,fit-cr1223l
+score-cr1223l,done,pack-cr1223l
+compare-low,done,compare-controls score-cr1221l score-cr1222l score-cr1223l score-cr1221x score-cr1222x score-cr1223x
+fit-cr1221h,done,prepare-1221
+pack-cr1221h,done,fit-cr1221h
+score-cr1221h,done,pack-cr1221h
+fit-cr1222h,done,prepare-1222
+pack-cr1222h,done,fit-cr1222h
+score-cr1222h,done,pack-cr1222h
+fit-cr1223h,done,prepare-1223
+pack-cr1223h,done,fit-cr1223h
+score-cr1223h,done,pack-cr1223h
+compare-high,done,compare-controls score-cr1221h score-cr1222h score-cr1223h score-cr1221x score-cr1222x score-cr1223x
+pose-crowds,done,pose-score-1222-vector pose-score-1223-vector pose-score-1221-xy pose-score-1222-xy pose-score-1223-xy pose-score-1221-oks pose-score-1222-oks pose-score-1223-oks compare-xy compare-oks compare-joint compare-scale compare-agree compare-dual compare-low compare-high
 timing-s16,reused,lut-s16
 timing-m04,reused,lut-m04
 stream-run-w8-w8-1,reused,

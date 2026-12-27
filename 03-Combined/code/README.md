@@ -20,7 +20,7 @@ python3 quantize.py status
 python3 quantize.py verify
 ```
 
-第一行優先讀取本機進度。沒有訓練目錄時，顯示 1226 上傳當時的狀態。第二行核對程式和原始報告素材的內容與路徑，不執行模型。
+第一行優先讀取本機進度。沒有訓練目錄時，顯示 1227 上傳當時的狀態。第二行核對程式和原始報告素材的內容與路徑，不執行模型。
 
 ## 要重現訓練或評分
 
@@ -35,12 +35,21 @@ python3 quantize.py verify
 
 要重算本機實驗，還需具備相同版本的 system 6080a77、YOLO 與 MambaPose 虛擬環境、COCO 與棒球資料、原始模型及前置結果。執行時使用 `.work/system`、`.work/yolo`、`.work/mambapose`，後兩者會在找到相鄰專案時建立本機連結。上游版本、模型雜湊和目錄定義見 [protocol.py](04-queue/protocol.py)。這些本機輸入不隨公開倉庫發佈。不要在已運行的佇列旁啟動第二份。
 
-## 更新目前的報告
+## 重建報告與圖表
+
+[追加工作](04-queue/followup.py) 保存原本 20 步的排程與當時截止時間。已完成的批次只讀取結果。[verify_studies.py](05-report/verify_studies.py) 從原始配對檔核對分數，[deployment_path.py](02-comparisons/deployment_path.py) 比較替換順序，[close_report.py](05-report/close_report.py) 產生包含向量圖表的頁面及資料包。
+
+若只需要重建 PDF，將 [study_pdf.py](05-report/study_pdf.py) 及 [study.zip](../data/study.zip) 複製到同一個空目錄，執行 `python3 -B study_pdf.py`。需要系統安裝 Cairo、Pango、librsvg 及 Noto Sans CJK TC，無須訓練環境。
+
+擁有完整的實驗資料和中間產物時，在專案根目錄依照下列順序執行。
 
 ```bash
-../mambapose/.venv/bin/python -B quantize.py run research06.report
+../mambapose/.venv/bin/python -B quantize.py run verify_studies
+../mambapose/.venv/bin/python -B quantize.py run close_report
+python3 -B quantize.py run study_pdf
+../mambapose/.venv/bin/python -B quantize.py run close_report
 python3 03-Combined/code/05-report/snapshot.py
 python3 03-Combined/code/05-report/figures.py
 ```
 
-第一行讀取本機實驗輸出並寫入 `.work/quantize/index.html`。後兩行分別更新匯出的 CSV 和 PNG。更新圖後應核對標題、數據和路徑清單，再決定要發佈的版本。公開版 `index.html` 保留上傳當時的紀錄。
+兩次建立頁面分別用於匯出最新資料包，以及嵌入從該資料包重建的 PDF。最後兩行更新 GitHub 的頁面、圖表和發布資料。程式與輸入素材用 [paths.csv](paths.csv) 核對版本，更新後請同步核對雜湊。

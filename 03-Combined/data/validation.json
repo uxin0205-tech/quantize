@@ -1,0 +1,19 @@
+{
+  "source": "02261bc969d19500d44c98995ae49cb442c094bc60d46b52d5eba09a00967115",
+  "main": 164,
+  "followup": 20,
+  "rom": {
+    "original": 212418,
+    "compressed": 145443,
+    "tables": 25
+  },
+  "delta": true,
+  "unique_pose_evaluations": 124,
+  "draw_sets": 63,
+  "pose_contrasts": 17,
+  "deployment_contrasts": 6,
+  "extra_bbox": 15,
+  "script": "fd9b9db86b4cac30430594f429e6350cf4f5fc9fd48ec29a8428e13ac54841be",
+  "AP": "858a55d2e22f70e0a5fe3830aa1ceac6f24060b5aac972313be5f1b6130b1d87",
+  "effects": "a4498007c586c1565af0412dccff32f9193558fd22ebabe07903aba3192284b2"
+}

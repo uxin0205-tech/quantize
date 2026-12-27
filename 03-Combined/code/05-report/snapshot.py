@@ -1,8 +1,12 @@
 """Capture published indicators without copying user paths, run logs, images or weights."""
 
+import base64
 import csv
+import hashlib
 import json
 import sys
+import zipfile
+from collections import Counter
 from pathlib import Path
 from statistics import median
 
@@ -83,10 +87,88 @@ def paired():
     write(M / "paired.csv", columns, tests)
 
 
+def evidence():
+    """Export the closed study from the exact archive embedded in the offline view."""
+    audit = Q / "audit"
+    raw = (audit / "study.zip").read_bytes()
+    pdf = (audit / "summary.pdf").read_bytes()
+    report = (RUN.parents[2] / "index.html").read_bytes()
+    if any(base64.b64encode(blob) not in report for blob in (raw, pdf)):
+        raise ValueError("The live page, archive and PDF are from different exports")
+    files = {
+        "01-YOLO": (
+            Y,
+            {
+                "folds/scores": "holdout",
+                "projection/scores": "projection",
+                "projection/train": "projection-train",
+                "geometry/effects": "annotated-effects",
+            },
+        ),
+        "02-MambaPose": (
+            M,
+            {
+                "oks/thresholds": "oks-thresholds",
+                "oks/deltas": "oks-deltas",
+                "oks/bands": "oks-bands",
+            },
+        ),
+        "03-Combined": (
+            C,
+            {
+                "checks/AP": "AP",
+                "checks/QAT": "QAT",
+                "checks/effects": "effects",
+                "deployment/scores": "deployment",
+                "cross/scores": "cross",
+            },
+        ),
+    }
+    with zipfile.ZipFile(audit / "study.zip") as z:
+        seen = set()
+        for line in z.read("SHA256SUMS").decode().splitlines():
+            digest, path = line.split("  ")
+            if path in seen or hashlib.sha256(z.read(path)).hexdigest() != digest:
+                raise ValueError(path)
+            seen.add(path)
+        if seen != set(z.namelist()) - {"SHA256SUMS"} or len(seen) + 1 != len(
+            z.namelist()
+        ):
+            raise ValueError("Incomplete archive")
+        for name, (folder, mapping) in files.items():
+            for src, dest in mapping.items():
+                (folder / (dest + ".csv")).write_bytes(z.read(f"{name}/{src}.csv"))
+            for src in z.namelist():
+                if src.startswith(name + "/") and src.endswith(".svg"):
+                    (folder.parent / "figures" / Path(src).name).write_bytes(
+                        z.read(src)
+                    )
+        for src, dest in (("checks/checks", "validation"), ("delta/verified", "delta")):
+            (C / (dest + ".json")).write_bytes(z.read("03-Combined/" + src + ".json"))
+        extra = json.loads(z.read("03-Combined/supplement/queue.json"))
+    if extra != read(Q / "followup/queue.json") or extra["state"] != "finished":
+        raise ValueError("Mismatched follow-up queue")
+    fields = ["id", "status", "start", "end", "elapsed", "exit_code", "sha256"]
+    write(C / "followup.csv", fields, ([r[k] for k in fields] for r in extra["jobs"]))
+    (C.parent / "summary.pdf").write_bytes(pdf)
+    (C / "study.zip").write_bytes(raw)
+    (BASE / "index.html").write_bytes(report)
+    return {
+        "updated": extra["updated"],
+        "counts": dict(Counter(r["status"] for r in extra["jobs"])),
+        "active": extra["active"],
+    }
+
+
 def main():
     q = read(Q / "04-main/queue.json")
-    if len(q["jobs"]) != 164:
-        raise ValueError("Different plan")
+    if (
+        len(q["jobs"]) != 164
+        or q["active"]
+        or sum(q["counts"].get(k, 0) for k in ("done", "reused")) != 164
+    ):
+        raise ValueError("The 1227 export requires a complete main queue")
+    extra = evidence()
     write(
         C / "progress.csv",
         ["id", "status", "after"],
@@ -98,6 +180,7 @@ def main():
             {
                 "updated": q["updated"],
                 "counts": counts,
+                "followup": extra,
                 "active": q["active"],
                 "protocol": "system 6080a77, COCO val2017, 5000, B1, Joint4, conf >= 0.25",
             },

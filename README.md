@@ -1,5 +1,7 @@
 # YOLO × MambaPose 整數量化
 
+[**5 頁結論與圖表**](03-Combined/summary.pdf) · [離線互動報告](index.html) · [33 組 QAT 對照表](03-Combined/data/QAT.csv) · [完整研究資料包](03-Combined/data/study.zip)
+
 從 [**01　YOLO**](01-YOLO/) 找人，交給 [**02　MambaPose**](02-MambaPose/) 預測關節，最後看 [**03　兩者串接**](03-Combined/) 的精度、速度與容量。每一類先列結論，再放圖表、實驗步驟和程式入口。
 
 **建議使用平衡版。** YOLO 採 7/4/7/7，MambaPose 採 6/4/6/7。兩份權重共 22.813 MB，比雙 W8 小 26.74%。串接 Pose AP 為 **70.663**，比原版 70.941 低 0.278。若只追求最高 AP，整數版最高為 70.735。
@@ -12,7 +14,20 @@
 
 ![68 組串接模型的姿態精度、權重大小與吞吐量](03-Combined/figures/comparison.png)
 
-## 只看結果
+## 1227 研究結果
+
+主佇列共 164 步，執行 116 步、沿用 48 步。另完成 20 步追加驗證。重算 [124 筆串接 Pose AP](03-Combined/data/AP.csv)，涵蓋原版、模型比較、訓練與控制組。以下差值均為 AP 點數。
+
+| 研究問題 | 觀察 | 怎麼判讀 |
+|---|---|---|
+| YOLO 人框如何訓練？ | 9 組既有 QAT 中，裁切加權比等權高 0.050。另做 108 組分折訓練及 12 組全訓練資料擬合。 | 拿掉種子 1223，增益降至 −0.0004。新增的 15 組投影只評估人框。 |
+| MambaPose 如何降低定位誤差？ | 8 種監督各訓練 3 次，人體尺度平均 69.249，向量基準 69.174。 | 8 個校正區間皆含零。人體尺度是待驗證的候選方法。 |
+| 同時修改兩個模型有效嗎？ | 12 次交叉評分，兩項監督同時更換提高 0.060，交互作用 −0.045。 | 仍無法確認兩個方法會互相增強。 |
+| INT16 基準加 INT8 差值省多少？ | 25 張表中 9 張適合壓縮。含標頭從 212,418 B 減到 145,443 B。 | 查表省 31.53%，10,639 個人框與 180,863 組關節輸出一致。原始權重大小不變，GPU 未加速。 |
+
+測試方法和信賴區間見[論文方法](03-Combined/methods.md)及[創新與消融](03-Combined/innovation/)。完整 LSQ 聯合訓練與獨立資料驗證另行研究。
+
+## 怎麼看完整報告
 
 下載 [單檔報告 index.html](index.html) 後用瀏覽器開啟。可離線篩選 68 組模型、展開每次訓練、看論文方法與配對區間。在 GitHub 上直接閱讀三個分類的 README 也能看到圖表。
 
@@ -21,6 +36,5 @@
 ## 使用模型與查進度
 
 - **本機部署**只看 `03-Combined/deployment/current/`。兩個模型、差值查表與讀取範例都在同一處。詳見[部署說明](03-Combined/deployment/README.md)。
-- **1226 版進度**見[逐項狀態](03-Combined/data/progress.csv)與[記錄時間](03-Combined/data/snapshot.json)。尚未完成的實驗不算成績。原本的資料集、模型、虛擬環境與訓練快取留在本機。
-- **本機最新狀態**可執行 `python3 quantize.py status`，或開啟 `03-Combined/live.html`。本機報告會隨背景工作更新，GitHub 保留提交當下的版本。
-- **論文寫作**可從[方法、分區、配對檢定與限制](03-Combined/methods.md)和[創新消融](03-Combined/innovation/)開始。
+- **1227 完成紀錄**見[主佇列](03-Combined/data/progress.csv)、[追加驗證](03-Combined/data/followup.csv)與[記錄時間](03-Combined/data/snapshot.json)。原始資料集、虛擬環境與訓練快取留在本機。
+- **本機核對**可執行 `python3 quantize.py status` 與 `python3 quantize.py verify`，不需要 GPU。[程式入口與重建步驟](03-Combined/code/README.md)說明各目錄的使用方式。

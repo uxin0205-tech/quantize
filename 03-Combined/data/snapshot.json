@@ -1,11 +1,16 @@
 {
-  "updated": "2026-12-26T22:08:10+08:00",
+  "updated": "2026-12-27T03:19:20+08:00",
   "counts": {
     "reused": 48,
-    "done": 57,
-    "running": 1,
-    "todo": 58
+    "done": 116
   },
-  "active": "score-cr1221j",
+  "followup": {
+    "updated": "2026-12-27T06:51:48+08:00",
+    "counts": {
+      "done": 20
+    },
+    "active": null
+  },
+  "active": null,
   "protocol": "system 6080a77, COCO val2017, 5000, B1, Joint4, conf >= 0.25"
 }

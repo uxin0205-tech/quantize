@@ -11,3 +11,7 @@
 | 5. 誤差診斷 | [geometry.py](04-evaluation/geometry.py)、[roi_paths.py](04-evaluation/roi_paths.py) | 邊界變化經裁切與座標映回後造成多少影響？ |
 
 本機以 YOLO 虛擬環境讀取偵測器。完整串接的姿態評分使用 MambaPose 環境。分組校準與碼表搜尋程式放在[共用方法](../../03-Combined/code/02-comparisons/)。
+
+## 1227 追加驗證
+
+[四折留出](03-crop-qat/check_crop.py) 使用快取特徵比較加權方式。[人框投影](03-crop-qat/projection_study.py) 比較編碼與輸出倍率的更新方式。[人工框核對](04-evaluation/label_geometry.py) 比較 25 組都命中的標註。 [模組還原與執行方式](../../03-Combined/code/README.md)

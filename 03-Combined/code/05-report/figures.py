@@ -88,38 +88,45 @@ def model(folder, label, title, subtitle, data, key):
             weight="bold" if i == 0 else "normal",
             transform=ax.get_yaxis_transform(),
         )
-    ax = fig.add_axes([0.656, 0.225, 0.274, 0.389])
-    grid(ax)
     effect = read(folder / "data/paired.csv")
+    many = len(effect) > 4
+    ax = fig.add_axes(
+        [0.651, 0.202, 0.29, 0.481] if many else [0.656, 0.225, 0.274, 0.389]
+    )
+    grid(ax)
     h = max(0.21, max(abs(float(r[k])) for r in effect for k in ("lo", "hi")) * 1.15)
     ax.set_xlim(-h, h)
-    ax.set_ylim(len(effect) - 0.5, -0.5)
+    ax.set_ylim(len(effect) - 0.65, -0.75)
     ax.set_yticks([])
     ax.set_xticks([-0.2, -0.1, 0, 0.1, 0.2])
     ax.axvline(0, c=navy, lw=1, ls="--")
     ax.set_title(
-        "QAT　／　相對對照的 AP 差", fontsize=13, loc="left", pad=58, weight="bold"
+        "QAT　／　相對對照的 AP 差",
+        fontsize=13,
+        loc="left",
+        pad=16 if many else 48,
+        weight="bold",
     )
     for i, r in enumerate(effect):
         lo, v, hi = [float(r[k]) for k in ("lo", "delta", "hi")]
         ax.plot([lo, hi], [i, i], c=green, lw=2.6, marker="|", ms=11)
-        ax.scatter(v, i, s=87, c=green, zorder=3)
+        ax.scatter(v, i, s=46 if many else 87, c=green, zorder=3)
         ax.text(
             0,
-            i - 0.3,
+            i - (0.45 if many else 0.3),
             r["comparison"],
             transform=ax.get_yaxis_transform(),
-            fontsize=11.5,
+            fontsize=10 if many else 11.5,
             weight="bold",
             va="center",
         )
         ax.text(
             1,
-            i - 0.3,
+            i - (0.45 if many else 0.3),
             f"{v:+.3f}",
             ha="right",
             transform=ax.get_yaxis_transform(),
-            fontsize=12,
+            fontsize=10.5 if many else 12,
             va="center",
             color=green,
             weight="bold",
@@ -205,7 +212,7 @@ if __name__ == "__main__":
     model(
         Y,
         "01    /    YOLO  S16",
-        "融合區量化以 T4 領先，人框加權仍需驗證",
+        "融合區以 T4 領先，人框加權的增益不穩定",
         "左圖固定 MambaPose 6/4/6/7，只改 YOLO 融合區。右圖固定 YOLO 6/4/6/6，比較人框訓練方式。",
         "fusion.csv",
         "融合區",

@@ -1,12 +1,15 @@
 """Browse the snapshot or reconstruct the original, hash-checked experiment layout."""
 
 import argparse
+import base64
 import csv
 import hashlib
 import json
 import os
 import shutil
 import sys
+import zipfile
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -35,8 +38,58 @@ def verify():
     for v in records:
         f = ROOT / v["source"]
         if checksum(f) != v["sha256"]:
-            raise ValueError(f"與 1226 記錄不符，請檢查 {v['source']}")
+            raise ValueError(f"與程式清單不符，請檢查 {v['source']}")
     print(f"已核對 {len(records)} 個程式與研究檔案。")
+    verify_publication()
+
+
+def verify_publication():
+    data = BOOK / "data"
+    summary = json.loads((data / "snapshot.json").read_bytes())
+    page = (ROOT / "index.html").read_bytes()
+    for path in (data / "study.zip", BOOK / "summary.pdf"):
+        if base64.b64encode(path.read_bytes()) not in page:
+            raise ValueError(f"下載檔與網頁內容不一致 {path.name}")
+    with zipfile.ZipFile(data / "study.zip") as archive:
+        seen = set()
+        for line in archive.read("SHA256SUMS").decode().splitlines():
+            digest, name = line.split("  ")
+            if name in seen or hashlib.sha256(archive.read(name)).hexdigest() != digest:
+                raise ValueError(name)
+            seen.add(name)
+        if seen != set(archive.namelist()) - {"SHA256SUMS"} or len(seen) + 1 != len(
+            archive.namelist()
+        ):
+            raise ValueError("資料包清單不完整")
+        for name in ("AP", "QAT", "effects"):
+            if (
+                archive.read(f"03-Combined/checks/{name}.csv")
+                != (data / f"{name}.csv").read_bytes()
+            ):
+                raise ValueError(name)
+        for file in seen:
+            if file.endswith(".svg"):
+                category, name = file.split("/")
+                if (ROOT / category / "figures" / name).read_bytes() != archive.read(
+                    file
+                ):
+                    raise ValueError(file)
+    for file, state, n in (
+        ("progress", summary, 164),
+        ("followup", summary["followup"], 20),
+    ):
+        with (data / f"{file}.csv").open(encoding="utf-8-sig", newline="") as f:
+            records = list(csv.DictReader(f))
+        totals = Counter(x["status"] for x in records)
+        if (
+            state["active"]
+            or totals != state["counts"]
+            or set(totals) - {"done", "reused"}
+            or len({x["id"] for x in records}) != n
+            or len(records) != n
+        ):
+            raise ValueError(f"{file} 與收尾紀錄不符")
+    print(f"資料包 {len(seen)} 份檔案、報告、主佇列及追加佇列核對通過。")
 
 
 def prepare():
@@ -75,7 +128,7 @@ def status():
     else:
         with (BOOK / "data/progress.csv").open(encoding="utf-8-sig") as f:
             rows = list(csv.DictReader(f))
-        print("1226 上傳時的實驗紀錄")
+        print("1227 上傳時的實驗紀錄")
     for label, prefix in [
         ("整體", ""),
         ("YOLO QAT", "train-roi"),
@@ -88,6 +141,15 @@ def status():
     issues = [r["id"] for r in rows if r["status"] in ("failed", "blocked")]
     if issues:
         print("待處理", "、".join(issues))
+    extra = live.parents[1] / "followup/queue.json"
+    if extra.is_file():
+        followup = json.loads(extra.read_bytes())["jobs"]
+    elif not live.exists():
+        with (BOOK / "data/followup.csv").open(encoding="utf-8-sig") as f:
+            followup = list(csv.DictReader(f))
+    else:
+        return
+    print(f"追加驗證　{sum(j['status'] == 'done' for j in followup)} / {len(followup)}")
 
 
 def main():

@@ -1,7 +1,10 @@
 # Preserve the bytes checked by the historical experiment manifests.
 **/code/** -text
-*.csv -text
+*.csv -text whitespace=cr-at-eol
 *.png binary
 *.json -text
 *.html -text
 *.md -text
+*.pdf binary
+*.zip binary
+*.svg -text

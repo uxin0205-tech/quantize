@@ -18,3 +18,7 @@
 
 - [低位元權重與封裝](06-compression/) 包含 2 位元、分組倍率、選表、方向位元、成對編碼及固定容量測試。先從各目錄的 `*_study.py` 看設計，`*_report.py` 看指標。
 - [啟用值](07-activations/) 包含範圍校準、位元壓縮與推論驗證。對照[權重、輸入與跨層特徵](../history/README.md)理解所節省的是哪一部分。
+
+## 1227 追加驗證
+
+[OKS 門檻分析](05-evaluation/pose_bands.py) 使用既有配對紀錄，在 CPU 拆開 10 個 OKS 門檻。分析保留每個訓練種子的結果。 [模組還原與執行方式](../../03-Combined/code/README.md)
