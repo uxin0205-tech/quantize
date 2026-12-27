@@ -10,6 +10,7 @@ import shutil
 import sys
 import zipfile
 from collections import Counter
+from itertools import pairwise
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -94,6 +95,71 @@ def verify_study(records):
     print(
         f"1227 研究設計與 {len(rows)} 步紀錄已核對，完成 {snapshot['counts'].get('done', 0)} 步。"
     )
+    check_inputs()
+
+
+def read_table(path):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def check_inputs():
+    info = json.loads((RECORDS / "calibration.json").read_bytes())
+    y = ROOT / "01-YOLO/data"
+    labels = read_table(y / "label-check.csv")
+    masks = read_table(y / "mask-check.csv")
+    if (
+        (info["unique_images"], info["unique_boxes"]) != (511, 2032)
+        or info["n"] != len(info["schedule"])
+        or info["n"] != 14
+        or [(int(r["seed"]), int(r["annotations"])) for r in labels]
+        != [(1220, 507), (1221, 992), (1222, 534)]
+        or not all(
+            r["annotations"] == r["polygon"] == r["corrected_ge50"]
+            and float(r["corrected_min_iou"]) > 0.999
+            and r["v1"] != r["v2"]
+            for r in labels
+        )
+    ):
+        raise ValueError("校正圖和人框紀錄不符")
+    for subset, n in (("train", 192), ("check", 64)):
+        levels = {r["level"]: r for r in masks if r["subset"] == subset}
+        if (
+            set(levels) != {"P3", "P4", "P5", "all"}
+            or int(levels["all"]["maps"]) != n * 3
+        ):
+            raise ValueError("人物位置檢核不完整")
+        for k in ("uniform_pct", "teacher_pct", "rolled_pct"):
+            value = sum(float(levels[z][k]) for z in ("P3", "P4", "P5")) / 3
+            if abs(value - float(levels["all"][k])) > 1e-9:
+                raise ValueError("加權圖的統計不符")
+    grids = json.loads((ROOT / "02-MambaPose/data/grid-start.json").read_bytes())
+    for family in ("d", "u"):
+        parts = [g for g in grids if g["family"] == family]
+        if (
+            len(parts) != 3
+            or sum(g["count"] for g in parts) != 12994160
+            or sum(g["groups"] for g in parts) != 254672
+            or sum(g["matrices"] for g in parts) != 53
+        ):
+            raise ValueError("MambaPose 權重清單不符")
+        for group in parts:
+            values = group["alphabet"]
+            delta = [right - left for left, right in pairwise(values)]
+            units = [
+                (left + right) / 2
+                for left, right in zip(
+                    [delta[0], *delta], [*delta, delta[-1]], strict=True
+                )
+            ]
+            if (
+                len(values) != 16
+                or min(delta) <= 0
+                or units != group["unit"]
+                or sum(group["histogram"]) != group["count"]
+            ):
+                raise ValueError("量化碼表或權重數有誤")
+    print("已核對 3 份 YOLO 人框紀錄、6 份 MambaPose 碼表和 14 步補測清單。")
 
 
 def verify_publication():
@@ -244,6 +310,17 @@ def study_status():
                 prefix = "處理中" if flag == "running" else "待處理"
                 print(f"    {prefix}　{desc}")
     print(f"  合計　{total} / {plan['jobs']}")
+    addition = json.loads((RECORDS / "calibration.json").read_bytes())
+    file = STUDY / "calibration-queue.json"
+    if live and file.is_file():
+        jobs = json.loads(file.read_bytes())["jobs"]
+        count = sum(j["status"] == "done" for j in jobs)
+    elif (RECORDS / "calibration-jobs.csv").is_file():
+        jobs = read_table(RECORDS / "calibration-jobs.csv")
+        count = sum(j["state"] == "done" for j in jobs)
+    else:
+        count = 0
+    print(f"  另計 YOLO 人框校正補測　{count} / {addition['n']}")
 
 
 def main():

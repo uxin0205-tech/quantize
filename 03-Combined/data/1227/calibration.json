@@ -1,0 +1,83 @@
+{
+  "plan": "8cf36fe251b0b6bcb6442ff02d393d7771490c7904a9b2ecf13e260b15f700f5",
+  "labels": "383eada513987368c6636cf0a9e9f5c5e3d673423c6f0ed39f7d1400f4554dc9",
+  "n": 14,
+  "label_file": "person_keypoints_train2017.json",
+  "reference": "7fc1549d934547c470384d8a207c38707ca33fc016d00e33b795e408603af83e",
+  "unique_images": 511,
+  "unique_boxes": 2032,
+  "targets": "61968c6be93193ff0fec06d40b0c27e7e093c7cd465e8fcdaebb31b90ada7423",
+  "masks": "34386cfffa2a03370e86570a40380fd45b5a9164ae563da786267bc45befc700",
+  "schedule": [
+    {
+      "env": "yolo",
+      "action": "ptq",
+      "input": "replay"
+    },
+    {
+      "env": "yolo",
+      "action": "ptq",
+      "input": "correct"
+    },
+    {
+      "env": "yolo",
+      "action": "diagnostic",
+      "input": "both"
+    },
+    {
+      "env": "yolo",
+      "action": "reference",
+      "input": "balanced"
+    },
+    {
+      "env": "yolo",
+      "action": "pack",
+      "input": "r27b"
+    },
+    {
+      "env": "yolo",
+      "action": "detect",
+      "input": "r27b"
+    },
+    {
+      "env": "cpu",
+      "action": "crop",
+      "input": "r27b"
+    },
+    {
+      "env": "mambapose",
+      "action": "pose",
+      "input": "r27b"
+    },
+    {
+      "env": "yolo",
+      "action": "ball",
+      "input": "r27b"
+    },
+    {
+      "env": "yolo",
+      "action": "pack",
+      "input": "r27c"
+    },
+    {
+      "env": "yolo",
+      "action": "detect",
+      "input": "r27c"
+    },
+    {
+      "env": "cpu",
+      "action": "crop",
+      "input": "r27c"
+    },
+    {
+      "env": "mambapose",
+      "action": "pose",
+      "input": "r27c"
+    },
+    {
+      "env": "yolo",
+      "action": "ball",
+      "input": "r27c"
+    }
+  ]
+}

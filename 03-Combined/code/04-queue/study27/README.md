@@ -39,11 +39,24 @@ python3 -B -m study27.baseball
 
 清單雜湊鎖定各項比較。若已有同名工作，先看每步是否完成及輸入是否改動。重跑同一階段會核對已完成步驟並保留通過驗證的輸出。輸入或程式版本不相符會停止，避免拿不同版本的成績拼在一起。
 
+### YOLO 校正補測
+
+這組 [14 個步驟](../../../data/1227/calibration.json)從原本的 215 步分開記錄。保留原始 v1 清單和參數庫，所有補測另存。先讀[補測設計與標註影響範圍](../../../../01-YOLO/code/06-calibration/)。只在第一節的完整 COCO 串接結束後啟動補測 GPU 佇列。
+
+```bash
+CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.labels
+CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.attention
+CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.calibrate --register
+python3 -B -m study27.calibrate
+CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.cal_results
+```
+
 ## 2　外部驗證、MambaPose 與串接
 
 ```bash
 python3 -B -m study27.outer
 CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.check_pose_grid
+CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.inspect_pose --initial
 python3 -B -m study27.control mambapose pose_fit probe
 python3 -B -m study27.pose_queue train
 python3 -B -m study27.pose_queue score
@@ -61,12 +74,17 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 ../mambapose/.venv/bin/python -B -m study27.estimate yolo
 ../mambapose/.venv/bin/python -B -m study27.person_results
 ../mambapose/.venv/bin/python -B -m study27.person_results --baseball
+../mambapose/.venv/bin/python -B -m study27.coverage yolo
 ../mambapose/.venv/bin/python -B -m study27.external_results
+../mambapose/.venv/bin/python -B -m study27.inspect_pose
 ../mambapose/.venv/bin/python -B -m study27.estimate mamba
+../mambapose/.venv/bin/python -B -m study27.coverage mamba
 ../mambapose/.venv/bin/python -B -m study27.paired_results
 ../mambapose/.venv/bin/python -B -m study27.rom_binding reference
 ../mambapose/.venv/bin/python -B -m study27.rom_binding yolo
 ../mambapose/.venv/bin/python -B -m study27.rom_binding mamba
+../mambapose/.venv/bin/python -B -m study27.share --final
+../mambapose/.venv/bin/python -B -m study27.materials
 ```
 
 查表電路的執行順序另見 [FPGA 驗證](../../03-lookup-tables/fpga/README.md)。完成對應查表量測及模型核對後，`python3 -B -m study27.share` 可將方法、進度與已核對的摘要輸出至 `runs/final06/study27/share/`。

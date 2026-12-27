@@ -1,14 +1,14 @@
 {
   "complete": false,
-  "updated": "2026-12-27T12:59:34+08:00",
-  "last_completed": "2026-12-27T12:53:41+08:00",
+  "updated": "2026-12-27T13:34:14+08:00",
+  "last_completed": "2026-12-27T13:25:26+08:00",
   "total": 215,
   "counts": {
-    "done": 33,
+    "done": 36,
     "running": 1,
-    "pending": 41,
+    "pending": 38,
     "planned": 140
   },
-  "jobs_sha256": "261912849ab12f2d7e1345df4dbedf07568581530f45f1325374858450a3228f",
+  "jobs_sha256": "d43bd8bfe9eb56fafffddecb61adb4e96072b16df313d1d4ecb0654781eddb7a",
   "plan_sha256": "d965d975a31c08f206136972a22a3b264ec7929503523f230df08a633ddfb223"
 }

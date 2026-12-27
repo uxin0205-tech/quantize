@@ -191,3 +191,327 @@ def fusion_fit(fits):
         513,
         items,
     )
+
+
+def spacing(grids):
+    rows = {r["zone"]: r for r in grids if r["family"] == "d"}
+    items = []
+    for panel, (zone, title, color) in enumerate(
+        (("ss2d", "SS2D", COLOR), ("transformer", "Transformer", BLUE))
+    ):
+        r = rows[zone]
+        base = 250 + 222 * panel
+        labels = r["alphabet"]
+        hist = r["histogram"]
+        widths = r["unit"]
+        items.append(label(28, base - 116, title, 22, color=color, bold=True))
+        items.append(
+            label(
+                233,
+                base - 116,
+                f"{r['matrices']} 個矩陣  ·  {r['count']:,} 個權重",
+                17,
+                color=NOTE,
+            )
+        )
+        items.append(
+            label(
+                1069,
+                base - 116,
+                f"格寬 {min(widths):g} 至 {max(widths):g}  ·  平移後 {100 * r['different_after_roll'] / r['count']:.1f}% 改變",
+                17,
+                "end",
+                color,
+            )
+        )
+        for t in (0, 5, 10):
+            pos = base - t * 8.8
+            items.append(label(114, pos + 5, f"{t}%", 14, "end", NOTE))
+            items.append(line(130, pos, 1080, pos))
+        items.extend(
+            [
+                label(30, base + 28, "碼值", 16, bold=True),
+                label(30, base + 60, "格寬", 16, bold=True),
+            ]
+        )
+
+        def xx(x):
+            return 130 + (x + 135) * 3.52
+
+        for x, v, w in zip(labels, hist, widths, strict=True):
+            pos = xx(x)
+            high = v / r["count"] * 880
+            items.extend(
+                [
+                    box(pos - 11, base - high, 22, high, color, 0.85, 1),
+                    label(pos, base + 28, x, 14, "middle", INK, True),
+                    label(pos, base + 60, f"{w:g}", 14, "middle", color, True),
+                ]
+            )
+        if panel == 0:
+            items.append(line(28, base + 81, 1076, base + 81))
+    items.extend(
+        [
+            line(28, 562, 1077, 562),
+            label(
+                28,
+                594,
+                "每個權重用 4 位元選 16 個碼值之一。越靠兩端，碼值通常相隔越遠。柱高是訓練前落在各碼值的比例。",
+                17,
+                color=NOTE,
+            ),
+            label(
+                28,
+                622,
+                "局部格寬取兩側間距的平均，端點取最近間距。移位控制保留格寬分布，用來檢驗格寬是否需要對準原權重。",
+                17,
+                color=NOTE,
+            ),
+        ]
+    )
+    return canvas(
+        "MambaPose 同樣用 4 位元，格寬為何不同？",
+        "固定每區原有的 16 個整數碼值。只在訓練時依格寬調整權重更新幅度，推論不需要額外的格寬表。",
+        651,
+        items,
+    )
+
+
+def precision(
+    title, subtitle, rows, labels, ref, second="person_AP", second_title="人框 AP"
+):
+    items = [label(30, 119, "方法", 17, bold=True)]
+    columns = (348, 486, 624, 773, 917, 1078)
+    for x, name in zip(
+        columns,
+        ["種子 1221", "種子 1222", "種子 1223", "平均 AP", "差起點", second_title],
+        strict=True,
+    ):
+        items.append(label(x, 119, name, 16, "end", NOTE))
+    group = {}
+    for r in rows:
+        group.setdefault(r["arm"], []).append(r)
+    previous = None
+    for i, (arm, full) in enumerate(labels.items()):
+        start = ref[arm]
+        score = group[start][0]["AP"]
+        if start != previous:
+            items.append(line(28, 129 + i * 45, 1077, 129 + i * 45, NOTE, 1))
+            previous = start
+        v = sorted(group[arm], key=lambda r: r["seed"])
+        if len(v) != 3:
+            raise ValueError("Incomplete three-seed row")
+        mid = mean(r["AP"] for r in v)
+        sec = mean(r[second] for r in v)
+        change = mid - score
+        y = 158 + i * 45
+        if i % 2:
+            items.append(box(17, y - 26, 1077, 41, LIGHT, 0.3))
+        items.append(label(30, y, full, 17, bold=True))
+        for j, a in enumerate([*[r["AP"] for r in v], mid, change, sec]):
+            c = INK if j != 4 else (COLOR if a >= 0 else ORANGE)
+            items.append(
+                label(
+                    columns[j],
+                    y,
+                    f"{a:+.3f}" if j == 4 else f"{a:.3f}",
+                    18,
+                    "end",
+                    c,
+                    j in (3, 4),
+                )
+            )
+    stop = 141 + 45 * len(labels)
+    items.extend(
+        [
+            line(28, stop, 1078, stop),
+            label(
+                28,
+                stop + 32,
+                "種子與平均欄均為 COCO val2017 的串接 Pose AP。差起點使用未取整的分數計算。",
+                17,
+                color=NOTE,
+            ),
+        ]
+    )
+    return canvas(title, subtitle, stop + 61, items)
+
+
+def contrast_plot(title, subtitle, rows, tail):
+    from math import ceil, log10
+
+    peak = max(abs(x) for _, v in rows for x in (v["difference"], *v["ci"]))
+    base = 10.0 ** (ceil(log10(max(1e-6, peak))) - 2)
+    limit = ceil(peak / (2 * base)) * (2 * base)
+    height = 51 * len(rows)
+    items = [
+        label(26, 117, "分數差異", 17, bold=True),
+        label(1080, 117, "估計值  [下限, 上限]", 16, "end", NOTE),
+    ]
+
+    def pos(v):
+        return 576 + 219 * v / limit
+
+    for t in (-1, -0.5, 0, 0.5, 1):
+        v = t * limit
+        x = pos(v)
+        items.extend(
+            [
+                line(x, 132, x, 141 + height, NOTE if t == 0 else LIGHT),
+                label(
+                    x,
+                    166 + height,
+                    f"{v:+.3f}".rstrip("0").rstrip(".") if t else "0",
+                    15,
+                    "middle",
+                    NOTE,
+                ),
+            ]
+        )
+    for i, (name, v) in enumerate(rows):
+        y = 159 + 51 * i
+        lo, hi = v["ci"]
+        center = v["difference"]
+        color = NOTE if lo <= 0 <= hi else (COLOR if center > 0 else ORANGE)
+        items.extend(
+            [
+                label(27, y + 6, name, 16.7, bold=True),
+                line(pos(lo), y, pos(hi), y, color, 3.4),
+                line(pos(lo), y - 7, pos(lo), y + 7, color, 2),
+                line(pos(hi), y - 7, pos(hi), y + 7, color, 2),
+                f'<circle cx="{pos(center):.2f}" cy="{y}" r="6.8" fill="{color}" stroke="#fff" stroke-width="1.1"/>',
+                label(
+                    1080,
+                    y + 6,
+                    f"{center:+.3f}  [{lo:+.3f}, {hi:+.3f}]",
+                    16.4,
+                    "end",
+                    color,
+                    True,
+                ),
+            ]
+        )
+    items.extend(
+        [
+            label(28, 206 + height, tail, 16.5, color=NOTE),
+            label(
+                28,
+                235 + height,
+                "區間涵蓋零時用灰色。區間只反映影像抽樣的變化，沒有涵蓋未來重訓的變異。",
+                16.5,
+                color=NOTE,
+            ),
+        ]
+    )
+    return canvas(title, subtitle, height + 264, items)
+
+
+def grounding(doc, masks):
+    items = [
+        label(28, 122, "①   校正用座標和原始 COCO 人框的重疊率", 20, bold=True),
+        label(29, 157, "種子", 16, color=NOTE),
+        label(166, 157, "人框數", 16, "end", NOTE),
+        label(212, 157, "平均 IoU", 16, color=NOTE),
+        label(748, 157, "舊讀法", 16, "end", ORANGE, True),
+        label(904, 157, "外接框", 16, "end", COLOR, True),
+        label(1078, 157, "最低 IoU", 16, "end", NOTE),
+    ]
+    for idx, row in enumerate(doc["sets"]):
+        y = 193 + 55 * idx
+        items.extend(
+            [
+                label(29, y + 6, row["seed"], 17, bold=True),
+                label(166, y + 6, row["annotations"], 17, "end"),
+                box(212, y - 16, 390, 13, LIGHT, 0.5),
+                box(212, y - 16, 390 * row["old_mean_iou"], 13, ORANGE),
+                box(212, y + 2, 390 * row["corrected_mean_iou"], 13, COLOR),
+                label(748, y + 6, f"{row['old_mean_iou']:.5f}", 17, "end", ORANGE),
+                label(
+                    904,
+                    y + 6,
+                    f"{row['corrected_mean_iou']:.5f}",
+                    17,
+                    "end",
+                    COLOR,
+                    True,
+                ),
+                label(1078, y + 6, f"{row['corrected_min_iou']:.5f}", 17, "end"),
+            ]
+        )
+    items.extend(
+        [
+            label(
+                29,
+                351,
+                f"三份清單去重後有 {doc['unique_images']:,} 張圖、{doc['unique_person_boxes']:,} 個人框。最低值取自修正後的每一筆配對。",
+                16,
+                color=NOTE,
+            ),
+            line(28, 376, 1081, 376),
+            label(
+                28,
+                414,
+                "②   64 張檢核圖中，多少訓練權重落在 COCO 原始人框內？",
+                20,
+                bold=True,
+            ),
+            label(29, 451, "特徵層", 16, color=NOTE),
+            label(212, 451, "框內權重占比", 16, color=NOTE),
+        ]
+    )
+    keys = (
+        ("uniform_pct", "均勻", NOTE),
+        ("teacher_pct", "教師信心", COLOR),
+        ("rolled_pct", "移位對照", ORANGE),
+    )
+    for i, (k, title, color) in enumerate(keys):
+        items.append(label(748 + 165 * i, 451, title, 16, "end", color, True))
+    for pos, r in enumerate(m for m in masks["rows"] if m["subset"] == "check"):
+        y = 489 + 53 * pos
+        all_levels = r["level"] == "all"
+        if all_levels:
+            items.append(box(17, y - 23, 1075, 48, COLOR, 0.06, 5))
+        items.append(
+            label(28, y + 6, "三層平均" if all_levels else r["level"], 17, bold=True)
+        )
+        for j, (k, title, color) in enumerate(keys):
+            value = r[k]
+            items.extend(
+                [
+                    box(212, y - 17 + 12 * j, 390, 9, LIGHT, 0.45),
+                    box(212, y - 17 + 12 * j, 390 * value / 50, 9, color),
+                    label(
+                        748 + j * 165,
+                        y + 6,
+                        f"{value:.2f}%",
+                        17,
+                        "end",
+                        color,
+                        all_levels,
+                    ),
+                ]
+            )
+    items.extend(
+        [
+            label(
+                28,
+                708,
+                "下圖橫條上限為 50%。依每張圖、每個特徵層等權平均。移位組保留每張權重圖的數值分布。",
+                16,
+                color=NOTE,
+            ),
+            label(
+                28,
+                738,
+                "這項事後分析只檢查加權位置。姿態準確度要用獨立的 5,000 張驗證圖比較。",
+                16,
+                color=NOTE,
+            ),
+        ]
+    )
+    return canvas(
+        "YOLO｜先確認人物在哪裡，再檢查訓練權重落在哪裡",
+        "上圖核對舊校正資料。下圖用原始人框檢查教師加權，融合區訓練本身只讀教師輸出。",
+        763,
+        items,
+    )

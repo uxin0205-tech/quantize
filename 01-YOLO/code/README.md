@@ -9,6 +9,8 @@
 | 3. 人框 QAT | [yolo.py](03-crop-qat/yolo.py) | `capture` 取特徵，`fit_layer` 比較等權、正確尺度與錯配，`train` 更新權重與倍率。 |
 | 4. 串接驗證 | [system_detect.py](04-evaluation/system_detect.py)、[analysis.py](04-evaluation/analysis.py) | 如何在相同 5,000 張圖片上重算人框與姿態分數？ |
 | 5. 誤差診斷 | [geometry.py](04-evaluation/geometry.py)、[roi_paths.py](04-evaluation/roi_paths.py) | 邊界變化經裁切與座標映回後造成多少影響？ |
+| 6. 融合區 QAT | [設計](05-fusion-qat/)、[聯合訓練](05-fusion-qat/joint.py) | 只調步階、只調權重或聯合訓練時，如何比較人物加權？ |
+| 7. 人框校正 | [標註檢查](06-calibration/labels.py)、[重測](06-calibration/) | 多邊形標註如何轉成人框？修正前後如何比較？ |
 
 本機以 YOLO 虛擬環境讀取偵測器。完整串接的姿態評分使用 MambaPose 環境。分組校準與碼表搜尋程式放在[共用方法](../../03-Combined/code/02-comparisons/)。
 

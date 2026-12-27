@@ -4,7 +4,9 @@
 
 從 [**01　YOLO**](01-YOLO/) 找人，交給 [**02　MambaPose**](02-MambaPose/) 預測關節，最後看 [**03　兩者串接**](03-Combined/) 的精度、速度與容量。每一類先列結論，再放圖表、實驗步驟和程式入口。
 
-**建議使用平衡版。** YOLO 採 7/4/7/7，MambaPose 採 6/4/6/7。兩份權重共 22.813 MB，比雙 W8 小 26.74%。串接 Pose AP 為 **70.663**，比原版 70.941 低 0.278。若只追求最高 AP，整數版最高為 70.735。
+**目前的部署基準為平衡版。** YOLO 採 7/4/7/7，MambaPose 採 6/4/6/7。兩份權重共 22.813 MB，比雙 W8 小 26.74%。串接 Pose AP 為 **70.663**，比原版 70.941 低 0.278。第一階段的整數版最高為 70.735。
+
+**1227 校正資料更正。** 舊版讀取 YOLO 訓練標註時，把人物多邊形的前兩個頂點當成中心與寬高。已修正讀取程式，並逐筆核對去重後的 2,032 個人框。5,000 張正式評分使用獨立的 COCO 標註，原分數仍描述舊模型。涉及前景取樣的效益要等重校正後再判斷。[問題與圖解](01-YOLO/README.md) · [14 步補測設定](03-Combined/data/1227/calibration.json)
 
 | 想找什麼 | 先讀 | 直接看程式 |
 |---|---|---|
@@ -21,7 +23,7 @@
 | 分類 | 研究問題 | 目前可讀的資料 |
 |---|---|---|
 | YOLO | 只調步階、只調權重、兩者一起學，或額外按人物位置加權，哪一種比較好？ | [5 種方法 × 3 個種子](01-YOLO/code/05-fusion-qat/)已完成訓練和封裝。[檢核誤差與實際整數碼變動](01-YOLO/figures/fusion-fit.svg) |
-| MambaPose | SS2D 和 Transformer 需要不同的更新幅度嗎？遮擋時，人體尺度監督有用嗎？ | [9 種同位元對照](02-MambaPose/code/08-grid-qat/)及 [OCHuman 外部測試](02-MambaPose/code/05-evaluation/ochuman/)的設計已固定。 |
+| MambaPose | SS2D 和 Transformer 需要不同的更新幅度嗎？遮擋時，人體尺度監督有用嗎？ | [格寬與分布](02-MambaPose/figures/grid-spacing.svg)已核對。[9 種同位元對照](02-MambaPose/code/08-grid-qat/)及 [OCHuman 外部測試](02-MambaPose/code/05-evaluation/ochuman/)的設計已固定。 |
 | 兩者串接 | 同時換兩個模型的效果能相加嗎？差值查表需要多少 FPGA 資源？ | [模型交叉實驗](03-Combined/code/02-comparisons/combination.py)已規劃。[4 種查表電路](03-Combined/code/03-lookup-tables/fpga/)已通過逐值驗證。 |
 
 本機執行 `python3 quantize.py status` 可讀目前處理到哪一步。GitHub 上的[進度紀錄](03-Combined/data/1227/status.json)反映上傳當時的狀態。

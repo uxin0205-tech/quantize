@@ -145,6 +145,11 @@ def basic():
         )
     save_table(SHARE / Y / "data/fusion-fit.csv", items)
     write_figure(Y, "fusion-fit", figures.fusion_fit(fits))
+    initial = read(OUT / "pose/grids.json")
+    if len(initial) != 6 or any(sum(g["histogram"]) != g["count"] for g in initial):
+        raise ValueError("Incorrect starting code frequencies")
+    write(SHARE / M / "data/grid-start.json", initial)
+    write_figure(M, "grid-spacing", figures.spacing(initial))
     hardware = read(OUT / "rtl/evidence.json")
     write(DATA / "fpga.json", hardware)
     write_figure(C, "fpga", figures.hardware(hardware))

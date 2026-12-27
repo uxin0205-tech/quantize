@@ -230,6 +230,14 @@ def pose(det, label):
 
 
 def main():
+    import sys
+
+    if sys.argv[1:2] == ["calibration"]:
+        from .calibrate import execute
+
+        if len(sys.argv) != 4:
+            raise ValueError("One calibration action and one input required")
+        return execute(sys.argv[2], sys.argv[3])
     from . import baseball
 
     parser = argparse.ArgumentParser(description=__doc__)

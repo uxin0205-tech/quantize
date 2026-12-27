@@ -24,6 +24,30 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def person_boxes(path):
+    """Convert YOLO person rows to normalized xyxy, preserving annotation order."""
+    boxes = []
+    for line, row in enumerate(path.read_text().splitlines(), start=1):
+        fields = row.split()
+        if not fields or int(fields[0]) != 0:
+            continue
+        coords = list(map(float, fields[1:]))
+        if not all(math.isfinite(x) and 0 <= x <= 1 for x in coords):
+            raise ValueError(f"{path.name}:{line} invalid normalized coordinates")
+        if len(coords) == 4:
+            x, y, w, h = coords
+            corners = [x - w / 2, y - h / 2, x + w / 2, y + h / 2]
+        elif len(coords) >= 6 and len(coords) % 2 == 0:
+            xs, ys = coords[::2], coords[1::2]
+            corners = [min(xs), min(ys), max(xs), max(ys)]
+        else:
+            raise ValueError(f"{path.name}:{line} malformed person annotation")
+        if corners[0] >= corners[2] or corners[1] >= corners[3]:
+            raise ValueError(f"{path.name}:{line} empty person box")
+        boxes.append(corners)
+    return boxes
+
+
 def train_sources(n=128, seed=SEED):
     from metrics import images_for
     from shared import group, negative_dev, training
@@ -51,12 +75,7 @@ def train_sources(n=128, seed=SEED):
         name = p.stem + ".jpg"
         if name in reserved:
             continue
-        boxes = []
-        for row in p.read_text().splitlines():
-            fields = row.split()
-            if fields and int(fields[0]) == 0:
-                x, y, w, h = map(float, fields[1:5])
-                boxes.append([x - w / 2, y - h / 2, x + w / 2, y + h / 2])
+        boxes = person_boxes(p)
         if boxes:
             people.append((root / "images/train2017" / name, None, boxes))
         if len(people) == n:
@@ -170,10 +189,24 @@ class CrossDomain(Baseball):
 
 def inputs_manifest(n=128, seed=SEED):
     root = study("s16")
-    root.mkdir(exist_ok=True, parents=True)
+    dest = root / "input-v2"
+    dest.mkdir(exist_ok=True, parents=True)
     items = train_sources(n, seed)
-    file = root / f"input_{n}_{seed}.json"
+    file = dest / f"input_{n}_{seed}.json"
     record = audit_sources(items, n, seed)
+    previous = root / file.name
+    if previous.is_file():
+        # Never silently mix different images with an archived calibration.
+        prior = read(previous)
+        if any(prior[k] != v for k, v in record.items() if k != "label_digest"):
+            raise ValueError("Archived calibration population changed")
+    record["person_format"] = "YOLO xywh or polygon envelope, v2"
+    record["person_files"] = checksum(
+        [
+            digest(ROOT.parent / "yolo/coco2017/labels/train2017" / (p.stem + ".txt"))
+            for p, _, _ in items["person"]
+        ]
+    )
     if file.is_file():
         if read(file) != record:
             raise ValueError("Calibration data changed")

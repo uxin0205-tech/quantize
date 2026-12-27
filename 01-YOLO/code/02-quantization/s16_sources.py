@@ -20,7 +20,9 @@ def main():
     inputs = {}
     bbat = set()
     info = {}
-    for p in root.glob("input_*.json"):
+    receipts = {p.name: p for p in root.glob("input_*.json")}
+    receipts.update({p.name: p for p in (root / "input-v2").glob("input_*.json")})
+    for p in receipts.values():
         recorded = read(p)
         images, _ = inputs_manifest(recorded["per_domain"], recorded["seed"])
         files = {p for items in images.values() for p, _, _ in items}
