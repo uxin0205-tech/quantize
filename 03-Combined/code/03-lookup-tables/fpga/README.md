@@ -30,6 +30,32 @@
 3. **時序**。獨立模組有外部時鐘與引腳限制的警告，因此另做內部發出位址及接收結果的電路，固定 `HD.CLK_SRC=BUFGCE_X0Y86`，以 4 ns 為目標。表內時序餘裕取自這套測試電路的暫存器間路徑。再用 RTL 和佈局繞線後功能模擬走訪整張表，核對回應數與循環校驗值。4 組都符合所設時序限制且已執行的設計規則檢查無違規。獨立模組工具仍提示部分整機連接規則未涵蓋。
 4. **限制**。這些是單一查詢埠的模組測量，沒有證明多埠、整個網路的吞吐量、板上耗電或最高時脈。原始表也使用相同的 4 拍介面。另設計獨立的 2、3、4 拍測試以評估縮短管線的代價。[GPU 計時](../../../data/lut-time.csv)來自另一套推論實驗，未觀察到 GPU 提速。
 
+## 延遲縮到 2 拍後，能符合原時脈嗎？
+
+另一組實驗改用內部產生位址的測試電路，同時比較 4 種記憶體配置與 4 個暫存器組合。16 組均通過 RTL 逐值核對、佈局繞線後的整表走訪與 4 ns 時序限制。2 拍原表用 43.5 塊 BRAM、361 個 LUT、230 個暫存器。2 拍合併基準表用 30.5 塊 BRAM、351 個 LUT、230 個暫存器。此處將同樣的測試電路互相比較。4 拍獨立介面的面積不能直接拿來計算縮短延遲的成本。
+
+![16 組相同內部測試電路的實驗](../../../figures/pipeline.svg)
+
+[完整時序數字](../../../data/1227/pipeline.csv) · [多埠驗證設計及失敗紀錄](PORTS.md)
+
+## 研究補充　哪些資料真的重複了？
+
+**指定部署版繼續使用 145,443 B。** 另外把 YOLO 的 8 張小表還原成模型已經採用的欄位寬度，驗證全部 105,143 格。這些小表原先以 INT32 展開，改用 8 位或 16 位欄位以後，從 4,264 B 縮到 1,108 B。單看這個改動，兩模型的外部 ROM 合計從 145,443 B 降到 142,287 B。沒有改動原本的模型檔或權重量化位元。
+
+再檢查 12 張長表。每 16 格一組，共 6,400 組。有 6,264 組的最大值和最小值相差不超過 255，另有 136 組保留原值。不同區段扣掉基準後，差值經常一樣。下圖的兩張表共用 16 個差值，第一張從左向右讀，第二張從右向左讀並把每一位取反。圖中的兩個起始值相差三萬多，仍然可以逐格還原。
+
+![兩個模型共享同一段差值的實例](../../../figures/example.svg)
+
+在專案根目錄執行 `python3 quantize.py lookup 0` 會計算兩個例子的第一格。將最後的數字改成 0 至 15，可以換成區段內的其他位置。這個示例只需要 Python，無需 GPU 或權重。
+
+![11 種編碼與 7 個分組長度的消融摘要](../../../figures/sharing.svg)
+
+最小檔案為 **45,382 B**。其中 432 B 是總標頭和每張表的目錄，25,600 B 是基準與索引，10,560 B 是 660 組不同的 INT8 差值，4,352 B 是例外原值，另有 4,438 B 固定小表。跨模型共用的獨立效果為 47,478 − 45,382 = 2,096 B。差值區段允許翻轉的獨立效果為 51,110 − 45,382 = 5,728 B。兩項比較使用不同對照，不將差額相加。
+
+檔案較小也會增加讀取相依性。原部署版能同時讀取基準與差值，共用區段則先讀索引才知道要查哪一段。RTL 已驗證三種共用方案的 4 埠輸入、輸出及錯誤位址。多埠最終資源與時序須等佈局繞線完成。此處只比較 ROM，尚未更換 GPU 推論路徑。
+
+[77 個檔案的實際大小](../../../data/1227/shapes.csv) · [演算法、先前文獻及限制](SHAPES.md) · [小表逐張核對](../../../data/1227/rom-widths.csv)
+
 ## 重做量測
 
 先依[工作區說明](../../README.md)還原本機模組、原部署 ROM 與 `layout.json`。在 `.work/quantize` 中載入 Vivado 2025.2 環境，依序執行下列指令。無需上板。程式輸出在 `runs/final06/study27/rtl/`，保留原始模擬、資源、時序與路由紀錄。重建時使用獨立輸出目錄，因為工具報告含時間戳記，重新繞線後的檔案雜湊可能改變。
@@ -43,6 +69,14 @@ python3 -B -m study27.hardware.report
 python3 -B -m study27.hardware.clocked all literal delta_dist delta_block delta_pool
 python3 -B -m study27.hardware.evidence
 python3 -B -m study27.hardware.latency
+python3 -B -m study27.hardware.summarize pipeline
+python3 -B -m study27.hardware.ports
+python3 -B -m study27.hardware.summarize ports
+CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.narrow_rom
+python3 -B -m study27.hardware.width
+python3 -B -m study27.hardware.shapes
+python3 -B -m study27.hardware.shape_rtl
+python3 -B -m study27.hardware.shape_plots --hardware
 ```
 
 無損查表壓縮有先前研究，例如 [CompressedLUT](https://github.com/kiabuzz/CompressedLUT)。這組實驗的貢獻在於把兩個模型實際使用的表綁定到相同測試輸入，分開測量四種電路的資源與正確性。沒有把基準加差值當成首創，也沒有用不同器件或文獻數字作效能排名。

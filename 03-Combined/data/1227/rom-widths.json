@@ -1,0 +1,46 @@
+{
+  "models": {
+    "s16": {
+      "entries": 50220,
+      "tables": 10,
+      "expanded": 102572,
+      "literal_narrow": 99416,
+      "selected": 70837,
+      "optional": 67681,
+      "extra_saving": 3156
+    },
+    "m04": {
+      "entries": 54923,
+      "tables": 15,
+      "expanded": 109846,
+      "literal_narrow": 109846,
+      "selected": 74606,
+      "optional": 74606,
+      "extra_saving": 0
+    }
+  },
+  "total": {
+    "entries": 105143,
+    "tables": 25,
+    "expanded": 212418,
+    "literal_narrow": 209262,
+    "selected": 145443,
+    "optional": 142287,
+    "extra_saving": 3156
+  },
+  "qms_sha256": "fd956b0f330670fc36db4c93b3ca7f5ad567db29ed7927e1ba4b1942f04dd5e0",
+  "selected_sha256": {
+    "s16": "17f1d032f823897948abcff8d8773f251360e9c11fb3d255dfee063d4b28d058",
+    "m04": "d57400e52fe9264f70bd02c9ce14f986a3c48d09886cdb65ce59a3528e82744a"
+  },
+  "optional_sha256": {
+    "s16": "31f4ca82937ea9e61f9efe8058892cce5f5fd52eadcba059b16f189fbde26249",
+    "m04": "d57400e52fe9264f70bd02c9ce14f986a3c48d09886cdb65ce59a3528e82744a"
+  },
+  "raw_sha256": {
+    "s16": "e3d13258b87e623929dee777bfae7d824b9aa1721ff7a9e293e1b0f07c85250d",
+    "m04": "dd8676cce88dabd26821141e70f1e6921ebba142161f5e26eaf631d422f50465"
+  },
+  "exact_entries": 105143,
+  "rejected_addresses": 50
+}

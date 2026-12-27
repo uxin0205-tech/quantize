@@ -93,7 +93,11 @@ def simulate(folder, kind):
         ],
     )
     call(path, path / "result.log", ["xsim", "walk", "-runall"])
-    if "ROM_CLOCK_OK" not in (path / "result.log").read_text():
+    log = (path / "result.log").read_text()
+    if log.count("ROM_CLOCK_OK") != 1 or any(
+        s in log
+        for s in ("MISMATCH", "STIMULUS t=", "Fatal:", "CHECK FAILED", "ERROR:")
+    ):
         raise ValueError((folder, kind, "internal ROM failed"))
     print(folder.parent.name, kind, "ROM_CLOCK_OK", flush=True)
 

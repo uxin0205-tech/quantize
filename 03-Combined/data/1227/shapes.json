@@ -1,0 +1,20 @@
+{
+  "design": "1cef4649461f46a2fde4cc31d99811bdb6c6c80d1d9ac26175700c376f92f7f8",
+  "raw_sha256": [
+    "e3d13258b87e623929dee777bfae7d824b9aa1721ff7a9e293e1b0f07c85250d",
+    "dd8676cce88dabd26821141e70f1e6921ebba142161f5e26eaf631d422f50465"
+  ],
+  "sweep": "d584101ccb49859125b0f52013d6758c1e44217e48f09275312d2c6ccc441bba",
+  "cases": 77,
+  "primary_width": 16,
+  "hardware": [
+    "literal",
+    "global",
+    "global_xy"
+  ],
+  "values": 105143,
+  "extreme_checks": 160,
+  "rejection_tests": 55,
+  "decoder": "b53499b318367a7f39a201b2191938028b0cef63738e377cdf9385efcd176851",
+  "encoder": "8a5cdf1a8d8d7aa64804e493c09407979ccb2e7c7551e181eafd852e2ad817d0"
+}

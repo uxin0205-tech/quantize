@@ -39,6 +39,10 @@ python3 -B -m study27.baseball
 
 清單雜湊鎖定各項比較。若已有同名工作，先看每步是否完成及輸入是否改動。重跑同一階段會核對已完成步驟並保留通過驗證的輸出。輸入或程式版本不相符會停止，避免拿不同版本的成績拼在一起。
 
+**YOLO 指令核對的重現方式。** 全新執行時沒有既有指令索引，偵測器會逐份反組譯。全部偵測結束後再建立參考索引、做正反例檢查，並以 `--all-direct` 核對沒有沿用反組譯結果的日誌。原實驗在前三個偵測器直接驗證後，才開始沿用已核對的指令。重讀原實驗的紀錄請省略 `--all-direct`。
+
+索引只接受完全相同的二進位內容、函式、檢查器及工具版本。每次推論仍重跑所有影像，檢查 TTIR 和 PTX，核對各個核心的整數矩陣指令，遇到新的二進位內容會直接反組譯。這項改動只縮短 CPU 核對流程。實驗時間包含資料讀取、推論和稽核，不能當成模型延遲。
+
 ### YOLO 校正補測
 
 這組 [14 個步驟](../../../data/1227/calibration.json)從原本的 215 步分開記錄。保留原始 v1 清單和參數庫，所有補測另存。先讀[補測設計與標註影響範圍](../../../../01-YOLO/code/06-calibration/)。只在第一節的完整 COCO 串接結束後啟動補測 GPU 佇列。
@@ -71,6 +75,11 @@ python3 -B -m study27.catalog --final
 ```bash
 export CUDA_VISIBLE_DEVICES=""
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+../yolo/.venv/bin/python -B -m final06.verified_sass
+../yolo/.venv/bin/python -B -m study27.instruction_check --test
+../yolo/.venv/bin/python -B -m study27.instruction_check --all-direct
+../yolo/.venv/bin/python -B -m study27.kernel_set
+../mambapose/.venv/bin/python -B -m study27.integer_files
 ../mambapose/.venv/bin/python -B -m study27.estimate yolo
 ../mambapose/.venv/bin/python -B -m study27.person_results
 ../mambapose/.venv/bin/python -B -m study27.person_results --baseball
@@ -85,6 +94,11 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 ../mambapose/.venv/bin/python -B -m study27.rom_binding mamba
 ../mambapose/.venv/bin/python -B -m study27.share --final
 ../mambapose/.venv/bin/python -B -m study27.materials
+../mambapose/.venv/bin/python -B -m study27.comparison
 ```
+
+核對指令需要當時的 Triton 快取。程式會逐一重讀不同的 `.cubin`，比對當時的 SASS 摘要與指令統計。這涵蓋有留下紀錄的自訂 Triton 核心。未涵蓋無法展開的供應商函式、訓練、影像處理及評分。模型檔的位元配置、推論時的型別及機器指令分開核對，三者的範圍不同。
+
+配對瀏覽器將原系統、固定原版人框及整數串接分開。探索比較以同一批影像重抽 10,000 次，分別產生 Pose AP 和 F1 的兩兩 95% 百分位區間。另以每次重抽後「各模型分數減去各自原始分數」的最大值減最小值，取這個範圍的第 95 百分位，提供各指標所有模型差的共同誤差半寬。這項全組檢視比逐對區間保守，僅作探索診斷。事前指定的主要比較仍使用各研究計畫中的校正區間。種子平均是三份獨立評分的平均，沒有合併模型輸出。
 
 查表電路的執行順序另見 [FPGA 驗證](../../03-lookup-tables/fpga/README.md)。完成對應查表量測及模型核對後，`python3 -B -m study27.share` 可將方法、進度與已核對的摘要輸出至 `runs/final06/study27/share/`。

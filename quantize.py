@@ -96,11 +96,111 @@ def verify_study(records):
         f"1227 研究設計與 {len(rows)} 步紀錄已核對，完成 {snapshot['counts'].get('done', 0)} 步。"
     )
     check_inputs()
+    check_rom_studies(paths_by_id)
 
 
 def read_table(path):
     with path.open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def shared_example(index=None):
+    """Reproduce both fixed-field lookups from the small example included in the repository."""
+    info = json.loads((RECORDS / "example.json").read_bytes())
+    diff = info["delta"]
+    if (
+        len(diff) != 16
+        or not all(-128 <= d <= 127 for d in diff)
+        or [r["id"] for r in info["cases"]] != [231, 231]
+    ):
+        raise ValueError("示例的 INT8 差值不符")
+    if index is not None:
+        print("指定部署版以 INT16 基準加 INT8 差值還原。")
+        print("YOLO logistic[150]　17,022 + (−38) = 16,984")
+        print("\n以下是獨立研究版，兩張表共用第 231 組差值。")
+        print(" ".join(f"{i:+d}" for i in diff))
+    for r in info["cases"]:
+        for i in range(16):
+            pos = 15 - i if r["reverse"] else i
+            value = ~diff[pos] if r["invert"] else diff[pos]
+            y = r["base"] + value
+            if y != r["values"][i]:
+                raise ValueError("示例還原不一致")
+            if index == i:
+                mode = "反向讀取，逐位元取反" if r["invert"] else "正向讀取"
+                print(
+                    f"{r['name']}[{r['start'] + i}]　{mode}，讀取位置 {pos} 的 {diff[pos]}"
+                )
+                print(f"  {r['base']:,} + ({value:+d}) = {y:,}")
+
+
+def check_rom_studies(files):
+    spec = json.loads((RECORDS / "shapes.json").read_bytes())
+    narrow = json.loads((RECORDS / "rom-widths.json").read_bytes())
+    widths = read_table(RECORDS / "rom-widths.csv")
+    if (
+        spec["sweep"] != checksum(RECORDS / "shapes.csv")
+        or spec["design"] != files["study27/hardware/SHAPES.md"]
+        or spec["encoder"] != files["study27/hardware/shapes.py"]
+        or spec["decoder"] != files["study27/hardware/shape_read.py"]
+        or spec["raw_sha256"] != [narrow["raw_sha256"][t] for t in ("s16", "m04")]
+        or sum(int(t["extra_saving"]) > 0 for t in widths) != 8
+        or narrow["total"]["selected"] != 145443
+        or narrow["total"]["optional"] != 142287
+    ):
+        raise ValueError("查表輸入、程式或檔案統計有異動")
+    for model, summary in narrow["models"].items():
+        rows = [r for r in widths if r["model"] == model]
+        for k, v in summary.items():
+            field = "count" if k == "entries" else k
+            actual = len(rows) if k == "tables" else sum(int(r[field]) for r in rows)
+            if actual != v:
+                raise ValueError(f"{model} 查表容量不符")
+    variants = read_table(RECORDS / "shapes.csv")
+    by_id = {(r["mode"], int(r["width"])): r for r in variants}
+    groups = {mode for mode, _ in by_id}
+    if (
+        len(variants) != spec["cases"]
+        or len(groups) != 11
+        or set(by_id) != {(m, 1 << s) for s in range(3, 10) for m in groups}
+    ):
+        raise ValueError("共用區段的對照組不完整")
+    for (mode, n), r in by_id.items():
+        b = int(r["blocks"])
+        expected = (
+            432
+            + 4438
+            + b * (2 if mode == "literal" else 4)
+            + n * (int(r["unique_delta"]) + 2 * int(r["unique_wide"]))
+        )
+        if (
+            b * n != 102400
+            or expected != int(r["total_bytes"])
+            or expected
+            != sum(
+                int(r[k + "_bytes"])
+                for k in ("directory", "map", "delta", "wide", "fixed")
+            )
+        ):
+            raise ValueError("查表區段或索引大小不符")
+    if int(by_id["global_xy", 16]["total_bytes"]) != 45382:
+        raise ValueError("共用表的容量有異動")
+    cases = json.loads((RECORDS / "pipeline.json").read_bytes())
+    reduced = read_table(RECORDS / "pipeline.csv")
+    if (
+        len(cases) != 16
+        or len({(r["cut"], r["mode"]) for r in cases}) != 16
+        or any(
+            any(str(a[k]) != v for k, v in b.items())
+            or a["continuous"] != 105143
+            or a["latency"] != 2 + a["group_reg"] + a["merge_reg"]
+            or (a["met"] and min(a["setup_ns"], a["hold_ns"]) < 0)
+            for a, b in zip(cases, reduced, strict=True)
+        )
+    ):
+        raise ValueError("FPGA 延遲紀錄有異動")
+    shared_example()
+    print("已核對 16 組管線時序紀錄、77 組共用查表容量與兩個實際範例。")
 
 
 def check_inputs():
@@ -327,7 +427,7 @@ def main():
     parser = argparse.ArgumentParser(description="YOLO、MambaPose、兩者串接")
     parser.add_argument(
         "action",
-        choices=("status", "verify", "prepare", "run"),
+        choices=("status", "verify", "prepare", "run", "lookup"),
         nargs="?",
         default="status",
     )
@@ -337,6 +437,12 @@ def main():
         return status()
     if cmd.action == "verify":
         return verify()
+    if cmd.action == "lookup":
+        if len(cmd.args) > 1 or (
+            cmd.args and cmd.args[0] not in {str(k) for k in range(16)}
+        ):
+            parser.error("請輸入組內位置 0 至 15，例如 python3 quantize.py lookup 7")
+        return shared_example(int(cmd.args[0]) if cmd.args else 0)
     if cmd.action == "run" and (
         not cmd.args
         or cmd.args[0].replace(".", "/") + ".py" not in {r["runtime"] for r in paths()}

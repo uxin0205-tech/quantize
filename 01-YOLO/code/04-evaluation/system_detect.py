@@ -10,7 +10,7 @@ from collections import defaultdict
 import cv2
 import torch
 
-from adaptive.machine import collect, require_integer
+from adaptive.machine import require_integer
 from adaptive.precision import intermediate
 from adaptive.resident_measure import standalone
 from adaptive.strict_check import Trace
@@ -19,6 +19,7 @@ from score_integer import rows_to_units
 from .protocol import PUB, RUN, SYSTEM, read, sha, write
 from .runtime import verify_tree
 from .system_eval import CMP, HERE, LABELS, lock
+from .verified_sass import collect
 
 
 def coco():
