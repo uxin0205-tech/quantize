@@ -1,6 +1,6 @@
 # 03　YOLO 和 MambaPose 一起評估
 
-[回到總覽](../README.md) · [全部 68 組與原版](data/system-baseball.csv) · [歷史實驗](history/) · [創新消融](innovation/) · [程式入口](code/)
+[回到總覽](../README.md) · [第一階段 68 組與原版](data/system-baseball.csv) · [歷史實驗](history/) · [創新消融](innovation/) · [程式入口](code/)
 
 **這裡的 Pose AP 已串接 YOLO。** 先由 YOLO 產生人框，依原系統裁切至 192 × 256，再由 MambaPose 逐人做 Joint4 推論，映回原圖後評分。人框漏檢也會影響最終結果。
 
@@ -11,7 +11,7 @@
 | 用途 | 組合 ID | Pose AP | 與原版差值 | 權重 MB |
 |---|---|---:|---:|---:|
 | 原系統 | reference | 70.941 | — | — |
-| 整數最高分 | w8-w6467 | 70.735 | −0.206 | 27.361 |
+| 第一階段整數最高分 | w8-w6467 | 70.735 | −0.206 | 27.361 |
 | **建議部署** | **balanced-w6467** | **70.663** | **−0.278** | **22.813** |
 | 精簡版 | compact-w6467 | 70.561 | −0.381 | 21.100 |
 | 20 MB 以內範例 | compact-w5447 | 70.291 | −0.650 | 19.631 |
@@ -84,4 +84,4 @@
 
 分布碼表和跨組修正各自的效果，應依[同位元消融](innovation/README.md)判斷。單一最佳 AP 無法證明每個設計都有獨立貢獻。
 
-[原版資料來源與雜湊](history/sources.csv) · [原始稽核紀錄](history/audit.json) · [目前實驗狀態](data/progress.csv) · [程式位置與執行方式](code/README.md)
+[原版資料來源與雜湊](history/sources.csv) · [原始稽核紀錄](history/audit.json) · [第一階段進度](data/progress.csv) · [1227 逐項進度](data/1227/jobs.csv) · [程式位置與執行方式](code/README.md)

@@ -105,9 +105,22 @@ def audit(root, case):
     scored = path / (BASE + "-scores.json")
     matches = path / (BASE + "-matches.npz")
     info = read(scored)
+    expected = info["result"]
+    if root == EXP:
+        # external.evaluator writes the raw score first. external.evaluate
+        # then adds the B1 input count and operating point to the run receipt.
+        if reference or {"boxes", "box_threshold"}.intersection(expected):
+            raise ValueError(("Unexpected OCHuman score fields", case))
+        crops = read(EXP / "crops" / p["s16"] / "proof.json")
+        boxes = EXP / "detections" / p["s16"] / "boxes.json"
+        if crops["boxes"] != sha(boxes) or crops["n"] != len(external.boxes(p["s16"])):
+            raise ValueError(("Changed OCHuman boxes", case))
+        expected = {**expected, "boxes": crops["n"], "box_threshold": 0.25}
+    elif root != HERE:
+        raise ValueError("Unregistered evaluation")
     if (
         info["matches_sha"] != sha(matches)
-        or info["result"] != p["scores"]
+        or expected != p["scores"]
         or p["source"] != sha(HERE / "sources.json")
     ):
         raise ValueError(("Incorrect aggregate", case))
@@ -198,7 +211,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--partial", action="store_true")
     p.add_argument("--one")
+    p.add_argument("--dataset", choices=("COCO", "OCHuman"))
     args = p.parse_args()
+    if args.dataset and not args.one and not args.partial:
+        p.error("Use --one or --partial for a single dataset")
     if read(HERE / "sources.json") != system_eval.lock():
         raise ValueError("Different system")
     MEMO.mkdir(exist_ok=True, parents=True)
@@ -207,9 +223,14 @@ def main():
         for base in [HERE, EXP]
         for fp in sorted((base / "scores").glob("*/proof.json"))
     ]
+    if args.dataset:
+        base = HERE if args.dataset == "COCO" else EXP
+        cases = [item for item in cases if item[0] == base]
     if args.one:
         ((root, name),) = [
-            item for item in cases if item[1] == args.one and item[0] == HERE
+            item
+            for item in cases
+            if item[1] == args.one and (args.dataset or item[0] == HERE)
         ]
         print(audit(root, name))
         return

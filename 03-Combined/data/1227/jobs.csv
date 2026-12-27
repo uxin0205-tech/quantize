@@ -90,11 +90,11 @@
 89,baseball,yolo,external baseball n27j1223,done,ff82bdb3783f9a0f0c5f54e9106b9564555d34b3d765e1bc297b3d96fe3f31c1,1,39.6,912.0,1380.0,2026-12-27T19:12:31+08:00,2026-12-27T19:13:11+08:00
 90,baseball,yolo,external baseball n27p1223,done,2744fd2e346d74e769770f1399b817c72e5b534e9d6d16afa2e12b1bc8ac26ba,1,39.6,912.0,1380.0,2026-12-27T19:13:21+08:00,2026-12-27T19:14:01+08:00
 91,baseball,yolo,external baseball n27r1223,done,0619e69e4f0359a049dab26bf625140832f8884134fe637712fb82bf23dffbd2,1,39.5,912.0,1380.0,2026-12-27T19:14:11+08:00,2026-12-27T19:14:50+08:00
-92,external,yolo,external detect compact,running,,,,,,,
-93,external,cpu,external crop compact,pending,,,,,,,
-94,external,mambapose,external pose compact vector,pending,,,,,,,
-95,external,mambapose,external pose compact cr1221s,pending,,,,,,,
-96,external,mambapose,external pose compact site1222v,pending,,,,,,,
+92,external,yolo,external detect compact,done,959132b3117b4240efb4af89513d94e8e3f5e0281e9296474c23f803bbf8d7df,1,387.5,125.5,292.0,2026-12-27T20:21:24+08:00,2026-12-27T20:27:52+08:00
+93,external,cpu,external crop compact,done,2d3dc102a7cd962e7ad7c89da91a952a7972bd871557bec47967854ad6cf24ea,,9.5,,,2026-12-27T20:27:52+08:00,2026-12-27T20:28:01+08:00
+94,external,mambapose,external pose compact vector,done,2a4940c3da374e538ae933f4a3f316f67c985b79779b5ca627e3abdb747e6552,1,647.0,150.2,206.0,2026-12-27T20:28:11+08:00,2026-12-27T20:38:59+08:00
+95,external,mambapose,external pose compact cr1221s,done,fe090d9a90ae39b2bf0e6ed59eb6364c052df424b594314d9058278d10fab225,1,649.2,150.2,206.0,2026-12-27T20:39:09+08:00,2026-12-27T20:49:58+08:00
+96,external,mambapose,external pose compact site1222v,running,,,,,,,
 97,external,mambapose,external pose compact cr1222s,pending,,,,,,,
 98,external,mambapose,external pose compact site1223v,pending,,,,,,,
 99,external,mambapose,external pose compact cr1223s,pending,,,,,,,
