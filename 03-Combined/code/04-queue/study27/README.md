@@ -86,10 +86,12 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 ../mambapose/.venv/bin/python -B -m study27.person_results
 ../mambapose/.venv/bin/python -B -m study27.person_results --baseball
 ../mambapose/.venv/bin/python -B -m study27.coverage yolo
+../mambapose/.venv/bin/python -B -m study27.thresholds yolo
 ../mambapose/.venv/bin/python -B -m study27.external_results
 ../mambapose/.venv/bin/python -B -m study27.inspect_pose
 ../mambapose/.venv/bin/python -B -m study27.estimate mamba
 ../mambapose/.venv/bin/python -B -m study27.coverage mamba
+../mambapose/.venv/bin/python -B -m study27.thresholds mamba
 ../mambapose/.venv/bin/python -B -m study27.paired_results
 ../mambapose/.venv/bin/python -B -m study27.rom_binding reference
 ../mambapose/.venv/bin/python -B -m study27.rom_binding yolo
@@ -111,6 +113,8 @@ python3 -B -m study27.web
 核對指令需要當時的 Triton 快取。程式會逐一重讀不同的 `.cubin`，比對當時的 SASS 摘要與指令統計。這涵蓋有留下紀錄的自訂 Triton 核心。未涵蓋無法展開的供應商函式、訓練、影像處理及評分。模型檔的位元配置、推論時的型別及機器指令分開核對，三者的範圍不同。
 
 **重算評分**　`study27.replay` 在 CPU 逐段檢查整數輸出與模型識別碼，依原裁切的中心和尺寸還原關節位置，再於暫存目錄執行原評分器。每份都核對所有關節、逐圖比對陣列和完整分數。原系統 70.941 以當時的原始預測重算。可在實驗期間用 `--partial` 核對已完成的部分，或用 `--one n27p1222-w6467` 核對單一 COCO 組合。此步驟會重跑去重與評分，不重跑整個模型。
+
+**逐人檢查**　[達標門檻分析](../../02-comparisons/THRESHOLDS.md)拆開新增或流失的人和兩邊都有配對的人。每個模型的 42 個對照都要在 OKS 0.75 重現原逐人分析，另外檢查其他 9 個定位門檻。此處計算姿態去重前的達標人數，正式 AP 沿用完整評分。
 
 配對瀏覽器將原系統、固定原版人框及整數串接分開。探索比較以同一批影像重抽 10,000 次，分別產生 Pose AP 和 F1 的兩兩 95% 百分位區間。另以每次重抽後「各模型分數減去各自原始分數」的最大值減最小值，取這個範圍的第 95 百分位，提供各指標所有模型差的共同誤差半寬。這項全組檢視比逐對區間保守，僅作探索診斷。事前指定的主要比較仍使用各研究計畫中的校正區間。種子平均是三份獨立評分的平均，沒有合併模型輸出。
 

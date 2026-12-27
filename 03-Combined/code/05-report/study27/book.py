@@ -25,6 +25,7 @@ class Report(Book):
             self.lookup,
             self.hardware,
             self.shifts,
+            self.placement,
             self.conclusion,
         )
         if study.preview:
@@ -33,6 +34,8 @@ class Report(Book):
                 self.pages += (self.hardware,)
             if study.has(C + "/1227/shift-rtl.csv"):
                 self.pages += (self.shifts,)
+            if study.has(C + "/matched.svg"):
+                self.pages += (self.placement,)
         cr.cairo_pdf_surface_set_metadata(
             self.surface, 0, "YOLO × MambaPose｜整數量化研究".encode()
         )
@@ -115,7 +118,7 @@ class Report(Book):
         self.paragraph(d.peak(), 9.5, GREY, 8)
         self.heading("這份報告怎麼看")
         self.paragraph(
-            "先讀第 2 頁的量化方法與共同條件。第 3 至 5 頁看 YOLO，第 6 至 8 頁看 MambaPose，第 9 頁看一起替換兩個模型的效果。第 10 至 12 頁檢查差值表與電路，第 13 頁整理論文能支持的結論。"
+            "先讀第 2 頁的量化方法與共同條件。第 3 至 5 頁看 YOLO，第 6 至 8 頁看 MambaPose，第 9 頁看一起替換兩個模型的效果。第 10 至 13 頁檢查差值表與電路，第 14 頁整理論文能支持的結論。"
             if not d.preview
             else "這是內部排版預覽，採用第一階段實測資料。"
         )
@@ -419,6 +422,25 @@ class Report(Book):
             9.2,
             GREY,
         )
+        self.finish()
+
+    def placement(self):
+        d = self.doc
+        self.begin(
+            "03　兩者串接   /   硬體對照",
+            "把基準和索引固定放進 BRAM",
+            "在自動配置中，不同方法可能使用不同類型的記憶體。這組補測讓 6,400 個基準與索引都使用相同的硬體，保留三拍讀取，再比較編碼方法的成本。",
+        )
+        self.plot(C, "matched")
+        self.table(
+            ["埠數", "操作", "BRAM", "LUT", "暫存器", "建立 ns", "保持 ns", "4 ns"],
+            list(d.shift_table(True)),
+            [0.64, 1.65, 1, 0.87, 1.06, 1.1, 1.1, 0.89],
+            row=16.1,
+            sz=8.6,
+        )
+        self.notice(d.shift_tradeoff(True))
+        self.paragraph(d.placement(), 9.2, GREY)
         self.finish()
 
     def conclusion(self):

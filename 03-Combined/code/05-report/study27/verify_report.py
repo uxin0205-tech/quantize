@@ -295,6 +295,86 @@ def check_transitions(root, sources, areas):
         print(area, "權重換碼與數值變化已核對", n, "組。")
 
 
+def check_thresholds(root, area, evidence=None):
+    category = {"yolo": Y, "mamba": M}[area]
+    folder = root / category
+    rec = json.loads((folder / "data/thresholds.json").read_bytes())
+    raw = (folder / "data/thresholds.csv").read_bytes()
+    source = root / C / "code/02-comparisons"
+    levels = [v / 100 for v in range(50, 100, 5)]
+    if (
+        rec["area"] != area
+        or rec["rows"] != 420
+        or rec["people"] != 6352
+        or rec["oks"] != levels
+        or rec["thresholds"] != digest(raw)
+        or rec["figure"] != digest((folder / "figures/thresholds.svg").read_bytes())
+        or any(
+            rec[key] != digest((source / name).read_bytes())
+            for key, name in (
+                ("analysis", "thresholds.py"),
+                ("design", "THRESHOLDS.md"),
+                ("matching", "coverage.py"),
+            )
+        )
+    ):
+        raise ValueError("Changed threshold inputs")
+    anchors = {}
+    if evidence is not None:
+        if digest(evidence) != rec["anchor"]:
+            raise ValueError("Unmatched diagnostic")
+        for row in json.loads(evidence)["comparisons"]:
+            anchors[row["treatment"], row["baseline"], str(row["seed"])] = row
+        if len(anchors) != 42:
+            raise ValueError("Missing reference")
+    pairs = {}
+    for row in records(raw, 420):
+        key = (row["treatment"], row["baseline"], row["seed"])
+        point = pairs.setdefault(key, [])
+        level = float(row["oks"])
+        if level != levels[len(point)] or key[2] not in KEYS:
+            raise ValueError("Repeated or missing threshold")
+        cnt = {
+            k: int(v)
+            for k, v in row.items()
+            if k not in ("treatment", "baseline", "seed", "oks")
+        }
+        if (
+            any(not 0 <= v <= 6352 for k, v in cnt.items() if not k.startswith("net_"))
+            or (area == "mamba" and (cnt["hit_new"] or cnt["hit_lost"]))
+            or cnt["net_new"] != cnt["hit_new"] - cnt["hit_lost"]
+            or cnt["net_common"]
+            != cnt["improved_on_common"] - cnt["worsened_on_common"]
+            or cnt["net_hits"] != cnt["net_new"] + cnt["net_common"]
+            or cnt["net_hits"] != cnt["after"] - cnt["before"]
+            or (
+                point
+                and any(
+                    cnt[k] > point[-1][k]
+                    for k in ("before", "after", "hit_new", "hit_lost")
+                )
+            )
+            or (
+                level == 0.75
+                and anchors
+                and any(
+                    anchors[key][k] != v
+                    for k, v in cnt.items()
+                    if k not in ("after", "before")
+                )
+            )
+        ):
+            raise ValueError(("Inconsistent OKS diagnostic", key, level))
+        point.append(cnt)
+    if (
+        len(pairs) != 42
+        or any(len(v) != 10 for v in pairs.values())
+        or set(Counter(k[:2] for k in pairs).values()) != {3}
+    ):
+        raise ValueError("Incomplete method comparisons")
+    print(f"{category} 逐人診斷已核對 14 項對照、3 個種子與 10 個門檻。")
+
+
 def check(root, page):
     combined = root / C
     data = combined / "data"
@@ -379,6 +459,8 @@ def check(root, page):
         )
         check_intervals(z, read_table)
         check_evidence(z, read_table, read_json)
+        for region, area in ((Y, "yolo"), (M, "mamba")):
+            check_thresholds(root, area, z.read(f"{region}/audit/coverage-{area}.json"))
         book = z.read("study.xlsx")
         if (
             book != (combined / "study.xlsx").read_bytes()

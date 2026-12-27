@@ -251,6 +251,15 @@ def yolo(doc):
                     "同樣的人框 AP 可能包含不同位置、分數和人物。先把框配到有關節標註的人，再將達標變化拆成新增或流失的人，以及兩組都找到的人。"
                 ),
                 image(doc, Y, "coverage"),
+                details(
+                    "若把姿態達標門檻由 0.50 提高到 0.95",
+                    image(doc, Y, "thresholds")
+                    + paragraph(doc.threshold_message())
+                    + paragraph(
+                        "看過兩個種子在 0.75 的結果後，才增加這項敏感度檢查。同一批人會接受所有門檻的檢查，不能把各欄看成獨立的重複實驗。",
+                        "note",
+                    ),
+                ),
                 image(doc, Y, "sport"),
             ]
         )
@@ -354,6 +363,14 @@ def mamba(doc):
         out.extend(
             [
                 image(doc, M, "factorial"),
+                details(
+                    "保持相同的人框，在不同定位要求下比較達標人數",
+                    image(doc, M, "thresholds")
+                    + paragraph(
+                        "每種方法都與自己的起點比較。使用姿態去重前的結果，按同一批標註逐人計數。整體 AP 另含排序、去重與誤報的影響。",
+                        "note",
+                    ),
+                ),
                 details("實際改變的整數碼和倍率比例", image(doc, M, "updates")),
                 details(
                     "換碼是否集中在原先接近分界的權重？",
@@ -483,6 +500,35 @@ def lookup(doc):
                             "4 ns 目標",
                         ],
                         doc.shift_table(),
+                        left=True,
+                    ),
+                ),
+            ]
+        )
+    if not doc.preview or doc.has(C + "/matched.svg"):
+        items.extend(
+            [
+                title("把基準與索引固定放進同一種記憶體"),
+                paragraph(
+                    "工具可能把基準和索引存到邏輯 LUT 或 BRAM。為了隔開這個影響，讓每一份表的 6,400 組基準和索引都使用 8 塊 RAMB36，檔案與輸入逐一對照。其餘資料仍由工具配置。"
+                ),
+                image(doc, C, "matched"),
+                paragraph(doc.placement()),
+                paragraph(doc.shift_tradeoff(True), "call"),
+                details(
+                    "查看 12 組固定配置的面積和時序",
+                    wrap_table(
+                        [
+                            "埠數",
+                            "操作",
+                            "BRAM",
+                            "LUT",
+                            "暫存器",
+                            "建立餘裕 ns",
+                            "保持餘裕 ns",
+                            "4 ns 目標",
+                        ],
+                        doc.shift_table(True),
                         left=True,
                     ),
                 ),

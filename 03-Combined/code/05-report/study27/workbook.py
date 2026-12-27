@@ -171,6 +171,19 @@ def build(base=DATA, preview=False):
             table(base.parent / "QAT.csv"),
             "model=模型 method=方法 seed=種子 arm=方法代碼 yolo_bits=YOLO四區 mamba_bits=姿態四區 train_job=訓練任務 updates=步數 update_unit=範圍 score_id=組合~ID Pose_AP=串接~AP control_AP=對照~AP delta_AP=差對照 control_id=對照~ID",
         )
+        sensitivity = [
+            {"model": region, **r}
+            for region in (Y, M)
+            for r in table(SHARE / region / "data" / "thresholds.csv")
+        ]
+        if len(sensitivity) != 840:
+            raise ValueError("Incomplete OKS sensitivity")
+        add(
+            "逐人達標",
+            "固定人框 IoU 0.50，改變姿態 OKS 門檻。共用欄位的得失僅計兩組都配到的人。這是姿態去重前的事後檢查，不能當作 AP。",
+            sensitivity,
+            "model=模型 treatment=方法 baseline=對照 seed=種子 oks=門檻 before=對照達標 after=方法達標 hit_new=新增達標 hit_lost=流失達標 net_new=配對淨變動 improved_on_common=共同得 worsened_on_common=共同失 net_common=共同淨變動 net_hits=總淨變動",
+        )
         add(
             "查表硬體",
             "固定 3 拍查表，按 1、2、4 埠並列。面積只計核心。時序包含測試電路。結果僅適用該器件與實作。",
@@ -182,6 +195,12 @@ def build(base=DATA, preview=False):
             "改變右移與翻轉的選項，按 1、2、4 埠比較。兩個沒有右移的控制組沿用查表硬體工作表的同一批結果。",
             table(base / "shift-rtl.csv"),
             "design=方案 ports=讀取埠 ports_per_copy=每份供幾個埠 bytes=容量~B core_cycles=拍數 valid=驗證筆數 bram_equiv=BRAM lut=LUT ff=暫存器 setup_ns=Setup~ns hold_ns=Hold~ns met=時序達標",
+        )
+        add(
+            "固定記憶體",
+            "同一份資料，把基準與索引用相同的 RAMB36 保存。變化量為固定後減去自動配置的用量，時序及面積欄皆為固定後結果。",
+            table(base / "matched.csv"),
+            "mode=方案 ports=讀取埠 bytes=容量~B control_directory=原索引類型 directory_bram36=索引塊數 bram_equiv=BRAM delta_bram_equiv=BRAM變化 lut=LUT delta_lut=LUT變化 ff=暫存器 delta_ff=暫存器變化 setup_ns=Setup~ns hold_ns=Hold~ns met=時序達標",
         )
         add(
             "管線延遲",

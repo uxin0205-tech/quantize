@@ -153,20 +153,42 @@ class Study:
     def has(self, key):
         return key in self.files
 
-    def shift_table(self):
+    def threshold_message(self):
+        rows = self.rows(Y, "thresholds")
+        lines = []
+        for t in (0.75, 0.95):
+            subset = [
+                r for r in rows if r["baseline"] == "ynlsq4" and float(r["oks"]) == t
+            ]
+            if len(subset) != 15:
+                raise ValueError("Missing threshold comparisons")
+            a, b, c = [
+                sum(int(r[k]) for r in subset) / 15
+                for k in ("net_new", "net_common", "net_hits")
+            ]
+            lines.append(
+                f"OKS {t:.2f} 時，配對變化 {a:+.1f} 人、共同配對 {b:+.1f} 人，合計 {c:+.1f} 人"
+            )
+        return (
+            "相對 LSQ4，平均 15 組訓練的結果。"
+            + "。".join(lines)
+            + "。各項分開四捨五入。"
+        ).replace("-", "−")
+
+    def shift_table(self, fixed=False):
         descriptions = {
             "global": "直接共用",
             "shift": "只右移",
             "global_xy": "只翻轉",
             "shift_xy": "右移及翻轉",
         }
-        rows = self.rows(C, "shift-rtl")
+        rows = self.rows(C, "matched" if fixed else "shift-rtl")
         if len(rows) != 12:
             raise ValueError("Missing right-shift implementation")
         for r in rows:
             yield [
                 r["ports"],
-                descriptions[r["design"]],
+                descriptions[r["mode" if fixed else "design"]],
                 f"{float(r['bram_equiv']):.1f}",
                 r["lut"],
                 r["ff"],
@@ -175,8 +197,9 @@ class Study:
                 "通過" if r["met"] == "True" else "未達標",
             ]
 
-    def shift_tradeoff(self):
-        a = {(int(r["ports"]), r["design"]): r for r in self.rows(C, "shift-rtl")}
+    def shift_tradeoff(self, fixed=False):
+        source = self.rows(C, "matched" if fixed else "shift-rtl")
+        a = {(int(r["ports"]), r["mode" if fixed else "design"]): r for r in source}
         result = []
         for n in (1, 2, 4):
             x, y = a[n, "global_xy"], a[n, "shift_xy"]
@@ -184,10 +207,24 @@ class Study:
             dl = int(y["lut"]) - int(x["lut"])
             result.append(f"{n} 埠 {db:+.1f} BRAM、{dl:+d} LUT")
         return (
-            "已允許翻轉時，加入右移的用量變化為"
+            ("固定基準和索引後，" if fixed else "由工具自行配置時，")
+            + "在翻轉版加入右移的用量變化為"
             + "，".join(result)
             + "。時序依各列的建立及保持餘裕判定。"
         ).replace("-", "−")
+
+    def placement(self):
+        rows = self.rows(C, "matched")
+        r = next(x for x in rows if x["ports"] == "1" and x["mode"] == "global")
+        if r["control_directory"] != "LUT":
+            raise ValueError("Different inferred directory")
+        met = sum(x["met"] == "True" for x in rows)
+        return (
+            "以單埠直接共用為例，將基準與索引從邏輯 LUT 移到 BRAM，"
+            f"BRAM 從 {float(r['control_bram_equiv']):.1f} 變為 {float(r['bram_equiv']):.1f} 塊，"
+            f"邏輯 LUT 從 {int(r['control_lut']):,} 變為 {int(r['lut']):,} 個，檔案大小不變。"
+            f"12 組固定配置都通過全表功能比對，{met} 組達到 4 ns 目標。"
+        )
 
     def rows(self, area, name):
         return list(

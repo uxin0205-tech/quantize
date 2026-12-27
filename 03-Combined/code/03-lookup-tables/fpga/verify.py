@@ -25,7 +25,8 @@ def validate(folder, sources, groups):
     original = ("literal", "delta_pool")
     shared = ("literal", "global", "global_xy")
     moved = ("shift", "shift_xy")
-    stages = ("ports", "width", "shape-rtl", "shift-rtl")
+    crossed = ("global", "shift", "global_xy", "shift_xy")
+    stages = ("ports", "width", "shape-rtl", "shift-rtl", "matched")
     if tuple(groups) != stages[: len(groups)]:
         raise ValueError("Incomplete circuit sequence")
     hw = "study27/hardware/"
@@ -60,7 +61,7 @@ def validate(folder, sources, groups):
     qdr = {r["mode"]: r for r in table("shapes") if r["width"] == "16"}
     qds = {r["mode"]: r for r in table("shift")}
     for section, methods in zip(
-        stages, (original, original, shared, moved), strict=True
+        stages, (original, original, shared, moved, crossed), strict=True
     ):
         if section not in groups:
             break
@@ -84,6 +85,15 @@ def validate(folder, sources, groups):
             raise ValueError("Different shift control")
         setups = layout if section == "ports" else matched
         sequence = [(n, s, m) for n, s in setups for m in methods]
+        if section == "matched":
+            if (
+                rec["control"] != sha("shift-rtl")
+                or rec["document"] != sources[hw + "MATCHED.md"]
+                or rec["code"] != sources[hw + "descriptor.py"]
+                or rec["summary"] != digest((folder / "matched.csv").read_bytes())
+            ):
+                raise ValueError("Different fixed-directory inputs")
+            origin = dict(zip(sequence, rec["original_mapping"], strict=True))
         for (n, s, m), x in zip(sequence, rec["cases"], strict=True):
             if section == "ports" and any(
                 x[f"bram{b}"] != blocks.get((n, s, m, b), 0) for b in (18, 36)
@@ -126,6 +136,26 @@ def validate(folder, sources, groups):
                 size = int(driver.get("total_bytes") or driver["bytes"])
                 if x["qdr"] != driver["sha256"] or x["storage"] != size:
                     raise ValueError("Implementation did not use the reported archive")
+            if section == "matched":
+                prev = "shape-rtl" if m in shared else "shift-rtl"
+                base = measured[prev, n, s, m]
+                log = origin[n, s, m]
+                control = digest(
+                    (json.dumps(base, ensure_ascii=False, indent=2) + "\n").encode()
+                )
+                if (
+                    x["control"] != control
+                    or x["document"] != rec["document"]
+                    or x["bram36"] < 8 * n // s
+                    or any(
+                        x[k] != base[k] for k in ("qdr", "storage", "cycles", "valid")
+                    )
+                    or log["method"] not in ("LUT", "Block RAM")
+                    or len(log["synthesis_log"]) != 64
+                    or len(log["rom"]) != n
+                    or any(r[-1] != log["method"] for r in log["rom"])
+                ):
+                    raise ValueError("Directory control is not the same circuit")
             measured[section, n, s, m] = x
         if section == "shape-rtl":
             comparable = [("width", m, "narrow_" + m) for m in original] + [
@@ -133,9 +163,10 @@ def validate(folder, sources, groups):
             ]
         elif section == "shift-rtl":
             comparable = [
-                ("shape-rtl" if m in shared else section, m, m)
-                for m in ("global", "shift", "global_xy", "shift_xy")
+                ("shape-rtl" if m in shared else section, m, m) for m in crossed
             ]
+        elif section == "matched":
+            comparable = [(section, m, None) for m in crossed]
         else:
             comparable = [(section, m, None) for m in original]
         expected = [(n, s, *cfg) for n, s in setups for cfg in comparable]
@@ -157,6 +188,17 @@ def validate(folder, sources, groups):
                 x.update({"control_" + k: v for k, v in c.items()})
                 x.update(
                     {"change_" + k: x[k] - c[k] for k in ("bram_equiv", "lut", "ff")}
+                )
+            if section == "matched":
+                prev = "shape-rtl" if mode in shared else "shift-rtl"
+                c = measured[prev, n, s, mode]
+                x.update(
+                    directory_bram36=8 * n // s,
+                    control_directory=origin[n, s, mode]["method"],
+                )
+                x.update({"control_" + k: v for k, v in c.items()})
+                x.update(
+                    {"delta_" + k: x[k] - c[k] for k in ("bram_equiv", "lut", "ff")}
                 )
             if any(str(x[k]) != v for k, v in row.items()):
                 raise ValueError(("Inconsistent resource table", section, n, s, mode))

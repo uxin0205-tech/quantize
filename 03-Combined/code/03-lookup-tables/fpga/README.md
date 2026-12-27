@@ -94,6 +94,20 @@
 
 [4 組容量及驗證結果](../../../data/1227/shift.csv) · [候選選擇、位元配置及驗證方法](SHIFT.md)
 
+### 檔案少 3,424 B，電路也會變小嗎？
+
+已允許翻轉時，加入算術右移讓同一份差值表從 45,382 B 降到 41,958 B。下表比較三拍核心。四埠使用兩份雙埠記憶體。每份實作都在 RTL 和佈局繞線後逐值核對，均達到 4 ns 目標。
+
+| 同時讀取 | 只翻轉的 BRAM | 翻轉及右移的 BRAM | 邏輯 LUT 變化 | 暫存器變化 |
+|---|---:|---:|---:|---:|
+| 1 埠 | 13.5 | 12.0 | +5 | +2 |
+| 2 埠 | 13.5 | 12.0 | +10 | +4 |
+| 4 埠 | 27.0 | 24.0 | +16 | +8 |
+
+這個結果依賴資料的保存方式。在允許右移、沒有翻轉的另一組對照中，單埠檔案縮小了 4,624 B，實體 BRAM 仍是 6 塊，邏輯 LUT 卻增加 265 個。此處基準與索引由工具映射到邏輯 LUT。兩個無右移的控制組重用先前結果。
+
+[12 組實作含 6 組既有對照](../../../data/1227/shift-rtl.csv) · [輸入、模擬與時序摘要](../../../data/1227/shift-rtl.json)
+
 ## 重做量測
 
 先依[工作區說明](../../README.md)還原本機模組、原部署 ROM 與 `layout.json`。在 `.work/quantize` 中載入 Vivado 2025.2 環境，依序執行下列指令。無需上板。程式輸出在 `runs/final06/study27/rtl/`，保留原始模擬、資源、時序與路由紀錄。重建時使用獨立輸出目錄，因為工具報告含時間戳記，重新繞線後的檔案雜湊可能改變。
@@ -120,6 +134,7 @@ python3 -B -m study27.hardware.shift
 python3 -B -m study27.hardware.shape_plots --hardware --shift
 python3 -B -m study27.hardware.shift_rtl
 python3 -B -m study27.hardware.descriptor
+python3 -B -m study27.hardware.descriptor_plot
 ```
 
 無損查表壓縮有先前研究，例如 [CompressedLUT](https://github.com/kiabuzz/CompressedLUT)。這組實驗的貢獻在於把兩個模型實際使用的表綁定到相同測試輸入，分開測量四種電路的資源與正確性。沒有把基準加差值當成首創，也沒有用不同器件或文獻數字作效能排名。
