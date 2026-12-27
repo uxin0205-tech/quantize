@@ -128,8 +128,10 @@ def details():
         "EXTERNAL",
         "CALIBRATION",
         "DIAGNOSTICS",
+        "TRANSITIONS",
         "hardware/PORTS",
         "hardware/SHAPES",
+        "hardware/SHIFT",
     ):
         yield f"{C}/design/" + name + ".md", OUT.parents[2] / "study27" / (name + ".md")
 
@@ -154,7 +156,7 @@ system 6080a77，COCO val2017 全部 5,000 張。以原系統 Pose AP 70.941 為
 - 03-Combined/1227/contrasts.csv 的 primary 欄標記 12 個主要比較。draw_column 是 audit/paired-draws.csv 的同名欄，0 為原始差值，其餘 10,000 列為按影像配對重抽的結果。交互作用依兩次替換的差中之差計算。影像區間不涵蓋重訓變異。
 - 03-Combined/audit/seed-draws.csv 保存每個種子的配對差異。seed-sensitivity.csv 另以三個實測種子等機率、有放回各取三次，逐一列舉 27 種順序和相同的 10,000 組影像抽樣。這只檢查結論對三次訓練比重的敏感度，不能視為 27 次新訓練或未來重訓的保證。
 - 01-YOLO/1227/calibration-differences.csv 是獨立的校正補測，另有 audit/calibration-draws.csv。OCHuman 的 {summary["external_pose_scores"]} 筆結果見 02-MambaPose/1227/ochuman.csv，不能混入 COCO 排名。固定標註框是診斷。
-- 03-Combined/1227/rom-widths.csv 是窄欄位方案，shapes.csv 是 77 個共用區段的大小。指定版仍是 145,443 B。pipeline.csv、ports.csv、width.csv、shape-rtl.csv 分別呈現延遲、多埠、小表與共用電路。後兩份含對照資料。不可把各表列數相加當成獨立實驗數。
+- 03-Combined/1227/rom-widths.csv 是窄欄位方案，shapes.csv 是 77 組共用區段的大小。shift.csv 另以相同欄位對照右移、翻轉與兩者合用，其中兩個對照也在前一份表裡。指定版仍是 145,443 B。pipeline.csv、ports.csv、width.csv、shape-rtl.csv、shift-rtl.csv 分別呈現延遲、多埠、小表、共用電路與右移的成本。部分表格含對照資料，請勿把各表列數相加當成獨立實驗數。
 - 03-Combined/1227/jobs.csv 與 calibration-jobs.csv 分開記錄 {summary["new_jobs"]} 步及 {summary["supplementary_jobs"]} 步。attempts.csv 包含短測與重試。遇到外部結束訊號，最後一次心跳只代表已知時間下界。
 - 03-Combined/audit/storage 和 instructions 提供權重身分與自訂 Triton 核心摘要。供應商函式不在反組譯範圍內。公開版沒有權重、影像、逐人預測或主機路徑。
 

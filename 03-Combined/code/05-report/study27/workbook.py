@@ -91,6 +91,15 @@ def build(base=DATA, preview=False):
     if not preview:
         y = SHARE / Y / "data"
         m = SHARE / M / "data"
+
+        def add_updates(category, folder):
+            add(
+                category + " 換碼位置",
+                "三次實測合計。中心、接近、達限制及向外各有自己的分母。all 表示該區整體。實際值包含群組步階的影響。",
+                table(folder / "changes.csv"),
+                "arm=方法 control=對照 zone=分區 cell=起始位置 n=權重位置數 share_pct=占該區~% changed_codes_pct=換碼~% changed_values_pct=改變實際值~% both_pct=都換碼~% only_method_pct=僅本組換碼~% only_control_pct=僅對照換碼~% different_final_code_pct=最終碼不同~% closer_pct=更靠近W8~% farther_pct=更遠離W8~%",
+            )
+
         add(
             "01 YOLO",
             "固定 6/4/6/7 MambaPose。人框 AP 與串接 Pose AP 分列。球和球棒用 BBAT，球 F1 用 MLB。空格表示本組未測。",
@@ -103,6 +112,7 @@ def build(base=DATA, preview=False):
             table(y / "calibration-differences.csv"),
             "after=修正後 before=修正前 metric=指標 difference=差值 lo9875=下限 hi9875=上限 lo95=95%下限 hi95=95%上限",
         )
+        add_updates("01", y)
         add(
             "02 MambaPose",
             "相同精簡版 YOLO 人框。標註框測試用 586 張影像及 1,654 個人，與完整 5,000 張評分分開。",
@@ -115,6 +125,7 @@ def build(base=DATA, preview=False):
             table(m / "ochuman.csv"),
             "det=人框來源 pose=姿態模型 arm=對照 seed=種子 boxes=人框數 person_AP=人框~AP AP=Pose~AP AP50 AP75 AR visible_pck=可見~PCK occluded_pck=遮擋~PCK visible_n=可見關節 occluded_n=遮擋關節",
         )
+        add_updates("02", m)
     add(
         "03 方法彙整",
         "各設定取全部實測種子平均。平均容量以 MB 表示。相對原版的區間為探索用配對 95% 區間，不用來宣稱優於原版。",
@@ -167,11 +178,23 @@ def build(base=DATA, preview=False):
             "design=方案 ports=讀取埠 ports_per_copy=每份供幾個埠 core_cycles=延遲拍數 valid=驗證筆數 bram_equiv=BRAM lut=LUT ff=暫存器 setup_ns=Setup~ns hold_ns=Hold~ns met=時序達標",
         )
         add(
+            "右移電路",
+            "改變右移與翻轉的選項，按 1、2、4 埠比較。兩個沒有右移的控制組沿用查表硬體工作表的同一批結果。",
+            table(base / "shift-rtl.csv"),
+            "design=方案 ports=讀取埠 ports_per_copy=每份供幾個埠 bytes=容量~B core_cycles=拍數 valid=驗證筆數 bram_equiv=BRAM lut=LUT ff=暫存器 setup_ns=Setup~ns hold_ns=Hold~ns met=時序達標",
+        )
+        add(
             "管線延遲",
             "固定 1 個埠、4 ns 目標，G 代表在分組多工後加暫存器，M 代表在解碼前加暫存器。",
             table(base / "pipeline.csv"),
             "mode=方案 cut=配置 latency=拍數 group_reg=G merge_reg=M continuous=連續筆數 bram_equiv=BRAM lut=LUT ff=暫存器 setup_ns=Setup~ns hold_ns=Hold~ns met=時序達標",
         )
+    add(
+        "右移查表",
+        "固定 16 格一組，兩列控制沿用查表檔案工作表。節省量各自和是否翻轉相同、沒有右移的對照相比。",
+        table(DATA / "shift.csv"),
+        "mode=方案 parent=對照 unique_delta=組數 delta_bytes=差值~B bytes=總容量~B saved_vs_parent=較對照省~B shift_0=不右移 shift_1=右移1位 shift_2=右移2位 shift_3=右移3位 positions=逐值檢核",
+    )
     add(
         "查表檔案",
         "獨立研究版的 77 組檔案。總容量包括 432 B 檔頭及目錄、基準、索引、各區段內容與固定小表。指定部署版維持 145,443 B。",

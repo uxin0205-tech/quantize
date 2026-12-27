@@ -309,14 +309,134 @@ def hardware():
     )
 
 
+def transform():
+    proof = read(DATA / "shift.json")
+    if sha(DATA / "shift.csv") != proof["result"] or proof["verified"] != 105143:
+        raise ValueError("Different right-shift experiment")
+    rows = {r["mode"]: r for r in csvfile("shift.csv")}
+    configurations = [
+        ("global", "直接共用", NOTE),
+        ("shift", "只允許右移", BLUE),
+        ("global_xy", "只允許翻轉", VIOLET),
+        ("shift_xy", "右移與翻轉", COLOR),
+    ]
+    items = [
+        label(28, 125, "可用操作", 16, bold=True),
+        label(211, 125, "要存的差值組數", 16, bold=True),
+        label(696, 125, "差值容量", 16, "end", bold=True),
+        label(883, 125, "整份容量", 16, "end", bold=True),
+        label(1075, 125, "比直接共用省", 16, "end", bold=True),
+    ]
+    for i, (key, name, color) in enumerate(configurations):
+        r = rows[key]
+        count, size, total = [
+            int(r[k]) for k in ("unique_delta", "delta_bytes", "bytes")
+        ]
+        if count * 16 != size or size + 34822 != total:
+            raise ValueError("Variable cost is not the dictionary alone")
+        y = 162 + i * 58
+        if i == 3:
+            items.append(box(16, y - 24, 1074, 51, color, 0.07, 5))
+        saved = int(rows["global"]["bytes"]) - total
+        items.extend(
+            [
+                label(28, y + 7, name, 18, color=color, bold=True),
+                box(211, y - 10, 250, 20, LIGHT, 0.48),
+                box(
+                    211,
+                    y - 10,
+                    250 * count / int(rows["global"]["unique_delta"]),
+                    20,
+                    color,
+                ),
+                label(532, y + 7, f"{count:,}", 18, "end", color, True),
+                label(696, y + 7, f"{size:,} B", 18, "end", INK),
+                label(883, y + 7, f"{total:,} B", 18, "end", color, True),
+                label(
+                    1075, y + 7, f"{saved:,} B" if i else "—", 18, "end", color, True
+                ),
+            ]
+        )
+    a, b = rows["global_xy"], rows["shift_xy"]
+    extra = int(a["unique_delta"]) - int(b["unique_delta"])
+    shifted = sum(int(b[f"shift_{v}"]) for v in (1, 2, 3))
+    from .shift import OUT, ShiftReader
+
+    path = OUT / "shift_xy.qds"
+    if sha(path) != b["sha256"]:
+        raise ValueError("Wrong signed-shift example")
+    d = ShiftReader(path.read_bytes())
+    oracle = data()
+    for j, start, base, bits, first in (
+        (0, 1296, 21429, 0, 21402),
+        (18, 5136, 32221, 1, 32207),
+    ):
+        slot = d.tables[j][2] + start // 16
+        expected = list(oracle[j][3][start : start + 16])
+        if (
+            d.lookup[slot] != (base, False, 32, False, False)
+            or d.amount[slot] != bits
+            or struct.unpack_from("<b", d.delta, 32 * 16)[0] != -27
+            or [d.value(j, start + k) for k in range(16)] != expected
+            or first != expected[0]
+        ):
+            raise ValueError("The published example no longer matches the two models")
+    items.extend(
+        [
+            line(28, 386, 1077, 386),
+            label(
+                29,
+                426,
+                f"已有翻轉時，允許右移少存 {extra} 組差值，相當於再省 {16 * extra:,} B。",
+                20,
+                color=COLOR,
+                bold=True,
+            ),
+            label(
+                29,
+                463,
+                f"兩種操作皆可用時，6,264 組中有 {shifted:,} 組實際右移 1 至 3 位。每組 16 格，136 組例外直接存 INT16。",
+                16,
+                color=NOTE,
+            ),
+            label(
+                29,
+                494,
+                "四組皆另含 34,822 B，包含檔頭與目錄、基準與索引、例外及固定小表。容量未換算成硬體資源。",
+                16,
+                color=NOTE,
+            ),
+            line(28, 525, 1077, 525),
+            label(29, 562, "實例　共用第 32 組的第一格，差值為 −27", 19, bold=True),
+            label(29, 601, "YOLO　logistic[1296]", 17, color=BLUE, bold=True),
+            label(382, 601, "直接讀取 −27", 17),
+            label(776, 601, "21,429 − 27 = 21,402", 17, color=BLUE, bold=True),
+            label(
+                29, 638, "MambaPose　score_sigmoid[5136]", 17, color=COLOR, bold=True
+            ),
+            label(382, 638, "右移 1 位，向下取整為 −14", 17),
+            label(776, 638, "32,221 − 14 = 32,207", 17, color=COLOR, bold=True),
+        ]
+    )
+    return canvas(
+        "同一段差值還能再利用嗎？",
+        "探索性比較　·　每組欄位長度固定　·　25 張表的 105,143 筆整數皆逐值還原",
+        667,
+        items,
+    )
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--hardware", action="store_true")
+    p.add_argument("--shift", action="store_true")
     opt = p.parse_args()
     write_figure(C, "sharing", sharing())
     write_figure(C, "example", example())
     if opt.hardware:
         write_figure(C, "dictionary", hardware())
+    if opt.shift:
+        write_figure(C, "shift", transform())
 
 
 if __name__ == "__main__":

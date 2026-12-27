@@ -105,6 +105,35 @@ def read_table(path):
         return list(csv.DictReader(f))
 
 
+def lookup_example(index=None):
+    """Reconstruct the published slice of the actual logistic table, including two boundaries."""
+    doc = json.loads((RECORDS / "lookup.json").read_bytes())
+    table = json.loads((RECORDS / "fpga.json").read_bytes())["tables"][0]
+    lo, hi, step = doc["begin"], doc["end"], doc["step"]
+    if (
+        (lo, hi, step) != (64, 256, 64)
+        or doc["raw_sha256"] != table["sha256"]
+        or doc["delta_offset"] != table["header"] + 2 * table["base_count"]
+        or doc["delta_offset"] + table["entries"] != table["stored"]
+        or len(doc["bases"]) * step != hi - lo
+        or len(doc["deltas"]) != hi - lo
+        or len(doc["values"]) != hi - lo
+    ):
+        raise ValueError("差值表示例資料有異動")
+    for i in range(lo, hi):
+        group = i // step
+        base = doc["bases"][group - lo // step]
+        delta = doc["deltas"][i - lo]
+        restored = base + delta
+        if not -128 <= delta <= 127 or restored != doc["values"][i - lo]:
+            raise ValueError("讀取基準與差值後無法還原")
+        if index == i:
+            print(f"YOLO logistic[{i}] 使用第 {group} 組，索引從 0 起算。")
+            print(f"INT16 基準位址 {doc['header'] + group * 2}，數值 {base:,}")
+            print(f"INT8 差值位址 {doc['delta_offset'] + i:,}，數值 {delta:+d}")
+            print(f"{base:,} + ({delta:+d}) = {restored:,}，與原表相同。")
+
+
 def shared_example(index=None):
     """Reproduce both fixed-field lookups from the small example included in the repository."""
     info = json.loads((RECORDS / "example.json").read_bytes())
@@ -186,6 +215,11 @@ def check_rom_studies(files):
             raise ValueError("查表區段或索引大小不符")
     if int(by_id["global_xy", 16]["total_bytes"]) != 45382:
         raise ValueError("共用表的容量有異動")
+    check_shift(files, spec, by_id)
+    audit = BOOK / "code/03-lookup-tables/fpga/verify.py"
+    runpy.run_path(str(audit))["validate"](RECORDS, files, ("ports",))
+    diagnosis = BOOK / "code/05-report/study27/verify_report.py"
+    runpy.run_path(str(diagnosis))["check_transitions"](ROOT, files, ("01-YOLO",))
     cases = json.loads((RECORDS / "pipeline.json").read_bytes())
     reduced = read_table(RECORDS / "pipeline.csv")
     if (
@@ -201,7 +235,38 @@ def check_rom_studies(files):
     ):
         raise ValueError("FPGA 延遲紀錄有異動")
     shared_example()
-    print("已核對 16 組管線時序紀錄、77 組共用查表容量與兩個實際範例。")
+    lookup_example()
+    print("已核對 16 組管線時序、77 組共用查表容量與 192 筆部署版查表。")
+
+
+def check_shift(files, spec, controls):
+    proof = json.loads((RECORDS / "shift.json").read_bytes())
+    rows = read_table(RECORDS / "shift.csv")
+    if (
+        proof["prior"] != spec["sweep"]
+        or proof["result"] != checksum(RECORDS / "shift.csv")
+        or proof["raw_sha256"] != spec["raw_sha256"]
+        or any(files["study27/hardware/" + k] != v for k, v in proof["sources"].items())
+        or len(rows) != 4
+        or {r["mode"] for r in rows} != {"global", "shift", "global_xy", "shift_xy"}
+    ):
+        raise ValueError("差值右移的來源有異動")
+    for r in rows:
+        parent = controls[r["parent"], 16]
+        n = int(r["unique_delta"])
+        if (
+            int(r["bytes"]) != 432 + 25600 + 16 * n + 4352 + 4438
+            or int(r["saved_vs_parent"]) != int(parent["total_bytes"]) - int(r["bytes"])
+            or int(r["positions"]) != 105143
+            or sum(int(r[f"shift_{k}"]) for k in range(4)) != 6264
+        ):
+            raise ValueError("查表長度或右移次數有誤")
+        if r["mode"] == r["parent"]:
+            if parent["sha256"] != r["sha256"]:
+                raise ValueError("使用了不同的查表控制組")
+        elif int(r["forced"]) + int(r["additional"]) != n or int(r["rejection_tests"]) != 55:
+            raise ValueError("差值向量數目或反例測試有異動")
+    print("已核對相同欄位長度下的 4 組右移與翻轉比較。")
 
 
 def check_inputs():
@@ -447,6 +512,14 @@ def main():
     if cmd.action == "verify":
         return verify()
     if cmd.action == "lookup":
+        if cmd.args[:1] == ["logistic"]:
+            if len(cmd.args) != 2 or cmd.args[1] not in {
+                str(k) for k in range(64, 256)
+            }:
+                parser.error(
+                    "公開範例的索引為 64 至 255，例如 python3 quantize.py lookup logistic 150"
+                )
+            return lookup_example(int(cmd.args[1]))
         if len(cmd.args) > 1 or (
             cmd.args and cmd.args[0] not in {str(k) for k in range(16)}
         ):

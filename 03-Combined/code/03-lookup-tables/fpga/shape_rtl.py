@@ -17,7 +17,7 @@ CASES = ((1, 1), (2, 2), (4, 2))
 FOLDER = RESULT / "dictionary"
 
 
-def encode_text(d, source, folder):
+def encode_text(d, lane, folder):
     """Use aligned table bases so address construction adds no variable-width adder."""
     declarations = []
     route = [
@@ -130,7 +130,7 @@ def encode_text(d, source, folder):
     )
     (folder / "routing.svh").write_text("\n".join(route) + "\n")
     (folder / "memories.svh").write_text("\n".join(declarations) + "\n")
-    (folder / "lane.svh").write_text("\n".join(switches) + "\n" + source.read_text())
+    (folder / "lane.svh").write_text("\n".join(switches) + "\n" + lane)
 
 
 def prepare(mode, n, s):
@@ -154,7 +154,12 @@ def prepare(mode, n, s):
         entry["raw_sha256"],
     ):
         raise ValueError("Archived arrays changed")
-    encode_text(d, SOURCE / "shape_lane.sv", folder)
+    encode_text(d, (SOURCE / "shape_lane.sv").read_text(), folder)
+    return harness(folder, mode, n, s, archive)
+
+
+def harness(folder, mode, n, s, archive):
+    """Keep driver, test sequence and timing constraints identical across decoders."""
     for a, b in (
         ("ports.sv", "wrapper.sv"),
         ("ports_io.sv", "clocked.sv"),

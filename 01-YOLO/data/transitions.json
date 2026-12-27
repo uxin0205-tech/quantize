@@ -1,0 +1,16 @@
+{
+  "model": "yolo",
+  "study": "492903213d8031c8d6013cafc17946079ff67cd30d50fce58af8e378f01ef6b2",
+  "code": "96875b95d9b12c1795b08b4ec5634d02004b2a50b031cca406bd3a6d840afdb7",
+  "audit": "82adf2faf10de2affccb13fdad1bc08e64144bea4f81d4f9dad64db3c17ee8d1",
+  "results": "47bd3d260749cbdee58e681ac729494897b40f0c0585cd6da59b2bc270f3dd8d",
+  "source_models": 15,
+  "cells": [
+    "center",
+    "near",
+    "limit",
+    "outward"
+  ],
+  "rows": 750,
+  "observations": 111240960
+}

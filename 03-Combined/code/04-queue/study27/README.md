@@ -29,6 +29,8 @@ python3 -B -m study27.control yolo neck capture
 python3 -B -m study27.control yolo neck tune
 python3 -B -m study27.batch train
 CUDA_VISIBLE_DEVICES="" ../yolo/.venv/bin/python -B -m study27.inspect_fit
+CUDA_VISIBLE_DEVICES="" ../yolo/.venv/bin/python -B -m study27.transitions yolo
+python3 -B -m study27.transition_plot yolo
 CUDA_VISIBLE_DEVICES="" ../yolo/.venv/bin/python -B -c 'from study27.baseball import audit; audit()'
 CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.holdout
 CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.external crop gt
@@ -92,6 +94,8 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 ../mambapose/.venv/bin/python -B -m study27.rom_binding reference
 ../mambapose/.venv/bin/python -B -m study27.rom_binding yolo
 ../mambapose/.venv/bin/python -B -m study27.rom_binding mamba
+../mambapose/.venv/bin/python -B -m study27.transitions mamba
+python3 -B -m study27.transition_plot mamba
 ../mambapose/.venv/bin/python -B -m study27.share --final
 ../mambapose/.venv/bin/python -B -m study27.materials
 ../mambapose/.venv/bin/python -B -m study27.comparison
@@ -99,6 +103,8 @@ python3 -B -m study27.statistics_report
 python3 -B -m study27.charts
 python3 -B -m study27.workbook
 python3 -B -m study27.archive
+python3 -B -m study27.book
+python3 -B -m study27.web
 ```
 
 核對指令需要當時的 Triton 快取。程式會逐一重讀不同的 `.cubin`，比對當時的 SASS 摘要與指令統計。這涵蓋有留下紀錄的自訂 Triton 核心。未涵蓋無法展開的供應商函式、訓練、影像處理及評分。模型檔的位元配置、推論時的型別及機器指令分開核對，三者的範圍不同。
@@ -107,6 +113,6 @@ python3 -B -m study27.archive
 
 **訓練種子的敏感度。** 配對影像區間固定三個種子等權。另做事後檢查，從三個實測種子等機率、有放回選三次，列舉 27 種順序，對同一次影像抽樣套用每個順序。對照兩側共用種子和影像。這能檢查結論對三次實測的相對比重有多敏感，無法代表未來重訓的真實分布。正式推論仍用原來的配對區間。
 
-報告程式使用含有 NumPy 的 Python。產生資料包前請先完成查表硬體章節的獨立驗證。第一階段的原資料包保留在 `runs/final06/thesis/review/audit/study.zip`。後續整併的輸出位於 `runs/final06/study27/share/`，使用不同目錄，以便核對原始實驗紀錄。
+統計程式使用含有 NumPy 的 Python。PDF 需要 Pango、Cairo、librsvg 及繁體中文字型，離線網頁使用 BeautifulSoup。產生資料包前請先完成查表硬體章節的獨立驗證。第一階段的原資料包保留在 `runs/final06/thesis/review/audit/study.zip`。後續整併的輸出位於 `runs/final06/study27/share/`，使用不同目錄，以便核對原始實驗紀錄。
 
 查表電路的執行順序另見 [FPGA 驗證](../../03-lookup-tables/fpga/README.md)。完成對應查表量測及模型核對後，`python3 -B -m study27.share` 可將方法、進度與已核對的摘要輸出至 `runs/final06/study27/share/`。

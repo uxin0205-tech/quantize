@@ -1,0 +1,75 @@
+<div id="reader">
+<style>
+#reader{padding:18px 22px;border:1px solid var(--line);border-radius:12px;margin:16px 0 24px;color:var(--ink);font-variant-numeric:tabular-nums}
+#reader .handle{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0}
+#reader .handle input[type=range]{width:100%;min-width:135px;min-height:27px;flex:1;accent-color:var(--green);cursor:ew-resize;padding:0}
+#reader button{font-size:14px;border:1px solid var(--line)}
+#reader .handle output{font-size:20px;min-width:42px;font-weight:700;color:var(--green)}
+#reader strong{font-weight:700;color:var(--green)}
+#reader .blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:5px 0 17px}
+#reader .blocks button{border-radius:7px;color:var(--muted);padding:8px 4px}
+#reader .blocks button[aria-pressed=true]{background:#e8f1f9;color:#234f77;border-color:#2d6899}
+#reader .blocks span{display:block;font-size:13px}
+#reader .formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:14px}
+#reader .formula div{background:#f1f6f7;border-radius:8px;padding:14px 16px;min-width:0}
+#reader .formula div:last-child{background:#e4f5ef;color:var(--green)}
+#reader .formula b{display:block;font-size:27px;line-height:1.45}
+#reader .formula span,#reader .formula small{color:#415e70;display:block;font-size:14px}
+#reader p{font-size:15px;line-height:1.65;margin:10px 0}
+#reader .foot{color:var(--muted);font-size:14px;margin:17px 0 0;border-top:1px solid var(--line);padding-top:14px}
+#reader #d-delta{color:var(--accent)}
+@media(max-width:620px){
+#reader{padding:14px 10px}#reader .handle{gap:6px}#reader .handle input[type=range]{order:3;flex-basis:100%}
+#reader .formula{gap:4px}#reader .formula b{font-size:19px}#reader .formula div{padding:9px 3px;text-align:center}
+#reader .formula span,#reader .formula small{font-size:12px}#reader .blocks span,#reader .blocks button{font-size:12px}#reader .formula small{min-height:2.5em}
+}
+</style>
+<b>動手查 YOLO 的 logistic 表</b>
+<p>試著把索引從 191 移到 192。每隔 64 個位置就會換一個基準。</p>
+<div class="handle">
+<label for="d-index">索引</label><output for="d-index" id="d-number">150</output>
+<input id="d-index" type="range" min="64" max="255" step="1" value="150">
+<button type="button" id="d-down" aria-label="前一個索引">−1</button>
+<button type="button" id="d-up" aria-label="後一個索引">+1</button>
+<button type="button" id="d-reset">還原</button>
+</div>
+<div id="d-blocks" class="blocks" role="group" aria-label="切換基準組"></div>
+<div aria-live="polite" aria-atomic="true">
+<div id="d-math" class="formula">
+<div><span>INT16 基準</span><b id="d-base"></b><small id="d-which"></small></div>
+<b>+</b>
+<div><span>INT8 差值</span><b id="d-delta"></b><small id="d-bit"></small></div>
+<b>=</b>
+<div><span>原始表值</span><b id="d-value"></b><small>逐值一致</small></div>
+</div>
+<p id="d-explain"></p>
+</div>
+<p class="foot">一整組原本是 64 × 2 = 128 B。現在只存一個基準和 64 個差值，共 2 + 64 = 66 B。整張表另有 8 B 標頭，最後一組只存實際存在的差值。這裡顯示三組真實資料，索引與位址從 0 起算。</p>
+<script id="d-table" type="application/json">@@SELECTED@@</script>
+<script>
+(()=>{
+ const get=k=>document.getElementById('d-'+k),t=JSON.parse(get('table').textContent),sel=get('index');
+ const number=x=>x.toLocaleString('en-US').replace('-','−');
+ const jump=v=>{sel.value=v;show()};
+ const blocks=t.bases.map((val,j)=>{
+   const a=t.begin+t.step*j,b=document.createElement('button');b.type='button';
+   b.innerHTML=a+' – '+(a+t.step-1)+'<span>基準 '+number(val)+'</span>';
+   b.onclick=()=>jump(a+Number(sel.value)%t.step);
+   get('blocks').append(b);return b
+ });
+ function show(){
+   const i=Number(sel.value),k=i-t.begin,g=Math.floor(i/t.step),q=Math.floor(k/t.step);
+   const b=t.bases[q],v=t.deltas[k],z=b+v,h=t.header+g*2;
+   if(z!==t.values[k]||v< -128||v>127)throw Error('Invalid lookup '+i);
+   blocks.forEach((a,j)=>a.setAttribute('aria-pressed',String(j===q)));
+   get('number').value=i;get('base').textContent=number(b);get('which').textContent='位址 '+h+'、'+(h+1);
+   get('delta').textContent=number(v);get('bit').textContent='位址 '+number(t.delta_offset+i);
+   get('value').textContent=number(z);
+   get('explain').textContent='索引 '+i+' ÷ '+t.step+' 取整數為 '+g+'，所以讀取第 '+g+' 組的基準，再加上索引 '+i+' 的差值。';
+   get('up').disabled=i>=t.end-1;get('down').disabled=i<=t.begin;
+ }
+ sel.oninput=show;get('up').onclick=()=>jump(Number(sel.value)+1);
+ get('down').onclick=()=>jump(Number(sel.value)-1);get('reset').onclick=()=>jump(150);show()
+})();
+</script>
+</div>

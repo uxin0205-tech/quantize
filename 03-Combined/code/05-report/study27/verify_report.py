@@ -235,6 +235,66 @@ def check_evidence(z, read_table, read_json):
     read_table(M, "ochuman", 22)
 
 
+def check_transitions(root, sources, areas):
+    for area in areas:
+        folder = root / area / "data"
+        info = json.loads((folder / "transitions.json").read_bytes())
+        b = (folder / "transitions.csv").read_bytes()
+        if (
+            digest(b) != info["results"]
+            or info["code"] != sources["study27/transitions.py"]
+            or info["study"] != sources["study27/TRANSITIONS.md"]
+        ):
+            raise ValueError("Different change-of-code summary")
+        a = Counter()
+        seeds = set()
+        metrics = (
+            "n",
+            "changed_codes",
+            "changed_values",
+            "both",
+            "only_method",
+            "only_control",
+            "different_final_code",
+            "toward",
+            "closer",
+            "farther",
+        )
+        for r in records(b, info["rows"]):
+            seeds.add((r["tag"], r["seed"]))
+            for c in (r["cell"], "all"):
+                for k in metrics:
+                    a[r["zone"], r["arm"], c, k] += int(r[k])
+        totals = (
+            {"neck": 7416064}
+            if area == Y
+            else {"backbone": 7490160, "ss2d": 3210240, "transformer": 2293760}
+        )
+        n = 15 if area == Y else 27
+        changes = records(
+            (folder / "changes.csv").read_bytes(), n // 3 * len(totals) * 5
+        )
+        seen = set()
+        for r in changes:
+            z, m, c = r["zone"], r["arm"], r["cell"]
+            if (z, m, c) in seen or a[z, m, "all", "n"] != 3 * totals[z]:
+                raise ValueError("Missing aggregated cell")
+            seen.add((z, m, c))
+            for k in metrics:
+                if a[z, m, c, k] != int(r[k]):
+                    raise ValueError("Inconsistent weight counts")
+                if k != "n":
+                    near(r[k + "_pct"], 100 * int(r[k]) / int(r["n"]))
+            near(r["share_pct"], 100 * int(r["n"]) / (3 * totals[z]))
+            if int(r["both"]) + int(r["only_control"]) != a[
+                z, r["control"], c, "changed_codes"
+            ] or int(r["only_method"]) + int(r["both"]) != int(r["changed_codes"]):
+                raise ValueError("Incorrect overlap between changed codes")
+        if len(seeds) != n or info["observations"] != sum(totals.values()) * n:
+            raise ValueError("Wrong number of trained models")
+        print(area, "權重換碼與數值變化已核對", n, "組。")
+
+
 def check(root, page):
     combined = root / C
     data = combined / "data"

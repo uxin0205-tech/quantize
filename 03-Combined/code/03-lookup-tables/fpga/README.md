@@ -10,6 +10,10 @@
 
 對於可壓縮的表，每隔固定個數的索引存一個 INT16 基準值，每一格另存相對它的 INT8 差值。例如 YOLO 的 `logistic[150]` 屬於第 2 組，從索引 0 開始算，每組 64 格。取出基準 17,022 和差值 −38，相加得到原來的 16,984。讀取第 150 格不需要先讀前 149 格。
 
+![部署版查第 150 格的過程](../../../figures/lookup.svg)
+
+在專案根目錄執行 `python3 quantize.py lookup logistic 150` 可直接核算圖中結果。這裡收錄索引 64 至 255 的 192 個查詢，不需要權重或 GPU。
+
 編碼器由大的二次冪組長開始試。令一組的最小、最大值為 L、H，取基準 `(L + H + 1) >> 1`。當 H − L ≤ 255，每個差值都能放入 −128 至 127。只有全表能逐值還原且用量變小才改存差值。再加回 11 個 8 B 標頭，25 張表合計從 212,418 B 降到 **145,443 B**，少 31.53%。9 張改用差值，16 張沿用原格式。標頭與模型本身的權重檔分開計算。
 
 硬體在產生電路時驗證標頭、固定表長與分組。長度為 2 的冪加 1 的表，把最後 1 格獨立當常數。一張 MambaPose 選擇器表全為零，四個版本都當常數。其餘 8 張差值表共用 1 個有號差值加法器，同一拍接受 1 組表號和索引。1 個 RAMB36 或 2 個 RAMB18 視為 1 塊等效 BRAM，邏輯 LUT 是 FPGA 的邏輯資源，與存放函數數值的表分列。
@@ -38,6 +42,16 @@
 
 [完整時序數字](../../../data/1227/pipeline.csv) · [多埠驗證設計及失敗紀錄](PORTS.md)
 
+## 同時讀取 2 或 4 個值，還能節省記憶體嗎？
+
+可以。實測的 10 組三拍查表核心都通過逐埠檢查和 4 ns 時序目標。兩埠時由 43.5 塊等效 BRAM 減至 30.5 塊，多 76 個邏輯 LUT 與 54 個暫存器。四埠時由 87 塊減至 61 塊，多 147 個邏輯 LUT 與 108 個暫存器。四埠差值表的保持餘裕只有 0.003 ns，整合至其他電路後仍需重新檢查。
+
+![單埠、雙埠與四埠的兩種記憶體寫法](../../../figures/ports.svg)
+
+圖中的「各自複製」與「兩兩共用」指 RTL 寫法。讀取佈局繞線後的核心網表可見，2 埠與 4 埠的每個 RAMB18 和 RAMB36 都有兩個非零的讀取寬度。兩種寫法最後得到相同的記憶體數量，無法再把手動共用列為額外節省。未將測試電路所用的記憶體計入核心。
+
+[逐組資源與時序](../../../data/1227/ports.csv) · [實際記憶體埠寬與數量](../../../data/1227/memory-ports.csv)
+
 ## 研究補充　哪些資料真的重複了？
 
 **指定部署版繼續使用 145,443 B。** 另外把 YOLO 的 8 張小表還原成模型已經採用的欄位寬度，驗證全部 105,143 格。這些小表原先以 INT32 展開，改用 8 位或 16 位欄位以後，從 4,264 B 縮到 1,108 B。單看這個改動，兩模型的外部 ROM 合計從 145,443 B 降到 142,287 B。沒有改動原本的模型檔或權重量化位元。
@@ -50,11 +64,21 @@
 
 ![11 種編碼與 7 個分組長度的消融摘要](../../../figures/sharing.svg)
 
-最小檔案為 **45,382 B**。其中 432 B 是總標頭和每張表的目錄，25,600 B 是基準與索引，10,560 B 是 660 組不同的 INT8 差值，4,352 B 是例外原值，另有 4,438 B 固定小表。跨模型共用的獨立效果為 47,478 − 45,382 = 2,096 B。差值區段允許翻轉的獨立效果為 51,110 − 45,382 = 5,728 B。兩項比較使用不同對照，不將差額相加。
+這 77 組中最小的檔案為 **45,382 B**。其中 432 B 是總標頭和每張表的目錄，25,600 B 是基準與索引，10,560 B 是 660 組不同的 INT8 差值，4,352 B 是例外原值，另有 4,438 B 固定小表。跨模型共用的獨立效果為 47,478 − 45,382 = 2,096 B。差值區段允許翻轉的獨立效果為 51,110 − 45,382 = 5,728 B。兩項比較使用不同對照，不將差額相加。
 
 檔案較小也會增加讀取相依性。原部署版能同時讀取基準與差值，共用區段則先讀索引才知道要查哪一段。RTL 已驗證三種共用方案的 4 埠輸入、輸出及錯誤位址。多埠最終資源與時序須等佈局繞線完成。此處只比較 ROM，尚未更換 GPU 推論路徑。
 
 [77 個檔案的實際大小](../../../data/1227/shapes.csv) · [演算法、先前文獻及限制](SHAPES.md) · [小表逐張核對](../../../data/1227/rom-widths.csv)
+
+## 延伸消融　右移和翻轉的效果會重疊嗎？
+
+會。只允許右移比直接共用少 4,624 B，已有翻轉時再允許右移，能再少 3,424 B。兩種操作能取代的差值有一部分相同。圖中的兩張表共用同一個 −27，第一張直接加上，第二張先算術右移 1 位得到 −14。只有整組 16 格都能精確還原，才允許共用。
+
+![直接共用、右移、翻轉以及兩者合用的檔案大小](../../../figures/shift.svg)
+
+這項探索在看過 77 組結果後才設計。固定候選、組長、欄位與轉換時，兩者合用的 446 組差值各自都有非留不可的區段。這個結果不能推廣成任意編碼的下限。右移概念取自 [CompressedLUT](https://arxiv.org/html/2609.36634v1)，未重現文獻的完整流程。兩個未右移的控制組沿用前一階段資料。
+
+[4 組容量及驗證結果](../../../data/1227/shift.csv) · [候選選擇、位元配置及驗證方法](SHIFT.md)
 
 ## 重做量測
 
@@ -68,15 +92,19 @@ done
 python3 -B -m study27.hardware.report
 python3 -B -m study27.hardware.clocked all literal delta_dist delta_block delta_pool
 python3 -B -m study27.hardware.evidence
+python3 -B -m study27.hardware.demo
 python3 -B -m study27.hardware.latency
 python3 -B -m study27.hardware.summarize pipeline
 python3 -B -m study27.hardware.ports
 python3 -B -m study27.hardware.summarize ports
+python3 -B -m study27.hardware.memory_ports
 CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.narrow_rom
 python3 -B -m study27.hardware.width
 python3 -B -m study27.hardware.shapes
 python3 -B -m study27.hardware.shape_rtl
-python3 -B -m study27.hardware.shape_plots --hardware
+python3 -B -m study27.hardware.shift
+python3 -B -m study27.hardware.shape_plots --hardware --shift
+python3 -B -m study27.hardware.shift_rtl
 ```
 
 無損查表壓縮有先前研究，例如 [CompressedLUT](https://github.com/kiabuzz/CompressedLUT)。這組實驗的貢獻在於把兩個模型實際使用的表綁定到相同測試輸入，分開測量四種電路的資源與正確性。沒有把基準加差值當成首創，也沒有用不同器件或文獻數字作效能排名。

@@ -14,6 +14,10 @@ YOLO S16 使用 `balanced`，四區權重依序是 7/4/7/7 位元。MambaPose M0
 
 ## 先在 CPU 驗證差值表
 
+如果只下載了 GitHub 程式，在專案根目錄執行 `python3 quantize.py lookup logistic 150`。可將 150 改成 64 至 255 中任一個索引，直接查閱公開的 3 組資料。每格獨立讀取同組基準和自己的差值。[圖解](../figures/lookup.svg)使用相同的部署格式。
+
+本機的完整部署資料可在 `current/` 下驗證全部索引。
+
 ```bash
 python3 -B rom/rom_read.py
 python3 -B rom/rom_read.py --lookup s16 logistic 150

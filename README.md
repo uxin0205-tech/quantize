@@ -8,7 +8,7 @@
 
 **1227 校正資料更正。** 舊版讀取 YOLO 訓練標註時，把人物多邊形的前兩個頂點當成中心與寬高。已修正讀取程式，並逐筆核對去重後的 2,032 個人框。5,000 張正式評分使用獨立的 COCO 標註，原分數仍描述舊模型。涉及前景取樣的效益要等重校正後再判斷。[問題與圖解](01-YOLO/README.md) · [14 步補測設定](03-Combined/data/1227/calibration.json)
 
-**查表研究補充。** [指定方案](03-Combined/code/03-lookup-tables/fpga/)維持 145,443 B。另做 [77 組儲存對照](03-Combined/figures/sharing.svg)，最小的研究版含標頭和索引共 45,382 B，逐值核對 105,143 格一致。[圖解一組真實資料](03-Combined/figures/example.svg)可看出兩個模型如何使用相同差值。只看原部署方案，[2 拍單埠查表](03-Combined/figures/pipeline.svg)在 FPGA 獨立模組中由 43.5 塊 BRAM 降到 30.5 塊。這些結果分別衡量檔案及電路，尚未量測整機功耗。
+**查表研究。** [指定版怎麼讀](03-Combined/figures/lookup.svg)可以直接試算，執行 `python3 quantize.py lookup logistic 150` 即可。指定版維持 145,443 B。用 [1、2、4 埠電路](03-Combined/figures/ports.svg)測量，等效 BRAM 節省 29.89%。另做 [77 組儲存對照](03-Combined/figures/sharing.svg)，容許翻轉時可縮到 45,382 B，再容許[算術右移](03-Combined/figures/shift.svg)可縮到 41,958 B。這些檔案逐值還原 105,143 格，尚未量測整機功耗。
 
 | 想找什麼 | 先讀 | 直接看程式 |
 |---|---|---|

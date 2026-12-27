@@ -1,0 +1,16 @@
+{
+  "experiment": "exploratory, fixed candidate dictionary, 16-value groups",
+  "prior": "d584101ccb49859125b0f52013d6758c1e44217e48f09275312d2c6ccc441bba",
+  "raw_sha256": [
+    "e3d13258b87e623929dee777bfae7d824b9aa1721ff7a9e293e1b0f07c85250d",
+    "dd8676cce88dabd26821141e70f1e6921ebba142161f5e26eaf631d422f50465"
+  ],
+  "verified": 105143,
+  "sources": {
+    "SHIFT.md": "b4ca500438cf6264e69befff08ef03d5f3a4ab0e86a24234282d5ba3297a4813",
+    "shift.py": "91bb58320e8762ede6672ce4ae4e3f671ce71e327f4301f0abea2e8e13cd1fe0",
+    "shift_read.py": "873561881a28fa5a05d82d0b30548f567ded415eee3bc861a8da4dbecf3e39ef",
+    "shape_read.py": "b53499b318367a7f39a201b2191938028b0cef63738e377cdf9385efcd176851"
+  },
+  "result": "6f15ffb777d50107697290b79eecfa8b5c468a39f043e5ed443d5a2ffdd45d42"
+}

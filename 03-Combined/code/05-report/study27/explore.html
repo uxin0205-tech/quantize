@@ -12,11 +12,11 @@
 #lab .metrics div{padding:10px 14px;border-radius:7px;background:#f0f5f7;min-width:0}#lab .metrics div:last-child{background:#e7f5f1}
 #lab .metrics b{display:block;font-size:25px;font-variant-numeric:tabular-nums;line-height:1.5;letter-spacing:-.4px;color:var(--ink);overflow-wrap:anywhere}#lab .metrics span,#lab .metrics small{display:block;font-size:13px;color:var(--muted);line-height:1.65}
 #lab .metrics div:last-child b{color:var(--green)}#lab .hint{border-top:1px solid var(--edge);padding-top:8px}
-#lab .bar{padding:13px 20px;background:#f6f9fa;display:grid;grid-template-columns:1.7fr 1fr 1.15fr .9fr;gap:11px;border-block:1px solid var(--edge)}
+#lab .lbar{padding:13px 20px;background:#f6f9fa;display:grid;grid-template-columns:1.7fr 1fr 1.15fr .9fr;gap:11px;border-block:1px solid var(--edge)}
 #lab svg{display:block;width:100%;height:auto;min-width:560px;background:white}
 #lab svg [data-row]{cursor:pointer;stroke:#fff;stroke-width:1.35;transition:opacity .15s}
 #lab svg [data-row]:hover,#lab svg [data-row]:focus{opacity:1;stroke:var(--ink);stroke-width:2.8}
-#lab .chart,#lab .list{overflow:auto;overscroll-behavior:contain}
+#lab .lplot,#lab .list{overflow:auto;overscroll-behavior:contain}
 #lab .pair:has(button[hidden]){grid-template-columns:1fr 1fr}
 #lab .zoom{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;margin:12px 19px 0;color:var(--muted);font-size:13px}
 #lab .zoom button{min-height:30px;font-size:13px}#lab .zoom button[aria-pressed=true]{background:#e2f3ee;color:var(--green);border-color:var(--green)}
@@ -29,8 +29,8 @@
 #lab td small{font-size:12px;color:var(--muted);display:block;padding-left:4px}#lab .foot{padding:8px 20px 15px}
 #lab .legend{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:0 20px 10px}
 #lab [hidden]{display:none!important}#lab #lhover{min-height:1.6em;color:var(--ink);font-weight:600}
-@media(max-width:760px){#lab .metrics{grid-template-columns:1fr 1fr}#lab .metrics div:last-child{grid-column:span 2}#lab .pair{display:flex;flex-direction:column;align-items:stretch;gap:8px}#lab .bar{grid-template-columns:1fr 1fr;padding:12px}#lab .band{padding:13px}#lab .foot{padding:10px 13px}#lab #lswitch{align-self:flex-start;font-size:13px}}
-@media print{#lab .list,#lab .bar,#lab .foot,#lab .mode,#lab .pair,#lab #ldetail{display:none!important}#lab svg{min-width:0}#lab .chart{overflow:hidden}}
+@media(max-width:760px){#lab .metrics{grid-template-columns:1fr 1fr}#lab .metrics div:last-child{grid-column:span 2}#lab .pair{display:flex;flex-direction:column;align-items:stretch;gap:8px}#lab .lbar{grid-template-columns:1fr 1fr;padding:12px}#lab .band{padding:13px}#lab .foot{padding:10px 13px}#lab #lswitch{align-self:flex-start;font-size:13px}}
+@media print{#lab .list,#lab .lbar,#lab .foot,#lab .mode,#lab .pair,#lab #ldetail{display:none!important}#lab svg{min-width:0}#lab .lplot{overflow:hidden}}
 </style>
 <div class="band">
   <div class="mode">
@@ -54,14 +54,14 @@
   </div>
   <button id="ldetail" type="button">逐次查看這三個種子</button>
 </div>
-<div class="bar">
+<div class="lbar">
   <label><span>搜尋模型、區域或編號</span><input type="search" id="lquery" placeholder="例如 SS2D、1221"></label>
   <label><span>容量上限，MB</span><input type="number" id="lmb" min="0" step=".1" placeholder="不限"></label>
   <label><span>圖表與清單範圍</span><select id="lscope"><option value="all">整數串接</option><option value="front">容量與精度前緣</option><option value="seeds">三種子研究</option><option value="controls">含原版和固定框</option></select></label>
   <label><span>排序方式</span><select id="lorder"><option value="AP">Pose AP 優先</option><option value="bytes">小檔案優先</option><option value="F1">F1 優先</option></select></label>
 </div>
 <div class="zoom"><span id="lplotted"></span><button type="button" id="lzoom" aria-pressed="false">放大 Pose AP ≥ 69 的範圍</button></div>
-<div class="chart"><svg id="lchart" viewBox="0 0 900 300" role="group" aria-label="整數模型容量與 Pose AP，選取一點可更換觀察組"></svg></div>
+<div class="lplot"><svg id="lchart" viewBox="0 0 900 300" role="group" aria-label="整數模型容量與 Pose AP，選取一點可更換觀察組"></svg></div>
 <div class="legend"><span id="lcount"></span><span id="lhover" aria-live="polite"></span></div>
 <div class="list" tabindex="0" role="region" aria-label="可捲動模型比較清單">
   <table><thead><tr><th>選擇觀察組 A</th><th>YOLO ／ MambaPose</th><th id="lunit">次數</th><th>Pose AP</th><th>A − B</th><th>F1</th><th>MB</th></tr></thead><tbody id="lrows"></tbody></table>
