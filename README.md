@@ -20,7 +20,7 @@
 
 ## 1227 後續研究進行中
 
-YOLO 融合區已完成 [11 次完整串接評分](01-YOLO/README.md)。只學步階的三次平均為 **70.517**。人物加權前兩次為 70.695 和 71.244。後者比原版高 0.303 點，但 95% 逐圖配對區間仍涵蓋零。其餘對照完成前，先保留既有部署基準。
+YOLO 融合區已完成 [13 次完整串接評分](01-YOLO/README.md)。只學權重三次平均 **70.723**，聯合訓練 **70.659**，只學步階 **70.517**。聯合訓練對另外兩組的配對區間皆含零。人物加權的 71.244 是單次成績。既有部署基準維持不變。
 
 先固定 [215 個步驟](03-Combined/data/1227/jobs.csv)和[各項主要比較](03-Combined/data/1227/plan.json)，依序評估下列問題。前一階段的 PDF 與離線報告保留當時的版本。新增訓練、封裝與評分分開計步，215 步中有 42 次正式 QAT。
 
@@ -28,7 +28,7 @@ YOLO 融合區已完成 [11 次完整串接評分](01-YOLO/README.md)。只學�
 |---|---|---|
 | YOLO | 只調步階、只調權重、兩者一起學，或額外按人物位置加權，哪一種比較好？ | [5 種方法 × 3 個種子](01-YOLO/code/05-fusion-qat/)已完成訓練和封裝。[檢核誤差與實際整數碼變動](01-YOLO/figures/fusion-fit.svg) |
 | MambaPose | SS2D 和 Transformer 需要不同的更新幅度嗎？遮擋時，人體尺度監督有用嗎？ | [格寬與分布](02-MambaPose/figures/grid-spacing.svg)已核對。[9 種同位元對照](02-MambaPose/code/08-grid-qat/)及 [OCHuman 外部測試](02-MambaPose/code/05-evaluation/ochuman/)的設計已固定。 |
-| 兩者串接 | 同時換兩個模型的效果能相加嗎？差值查表需要多少 FPGA 資源？ | [模型交叉實驗](03-Combined/code/02-comparisons/combination.py)已規劃。[4 種查表電路](03-Combined/code/03-lookup-tables/fpga/)已通過逐值驗證。 |
+| 兩者串接 | 同時換兩個模型的效果能相加嗎？差值查表需要多少 FPGA 資源？ | [模型交叉實驗](03-Combined/code/02-comparisons/combination.py)已規劃。[查表電路](03-Combined/code/03-lookup-tables/fpga/)已完成多埠、時序、壓縮與記憶體配置的對照。 |
 
 本機執行 `python3 quantize.py status` 可讀目前處理到哪一步。GitHub 上的[進度紀錄](03-Combined/data/1227/status.json)反映上傳當時的狀態。
 

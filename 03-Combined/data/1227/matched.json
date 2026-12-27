@@ -1,0 +1,762 @@
+{
+  "cases": [
+    {
+      "mode": "global",
+      "ports": 1,
+      "ports_per_copy": 1,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "960fed745a9eb1e9d84e3eaae5573ca5690aae22b1d40b5b51b56f9541a88799",
+      "storage": 51110,
+      "sites": 105143,
+      "sweep_responses": 105143,
+      "valid": 108687,
+      "cycles": 109513,
+      "vectors": "de355499759eb5b318c14c9c62ca31fd9bc8de9b0ad3b30e624fa830d5effb08",
+      "control": "c87fe2886ad297353591a7ef7add6d7d07f6a5dfada3a58376dc803ed1381d5d",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 269,
+      "ff": 280,
+      "bram36": 14,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 14.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 0.921,
+      "hold_ns": 0.01,
+      "internal_setup_ns": 1.19,
+      "internal_hold_ns": 0.01,
+      "met": true,
+      "nets": 688,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "20ef8a93c4eacca0ffb7b106fbd3157c58a47270ccf8c6fa7adc0509eedd567d",
+      "hashes": {
+        "source.json": "479da5032d86515d6cc2c479eb01f4a018236d55fcb78b6e3687d8f277950ce7",
+        "mapped.v": "642b20f74462d74d688f848875bd28f67ff7a053ba4a22733875c0f7fc5437ed",
+        "hierarchy.rpt": "20ef8a93c4eacca0ffb7b106fbd3157c58a47270ccf8c6fa7adc0509eedd567d",
+        "route.rpt": "a8a586a23b59f42b421fe120d8dd7df81593ca35f4f7c6e5eab186196679c1c1",
+        "drc.rpt": "806f1b1dcde2a05e74181ad734d4e5ff3d5694f128a39b3c20873ff6700d65f8",
+        "clocks.tsv": "eaf62e4c34ccb692c29280dfd7b431bda4ddced85df7dc39c7031f33423db25d",
+        "timing.rpt": "9783c82aa22a9068aa0cf8e4860358e3d0d8b128f948c06e33166a5837589334",
+        "constraints.rpt": "4d40e3f623387fef0c78a9d60331a9ef884b78c723b5e7d03d752feb25a1de05",
+        "rtl/result.log": "48955425d1d6cfdc9074497cc01a39bd371edf87ca942c7a3da81b180329c441",
+        "post/result.log": "b7d2da4997e729417b5cecc63f72386fe3720b4c5dd556ccfdf1bc145a4a81bc"
+      }
+    },
+    {
+      "mode": "shift",
+      "ports": 1,
+      "ports_per_copy": 1,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "701fc5f1cbb96e622468009e3f412e9249f9b70d84285e707c49625736dd6a76",
+      "storage": 46486,
+      "sites": 105143,
+      "sweep_responses": 105143,
+      "valid": 108687,
+      "cycles": 109513,
+      "vectors": "de355499759eb5b318c14c9c62ca31fd9bc8de9b0ad3b30e624fa830d5effb08",
+      "control": "b369b34de3a074733d62d6e34555de7665806ef5f85f3c7528f398b765c2ed88",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 270,
+      "ff": 282,
+      "bram36": 14,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 14.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 1.047,
+      "hold_ns": 0.008,
+      "internal_setup_ns": 1.08,
+      "internal_hold_ns": 0.008,
+      "met": true,
+      "nets": 697,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "2fe4536ded6258b4b33bc5e8be8cd15f19fe73b7d6fc7b8115f3e6b81c9270f7",
+      "hashes": {
+        "source.json": "072e72cce469992bc842016004f852bac4658441ebb5b4f5468fb3b7329f3c3f",
+        "mapped.v": "d869535dc9db57295b8f9a00d6f0b233e2fa3cc0af78b952ba395f7a45fe267d",
+        "hierarchy.rpt": "2fe4536ded6258b4b33bc5e8be8cd15f19fe73b7d6fc7b8115f3e6b81c9270f7",
+        "route.rpt": "994e246df9c5a9df803244a818b6914236fae5efc605aa1b25fc30c608f44ec8",
+        "drc.rpt": "818362281b8459780d995ee162b567e9f5804b42fc4a7ad4cd5b1e76830a1d2e",
+        "clocks.tsv": "0138589d89aff0ff4e841d4c428d3a90f6df7d3eab55ca76eec914a5c1904ec6",
+        "timing.rpt": "adb47817eb4e4bb91ade916032a4b20dae0a436c0a74435c913dbea15efd7856",
+        "constraints.rpt": "c02eaf33e256754a88a570e41bed130a47e3c902f6385620c391a334be5c1859",
+        "rtl/result.log": "25b0c49786714047d269bc9c727c1998f62833305bc7984ee581a6d3aebb8687",
+        "post/result.log": "a4c6468dc60ef2500155d08cd7b317a20813c6f1b5d2c56057e83245756ac1f8"
+      }
+    },
+    {
+      "mode": "global_xy",
+      "ports": 1,
+      "ports_per_copy": 1,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "58690ee60fab1dbf1ef22bf0729ba34e0ac59d2f74c1d8df06fc671e2bf08f4d",
+      "storage": 45382,
+      "sites": 105143,
+      "sweep_responses": 105143,
+      "valid": 108687,
+      "cycles": 109513,
+      "vectors": "de355499759eb5b318c14c9c62ca31fd9bc8de9b0ad3b30e624fa830d5effb08",
+      "control": "e2558747c9f9519e48fab34dfe934de6e3ac2d4962e75e266b5d5c35d69104c2",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 271,
+      "ff": 281,
+      "bram36": 14,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 14.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 0.762,
+      "hold_ns": 0.007,
+      "internal_setup_ns": 1.36,
+      "internal_hold_ns": 0.007,
+      "met": true,
+      "nets": 694,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "53b6d043c802a6e742876309721903dfabc49b3e696417dbfb1f482656642129",
+      "hashes": {
+        "source.json": "a813623dad42637ea539d147af567e167df936e425649b3ab262b23905a68def",
+        "mapped.v": "99ccc64730f52774bc56dd1fbc0c1492988e847525a55fc3c1c89911c93ae87d",
+        "hierarchy.rpt": "53b6d043c802a6e742876309721903dfabc49b3e696417dbfb1f482656642129",
+        "route.rpt": "70fe9c8d4c45434d57e1a1093f7cd0c999a17cca283af0d978f8235d032ccd93",
+        "drc.rpt": "98b4207a7ac490fa512b549d4d22d145d65c4ba1f77af2eb994ebb4a1a09c277",
+        "clocks.tsv": "6070c80b2c0b4ab7e29459b679fc119cb0823930fd42b6cea636f5ab314e8ad3",
+        "timing.rpt": "9fb5a54c25dc388c3bd8e7a2e354ea94d7b14a081f66527766e0aeacd0006a73",
+        "constraints.rpt": "5f3882b84ebf1c3c29290556aee8a6ed485c690353c908a049e76b6fcdaa91c6",
+        "rtl/result.log": "3e75beca9ad19d2ef042a98157946b46010409bd8f09621c2096032fa191fb6c",
+        "post/result.log": "d0696521ca40e95c0f25c165ccde6275fec5d84afaa566622c9612046c0202dd"
+      }
+    },
+    {
+      "mode": "shift_xy",
+      "ports": 1,
+      "ports_per_copy": 1,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "bbe0b1259fc0fb777321df4c6e9cf91ed3917587067e870ee7c0e766eba4bdbd",
+      "storage": 41958,
+      "sites": 105143,
+      "sweep_responses": 105143,
+      "valid": 108687,
+      "cycles": 109513,
+      "vectors": "de355499759eb5b318c14c9c62ca31fd9bc8de9b0ad3b30e624fa830d5effb08",
+      "control": "ba15d22183946ad7d663ac99b6ce2a55288013168ab9ebd1d7933586c13c8f27",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 276,
+      "ff": 283,
+      "bram36": 12,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 12.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 0.99,
+      "hold_ns": 0.01,
+      "internal_setup_ns": 1.196,
+      "internal_hold_ns": 0.01,
+      "met": true,
+      "nets": 707,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "06c5c91665383798c2e4f109e5ab1dd58da9050b653fff5f6c3b59c2f7392b86",
+      "hashes": {
+        "source.json": "7d4e86a4d83f3f3e8f34c0a74453662554d6c5c6dc3454b5a59f474c4643ed47",
+        "mapped.v": "498310d729d8c31779e51da0636d59eaed7014e1ff3a36b299dac0b4ce7b5dcd",
+        "hierarchy.rpt": "06c5c91665383798c2e4f109e5ab1dd58da9050b653fff5f6c3b59c2f7392b86",
+        "route.rpt": "548b94a191f7cfabf90c082e1e4f688998483fb3e750ec4e94b81e993f038525",
+        "drc.rpt": "e2402a4dc466fea2dce6220195d6336f570076a1e8cdd0c002fbb39766436982",
+        "clocks.tsv": "d5a1de450e45b2276ee104877385ba0ead64f9328f42802956350a6614baad52",
+        "timing.rpt": "e50874d76fe8183b07ca85c6ba6c60648246c52839cfe21a7d011a974eb08625",
+        "constraints.rpt": "18f6416c1cebffdbc43c986b5b2ec7773d7aa7efe840acf62af0f60d50bc633b",
+        "rtl/result.log": "2ab3d70e2ce5c03d55327b1499fd113129fdc778d84fcba72188ac591746681e",
+        "post/result.log": "f244ad974dae9f590a9036651cae82b41090226fd10b921dd9084f011c154b9b"
+      }
+    },
+    {
+      "mode": "global",
+      "ports": 2,
+      "ports_per_copy": 2,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "960fed745a9eb1e9d84e3eaae5573ca5690aae22b1d40b5b51b56f9541a88799",
+      "storage": 51110,
+      "sites": 105143,
+      "sweep_responses": 210286,
+      "valid": 217449,
+      "cycles": 109513,
+      "vectors": "ba81ae5a52d21da40b7d246d574b5818ea35d43b070b75380b95d26c703641bd",
+      "control": "e031bc97ff2614a7c47d1924036ba9b17e76a876556976a73da116503d556ba7",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 536,
+      "ff": 560,
+      "bram36": 14,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 14.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 1.121,
+      "hold_ns": 0.014,
+      "internal_setup_ns": 1.268,
+      "internal_hold_ns": 0.014,
+      "met": true,
+      "nets": 1319,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "05091dd844f5c3829dffe95775a21b35f2a8b1225490ad6c107e6edad7484d85",
+      "hashes": {
+        "source.json": "caa82ead42a32a24c66b67743d69bb594fb55605ece7346ff6c69353cbfe0cda",
+        "mapped.v": "e9ac0b5b93b943d23cacca1867088b1ad87ead23ec74db1547260d7eed5430d1",
+        "hierarchy.rpt": "05091dd844f5c3829dffe95775a21b35f2a8b1225490ad6c107e6edad7484d85",
+        "route.rpt": "764ec876a05d09f67b306f77c24d68661e98faa9be8c31268a15bc0580877dce",
+        "drc.rpt": "69cb3ab260a0e769fccb20bcd0411df7bb65e76332d0473f558dba59c354cdea",
+        "clocks.tsv": "237f755d4a6dffe16a484231073f7ab2f76adf53ccc2ed25d6b22672f122ab9e",
+        "timing.rpt": "a6beec2fa3e1cf9a168561eb4fcdbb8b7c9877927fd2987b4b388e5f3da1c8db",
+        "constraints.rpt": "b9583c4a7c585e9bf3ebe3da497ef9f957044ee5c236fa9b61da6c50d20a6ce1",
+        "rtl/result.log": "340db83c83524e152504b8d8523f22d38698e973feadfadb0c60244a97737ff7",
+        "post/result.log": "f215bff098feafac50dee1aab252b01edcf971daecd99c484b0e95132788d211"
+      }
+    },
+    {
+      "mode": "shift",
+      "ports": 2,
+      "ports_per_copy": 2,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "701fc5f1cbb96e622468009e3f412e9249f9b70d84285e707c49625736dd6a76",
+      "storage": 46486,
+      "sites": 105143,
+      "sweep_responses": 210286,
+      "valid": 217449,
+      "cycles": 109513,
+      "vectors": "ba81ae5a52d21da40b7d246d574b5818ea35d43b070b75380b95d26c703641bd",
+      "control": "863a16834e5bed2c7ffc3f7356e46d647a275c4d67aacd5b097276bf0ed628a2",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 538,
+      "ff": 564,
+      "bram36": 14,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 14.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 0.998,
+      "hold_ns": 0.015,
+      "internal_setup_ns": 0.998,
+      "internal_hold_ns": 0.015,
+      "met": true,
+      "nets": 1339,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "a8769f1c411326da8f7f1c906970f1011753eaa485271f3dd08fcedf59f5b9e2",
+      "hashes": {
+        "source.json": "71fc5da394e7d7586ffb2dd8761e3cc62e30ca6a96163de5c2868bf5c9ac871c",
+        "mapped.v": "407c4cc7c5ee1e4a3472ae4866c16858cad90fe4d18eca162b2d3a1a5f23b240",
+        "hierarchy.rpt": "a8769f1c411326da8f7f1c906970f1011753eaa485271f3dd08fcedf59f5b9e2",
+        "route.rpt": "23ede5e346441f58875d7ff556dbbf4e89089b3d65477f181cd0f136c65c4aa3",
+        "drc.rpt": "d3ea6a919806705a6a51e006ad992abdf12ae52bd9bf783f4bc6216121f5862c",
+        "clocks.tsv": "b8580a4579251e39f40b64ab33263f5e05ff1131b1bd690a36fa8e80971d1557",
+        "timing.rpt": "d389450196128be0106b2f28996b65d6912bd167b78810d3bddf0425de516def",
+        "constraints.rpt": "a5fe4788e10d6f9838aa52591186f1c738c8c3459622047ff43d5a54e119a078",
+        "rtl/result.log": "660931e51d05050e9c73ecddd2f2596c27290362d7604aaaa335903968eeda5e",
+        "post/result.log": "43d6226735ed890ea08ab3b9d4b2e9c8b129ec043e110bfed65cf86794a1dfbb"
+      }
+    },
+    {
+      "mode": "global_xy",
+      "ports": 2,
+      "ports_per_copy": 2,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "58690ee60fab1dbf1ef22bf0729ba34e0ac59d2f74c1d8df06fc671e2bf08f4d",
+      "storage": 45382,
+      "sites": 105143,
+      "sweep_responses": 210286,
+      "valid": 217449,
+      "cycles": 109513,
+      "vectors": "ba81ae5a52d21da40b7d246d574b5818ea35d43b070b75380b95d26c703641bd",
+      "control": "0853af59c13699687e391fae72929044c6927f47724cde847d62c97a4b7c4fa1",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 540,
+      "ff": 562,
+      "bram36": 14,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 14.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 1.049,
+      "hold_ns": 0.004,
+      "internal_setup_ns": 1.049,
+      "internal_hold_ns": 0.004,
+      "met": true,
+      "nets": 1332,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "9809e3e8a63db04b77559c9a47a3f5d897c4ce60fffaae4d31a9f596974f15fc",
+      "hashes": {
+        "source.json": "405839d262688e4227cb85c08ba2dcc9c45f88fb44df99798be0a142aea2148e",
+        "mapped.v": "1ee1e9133c5010a80d92bb1230b3665119ad9b8d92f46ca098e8a9043013c9d9",
+        "hierarchy.rpt": "9809e3e8a63db04b77559c9a47a3f5d897c4ce60fffaae4d31a9f596974f15fc",
+        "route.rpt": "11946924c7e914b4390b33f8f714e032bd9fb2014f1c93d5ac1c47935cd97752",
+        "drc.rpt": "68e22231ec1676bffe161a11b0cb47f773d672501c98e5529a1f8c172224a8e9",
+        "clocks.tsv": "3681dead4e6a5c862ecaa47644c599f309028f6a168e869ff3923ee15d285b4f",
+        "timing.rpt": "bd2b1db4b12de716ad4a78d0e4c641109c9e5a8f95c831b7c38b11e2b2bfdd2e",
+        "constraints.rpt": "9ef9249e876cf8f09a7867641e70ce3a4e8704782ab0e36c4d360c8f8e243511",
+        "rtl/result.log": "6fee5cd2a23feb2da3928c7fb1f747f0218857d0ac46c7e38c3ea2d16b6147dd",
+        "post/result.log": "bb543cf7d42a10606cfd9d7c7869720afb7833cb83a786f72a0cda0d5259855d"
+      }
+    },
+    {
+      "mode": "shift_xy",
+      "ports": 2,
+      "ports_per_copy": 2,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "bbe0b1259fc0fb777321df4c6e9cf91ed3917587067e870ee7c0e766eba4bdbd",
+      "storage": 41958,
+      "sites": 105143,
+      "sweep_responses": 210286,
+      "valid": 217449,
+      "cycles": 109513,
+      "vectors": "ba81ae5a52d21da40b7d246d574b5818ea35d43b070b75380b95d26c703641bd",
+      "control": "4bb0fb5dbb38e802b4d182c51ba9c87df147713148a7b27a06f15038669ba989",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 550,
+      "ff": 566,
+      "bram36": 12,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 12.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 0.995,
+      "hold_ns": 0.012,
+      "internal_setup_ns": 0.995,
+      "internal_hold_ns": 0.012,
+      "met": true,
+      "nets": 1354,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "fab99eaac8e4f9f86f81113d26d3e993f227492d75a56b36e9c96c915160b314",
+      "hashes": {
+        "source.json": "76d7ea37b61fe46ca291d58366a1043dc944e6e65701b0ba031ec2f53a8f2961",
+        "mapped.v": "66fdc012481d233b16e36967b35c42679dd291df6d62c10a9a8dee748be79888",
+        "hierarchy.rpt": "fab99eaac8e4f9f86f81113d26d3e993f227492d75a56b36e9c96c915160b314",
+        "route.rpt": "e204042735d36344376993e6a1b2342d06e8e41ba358d7ad850885f57c2218b6",
+        "drc.rpt": "243e883abe6fa78b24cfa56c67abeb4df06db90c9d5700d027fd30fb6b211d66",
+        "clocks.tsv": "dfad65dd06aa59b2e07eb9af90a66ae2ff1f964f176de92aaf0d2a8fabb65606",
+        "timing.rpt": "d0c593bf5ce6d00bd8546b5034426e00004d8f7999d378731f294f04b7fcba34",
+        "constraints.rpt": "2bc5aa23c4b5acf37770f0e7a1137264c9fb360fabcd6f5afc8d6d6236abcafe",
+        "rtl/result.log": "b51b7e893f8a246b096a1a354af59cd8f813eb5d71e10ea413d196ccb9786bf4",
+        "post/result.log": "996406d139d6748046e724b4d4056cb71a4fab04549ea7975323e31061d35773"
+      }
+    },
+    {
+      "mode": "global",
+      "ports": 4,
+      "ports_per_copy": 2,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "960fed745a9eb1e9d84e3eaae5573ca5690aae22b1d40b5b51b56f9541a88799",
+      "storage": 51110,
+      "sites": 105143,
+      "sweep_responses": 420572,
+      "valid": 434898,
+      "cycles": 109513,
+      "vectors": "c12908880a2b448b608280397eed5aff036fab02e7b893d4e0648b9add4349eb",
+      "control": "219e6d4c2f7795963711fe4b5885685a4f80d26972191a8a531a7f0b75ab2093",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 1080,
+      "ff": 1120,
+      "bram36": 28,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 28.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 0.825,
+      "hold_ns": 0.013,
+      "internal_setup_ns": 0.825,
+      "internal_hold_ns": 0.013,
+      "met": true,
+      "nets": 2599,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "6f6dd439d655ee7909f471255f8c5a547273f9377ed0986bb935825f3e07d948",
+      "hashes": {
+        "source.json": "c905adffb944e179eea353f463d70e17abf0c4203837c946c409f2ba5f5e42e2",
+        "mapped.v": "40cfd496cfbb60e25717aa446ad70af41d23f1f84b30b937b6a0eef7ee258a4c",
+        "hierarchy.rpt": "6f6dd439d655ee7909f471255f8c5a547273f9377ed0986bb935825f3e07d948",
+        "route.rpt": "4b0d4001e528c8d05f6a017d8371bf0064ff422b9fd3fd095aac948c4fcd2ac3",
+        "drc.rpt": "b7c37271a977d584476d918e975429e4ce6412643fd30328f5489ea515c9c8c1",
+        "clocks.tsv": "364cbbd530bfafd4f956dfe03f85270b1f1908b7b76f282db157e28ccae21e2e",
+        "timing.rpt": "228edf9a14517743d7bd191ce6287e1df24c96e0c40c7458fe55f130f65c9066",
+        "constraints.rpt": "469929519897d10e1b914bed86c589e77f8c46a0fae7a2667b2ff515693eecd4",
+        "rtl/result.log": "401d0caa829a4dff4d2ddc91ac3161c5ed2d396d73ba11a9ac14988cbce91af7",
+        "post/result.log": "c75d503bf4ddab667949d00182a1c79a0e625d5d7558dd7503d69bc21f2e21e6"
+      }
+    },
+    {
+      "mode": "shift",
+      "ports": 4,
+      "ports_per_copy": 2,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "701fc5f1cbb96e622468009e3f412e9249f9b70d84285e707c49625736dd6a76",
+      "storage": 46486,
+      "sites": 105143,
+      "sweep_responses": 420572,
+      "valid": 434898,
+      "cycles": 109513,
+      "vectors": "c12908880a2b448b608280397eed5aff036fab02e7b893d4e0648b9add4349eb",
+      "control": "ad2cddb2b5a23c2575e95b98d36d3e68ff94192d93cc29a32982711788e8fc64",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 1080,
+      "ff": 1128,
+      "bram36": 28,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 28.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 0.817,
+      "hold_ns": 0.012,
+      "internal_setup_ns": 0.817,
+      "internal_hold_ns": 0.012,
+      "met": true,
+      "nets": 2634,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "3e3c734273a3d6a7316c8545c3ebd2907d3bad0331ae8b8e2d3dda2f8f472b6f",
+      "hashes": {
+        "source.json": "92f6eb8f94b8370457909c376db97d19f4081ef18e2ddce44ab5b96d06bf1848",
+        "mapped.v": "ecd4734ee5caffad4c31d4f50d78af0f45127c9ecbc515dd0206629ac836d3a9",
+        "hierarchy.rpt": "3e3c734273a3d6a7316c8545c3ebd2907d3bad0331ae8b8e2d3dda2f8f472b6f",
+        "route.rpt": "d2005d77350a78ace8a01f8f3bb2b4d9f6b38ab90d30ae0e1c92d251e59d612d",
+        "drc.rpt": "009b421c89c6e33e29f0e76b32481598999520cef72b43a28c71535934ce29a3",
+        "clocks.tsv": "2ee491efab1e854c82b7bd4f731fa2fc134832297bcfe26b2c5763962fddd801",
+        "timing.rpt": "378eef78e038474c243c82919cea378fc83256f513135b3759251710b2fc4cb7",
+        "constraints.rpt": "30056659c8163f42aa022ba664dcff1d89ab4432d8f8be3ef4c5a81ce9f83132",
+        "rtl/result.log": "6ec19eae095310acd3e8740653155acee58d6970e53eef002b1f536777b56fd8",
+        "post/result.log": "58a024f1e4786be54816cd4f8755e88c7a8f63b4a81a1f0ec52f367065fa217f"
+      }
+    },
+    {
+      "mode": "global_xy",
+      "ports": 4,
+      "ports_per_copy": 2,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "58690ee60fab1dbf1ef22bf0729ba34e0ac59d2f74c1d8df06fc671e2bf08f4d",
+      "storage": 45382,
+      "sites": 105143,
+      "sweep_responses": 420572,
+      "valid": 434898,
+      "cycles": 109513,
+      "vectors": "c12908880a2b448b608280397eed5aff036fab02e7b893d4e0648b9add4349eb",
+      "control": "7b0298006fd3998f8f90494c5206d310b3481bac4a48db1dcaf9b65909e37bd2",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 1088,
+      "ff": 1124,
+      "bram36": 28,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 28.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 1.054,
+      "hold_ns": 0.009,
+      "internal_setup_ns": 1.054,
+      "internal_hold_ns": 0.009,
+      "met": true,
+      "nets": 2627,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "1d3fc712f4f1153ee47308a8138f77e44ad94743c7b51509c55f70c01e76cef6",
+      "hashes": {
+        "source.json": "c6fa55c530193e4027c5a448bca6da397d084b547b366acb659630a512dee893",
+        "mapped.v": "85433403cfc434efbf0d74db211a744c7bffca76af5336342e59a25c079776a2",
+        "hierarchy.rpt": "1d3fc712f4f1153ee47308a8138f77e44ad94743c7b51509c55f70c01e76cef6",
+        "route.rpt": "d3dca9da4043345b24ec98c6a22f8db9b3b384c116e5564d1db85c17f76044fc",
+        "drc.rpt": "ada4a7ac2281dd8172ed20bb952a542a76d0a219a915661a7b0966e0275d99ee",
+        "clocks.tsv": "60cdcf6bae5b08344776804c69e1b02c2b17cb76e347adba3886317c88cde4d9",
+        "timing.rpt": "34d0a3b2b41633a59499d480930b3a5c205dd964b8a07f3f35339ad49f7e7749",
+        "constraints.rpt": "34d18e6070b74a0d14f8bf16622a9cc709a0f736a2ca92217a110f1674205fb8",
+        "rtl/result.log": "1a8a3d8af44672bdd2be8ad7a8bfcb94541e19a2265a2310eaa8b4fe76f54047",
+        "post/result.log": "db1c602e3699b4f5521423f40d7dc88166d43bb31409645c7b63dbb3478a5153"
+      }
+    },
+    {
+      "mode": "shift_xy",
+      "ports": 4,
+      "ports_per_copy": 2,
+      "core_cycles": 3,
+      "registered_cycles": 5,
+      "qdr": "bbe0b1259fc0fb777321df4c6e9cf91ed3917587067e870ee7c0e766eba4bdbd",
+      "storage": 41958,
+      "sites": 105143,
+      "sweep_responses": 420572,
+      "valid": 434898,
+      "cycles": 109513,
+      "vectors": "c12908880a2b448b608280397eed5aff036fab02e7b893d4e0648b9add4349eb",
+      "control": "0c8956abd33860c90132b6a664fb5985f305bd250878496ac0838d4c6bbad4b7",
+      "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+      "lut": 1104,
+      "ff": 1132,
+      "bram36": 24,
+      "bram18": 0,
+      "dsp": 0,
+      "uram": 0,
+      "bram_equiv": 24.0,
+      "period_ns": 4.0,
+      "clock": "BUFGCE_X0Y86",
+      "setup_ns": 0.697,
+      "hold_ns": 0.012,
+      "internal_setup_ns": 0.697,
+      "internal_hold_ns": 0.012,
+      "met": true,
+      "nets": 2668,
+      "ooc_drc_warning": true,
+      "hierarchy_sha": "6d6caa391bbf1898ada310f0d5abc4b386bfa791f28618b35f271faa67db5e81",
+      "hashes": {
+        "source.json": "aad978c34141af5fb5f14aed98510164fe9987466c2d05b4a9628ea98d1a9c92",
+        "mapped.v": "4d0e9cf7b7be19ad29af5e959c37c81a98316dac0b9c1e69ece02f28b8df8523",
+        "hierarchy.rpt": "6d6caa391bbf1898ada310f0d5abc4b386bfa791f28618b35f271faa67db5e81",
+        "route.rpt": "b1ece9000f3f57249fce5d9d989836becf491e1592b9cef0e3de2436aa49c695",
+        "drc.rpt": "3012f1ac1489f717a7dd94a69636da68842d585a2295b79ebbc0445ddc82a13e",
+        "clocks.tsv": "ae384625dfa004bc3ee947851b431adce2d6e29764af9d9779b822fb773bb6d2",
+        "timing.rpt": "5800bcc884f6fa2a317ea4b9c9de9848b2afacebd779b03348db498c39009d48",
+        "constraints.rpt": "2ff4d73b5f6afca0d87c05a21c546505c474696602ed694a82ad75f493474e71",
+        "rtl/result.log": "d4eb29d13ed6fd3c47dc3eadb0f8e57c6f0ae520da4b82f4945bedc89a9bf972",
+        "post/result.log": "d0d0750c6deee21c2561670cfc3419368a0da368c4f6f63be673317369c553bc"
+      }
+    }
+  ],
+  "original_mapping": [
+    {
+      "method": "LUT",
+      "synthesis_log": "3d500eb5b34361350bafc365df9aeb36259ae368925c5d8debafa4f9cdeac4ba",
+      "rom": [
+        [
+          "pairs[0].directory",
+          "8192x28",
+          "LUT"
+        ]
+      ]
+    },
+    {
+      "method": "LUT",
+      "synthesis_log": "017477f1bbf66517e3c6972a879b150380c3515a1144a462f05ab55880f67086",
+      "rom": [
+        [
+          "pairs[0].directory",
+          "8192x30",
+          "LUT"
+        ]
+      ]
+    },
+    {
+      "method": "Block RAM",
+      "synthesis_log": "a6566f093c1711427a6b08c1dd8b8384474e3aa9e3f193ce990ef714968c0538",
+      "rom": [
+        [
+          "pairs[0].port[0].descriptor_reg",
+          "8192x30",
+          "Block RAM"
+        ]
+      ]
+    },
+    {
+      "method": "Block RAM",
+      "synthesis_log": "fe1fff92e9c5b5ef5ebe838d9267155f099e7f83db01159e3c99a9ebdda33595",
+      "rom": [
+        [
+          "pairs[0].port[0].descriptor_reg",
+          "8192x31",
+          "Block RAM"
+        ]
+      ]
+    },
+    {
+      "method": "LUT",
+      "synthesis_log": "1b63433b8fb62ad0f4c0f0c2219ece8b5fa74dcecfcad7987870fce636b4f5ff",
+      "rom": [
+        [
+          "pairs[0].directory",
+          "8192x28",
+          "LUT"
+        ],
+        [
+          "pairs[0].directory",
+          "8192x28",
+          "LUT"
+        ]
+      ]
+    },
+    {
+      "method": "LUT",
+      "synthesis_log": "a01d652e2923dc84c561529f2a916756559433825129004a7a3882dd37415c58",
+      "rom": [
+        [
+          "pairs[0].directory",
+          "8192x30",
+          "LUT"
+        ],
+        [
+          "pairs[0].directory",
+          "8192x30",
+          "LUT"
+        ]
+      ]
+    },
+    {
+      "method": "Block RAM",
+      "synthesis_log": "4abb1e94ba4e3a63340390f3e7e43fa7c05897098993af5690cdcbc5379383db",
+      "rom": [
+        [
+          "pairs[0].port[0].descriptor_reg",
+          "8192x30",
+          "Block RAM"
+        ],
+        [
+          "pairs[0].port[1].descriptor_reg",
+          "8192x30",
+          "Block RAM"
+        ]
+      ]
+    },
+    {
+      "method": "Block RAM",
+      "synthesis_log": "5214a8e91ac26aa2716ab493ee0dfe5fce21fbfd8979813499d21f24121d85df",
+      "rom": [
+        [
+          "pairs[0].port[0].descriptor_reg",
+          "8192x31",
+          "Block RAM"
+        ],
+        [
+          "pairs[0].port[1].descriptor_reg",
+          "8192x31",
+          "Block RAM"
+        ]
+      ]
+    },
+    {
+      "method": "LUT",
+      "synthesis_log": "39b1e8d0e3469b278e703010d55cd8b38694a65dd47d154bf9febc2465d07d0e",
+      "rom": [
+        [
+          "pairs[0].directory",
+          "8192x28",
+          "LUT"
+        ],
+        [
+          "pairs[0].directory",
+          "8192x28",
+          "LUT"
+        ],
+        [
+          "pairs[1].directory",
+          "8192x28",
+          "LUT"
+        ],
+        [
+          "pairs[1].directory",
+          "8192x28",
+          "LUT"
+        ]
+      ]
+    },
+    {
+      "method": "LUT",
+      "synthesis_log": "9577556cfd8614f0c0b103070c7bb5f2bea55137aa20eb34973a54a1baaf6fb0",
+      "rom": [
+        [
+          "pairs[0].directory",
+          "8192x30",
+          "LUT"
+        ],
+        [
+          "pairs[0].directory",
+          "8192x30",
+          "LUT"
+        ],
+        [
+          "pairs[1].directory",
+          "8192x30",
+          "LUT"
+        ],
+        [
+          "pairs[1].directory",
+          "8192x30",
+          "LUT"
+        ]
+      ]
+    },
+    {
+      "method": "Block RAM",
+      "synthesis_log": "81d02fb33d328c7bea813923c7094645da0e51661b879857442403923db6732d",
+      "rom": [
+        [
+          "pairs[0].port[0].descriptor_reg",
+          "8192x30",
+          "Block RAM"
+        ],
+        [
+          "pairs[0].port[1].descriptor_reg",
+          "8192x30",
+          "Block RAM"
+        ],
+        [
+          "pairs[1].port[0].descriptor_reg",
+          "8192x30",
+          "Block RAM"
+        ],
+        [
+          "pairs[1].port[1].descriptor_reg",
+          "8192x30",
+          "Block RAM"
+        ]
+      ]
+    },
+    {
+      "method": "Block RAM",
+      "synthesis_log": "7a1cb69cf7949e3abd928b7a06ff5e82f448e396c9ded22e6b9380da1e2f93c8",
+      "rom": [
+        [
+          "pairs[0].port[0].descriptor_reg",
+          "8192x31",
+          "Block RAM"
+        ],
+        [
+          "pairs[0].port[1].descriptor_reg",
+          "8192x31",
+          "Block RAM"
+        ],
+        [
+          "pairs[1].port[0].descriptor_reg",
+          "8192x31",
+          "Block RAM"
+        ],
+        [
+          "pairs[1].port[1].descriptor_reg",
+          "8192x31",
+          "Block RAM"
+        ]
+      ]
+    }
+  ],
+  "document": "62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55",
+  "control": "42c044235277f08a8148edc4bc01829ec80e227cbff70e5e879ec5c657fa4c11",
+  "code": "f358ecb451b4aa005170ef3fe9d6ffdda864d54ff5ab38bbcc443122989212c1",
+  "summary": "37e29562bae5eb8c238c59ab9bdfde36bba8057bde0263a7dfc738bc014dcc29"
+}

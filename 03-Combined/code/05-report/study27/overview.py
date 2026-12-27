@@ -201,14 +201,28 @@ class Study:
         source = self.rows(C, "matched" if fixed else "shift-rtl")
         a = {(int(r["ports"]), r["mode" if fixed else "design"]): r for r in source}
         result = []
+        differences = []
         for n in (1, 2, 4):
             x, y = a[n, "global_xy"], a[n, "shift_xy"]
             db = float(y["bram_equiv"]) - float(x["bram_equiv"])
             dl = int(y["lut"]) - int(x["lut"])
             result.append(f"{n} 埠 {db:+.1f} BRAM、{dl:+d} LUT")
+            differences.append(dl)
+        if fixed:
+            if any(
+                {float(a[n, m]["bram_equiv"]) for m in ("global", "shift", "global_xy")}
+                != {14.0 if n < 4 else 28.0}
+                or float(a[n, "shift_xy"]["bram_equiv"]) != (12.0 if n < 4 else 24.0)
+                for n in (1, 2, 4)
+            ):
+                raise ValueError("Different fixed memory outcomes")
+            return (
+                "固定配置下，單獨加入右移或翻轉都沒有減少 BRAM。兩者合用時，單埠和雙埠由 14 塊降至 12 塊，四埠由 28 塊降至 24 塊。相對只翻轉，邏輯 LUT 的變化依序為 "
+                + "、".join(f"{v:+d}" for v in differences)
+                + " 個。"
+            )
         return (
-            ("固定基準和索引後，" if fixed else "由工具自行配置時，")
-            + "在翻轉版加入右移的用量變化為"
+            "由工具自行配置時，在翻轉版加入右移的用量變化為"
             + "，".join(result)
             + "。時序依各列的建立及保持餘裕判定。"
         ).replace("-", "−")
