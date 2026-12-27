@@ -8,6 +8,8 @@
 
 **目前的部署基準為平衡版。** YOLO 採 7/4/7/7，MambaPose 採 6/4/6/7。兩份權重共 22.813 MB，比雙 W8 小 26.74%。串接 Pose AP 為 **70.663**，比原版 70.941 低 0.278。第一階段的整數版最高為 70.735。
 
+[兩個模型的 4 位元方法對照圖](03-Combined/figures/methods.svg)把原有 W4、LSQ4、SD4、特徵加權與分布碼表排在一起。固定另一個模型後，在同一欄內比較。
+
 **1227 校正資料更正。** 已修正 YOLO 校正時的人物多邊形讀取，逐筆核對去重後的 2,032 個人框，並完成[14 步補測](03-Combined/data/1227/calibration-jobs.csv)。原權重和重校正後的 Pose AP 分別為平衡版 70.663、70.550，精簡版 70.561、70.529。四個人框及姿態 AP 的[差值區間](01-YOLO/figures/recalibration.svg)都含零。歷史成績仍與當時的權重綁定。
 
 **查表研究。** [指定版怎麼讀](03-Combined/figures/lookup.svg)可以直接試算，執行 `python3 quantize.py lookup logistic 150` 即可。指定版維持 145,443 B。用 [1、2、4 埠電路](03-Combined/figures/ports.svg)測量，等效 BRAM 節省 29.89%。另做 [77 組儲存對照](03-Combined/figures/sharing.svg)，容許翻轉時可縮到 45,382 B，再容許[算術右移](03-Combined/figures/shift.svg)可縮到 41,958 B。這些檔案逐值還原 105,143 格，尚未量測整機功耗。

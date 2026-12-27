@@ -709,7 +709,119 @@ def numeric(rows):
     return rows
 
 
+def shared_methods():
+    """Place the original per-model comparisons beside each other, in the same units."""
+    from io import StringIO
+    from zipfile import ZipFile
+
+    from .materials import ARCHIVE
+
+    descriptions = {
+        "W4": "直接等距取整",
+        "LSQ4": "只擬合步階 24 步",
+        "SD4": "零與有號二次冪",
+        "LSSD4": "二次冪加可學步階",
+        "F4": "依輸入特徵重要性擬合",
+        "J4": "等距，關閉跨組校正",
+        "H4": "等距，跨組校正",
+        "N4": "依分布選碼值",
+        "T4": "分布碼表與跨組校正",
+        "L4": "全圖統計",
+        "B4": "學習步階後跨組修正",
+    }
+    with ZipFile(ARCHIVE) as z:
+
+        def rows(key):
+            return list(csv.DictReader(StringIO(z.read(key).decode("utf-8-sig"))))
+
+        checks = {v["id"]: float(v["Pose_AP"]) for v in rows(C + "/checks/AP.csv")}
+        groups = {}
+        for category, file, col in ((Y, "fusion", "融合區"), (M, "methods", "前三區")):
+            groups[category] = {}
+            for r in rows(category + "/history/" + file + ".csv"):
+                ident = r["組合 ID"]
+                score = checks[ident]
+                if abs(float(r["Pose AP"]) - score) > 1.0e-8 or not 56 <= score <= 72:
+                    raise ValueError("Different original trial")
+                groups[category][r[col]] = (ident, score)
+        if any(len(a) != 10 for a in groups.values()) or set().union(
+            *groups.values()
+        ) != set(descriptions):
+            raise ValueError("Incomplete first-stage comparison")
+    g = [
+        label(31, 131, "方法", 18, bold=True),
+        label(135, 131, "原本的量化方式", 18, bold=True),
+    ]
+    for i, (method, desc) in enumerate(descriptions.items()):
+        y = 186 + i * 40
+        if i % 2 == 0:
+            g.append(box(18, y - 19, 1074, 38, "#f0f5f5"))
+        if i == 9:
+            g.append(line(21, y - 20, 1086, y - 20))
+        g.extend([label(31, y + 6, method, 18, bold=True), label(135, y + 6, desc, 16)])
+    for area, x, color, head in (
+        (Y, 400, COLOR, "YOLO 融合區"),
+        (M, 760, BLUE, "MambaPose 前三區"),
+    ):
+        g.append(label(x + 110, 119, head, 19, "middle", color, True))
+
+        def pos(ap, origin=x):
+            return origin + (ap - 56) * 13.5
+
+        for value in (56, 60, 64, 68, 72):
+            xx = pos(value)
+            g.extend(
+                [label(xx, 151, value, 14, "middle", NOTE), line(xx, 163, xx, 605)]
+            )
+        peak = max(v[1] for v in groups[area].values())
+        for i, method in enumerate(descriptions):
+            y = 186 + i * 40
+            if method not in groups[area]:
+                g.append(label(x + 308, y + 6, "—", 16, "end", NOTE))
+                continue
+            ident, ap = groups[area][method]
+            ink = color if ap == peak else INK
+            if ap == peak:
+                g.append(
+                    box(x + 225, y - 14, 90, 28, "#d7eee7" if area == Y else "#dceaf7")
+                )
+            g += [
+                line(x, y, pos(ap), y, color, 2.4),
+                marker(pos(ap), y, color, f"{ident} · {ap:.3f}", 5.4),
+                label(x + 308, y + 6, f"{ap:.3f}", 17, "end", ink, ap == peak),
+            ]
+    g.extend(
+        [
+            label(
+                28,
+                641,
+                "左欄固定 M04 6/4/6/7。右欄固定精簡版 YOLO 及 M04 的 8 位元讀出層。底色標出各欄最高分。",
+                17,
+                color=NOTE,
+            ),
+            label(
+                28,
+                670,
+                "兩欄都先找人再定位關節。同一欄內比較方法，橫線代表未做該組。後續完整 QAT 另列。",
+                17,
+                color=NOTE,
+            ),
+        ]
+    )
+    write_figure(
+        C,
+        "methods",
+        canvas(
+            "同樣 4 位元，兩個模型各適合哪種量化方式？",
+            "同一套 COCO val2017，5,000 張完整串接 Pose AP。每欄各有 10 個設定。",
+            695,
+            g,
+        ),
+    )
+
+
 def render():
+    shared_methods()
     e = intervals(table(DATA / "contrasts.csv"))
     primary = {(k, t) for k, vs in PRINCIPAL.items() for t in vs}
     if {k for k, v in e.items() if v["primary"]} != primary:

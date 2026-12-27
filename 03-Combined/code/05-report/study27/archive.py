@@ -108,6 +108,7 @@ def details():
     for name in (
         "paired-draws",
         "seed-draws",
+        "starting-draws",
         "pairwise",
         "maximum",
         "calibration-draws",
@@ -136,6 +137,7 @@ def details():
         "TRANSITIONS",
         "THRESHOLDS",
         "BANDS",
+        "STARTS",
         "hardware/PORTS",
         "hardware/SHAPES",
         "hardware/SHIFT",
@@ -166,6 +168,7 @@ system 6080a77，COCO val2017 全部 5,000 張。以原系統 Pose AP 70.941 為
 - 01-YOLO/1227/calibration-differences.csv 是獨立的校正補測，另有 audit/calibration-draws.csv。OCHuman 的 {summary["external_pose_scores"]} 筆結果見 02-MambaPose/1227/ochuman.csv，不能混入 COCO 排名。固定標註框是診斷。另有 paired-sides.csv 比較同一人的可見側與遮擋側。paired-side-counts.csv 提供每個種子的交叉命中數。audit/paired-side-images.csv 是逐圖配對數與各側淨命中增量，抽樣使用種子 1213。
 - 兩個模型的 1227/thresholds.csv 分解姿態去重前達標人數的變化。1227/oks-bands.csv 使用去重後的正式 AP，將 10 個門檻分成兩組。audit/official-oks-draws.csv 保留原估計與 10,000 組配對影像的增益。03-Combined/1227/oks-ap.csv 包含全部 181 份 COCO 評分的逐門檻 AP。
 - 03-Combined/1227/rom-widths.csv 是窄欄位方案，shapes.csv 是 77 組共用區段的大小。shift.csv 另以相同欄位對照右移、翻轉與兩者合用，其中兩個對照也在前一份表裡。指定版仍是 145,443 B。pipeline.csv、ports.csv、width.csv、shape-rtl.csv、shift-rtl.csv 分別呈現延遲、多埠、小表、共用電路與右移的成本。matched.csv 另列固定基準和索引使用相同記憶體後的補測。部分表格含對照資料，請勿把各表列數相加當成獨立實驗數。
+- 03-Combined/1227/starting-points.csv 比較量化起點與補訓差距，audit/starting-draws.csv 含原始與 10,000 次抽樣的各模型 AP。
 - 03-Combined/1227/jobs.csv 與 calibration-jobs.csv 分開記錄 {summary["new_jobs"]} 步及 {summary["supplementary_jobs"]} 步。attempts.csv 包含短測與重試。遇到外部結束訊號，最後一次心跳只代表已知時間下界。
 - 03-Combined/audit/storage 和 instructions 提供權重身分與自訂 Triton 核心摘要。供應商函式不在反組譯範圍內。公開版沒有權重、影像、逐人預測或主機路徑。
 

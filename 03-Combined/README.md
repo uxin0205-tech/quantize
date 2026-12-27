@@ -86,6 +86,10 @@
 | L4、B4 | YOLO L4 使用全圖統計，MambaPose B4 在學習尺度後做跨組修正。 |
 | M4 | 針對 SS2D 方向與時間狀態校準。 |
 
+![同樣 4 位元，在 YOLO 或 MambaPose 換方法後的串接 Pose AP](figures/methods.svg)
+
+[YOLO 十組原始分數](../01-YOLO/history/fusion.csv) · [MambaPose 十組原始分數](../02-MambaPose/history/methods.csv) · [補訓前後的差距如何檢驗](code/02-comparisons/STARTS.md)
+
 分布碼表和跨組修正各自的效果，應依[同位元消融](innovation/README.md)判斷。單一最佳 AP 無法證明每個設計都有獨立貢獻。
 
 [原版資料來源與雜湊](history/sources.csv) · [原始稽核紀錄](history/audit.json) · [第一階段進度](data/progress.csv) · [1227 逐項進度](data/1227/jobs.csv) · [程式位置與執行方式](code/README.md)

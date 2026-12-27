@@ -97,6 +97,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 ../mambapose/.venv/bin/python -B -m study27.coverage mamba
 ../mambapose/.venv/bin/python -B -m study27.thresholds mamba
 ../mambapose/.venv/bin/python -B -m study27.bands mamba
+../mambapose/.venv/bin/python -B -m study27.starts
 ../mambapose/.venv/bin/python -B -m study27.paired_results
 ../mambapose/.venv/bin/python -B -m study27.rom_binding reference
 ../mambapose/.venv/bin/python -B -m study27.rom_binding yolo
@@ -123,6 +124,8 @@ python3 -B -m study27.bundle
 **重算評分**　`study27.replay` 在 CPU 逐段檢查整數輸出與模型識別碼，依原裁切的中心和尺寸還原關節位置，再於暫存目錄執行原評分器。每份都核對所有關節、逐圖比對陣列和完整分數。原系統 70.941 以當時的原始預測重算。實驗期間可用 `--partial --dataset COCO` 或 `--partial --dataset OCHuman` 分開核對已完成的評分，或用 `--one n27p1222-w6467` 核對單一 COCO 組合。此步驟會重跑去重與評分，不重跑整個模型。
 
 另以 [同一人的左右關節](../../../../02-MambaPose/code/05-evaluation/ochuman/SIDES.md)做事後配對。此處只用已驗證的 OCHuman 人工標註框輸出，無需新增訓練。
+
+另以[補訓前後的差距](../../02-comparisons/STARTS.md)檢查等距與分布兩種起點，保留逐次抽樣的 AP 以便重算。
 
 **逐人檢查**　[達標門檻分析](../../02-comparisons/THRESHOLDS.md)拆開新增或流失的人和兩邊都有配對的人。每個模型的 42 個對照都要在 OKS 0.75 重現原逐人分析，另外檢查其他 9 個定位門檻。此處計算姿態去重前的達標人數，正式 AP 沿用完整評分。
 

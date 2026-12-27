@@ -24,6 +24,7 @@ REPORT = (
     ("mambapose", "coverage mamba"),
     ("mambapose", "thresholds mamba"),
     ("mambapose", "bands mamba"),
+    ("mambapose", "starts"),
     ("mambapose", "paired_results"),
     ("mambapose", "integer_files"),
     ("yolo", "kernel_set"),

@@ -119,12 +119,12 @@
 118,external,mambapose,external pose gt cr1223s,done,cea4fc4aa7f96081b4a5513326bd85761a5e475e1829e9e794479a42b8eaa573,1,293.7,150.2,206.0,2026-12-27T23:53:34+08:00,2026-12-27T23:58:28+08:00
 119,external,mambapose,external pose gt w6467,done,f515bb1ce11f3e49b0c7cc7aba63f96fbc4adfb709e52cdfbd85e56b21e0f822,1,302.0,154.1,228.0,2026-12-27T23:58:38+08:00,2026-12-28T00:03:40+08:00
 120,probe,mambapose,pose_fit probe,done,6222d7b613bb27d6dc7aa8f9d146ce800f56a2daea1e6c108cf78133bc7eb3a5,1,21.1,3846.4,4362.0,2026-12-28T00:03:55+08:00,2026-12-28T00:04:16+08:00
-121,pose-train,mambapose,pose_fit pilot,running,,,,,,,
-122,pose-train,mambapose,pose_fit fit us 1221,pending,,,,,,,
-123,pose-train,mambapose,pose_fit pack us 1221,pending,,,,,,,
-124,pose-train,mambapose,pose_fit fit uw 1221,pending,,,,,,,
-125,pose-train,mambapose,pose_fit pack uw 1221,pending,,,,,,,
-126,pose-train,mambapose,pose_fit fit uj 1221,pending,,,,,,,
+121,pose-train,mambapose,pose_fit pilot,done,017affe8846a560652ff8f6b614c14903ab345b365ec658de0e0596f2d0c8410,2,37.6,3827.3,4332.0,2026-12-28T00:06:22+08:00,2026-12-28T00:06:59+08:00
+122,pose-train,mambapose,pose_fit fit us 1221,done,9655af43e3c2814f27ab030f175973ec8ed01748861b70175b1c223c1182b375,1,106.8,3791.0,4316.0,2026-12-28T00:07:09+08:00,2026-12-28T00:08:56+08:00
+123,pose-train,mambapose,pose_fit pack us 1221,done,3ae0dcf93949942597ace9f116b2196c3761c72d21602caea8f3d17da5aaf8a1,1,65.4,774.3,970.0,2026-12-28T00:09:06+08:00,2026-12-28T00:10:12+08:00
+124,pose-train,mambapose,pose_fit fit uw 1221,done,b0c1398477a20aaba3e799dbf980a38cb4debb8d857624b2bac7d8c4a32efea1,1,105.9,3690.3,4278.0,2026-12-28T00:10:22+08:00,2026-12-28T00:12:08+08:00
+125,pose-train,mambapose,pose_fit pack uw 1221,done,d4b5759f73d94e01169a707ba23088ff7a01ea53f7eff8e93af134d03853d024,1,46.7,743.2,950.0,2026-12-28T00:12:18+08:00,2026-12-28T00:13:05+08:00
+126,pose-train,mambapose,pose_fit fit uj 1221,running,,,,,,,
 127,pose-train,mambapose,pose_fit pack uj 1221,pending,,,,,,,
 128,pose-train,mambapose,pose_fit fit df 1221,pending,,,,,,,
 129,pose-train,mambapose,pose_fit pack df 1221,pending,,,,,,,

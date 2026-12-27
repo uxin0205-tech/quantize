@@ -128,6 +128,8 @@ def pose_text(d):
 
 
 def joint_text(d):
+    gaps = {v["contrast"]: v for v in d.rows(C, "starting-points")}
+    before, after, change = (gaps[k] for k in ("M0", "M1", "CHANGE"))
     methods = list(d.examples())
     pairs = d.rows(C, "pairs")
     changes = []
@@ -175,6 +177,18 @@ def joint_text(d):
                 methods,
             ),
             "[181 筆 COCO 評分](data/1227/systems.csv) · [依設定彙整](data/1227/families.csv) · [75 次 QAT](data/QAT.csv) · [逐圖重播紀錄](data/1227/replay.csv)",
+            "### 原本的 LSQ4 補訓後，和分布碼表還差多少？",
+            (
+                f"YOLO 融合區的 T4 原本比短程 LSQ4 高 {decimal(gaps['Y0']['estimate'])} AP。"
+                f"等距方法聯合訓練後，與原 T4 相差 {signed(gaps['Y1']['estimate'])} AP。T4 沒有在這組做相同預算的補訓。"
+            ),
+            (
+                f"MambaPose 兩種起點都補訓 392 步。分布減等距的差由 {signed(before['estimate'])} 變成 {signed(after['estimate'])}，"
+                f"變化 {signed(change['estimate'])} AP，共同 95% 區間 [{signed(change['low'])}, {signed(change['high'])}]。"
+                "這項探索比較固定分區及更新次數，權重起點和碼表也會影響結果。"
+            ),
+            "![八項補訓差值與共同區間](figures/starting-points.svg)",
+            "[比較設計](code/02-comparisons/STARTS.md) · [逐種子與完整區間](data/1227/starting-points.csv)",
             "### 兩個模型都換，成績會相加嗎？",
             (
                 "固定相同種子，先只換 YOLO，再只換 MambaPose，最後同時替換。"

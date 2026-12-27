@@ -416,6 +416,16 @@ def both(doc):
     if not doc.preview:
         parts.extend(
             [
+                details("原本的 4 位元方法與兩種模型的分數", image(doc, C, "methods")),
+                title("舊 LSQ4 補訓後，和分布碼表還差多少？"),
+                paragraph(
+                    "YOLO 只補訓 LSQ4 融合區，以原 T4 為固定對照。MambaPose 將兩種起點都補訓 392 步。對照分布組使用每個矩陣的平均格寬，這樣可將按位置調整格寬的效果另外檢查。"
+                ),
+                image(doc, C, "starting-points"),
+                paragraph(
+                    "最後一列比較 M04 原先的分布減等距差值如何改變。負值代表分布組相對於等距組的優勢下降。不同起點也有碼表與訓練比例的差異，無法把變化全部歸因於碼值間距。",
+                    "note",
+                ),
                 title("兩次替換的效果能直接相加嗎？"),
                 paragraph(doc.combined_message(), "call"),
                 image(doc, C, "pairs"),

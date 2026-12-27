@@ -525,6 +525,58 @@ def check_sides(root, z, read_table):
     print("OCHuman 同人左右關節共 5,712 對，已核對逐種子命中數、逐圖差值與配對區間。")
 
 
+def check_starts(z, read_table, runs):
+    rows = by_id(read_table(C, "starting-points", 8), "contrast")
+    recorded = digest(z.read(C + "/design/STARTS.md"))
+    ap = by_id(runs, "id")
+    draws = records(z.read(C + "/audit/starting-draws.csv"), 10001)
+
+    def measure(r, s):
+        y0, yt, y1 = (float(r[k + "-w6467"]) for k in ("ynlsq4", "compact", "n27j" + s))
+        u0, d0, u1, d1 = (
+            float(r["compact-" + k])
+            for k in ("lsq4", "mstart", "p27uj" + s, "p27dm" + s)
+        )
+        return {
+            "Y0": yt - y0,
+            "YU": y1 - y0,
+            "Y1": y1 - yt,
+            "M0": d0 - u0,
+            "MU": u1 - u0,
+            "MD": d1 - d0,
+            "M1": d1 - u1,
+            "CHANGE": (d1 - d0) - (u1 - u0),
+        }
+
+    for k, v in draws[0].items():
+        if k != "draw":
+            near(v, ap[k]["AP"], 1.0e-7)
+    vals = {k: [] for k in rows}
+    maxima = []
+    for i, r in enumerate(draws):
+        if int(r["draw"]) != i:
+            raise ValueError("Mismatched bootstrap order")
+        each = {s: measure(r, s) for s in KEYS}
+        for k in rows:
+            vals[k].append(sum(each[s][k] for s in KEYS) / len(KEYS))
+            if i == 0:
+                for s in KEYS:
+                    near(rows[k][s], each[s][k])
+        if i:
+            maxima.append(max(abs(a[-1] - a[0]) for a in vals.values()))
+    width = at(sorted(maxima), 0.95)
+    for k, r in rows.items():
+        if recorded != r["design"]:
+            raise ValueError("Changed starting point comparison")
+        value = vals[k][0]
+        near(r["estimate"], value)
+        near(r["radius"], width)
+        near(r["low"], value - width)
+        near(r["high"], value + width)
+        quantiles(vals[k][1:], 95, r["unadjusted_low"], r["unadjusted_high"])
+    print("已重算補訓前後的 8 項差值與共同誤差半寬。")
+
+
 def check(root, page):
     combined = root / C
     data = combined / "data"
@@ -610,6 +662,7 @@ def check(root, page):
         check_intervals(z, read_table)
         check_evidence(z, read_table, read_json)
         check_sides(root, z, read_table)
+        check_starts(z, read_table, runs)
         points = by_id(read_table(C, "oks-ap", 181), "id")
         for key, r in points.items():
             raw = saved["COCO", key]

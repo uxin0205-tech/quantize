@@ -132,6 +132,12 @@ def build(base=DATA, preview=False):
             "part=部位 pairs=配對數 images=影像數 people=人數 visible_left=左側可見 visible_right=右側可見 visible_vector=可見向量 visible_scale=可見尺度 visible_gain=可見增益 occluded_vector=遮擋向量 occluded_scale=遮擋尺度 occluded_gain=遮擋增益 difference=兩側增益差 low95=95%下限 high95=95%上限",
         )
         add_updates("02", m)
+        add(
+            "03 補訓前後",
+            "同一 4 位元區域的量化差距。YOLO 的 T4 固定，M04 的兩種起點都做聯合訓練。八項比較共用 95% 誤差半寬。",
+            table(base / "starting-points.csv"),
+            "description=比較 1221 1222 1223 estimate=差值 low=共同下限 high=共同上限 radius=共同半寬 unadjusted_low=個別下限 unadjusted_high=個別上限",
+        )
     add(
         "03 方法彙整",
         "各設定取全部實測種子平均。平均容量以 MB 表示。相對原版的區間為探索用配對 95% 區間，不用來宣稱優於原版。",
