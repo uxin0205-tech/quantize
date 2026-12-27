@@ -293,6 +293,33 @@ def check_inputs():
         )
     ):
         raise ValueError("校正圖和人框紀錄不符")
+    outcomes = {r["det"]: r for r in read_table(y / "calibration-results.csv")}
+    changes = read_table(y / "calibration-differences.csv")
+    if (
+        set(outcomes) != {"compact", "balanced", "r27b", "r27c"}
+        or len({r["pose_sha"] for r in outcomes.values()}) != 1
+        or len(changes) != 4
+        or {(r["before"], r["after"], r["metric"]) for r in changes}
+        != {(a, b, m) for a, b in (("balanced", "r27b"), ("compact", "r27c"))
+            for m in ("person", "pose")}
+    ):
+        raise ValueError("校正對照或姿態模型不符")
+    jobs = read_table(RECORDS / "calibration-jobs.csv")
+    checks = {"detect": "detections_sha", "pose": "scores_sha",
+              "ball": "sports_sha256", "reference": "sports_sha256"}
+    for job, step in zip(jobs, info["schedule"], strict=True):
+        key = checks.get(job["action"])
+        if (
+            job["state"] != "done" or len(job["sha256"]) != 64
+            or any(job[k] != v for k, v in step.items())
+            or (key and job["sha256"] != outcomes[job["input"]][key])
+        ):
+            raise ValueError("14 步校正補測紀錄不一致")
+    for item in changes:
+        metric = "person_AP" if item["metric"] == "person" else "AP"
+        diff = float(outcomes[item["after"]][metric]) - float(outcomes[item["before"]][metric])
+        if abs(diff - float(item["difference"])) > 1e-7:
+            raise ValueError("校正前後 AP 差值錯置")
     for subset, n in (("train", 192), ("check", 64)):
         levels = {r["level"]: r for r in masks if r["subset"] == subset}
         if (
@@ -330,7 +357,7 @@ def check_inputs():
                 or sum(group["histogram"]) != group["count"]
             ):
                 raise ValueError("量化碼表或權重數有誤")
-    print("已核對 3 份 YOLO 人框紀錄、6 份 MambaPose 碼表和 14 步補測清單。")
+    print("已核對 3 份 YOLO 人框紀錄、6 份 MambaPose 碼表和 14 步補測結果。")
 
 
 def verify_publication():

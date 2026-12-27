@@ -1,0 +1,3 @@
+﻿before,after,both,new_matches,lost_matches,hit_new,hit_lost,improved_on_common,worsened_on_common,net_new,net_common,net_hits,net_per_100,common_mean_oks_delta,common_mean_iou_delta,common_edge_delta
+balanced,r27b,5805,47,29,28,14,40,60,14,-20,-6,-0.09445843828715365,-0.001058997766912852,-0.0007252104673201147,0.02492637244407816
+compact,r27c,5778,60,40,32,24,50,47,8,3,11,0.17317380352644837,-0.0002054230568610591,-0.00038541851930673173,0.02483381113994441

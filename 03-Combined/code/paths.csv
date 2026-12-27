@@ -488,7 +488,7 @@
 03-Combined/code/02-comparisons/bands.py,study27/bands.py,608831292f09d30d8d3090a24cd60db5a6d330bf4c36ca86f5fa0c073cb9a4a0
 01-YOLO/code/05-fusion-qat/baseball.py,study27/baseball.py,aea8807a3e23ee82d4bbd9939c06ddf9f17c93ebef2cfc19c34bd07cce886bdf
 03-Combined/code/04-queue/study27/batch.py,study27/batch.py,caf09fa8264bdbc01befcae03eb48e86d0b6cc2d1074553db0d3f3c0294d6a40
-03-Combined/code/05-report/study27/book.py,study27/book.py,be85fb9de61bb9d62b776bd1eaa7bf35610e38737fac3f54b79f22b96f51b5a1
+03-Combined/code/05-report/study27/book.py,study27/book.py,33d662bee722dc12bf6d942a21e27867066ebb48c74b8e59e1f6adeb6d8372ad
 01-YOLO/code/06-calibration/cal_results.py,study27/cal_results.py,7ec37e9d3660fb08dcfd279897919cc02b9cb0d46fd55657ca1bb6c101dc6dde
 01-YOLO/code/06-calibration/calibrate.py,study27/calibrate.py,7b7a3db8e78152ab8e329dd9251a23c87b285fc499ad5101dcd4977061acfc22
 03-Combined/code/04-queue/study27/catalog.py,study27/catalog.py,895135c24a0b03f2d4f4ce23f43110aef05b7540b0dcaca7814b3ec720e90133
@@ -578,7 +578,7 @@
 03-Combined/code/02-comparisons/trials.py,study27/trials.py,52ce1970dde14f7612caa127cf6cddb1e7dfab2b8f16e0199e2a618b4ded4610
 03-Combined/code/02-comparisons/uncertainty.py,study27/uncertainty.py,5a5d743bd0be317fcd72831aac472dbc207565197006a13c6d55aaaf7d6b73df
 03-Combined/code/05-report/study27/verify_report.py,study27/verify_report.py,0921f6d19946161569004991bf35fee49be0e36ce49ca50508adb7e092ebca1c
-03-Combined/code/05-report/study27/web.py,study27/web.py,9e4a3101ebd89a12ffe614086f1cc5facda80de24414ffc0b2cd6badbf08c8b4
+03-Combined/code/05-report/study27/web.py,study27/web.py,d4c3baa5db999f162c7d091574e5becbed75c9d93bbfffbb23f22fe5aed6ee56
 03-Combined/code/05-report/study27/workbook.py,study27/workbook.py,ccb72ce78e6db08d08b4c2ff463641f3d8071b9d7d36fa6f5a4e6e9a4d6b3530
 03-Combined/code/05-report/study_pdf.py,study_pdf.py,81ae7deda924378167972c1295c43757375d18580754ca30ce884edaac789bcd
 03-Combined/code/05-report/study_plots.py,study_plots.py,ea765ea6ad4eda356f564a2826e8a126c6bf7b0f7957c9fc21677b13285c841b

@@ -316,6 +316,10 @@ def yolo(doc):
                     left=True,
                 ),
                 image(doc, Y, "recalibration"),
+                paragraph(
+                    "相同的 128 張檢核圖中，8 個區域與方法組合的人物範圍重建誤差都下降，但 4 個人框和姿態 AP 差值的配對區間都涵蓋零。未來校正使用正確標註，歷史分數繼續綁定原權重。",
+                    "call",
+                ),
                 details("逐層重建誤差與權重改變", image(doc, Y, "local")),
             ]
         )
