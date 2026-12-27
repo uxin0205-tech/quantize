@@ -308,6 +308,14 @@ class Report(Book):
         self.paragraph(
             "在人多且互相遮擋的影像，用同一批標註框才能直接比較可見和遮擋關節。PCK 使用單一距離門檻，AP 另外包含信心排序、漏檢與不同 OKS 門檻的變化。"
         )
+        paired = self.doc.rows(M, "paired-sides")[0]
+        self.heading("把同一人的左右關節配成一對")
+        self.paragraph(
+            f"若左腕可見、右腕被遮擋，就比較此人的兩隻手腕。共 {int(paired['people']):,} 人、{int(paired['pairs']):,} 對關節。"
+            f"人體尺度監督相對向量監督，可見側 PCK 差 {signed(paired['visible_gain'])}、遮擋側差 {signed(paired['occluded_gain'])} 個百分點。"
+            f"後者減前者為 {signed(paired['difference'])}，探索性 95% 區間 [{signed(paired['low95'])}, {signed(paired['high95'])}]。"
+            "配對可固定人物與部位，左右動作仍可能不同。"
+        )
         self.paragraph(
             "外部資料沿用本機鏡像的 test 命名，未用來調整本輪權重或門檻。既有研究曾接觸同一資料集，不能保證上游模型完全沒有接觸。",
             9.4,

@@ -425,7 +425,7 @@
 01-YOLO/code/03-crop-qat/heads.py,research06/heads.py,216417cb110a2f313bb8c604efcd3536dd9a5b36d086f8fa0c13c9216e89c016
 03-Combined/code/05-report/layout.html,research06/layout.html,3459d6564462018633ffc432df921d81252496350456093baa6516aa6d03dd69
 03-Combined/code/04-queue/light.py,research06/light.py,c132c00f392c641ffd7f76de8b8f11a98ff1523a24aede39ef444b408c83c4ac
-03-Combined/methods.md,research06/notes.md,c4dced04ebd4469be7b8365f146d6a4a2a366ec56c051e41102e26e0cad3e68a
+03-Combined/methods.md,research06/notes.md,92f6d60da8df315911b6a03ba2888d814cb86b5f1a2261a36db17bed9325b059
 03-Combined/code/04-queue/plan.py,research06/plan.py,9a454f9e126f6cc5f62b03dea8a4b5b7ccefed1c7be32fc5710099661d0ec095
 03-Combined/code/04-queue/queue.py,research06/queue.py,7da4141615bdd0b6a7da2db192c11a1bbc2457c6d0dcaee4304f9306f7ce5529
 03-Combined/code/04-queue/recover.py,research06/recover.py,6e2908c83e70e14f2e57364dee0a1de45782a3c38309173d0c30c8ccbbfe642a
@@ -461,7 +461,7 @@
 03-Combined/history/models.csv,results/03-System/models.csv,d01efd8120d30a54e3e31a0beefc8bf3bb9809691a464f87053c2681ee112f91
 03-Combined/history/size-ap.png,results/03-System/size-ap.png,8205a10652628ef337ea2977de019727af98d03c8b410a7cf9584474f01b3b2c
 03-Combined/history/transfer.png,results/03-System/transfer.png,c7662999b5ee72bf97364a48a4c2f371d65939d34771f499e7dc80a6daaf57c5
-03-Combined/innovation/README.md,results/04-Innovation/README.md,d661a318d8ca374fab7339698dba3cab66f80d03ad3f4d4de330a566b09ea869
+03-Combined/innovation/README.md,results/04-Innovation/README.md,6651ad6b811baf35310ef1d51bb4633bc7aec42c880885b658da42cc40d236fe
 03-Combined/innovation/controls.csv,results/04-Innovation/controls.csv,647f6cfbdf666bec9612633f51f168f133f92486b3c0633f58d32f0f050a9263
 03-Combined/innovation/data.csv,results/04-Innovation/data.csv,243220fc82b0304a993b6a30bd009db0d6a7e10d347aa636e4f9f639f57c4ad0
 03-Combined/innovation/factorial.png,results/04-Innovation/factorial.png,c5d8872fbdda79416333d694330c88b5a93cbc869b7fa247a6d9facb2ae6ae19
@@ -489,7 +489,7 @@
 03-Combined/code/02-comparisons/bands.py,study27/bands.py,608831292f09d30d8d3090a24cd60db5a6d330bf4c36ca86f5fa0c073cb9a4a0
 01-YOLO/code/05-fusion-qat/baseball.py,study27/baseball.py,aea8807a3e23ee82d4bbd9939c06ddf9f17c93ebef2cfc19c34bd07cce886bdf
 03-Combined/code/04-queue/study27/batch.py,study27/batch.py,caf09fa8264bdbc01befcae03eb48e86d0b6cc2d1074553db0d3f3c0294d6a40
-03-Combined/code/05-report/study27/book.py,study27/book.py,33d662bee722dc12bf6d942a21e27867066ebb48c74b8e59e1f6adeb6d8372ad
+03-Combined/code/05-report/study27/book.py,study27/book.py,e701a6abf043cef7b063f2a7ea7a12373568fbad012d37a102061076fe185025
 03-Combined/code/05-report/study27/bundle.py,study27/bundle.py,45f5254a0224b7097b72dd1d4e68e86a005ca3825c676ac79e199c5067151658
 01-YOLO/code/06-calibration/cal_results.py,study27/cal_results.py,7ec37e9d3660fb08dcfd279897919cc02b9cb0d46fd55657ca1bb6c101dc6dde
 01-YOLO/code/06-calibration/calibrate.py,study27/calibrate.py,7b7a3db8e78152ab8e329dd9251a23c87b285fc499ad5101dcd4977061acfc22
