@@ -217,7 +217,7 @@ def check_rom_studies(files):
         raise ValueError("共用表的容量有異動")
     check_shift(files, spec, by_id)
     audit = BOOK / "code/03-lookup-tables/fpga/verify.py"
-    runpy.run_path(str(audit))["validate"](RECORDS, files, ("ports",))
+    runpy.run_path(str(audit))["validate"](RECORDS, files, ("ports", "width", "shape-rtl"))
     diagnosis = BOOK / "code/05-report/study27/verify_report.py"
     runpy.run_path(str(diagnosis))["check_transitions"](ROOT, files, ("01-YOLO",))
     cases = json.loads((RECORDS / "pipeline.json").read_bytes())

@@ -244,6 +244,7 @@ class Study:
             ("balanced / w6467", "平衡版"),
             ("compact / w6467", "精簡版"),
             ("fusion-joint / w6467", "融合區聯合訓練"),
+            ("fusion-person / w6467", "融合區人物加權"),
             ("fusion-joint / grid-db", "兩邊同時替換"),
             ("yfour / mchoice", "小容量對照"),
         ]:
@@ -343,9 +344,35 @@ class Study:
     def ranking(self):
         r = self.top
         return (
-            f"本批按方法彙整後，最高的串接 Pose AP 是 {float(r['AP']):.3f}，"
+            f"按方法彙整後，整數串接的最高 Pose AP 是 {float(r['AP']):.3f}，"
             f"使用 {r['yolo']} 搭配 {r['mamba']}，兩個封裝共 {float(r['bytes']) / 1e6:.3f} MB。"
             "這是觀察到的排序，不能直接解讀成優於其他方法。"
+        )
+
+    def peak(self):
+        best = self.top_single
+        family = self.families[best["family"]]
+        rows = csv.DictReader(
+            io.StringIO(self.read(C + "/audit/pairwise.csv").decode("utf-8-sig"))
+        )
+        pair = next(
+            x for x in rows if {x["left"], x["right"]} == {"reference", best["id"]}
+        )
+        sign = 1 if pair["left"] == best["id"] else -1
+        diff = sign * float(pair["AP"])
+        if abs(diff - (float(best["AP"]) - self.original)) > 1e-8:
+            raise ValueError("Single observation must match its pairwise contrast")
+        lo, hi = sorted(sign * float(pair[k]) for k in ("AP_low", "AP_high"))
+        size = float(best["bytes"]) / 1e6
+        seed = (
+            f"同設定三次平均 {decimal(family['AP'])}，範圍 {decimal(family['min_AP'])} 至 {decimal(family['max_AP'])}。"
+            if int(family["trials"]) == 3
+            else "這套設定只有一次評分。"
+        )
+        return (
+            f"單次最高為 {best['id']}，串接 AP {decimal(best['AP'])}，兩份權重共 {size:.3f} MB。{seed}"
+            f"該次相對原版差 {signed(diff)} 點，逐圖配對的 95% 區間 [{signed(lo)}, {signed(hi)}]。"
+            "這是從全部結果挑出的單次觀察，該區間未校正選取最高分的影響。"
         )
 
 

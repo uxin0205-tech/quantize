@@ -1,0 +1,7 @@
+﻿ports,ports_per_copy,mode,lut,ff,bram36,bram18,bram_equiv,uram,dsp,period_ns,setup_ns,hold_ns,internal_setup_ns,internal_hold_ns,met,ooc_drc_warning,control_bram_equiv,control_lut,control_ff,control_met,control_setup_ns,control_hold_ns,change_bram_equiv,change_lut,change_ff
+1,1,literal,328,306,41,5,43.5,0,0,4.0,0.979,0.012,0.979,0.012,True,True,43.5,328,308,True,0.812,0.01,0.0,0,-2
+1,1,delta_pool,328,333,30,1,30.5,0,0,4.0,0.831,0.01,0.831,0.01,True,True,30.5,367,335,True,0.939,0.014,0.0,-39,-2
+2,2,literal,654,612,41,5,43.5,0,0,4.0,0.96,0.007,0.96,0.007,True,True,43.5,655,616,True,0.866,0.012,0.0,-1,-4
+2,2,delta_pool,732,666,30,1,30.5,0,0,4.0,0.929,0.009,0.929,0.009,True,True,30.5,731,670,True,0.848,0.012,0.0,1,-4
+4,2,literal,1292,1224,82,10,87.0,0,0,4.0,0.8,0.01,0.809,0.01,True,True,87.0,1314,1232,True,0.807,0.01,0.0,-22,-8
+4,2,delta_pool,1466,1332,60,2,61.0,0,0,4.0,0.643,0.011,0.643,0.011,True,True,61.0,1461,1340,True,0.857,0.003,0.0,5,-8

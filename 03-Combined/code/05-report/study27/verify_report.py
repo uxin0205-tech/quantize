@@ -331,6 +331,33 @@ def check(root, page):
             near(c - float(ap[r["control_id"]]["Pose_AP"]), r["delta_AP"])
         comparison = read_json(C, "comparison")
         runs = read_table(C, "systems", 181)
+        replay = read_table(C, "replay", 203)
+        saved = {(r["set"], r["id"]): r for r in replay}
+        if len(saved) != 203 or Counter(r["set"] for r in replay) != {
+            "COCO": 181,
+            "OCHuman": 22,
+        }:
+            raise ValueError("Expected two separate, complete replay populations")
+        for r in runs + read_table(M, "ochuman", 22):
+            site = "COCO" if "family" in r else "OCHuman"
+            key = r["id"] if site == "COCO" else r["det"] + "-" + r["pose"]
+            rec = saved[site, key]
+            reference = key == "reference"
+            for k in ("AP", "AP50", "AP75", "AR", "boxes", "images"):
+                near(r[k], rec[k])
+            if (
+                int(rec["joints_from_integer"])
+                != (0 if reference else 17 * int(r["boxes"]))
+                or int(rec["chunks"])
+                != (0 if reference else math.ceil(int(r["boxes"]) / 512))
+                or rec["code"]
+                != digest((combined / "code/01-pipeline/replay.py").read_bytes())
+                or (
+                    site == "OCHuman"
+                    and (rec["matches"] != r["matches"] or rec["record"] != r["proof"])
+                )
+            ):
+                raise ValueError(("Different CPU replay", site, key))
         for r in runs:
             a = ap[r["id"]]
             near(a["Pose_AP"], r["AP"])

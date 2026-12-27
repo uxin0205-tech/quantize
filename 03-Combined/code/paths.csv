@@ -481,11 +481,11 @@
 01-YOLO/code/05-fusion-qat/README.md,study27/PROTOCOL.md,62863f66a56cbc8cd1a5dd49248825a41ea14eb957be40e19d85b05b5afea8ab
 03-Combined/code/02-comparisons/TRANSITIONS.md,study27/TRANSITIONS.md,492903213d8031c8d6013cafc17946079ff67cd30d50fce58af8e378f01ef6b2
 03-Combined/code/04-queue/study27/__init__.py,study27/__init__.py,9eeccf6fd3ad598e2cc3ffde920a8487e48fcb00f4b54c1b7adf9ddc0806a7bb
-03-Combined/code/05-report/study27/archive.py,study27/archive.py,8840c7268e49bf1da6ac9953843c62e8647cf4e9f81f0df8a17acd50fdfdad9c
+03-Combined/code/05-report/study27/archive.py,study27/archive.py,446c3b20dc8a5b93c6d097ebd10b4761f17a5da9cef5f365e35a5c835bce5a17
 01-YOLO/code/05-fusion-qat/attention.py,study27/attention.py,8f198826e7ee6baed26932ed9ab7fadb6406c6d2c62305419ae62e4b37569442
 01-YOLO/code/05-fusion-qat/baseball.py,study27/baseball.py,aea8807a3e23ee82d4bbd9939c06ddf9f17c93ebef2cfc19c34bd07cce886bdf
 03-Combined/code/04-queue/study27/batch.py,study27/batch.py,caf09fa8264bdbc01befcae03eb48e86d0b6cc2d1074553db0d3f3c0294d6a40
-03-Combined/code/05-report/study27/book.py,study27/book.py,5578bee64ea40583fcb40699c0ecbbe237970216196013e1fa422f1a05502361
+03-Combined/code/05-report/study27/book.py,study27/book.py,ad07a8e1aebf3722e6e64eeae6c1bd1b3b09dd91135ee8fdf4ed55c0aed008bf
 01-YOLO/code/06-calibration/cal_results.py,study27/cal_results.py,7ec37e9d3660fb08dcfd279897919cc02b9cb0d46fd55657ca1bb6c101dc6dde
 01-YOLO/code/06-calibration/calibrate.py,study27/calibrate.py,7b7a3db8e78152ab8e329dd9251a23c87b285fc499ad5101dcd4977061acfc22
 03-Combined/code/04-queue/study27/catalog.py,study27/catalog.py,895135c24a0b03f2d4f4ce23f43110aef05b7540b0dcaca7814b3ec720e90133
@@ -501,6 +501,7 @@
 02-MambaPose/code/05-evaluation/ochuman/external.py,study27/external.py,4f08e711874cb06c49eaeb033f4446e6d38bd818201a9fc4607ee552a035b7ef
 02-MambaPose/code/05-evaluation/ochuman/external_results.py,study27/external_results.py,11a708105ad863f52dacad0fc4820cfcce08d9f30cdf3a29e7b062ae51fc0971
 03-Combined/code/05-report/study27/figures.py,study27/figures.py,295e02e35840a801515bf8b5f72e0fd3bd77d9d3bc39f325b79526a093ade7ae
+03-Combined/code/03-lookup-tables/fpga/MATCHED.md,study27/hardware/MATCHED.md,62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55
 03-Combined/code/03-lookup-tables/fpga/PORTS.md,study27/hardware/PORTS.md,a2aa893cd91763b263a2159a20c69eda38440e60916f0b8607647a421d906277
 03-Combined/code/03-lookup-tables/fpga/SHAPES.md,study27/hardware/SHAPES.md,1cef4649461f46a2fde4cc31d99811bdb6c6c80d1d9ac26175700c376f92f7f8
 03-Combined/code/03-lookup-tables/fpga/SHIFT.md,study27/hardware/SHIFT.md,b4ca500438cf6264e69befff08ef03d5f3a4ab0e86a24234282d5ba3297a4813
@@ -511,6 +512,7 @@
 03-Combined/code/03-lookup-tables/fpga/clocked.xdc,study27/hardware/clocked.xdc,4afd349fb078f6e0fc2bc7b2c3a2dc36e17ed0605a09118e206dfaf8dc4cedbc
 03-Combined/code/03-lookup-tables/fpga/clocked_tb.sv,study27/hardware/clocked_tb.sv,266037bbed8566e0051c877b73473f41dfc1d9561c21c8169d436a3e150b12a8
 03-Combined/code/03-lookup-tables/fpga/demo.py,study27/hardware/demo.py,a98de5e69b7248534a02679626deff7aadf0897f5ef91291b6250caf2c22d925
+03-Combined/code/03-lookup-tables/fpga/descriptor.py,study27/hardware/descriptor.py,f358ecb451b4aa005170ef3fe9d6ffdda864d54ff5ab38bbcc443122989212c1
 03-Combined/code/03-lookup-tables/fpga/evidence.py,study27/hardware/evidence.py,0ecd38f4ea4127e2677a88e9d8f30cd23a005e8ef22e79eef7d4b7eebb1cf432
 03-Combined/code/03-lookup-tables/fpga/implement.tcl,study27/hardware/implement.tcl,06e6ab62491c804165818733c6c942a3a91c604dbbefafa25fa539b8b2db4725
 03-Combined/code/03-lookup-tables/fpga/latency.py,study27/hardware/latency.py,61175e97e8ed82ebb2c41df7d5bc0c050dd020e96157acebe6c82bfe38d2f667
@@ -552,7 +554,7 @@
 03-Combined/code/03-lookup-tables/narrow_rom.py,study27/narrow_rom.py,ca8fc02436fb4c09c048ff9b8a64b623896607367b238d92f3b0d1a7cef56afe
 01-YOLO/code/05-fusion-qat/neck.py,study27/neck.py,5bb8853c4edeabc56252adc66c2efbae8dddebf5ed61bf4b8c5956a27d8fbd88
 02-MambaPose/code/05-evaluation/ochuman/outer.py,study27/outer.py,1fd4315a4efef764f410538096d70f20200b9203b222c43e683e7c156b2d53bd
-03-Combined/code/05-report/study27/overview.py,study27/overview.py,00c5f7daec73f1447e32cf2390da5467ee6ebc3dfdd9994755745f216b4b8a07
+03-Combined/code/05-report/study27/overview.py,study27/overview.py,fa1d70852ce2cbe13d8508e9130e50d0a441dfeee034cb7f635a4ae57dd9c480
 03-Combined/code/02-comparisons/paired_results.py,study27/paired_results.py,ce77af6116a660ac2319ed9fd6dd4af09fbfa4408f6d8c8ecc562517e2aafe8a
 01-YOLO/code/05-fusion-qat/person_results.py,study27/person_results.py,a2338e591b2597070adac1292b37b522bea5493df1cfe7e4d313c13192c7d091
 01-YOLO/code/05-fusion-qat/plan.py,study27/plan.py,5a5cc1343a65d38961265abb009f27d1903c40d5a601071b5cc5479ad59c165e
@@ -560,6 +562,7 @@
 02-MambaPose/code/08-grid-qat/pose_grid.py,study27/pose_grid.py,7c2f492d694377d27878409fef1aa484f198363892f519b8334178d197d29243
 02-MambaPose/code/08-grid-qat/pose_plan.py,study27/pose_plan.py,334b5ac33485e8625fda8feaf6792dec6ad7da8850eecc76a8cfe4af144a3a97
 02-MambaPose/code/08-grid-qat/pose_queue.py,study27/pose_queue.py,417e800f1aa609c799a64117f1c439e22bdd268f3a6f07ccc7f80c83ea97ac27
+03-Combined/code/01-pipeline/replay.py,study27/replay.py,5f4c72b381c9ed2b2c86bc8abd3792a7acd20ac74769a13a8f4e3fedf4666553
 03-Combined/code/02-comparisons/resampling.py,study27/resampling.py,ec8497da6a39cf89b81a947983018a9393200d2976cc00e941b1b75a1f348cec
 03-Combined/code/03-lookup-tables/rom_binding.py,study27/rom_binding.py,2d98e7305852f02548a9b442cbe4f4186270c606c2798f0103e15a92d5f5cf1c
 03-Combined/code/05-report/study27/share.py,study27/share.py,078f167b1759b65ae1349053a935f4bbc11c7f650317d4773319ff49867ca0a2
@@ -569,8 +572,8 @@
 03-Combined/code/02-comparisons/transitions.py,study27/transitions.py,96875b95d9b12c1795b08b4ec5634d02004b2a50b031cca406bd3a6d840afdb7
 03-Combined/code/02-comparisons/trials.py,study27/trials.py,52ce1970dde14f7612caa127cf6cddb1e7dfab2b8f16e0199e2a618b4ded4610
 03-Combined/code/02-comparisons/uncertainty.py,study27/uncertainty.py,5a5d743bd0be317fcd72831aac472dbc207565197006a13c6d55aaaf7d6b73df
-03-Combined/code/05-report/study27/verify_report.py,study27/verify_report.py,24735b23bc59f7c7143ebc511d862f4c9fd793e80d07f152fc431969f99ac8f2
-03-Combined/code/05-report/study27/web.py,study27/web.py,4f3ff492f060b63650a84466b1b828367e937209193c3f579ee87f4b1fa3a11b
+03-Combined/code/05-report/study27/verify_report.py,study27/verify_report.py,98baa224c43da7304be4814e3c71c123fc6ec9f93f333d77421a4d693be601ff
+03-Combined/code/05-report/study27/web.py,study27/web.py,604d31db7dc1233adee7d1f3d215e4952b76363c7797fdb612bc281f29cb223a
 03-Combined/code/05-report/study27/workbook.py,study27/workbook.py,88e1fa10e5005e82628434124f0d046d06709d851f3c22b46378ed1c158f038a
 03-Combined/code/05-report/study_pdf.py,study_pdf.py,81ae7deda924378167972c1295c43757375d18580754ca30ce884edaac789bcd
 03-Combined/code/05-report/study_plots.py,study_plots.py,ea765ea6ad4eda356f564a2826e8a126c6bf7b0f7957c9fc21677b13285c841b

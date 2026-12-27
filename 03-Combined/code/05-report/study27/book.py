@@ -112,6 +112,7 @@ class Report(Book):
         )
         self.plot(C, "frontier")
         self.notice(d.ranking())
+        self.paragraph(d.peak(), 9.5, GREY, 8)
         self.heading("這份報告怎麼看")
         self.paragraph(
             "先讀第 2 頁的量化方法與共同條件。第 3 至 5 頁看 YOLO，第 6 至 8 頁看 MambaPose，第 9 頁看一起替換兩個模型的效果。第 10 至 12 頁檢查差值表與電路，第 13 頁整理論文能支持的結論。"
@@ -361,12 +362,39 @@ class Report(Book):
             "跨模型共用差值，還需要多少邏輯？",
             "不同區段若共用同一組差值，便能只存基準和索引。允許反向讀取或逐位元反相時，更多區段能共用。這是另行比較的候選，指定版本仍為 145,443 B。",
         )
-        self.plot(C, "sharing")
+        entries = {r["mode"]: r for r in d.rows(C, "shapes") if r["width"] == "16"}
+        methods = {
+            "literal": "原值共用",
+            "unshared": "不共用",
+            "identical": "僅共用相同原值組",
+            "table": "同表差值",
+            "model": "同模型差值",
+            "global": "跨模型差值",
+            "global_xy": "跨模型並允許翻轉",
+        }
+        fields = ("map_bytes", "delta_bytes", "wide_bytes", "total_bytes")
+        self.table(
+            ["每組 16 格", "基準及索引 B", "差值 B", "原值 B", "檔案總計 B"],
+            [
+                [name, *[f"{int(entries[key][k]):,}" for k in fields]]
+                for key, name in methods.items()
+            ],
+            [1.7, 1.2, 1, 1, 1.2],
+            6,
+            row=17,
+            sz=9.1,
+        )
+        self.paragraph(
+            "總計含 432 B 檔頭與目錄、4,438 B 小表。若同樣允許翻轉，限同模型共用要 47,478 B，跨模型共用多省 2,096 B。完整 77 組容量見資料包。",
+            9.3,
+            GREY,
+            5,
+        )
         self.plot(C, "dictionary")
         cases = d.rows(C, "shape-rtl")
         n = sum(r["met"] == "True" for r in cases)
         self.notice(
-            f"上圖用相同的三拍核心及輸入輸出測試條件。含對照共 {len(cases)} 組配置，{n} 組達到 4 ns 目標。實際系統仍需確認其他模組、佈線、功耗與吞吐量。"
+            f"含對照共 {len(cases)} 組配置，{n} 組達到 4 ns 目標。單埠直接共用差值只用 6 塊 BRAM，但索引放在邏輯 LUT，邏輯用量大增。讀圖時要一起比較這兩項。"
         )
         self.finish()
 

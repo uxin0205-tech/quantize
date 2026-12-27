@@ -198,6 +198,7 @@ def home(doc, pdf):
         [
             title("精度與容量一起看"),
             paragraph(doc.ranking()),
+            paragraph(doc.peak(), "note"),
             wrap_table(
                 [
                     "配置",
@@ -429,7 +430,7 @@ def lookup(doc):
             "指定方案節省 31.53%，包含 11 個候選表的標頭。25 張表共 105,143 格，9 張採用差值，16 張保留原值。GPU 重播時 10,639 個人框與 180,863 組關節輸出均一致。"
         ),
         paragraph(
-            "既有 ROM 將 8 張 YOLO 固定小表展開成 32 位元整數，共 4,264 B。窄欄位版使用權重檔中的 8 或 16 位元表示，這 8 張表只需 1,108 B。兩者逐值相符。",
+            "既有 ROM 將 8 張 YOLO 固定小表展開成 32 位元整數，共 4,264 B。窄欄位版使用權重檔中的 8 或 16 位元表示，這 8 張表只需 1,108 B。兩者逐值相符。6 組配對電路都沒有少用 BRAM。只看差值版的邏輯 LUT，1 埠少 39 個、2 埠多 1 個、4 埠多 5 個。",
             "note",
         ),
         title("加一個整數加法器划算嗎？"),
@@ -603,6 +604,8 @@ def queue(doc):
         kernel = doc.doc(C, "kernels")
         models = doc.rows(C, "integer-models")
         n = sum(kernel["unique_by_domain"].values())
+        replay = doc.rows(C, "replay")
+        joints = sum(int(r["joints_from_integer"]) for r in replay)
         events = doc.rows(C, "attempts")
         incomplete = sum(r["last_for_task"] != "True" for r in events)
         parts.extend(
@@ -617,6 +620,10 @@ def queue(doc):
                         (
                             "評分",
                             f"第一階段 124 筆，加上 55 筆與校正補測 2 筆，共 {len(doc.runs)} 筆 COCO。另有 22 筆 OCHuman。",
+                        ),
+                        (
+                            "重算",
+                            f"共核對 {len(replay)} 筆評分。原系統沿用原始預測，其餘由整數輸出另行解碼 {joints:,} 組關節，重跑去重與評分。各次的逐圖配對與分數全部相符。此項驗證沒有重新訓練或重跑 GPU 前向。",
                         ),
                         (
                             "模型",

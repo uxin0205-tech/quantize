@@ -132,6 +132,7 @@ def details():
         "hardware/PORTS",
         "hardware/SHAPES",
         "hardware/SHIFT",
+        "hardware/MATCHED",
     ):
         yield f"{C}/design/" + name + ".md", OUT.parents[2] / "study27" / (name + ".md")
 
