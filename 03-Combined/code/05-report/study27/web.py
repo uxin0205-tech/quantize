@@ -252,6 +252,9 @@ def yolo(doc):
                 ),
                 image(doc, Y, "coverage"),
                 details(
+                    "將正式 AP 拆成寬鬆和嚴格的五個門檻", image(doc, Y, "oks-bands")
+                ),
+                details(
                     "若把姿態達標門檻由 0.50 提高到 0.95",
                     image(doc, Y, "thresholds")
                     + paragraph(doc.threshold_message())
@@ -363,6 +366,10 @@ def mamba(doc):
         out.extend(
             [
                 image(doc, M, "factorial"),
+                details(
+                    "正式 AP 的增益出現在寬鬆還是嚴格的門檻？",
+                    image(doc, M, "oks-bands"),
+                ),
                 details(
                     "保持相同的人框，在不同定位要求下比較達標人數",
                     image(doc, M, "thresholds")

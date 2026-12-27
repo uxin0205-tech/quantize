@@ -221,7 +221,10 @@ def check_rom_studies(files):
         RECORDS, files, ("ports", "width", "shape-rtl", "shift-rtl", "matched")
     )
     diagnosis = BOOK / "code/05-report/study27/verify_report.py"
-    runpy.run_path(str(diagnosis))["check_transitions"](ROOT, files, ("01-YOLO",))
+    evidence = runpy.run_path(str(diagnosis))
+    evidence["check_transitions"](ROOT, files, ("01-YOLO",))
+    if not json.loads((RECORDS / "status.json").read_bytes())["complete"]:
+        evidence["check_thresholds"](ROOT, "yolo")
     cases = json.loads((RECORDS / "pipeline.json").read_bytes())
     reduced = read_table(RECORDS / "pipeline.csv")
     if (

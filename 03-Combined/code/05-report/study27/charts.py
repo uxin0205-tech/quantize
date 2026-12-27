@@ -350,6 +350,58 @@ def yolo(rows, measures, effects):
     )
 
 
+def official_bands(category):
+    names = Y_NAMES if category == Y else M_NAMES
+    rows = table(SHARE / category / "data/oks-bands.csv")
+    checks = {(r["arm"], r["metric"]): r for r in rows}
+    summary = []
+    for key, name in names.items():
+        lo, hi, delta = [
+            checks[key, k] for k in ("loose", "strict", "strict_minus_loose")
+        ]
+        a, b, d = [float(r["difference"]) for r in (lo, hi, delta)]
+        if abs(b - a - d) > 1e-7:
+            raise ValueError("Invalid AP bands")
+        summary.append(
+            [
+                name,
+                change((a + b) / 2),
+                change(a),
+                change(b),
+                change(d),
+                f"[{float(delta['sim_low']):+.3f}, {float(delta['sim_high']):+.3f}]",
+            ]
+        )
+    caption = (
+        "YOLO 融合區相對原 LSQ4。"
+        if category == Y
+        else "MambaPose 的前三列相對 LSQ4，後六列相對非等距起點。"
+    )
+    write_figure(
+        category,
+        "oks-bands",
+        standalone(
+            "正式 Pose AP 的增益來自哪些定位門檻？",
+            caption
+            + "固定另一路模型。每個結果是三次訓練減去對照的平均，單位為 AP 點。",
+            [
+                (27, "方法"),
+                (346, "整體"),
+                (483, "寬鬆"),
+                (613, "嚴格"),
+                (790, "嚴格減寬鬆"),
+                (1078, "差的同時 95% 區間"),
+            ],
+            summary,
+            [
+                "寬鬆為 0.50 至 0.70，嚴格為 0.75 至 0.95，各有五個 OKS 門檻。整體增益為兩欄平均。負差表示嚴格組增益較小。",
+                f"沿用正式評分，包含姿態去重及信心排序。事後比較按影像配對重抽 10,000 次，對 {len(rows)} 項差值使用共同誤差半寬。",
+            ],
+            height=43,
+        ),
+    )
+
+
 def calibration(base):
     rows = table(base / "calibration-differences.csv")
     who = {"balanced": "平衡版", "compact": "精簡版"}
@@ -665,6 +717,8 @@ def render():
     y = SHARE / Y / "data"
     m = SHARE / M / "data"
     yolo(numeric(table(y / "fusion-results.csv")), table(DATA / "coverage.csv"), e)
+    for category in (Y, M):
+        official_bands(category)
     calibration(y)
     mamba(numeric(table(m / "grid-results.csv")), table(m / "grid-fit.csv"), e)
     external(table(m / "ochuman.csv"), e)

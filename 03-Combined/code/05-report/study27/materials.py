@@ -252,12 +252,26 @@ def outcomes(area, stage1, receipts):
         if yolo:
             summary.update({k: v for k, v in r.items() if k.startswith("person_")})
             if r["det"] in sport:
+                saved = y.YOLO / "baseball" / (r["det"] + ".json")
+                if sha(saved) != sport[r["det"]]["sha256"]:
+                    raise ValueError("Different MLB measurement")
+                mlb = read(saved)["mlb"]
+                if mlb["ball"]["gt"] != 408 or mlb["ball"]["threshold"] != 0.275:
+                    raise ValueError("MLB test population changed")
                 summary.update(
                     {
                         k: v
                         for k, v in sport[r["det"]].items()
                         if k.startswith(("BBAT_", "MLB_"))
                     }
+                )
+                summary.update(
+                    MLB_ball_AP=100 * mlb["ball_ap"]["AP50_95"],
+                    MLB_ball_AP50=100 * mlb["ball_ap"]["AP50"],
+                    MLB_ball_AP75=100 * mlb["ball_ap"]["AP75"],
+                    MLB_ball_precision=100 * mlb["ball"]["precision"],
+                    MLB_ball_recall=100 * mlb["ball"]["recall"],
+                    sport_sha256=sha(saved),
                 )
         summary.update(
             {

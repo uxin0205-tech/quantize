@@ -20,13 +20,13 @@
 
 ## 1227 後續研究進行中
 
-YOLO 融合區已完成 [13 次完整串接評分](01-YOLO/README.md)。只學權重三次平均 **70.723**，聯合訓練 **70.659**，只學步階 **70.517**。聯合訓練對另外兩組的配對區間皆含零。人物加權的 71.244 是單次成績。既有部署基準維持不變。
+YOLO 已完成 [15 次完整串接與 16 次球類測試](01-YOLO/README.md)。人物加權三次平均 **70.779**，只學權重 **70.723**，聯合訓練 **70.659**。人物加權的 71.244 是單次成績，三個種子之間變動較大，且 MLB 棒球 F1 比聯合訓練少 3.166 點。既有部署基準維持不變。
 
 先固定 [215 個步驟](03-Combined/data/1227/jobs.csv)和[各項主要比較](03-Combined/data/1227/plan.json)，依序評估下列問題。前一階段的 PDF 與離線報告保留當時的版本。新增訓練、封裝與評分分開計步，215 步中有 42 次正式 QAT。
 
 | 分類 | 研究問題 | 目前可讀的資料 |
 |---|---|---|
-| YOLO | 只調步階、只調權重、兩者一起學，或額外按人物位置加權，哪一種比較好？ | [5 種方法 × 3 個種子](01-YOLO/code/05-fusion-qat/)已完成訓練和封裝。[檢核誤差與實際整數碼變動](01-YOLO/figures/fusion-fit.svg) |
+| YOLO | 只調步階、只調權重、兩者一起學，或額外按人物位置加權，哪一種比較好？ | 4 項[主要比較](01-YOLO/figures/primary.svg)的區間都涵蓋零。5 種方法相對原 LSQ4 都回升約 3 點，[在寬鬆的定位門檻下改善較多](01-YOLO/figures/oks-bands.svg)。 |
 | MambaPose | SS2D 和 Transformer 需要不同的更新幅度嗎？遮擋時，人體尺度監督有用嗎？ | [格寬與分布](02-MambaPose/figures/grid-spacing.svg)已核對。[9 種同位元對照](02-MambaPose/code/08-grid-qat/)及 [OCHuman 外部測試](02-MambaPose/code/05-evaluation/ochuman/)的設計已固定。 |
 | 兩者串接 | 同時換兩個模型的效果能相加嗎？差值查表需要多少 FPGA 資源？ | [模型交叉實驗](03-Combined/code/02-comparisons/combination.py)已規劃。[查表電路](03-Combined/code/03-lookup-tables/fpga/)已完成多埠、時序、壓縮與記憶體配置的對照。 |
 

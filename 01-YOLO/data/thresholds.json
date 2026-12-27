@@ -1,0 +1,23 @@
+{
+  "area": "yolo",
+  "rows": 420,
+  "people": 6352,
+  "oks": [
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "anchor": "1ecd177e2283ccec22066886080c9b87b82c6d72c20dce9896027a9dbf8b39bb",
+  "thresholds": "8f86ac9ab5db887182246f1f4dac7768dbd2e3a234fc83bc0281ae0c509c89e3",
+  "design": "15b58a6a976d925d6fe7b67cfa04521e63fc6566b8361e7143c9ba2768767cf9",
+  "analysis": "519485c8824131c128fb73c45163072a282856b6d8d998a75ad47a5c20bad255",
+  "matching": "ab6c87b4a8222733777fbc31a90aa440d682b3467a3e019456b84f034ee1ede4",
+  "figure": "2dd4f837ce635580b1f269af77d1b555e34cc945446db26044f9c9c6bd43ccdd"
+}

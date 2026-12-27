@@ -1,0 +1,15 @@
+﻿env,action,input,state,sha256,elapsed,attempts,seconds,allocated_mib,reserved_mib,started,ended
+yolo,ptq,replay,done,8f8e2b5ab9e5c6e5184cbad73bfcc491abe6b963c862878cd438561307fbaa08,57.7,1,47.6,5169.2,7590.0,2026-12-27T19:15:07+08:00,2026-12-27T19:15:54+08:00
+yolo,ptq,correct,done,4364f809a70d9020442108dc9f33d133a0107b33dddf72a6aa3aa5782404ba3c,77.9,1,67.7,5169.2,7590.0,2026-12-27T19:16:34+08:00,2026-12-27T19:17:42+08:00
+yolo,diagnostic,both,done,8d056ad588b888ff8e557e2ec98e690a0a8285a71838944c87e52425df9034a3,26.7,1,16.5,3258.8,5684.0,2026-12-27T19:17:52+08:00,2026-12-27T19:18:09+08:00
+yolo,reference,balanced,done,307bb010390b457f8ec39e9888edbd911821ef8a3be1d8d37d1e37ba15cf2ce6,51.5,1,41.4,912.0,1380.0,2026-12-27T19:18:19+08:00,2026-12-27T19:19:00+08:00
+yolo,pack,r27b,done,194363815c19c48528c962db3dac5fc87ff4e0ed9d9a85106d2a45d125ffe1f7,17.1,1,7.0,84.0,120.0,2026-12-27T19:19:10+08:00,2026-12-27T19:19:17+08:00
+yolo,detect,r27b,running,,,,,,,,
+cpu,crop,r27b,pending,,,,,,,,
+mambapose,pose,r27b,pending,,,,,,,,
+yolo,ball,r27b,pending,,,,,,,,
+yolo,pack,r27c,pending,,,,,,,,
+yolo,detect,r27c,pending,,,,,,,,
+cpu,crop,r27c,pending,,,,,,,,
+mambapose,pose,r27c,pending,,,,,,,,
+yolo,ball,r27c,pending,,,,,,,,

@@ -104,7 +104,7 @@ def build(base=DATA, preview=False):
             "01 YOLO",
             "固定 6/4/6/7 MambaPose。人框 AP 與串接 Pose AP 分列。球和球棒用 BBAT，球 F1 用 MLB。空格表示本組未測。",
             table(y / "fusion-results.csv"),
-            "method=方法 seed=種子 det=偵測器 person_AP=人框~AP AP=Pose~AP AP75=Pose~AP75 AR=Pose~AR boxes=人框數 hit=達標人數 BBAT_ball_AP=球~AP BBAT_bat_AP=球棒~AP MLB_ball_F1=MLB~球~F1 s16_bytes=YOLO~B holdout_nmse=檢查損失",
+            "method=方法 seed=種子 det=偵測器 person_AP=人框~AP AP=Pose~AP AP75=Pose~AP75 AR=Pose~AR boxes=人框數 hit=達標人數 BBAT_ball_AP=球~AP BBAT_bat_AP=球棒~AP MLB_ball_F1=MLB~球~F1 MLB_ball_TP=MLB~命中 MLB_ball_FP=MLB~誤報 MLB_ball_FN=MLB~漏掉 MLB_ball_AP=MLB~球~AP s16_bytes=YOLO~B holdout_nmse=檢查損失",
         )
         add(
             "01 人框校正",
@@ -170,6 +170,28 @@ def build(base=DATA, preview=False):
             "同一種子有對照時，以相同資料的對照計算差值。更新步數依訓練區域定義。有重用權重的評分只計一次訓練。",
             table(base.parent / "QAT.csv"),
             "model=模型 method=方法 seed=種子 arm=方法代碼 yolo_bits=YOLO四區 mamba_bits=姿態四區 train_job=訓練任務 updates=步數 update_unit=範圍 score_id=組合~ID Pose_AP=串接~AP control_AP=對照~AP delta_AP=差對照 control_id=對照~ID",
+        )
+        add(
+            "正式 AP 門檻",
+            "姿態去重與信心排序之後的正式成績。前五個門檻平均為寬鬆，後五個平均為嚴格。整體 AP 是十個門檻的平均。",
+            table(base / "oks-ap.csv"),
+            "id=組合~ID AP=Pose~AP loose=寬鬆 strict=嚴格 "
+            + " ".join(f"AP{k}=AP{k}" for k in range(50, 100, 5)),
+        )
+        band_names = {
+            "loose": "寬鬆",
+            "strict": "嚴格",
+            "strict_minus_loose": "嚴格減寬鬆",
+        }
+        add(
+            "AP 門檻增益",
+            "三個種子減各自的訓練起點。共同區間在 YOLO 15 個和 MambaPose 27 個差值內各自校正，僅作探索性診斷。",
+            [
+                {**r, "category": region, "metric": band_names[r["metric"]]}
+                for region in (Y, M)
+                for r in table(SHARE / region / "data/oks-bands.csv")
+            ],
+            "category=模型 method=方法 baseline=起點 metric=分組 1221=1221 1222=1222 1223=1223 difference=平均差 low95=逐項下限 high95=逐項上限 sim_low=共同下限 sim_high=共同上限",
         )
         sensitivity = [
             {"model": region, **r}

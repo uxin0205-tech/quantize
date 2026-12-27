@@ -183,8 +183,8 @@ def measure(area, partial=False):
         ):
             continue
         row, signals = c.measure(det, tag)
-        if not partial and by_code[row["code"]] != row:
-            raise ValueError("Different matching or score")
+        if not partial and by_code[row["code"]] != {"arm": arm, "seed": s, **row}:
+            raise ValueError(("Different matching or score", row["code"]))
         data[arm, s] = signals
     rows = []
     for a, b in c.comparisons(area):

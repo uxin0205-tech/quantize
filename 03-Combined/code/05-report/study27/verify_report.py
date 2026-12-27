@@ -375,6 +375,76 @@ def check_thresholds(root, area, evidence=None):
     print(f"{category} 逐人診斷已核對 14 項對照、3 個種子與 10 個門檻。")
 
 
+def check_bands(root, area, draw_bytes, score_bytes, points=None):
+    region, size = {"yolo": (Y, 15), "mamba": (M, 27)}[area]
+    folder = root / region / "data"
+    data = (folder / "oks-bands.csv").read_bytes()
+    receipt = json.loads((folder / "oks-bands.json").read_bytes())
+    source = root / C / "code/02-comparisons"
+    if (
+        digest(data) != receipt["summary"]
+        or digest(draw_bytes) != receipt["audit"]
+        or digest(score_bytes) != receipt["scores"]
+        or digest((source / "BANDS.md").read_bytes()) != receipt["plan"]
+        or digest((source / "bands.py").read_bytes()) != receipt["code"]
+        or receipt["group_size"] != size
+        or receipt["seed"] != 1213
+        or receipt["draws"] != 10000
+    ):
+        raise ValueError("Band source changed")
+    scores = json.loads(score_bytes)
+    ids = {(r["arm"], str(r["seed"])): r["code"] for r in scores["rows"]}
+    table = records(data, size)
+    by_key = {(r["arm"], r["metric"]): r for r in table}
+    arms = sorted({r["arm"] for r in table})
+    columns = {r["arm"] + "." + r["metric"] for r in table}
+    trials = records(draw_bytes, 10001)
+    if (
+        len(arms) * 3 != size
+        or len(columns) != size
+        or set(trials[0]) != columns | {"draw"}
+        or any(int(v["draw"]) != i for i, v in enumerate(trials))
+    ):
+        raise ValueError("Incomplete band diagnostics")
+    high = [0.0] * 10000
+    width = float(receipt["simultaneous_half_width"])
+    for r in table:
+        key = r["arm"] + "." + r["metric"]
+        point = float(r["difference"])
+        near(point, mean(float(r[s]) for s in KEYS))
+        near(point, trials[0][key])
+        near(point - width, r["sim_low"])
+        near(point + width, r["sim_high"])
+        values = [float(v[key]) for v in trials[1:]]
+        quantiles(values, 95, r["low95"], r["high95"])
+        high = [max(h, abs(x - point)) for h, x in zip(high, values, strict=True)]
+    near(at(sorted(high), 0.95), width)
+    for arm in arms:
+        a, b, d = [by_key[arm, m] for m in ("loose", "strict", "strict_minus_loose")]
+        ref = a["baseline"]
+        if ref != b["baseline"] or ref != d["baseline"]:
+            raise ValueError("Unpaired band")
+        treatment = scores["effects"][arm + "-" + ref]
+        for s, delta in zip(KEYS, treatment["seeds"], strict=True):
+            near((float(a[s]) + float(b[s])) / 2, delta, 1e-7)
+            near(float(b[s]) - float(a[s]), d[s])
+            if points is not None:
+                for row in (a, b):
+                    metric = row["metric"]
+                    near(
+                        float(points[ids[arm, s]][metric])
+                        - float(points[ids[ref, "None"]][metric]),
+                        row[s],
+                        1e-7,
+                    )
+        for v in trials:
+            near(
+                float(v[arm + ".strict"]) - float(v[arm + ".loose"]),
+                v[arm + ".strict_minus_loose"],
+            )
+    print(f"{region} 正式 AP 的 {size} 項門檻比較與共同誤差半寬均已核對。")
+
+
 def check(root, page):
     combined = root / C
     data = combined / "data"
@@ -459,8 +529,26 @@ def check(root, page):
         )
         check_intervals(z, read_table)
         check_evidence(z, read_table, read_json)
+        points = by_id(read_table(C, "oks-ap", 181), "id")
+        for key, r in points.items():
+            raw = saved["COCO", key]
+            if raw["matches"] != r["matches"]:
+                raise ValueError("Different COCO matches")
+            for k in ("AP", "AP50", "AP75"):
+                near(r[k], raw[k], 1e-7)
+            values = [float(r[f"AP{t}"]) for t in range(50, 100, 5)]
+            near(mean(values[:5]), r["loose"])
+            near(mean(values[5:]), r["strict"])
+            near(mean(values), r["AP"], 1e-7)
         for region, area in ((Y, "yolo"), (M, "mamba")):
             check_thresholds(root, area, z.read(f"{region}/audit/coverage-{area}.json"))
+            check_bands(
+                root,
+                area,
+                z.read(f"{region}/audit/official-oks-draws.csv"),
+                z.read(f"{region}/audit/{area}.json"),
+                points,
+            )
         book = z.read("study.xlsx")
         if (
             book != (combined / "study.xlsx").read_bytes()

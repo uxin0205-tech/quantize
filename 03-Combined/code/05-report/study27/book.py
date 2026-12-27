@@ -227,15 +227,15 @@ class Report(Book):
         self.plot(Y, "coverage")
         self.plot(Y, "sport")
         y = json_person(d)
+        self.notice(
+            "相對原 LSQ4，五組在 OKS 0.50 至 0.70 回升 4.235 至 4.532 點，在 0.75 至 0.95 回升 1.825 至 2.054 點。這項事後分析使用去重後的正式 AP。"
+        )
         self.heading("特徵誤差、人框與姿態")
         self.paragraph(
             f"15 次訓練中，檢核特徵誤差與人框 AP 的 Spearman 相關係數為 {signed(y[0][1])}，與串接 Pose AP 為 {signed(y[0][2])}。人框與姿態 AP 的相關係數為 {signed(y[1][2])}。這些數字只描述這 15 次訓練。"
         )
-        self.notice(
-            "第一階段只訓練人框投影時，裁切加權比等權平均多 0.050 點。移除種子 1223 後差值為 −0.0004，無法確認穩定收益。"
-        )
         self.paragraph(
-            "球與球棒使用另外的評分資料。提高人物權重可能影響共用特徵，球類效益需由各自的 AP 或 F1 支持。",
+            "相對聯合訓練，人物加權在 MLB 平均少 3 個誤報，卻多漏掉 13.3 顆球。三次的棒球 F1 都較低。這是同一測試集的觀察。",
             9.4,
             GREY,
         )

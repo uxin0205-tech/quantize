@@ -36,7 +36,7 @@ CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.holdout
 CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.external crop gt
 python3 -B -m study27.catalog --register
 python3 -B -m study27.batch score
-python3 -B -m study27.baseball
+../yolo/.venv/bin/python -B -m study27.baseball
 ```
 
 清單雜湊鎖定各項比較。若已有同名工作，先看每步是否完成及輸入是否改動。重跑同一階段會核對已完成步驟並保留通過驗證的輸出。輸入或程式版本不相符會停止，避免拿不同版本的成績拼在一起。
@@ -87,11 +87,13 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 ../mambapose/.venv/bin/python -B -m study27.person_results --baseball
 ../mambapose/.venv/bin/python -B -m study27.coverage yolo
 ../mambapose/.venv/bin/python -B -m study27.thresholds yolo
+../mambapose/.venv/bin/python -B -m study27.bands yolo
 ../mambapose/.venv/bin/python -B -m study27.external_results
 ../mambapose/.venv/bin/python -B -m study27.inspect_pose
 ../mambapose/.venv/bin/python -B -m study27.estimate mamba
 ../mambapose/.venv/bin/python -B -m study27.coverage mamba
 ../mambapose/.venv/bin/python -B -m study27.thresholds mamba
+../mambapose/.venv/bin/python -B -m study27.bands mamba
 ../mambapose/.venv/bin/python -B -m study27.paired_results
 ../mambapose/.venv/bin/python -B -m study27.rom_binding reference
 ../mambapose/.venv/bin/python -B -m study27.rom_binding yolo
@@ -102,6 +104,7 @@ python3 -B -m study27.transition_plot mamba
 ../mambapose/.venv/bin/python -B -m study27.replay
 ../mambapose/.venv/bin/python -B -m study27.materials
 ../mambapose/.venv/bin/python -B -m study27.comparison
+../mambapose/.venv/bin/python -B -m study27.bands full
 python3 -B -m study27.statistics_report
 python3 -B -m study27.charts
 python3 -B -m study27.workbook
