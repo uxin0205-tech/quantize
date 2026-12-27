@@ -150,6 +150,7 @@ def deployment(rows, x):
 
 
 def publish(entries, x):
+    from . import allocation
     from .trials import describe
 
     if len(entries) != 181 or len({r["id"] for r in entries}) != len(entries):
@@ -193,6 +194,7 @@ def publish(entries, x):
         "sha256": {path.name: sha(path) for path in files},
     }
     write(DATA / "comparison.json", info)
+    allocation.publish(rows, x)
     print(info, flush=True)
 
 

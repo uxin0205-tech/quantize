@@ -577,6 +577,77 @@ def check_starts(z, read_table, runs):
     print("已重算補訓前後的 8 項差值與共同誤差半寬。")
 
 
+def check_allocation(raw, table, runs, initial=False):
+    """Check group coverage, measured bytes and AP intervals without NumPy."""
+    data = records(raw, 10001)
+    if [int(x["draw"]) for x in data] != list(range(10001)):
+        raise ValueError("Allocation draws are out of sequence")
+    by_model = by_id(table, "model")
+    if set(data[0]) != set(by_model) | {"draw"}:
+        raise ValueError("Missing allocation draws")
+    b = by_id(runs, "id")["yfour-w6467"]
+    targets = [
+        x
+        for x in runs
+        if x["det"] == "compact" and x["m04_bits"] in ("4/4/4/7", "4/4/4/8")
+    ]
+    if (
+        len(targets) != (19 if initial else 46)
+        or b["s16_bits"] != "4/4/4/4"
+        or b["m04_bits"] != "6/4/6/7"
+        or not 18000000 <= int(b["bytes"]) < 19000000
+    ):
+        raise ValueError("Incorrect allocation comparator")
+    if set(by_model) != {r["family"].split(" / ")[1] for r in targets}:
+        raise ValueError("Allocation coverage mismatch")
+    phases = {"第一階段": 19}
+    if not initial:
+        phases["格寬實驗"] = 9
+    if Counter(r["stage"] for r in table) != phases:
+        raise ValueError("Missing allocation group")
+    for stage in phases:
+        columns = [k for k, r in by_model.items() if r["stage"] == stage]
+        center = {k: float(data[0][k]) for k in columns}
+        maxima = sorted(
+            max(abs(float(row[k]) - center[k]) for k in columns) for row in data[1:]
+        )
+        radius = at(maxima, 0.95)
+        for k in columns:
+            r = by_model[k]
+            cases = [x for x in targets if x["family"] == "compact / " + k]
+            expected = 3 if stage == "格寬實驗" else 1
+            if (
+                len(cases) != expected
+                or int(r["trials"]) != expected
+                or r["versus"] != b["id"]
+                or sorted(r["members"].split(" | ")) != sorted(x["id"] for x in cases)
+                or {x["m04_bits"] for x in cases} != {r["bits"]}
+                or {x["mamba"] for x in cases} != {r["name"]}
+                or any(x["s16_bits"] != "6/4/6/6" for x in cases)
+            ):
+                raise ValueError(("Changed allocation models", k))
+            sizes = [int(x["bytes"]) for x in cases]
+            if not 18000000 <= min(sizes) <= max(sizes) < 19000000:
+                raise ValueError("Different capacity range")
+            near(min(sizes), r["min_bytes"])
+            near(max(sizes), r["max_bytes"])
+            near(mean(sizes), r["bytes"], 1e-7)
+            near(b["bytes"], r["base_bytes"])
+            near(mean(sizes) - int(b["bytes"]), r["extra_bytes"], 1e-7)
+            ap = mean(float(x["AP"]) for x in cases)
+            near(ap, r["AP"])
+            near(b["AP"], r["base_AP"])
+            near(ap - float(b["AP"]), center[k])
+            near(center[k], r["difference"])
+            near(radius, r["radius"])
+            near(center[k] - radius, r["sim_low"])
+            near(center[k] + radius, r["sim_high"])
+            quantiles([float(row[k]) for row in data[1:]], 95, r["low95"], r["high95"])
+    print(
+        f"已核對容量和訓練分組，重算 {len(by_model)} 組與全區 T4 YOLO 的差值及共同區間。"
+    )
+
+
 def check(root, page):
     combined = root / C
     data = combined / "data"
@@ -663,6 +734,11 @@ def check(root, page):
         check_evidence(z, read_table, read_json)
         check_sides(root, z, read_table)
         check_starts(z, read_table, runs)
+        check_allocation(
+            z.read(C + "/audit/allocation-draws.csv"),
+            read_table(C, "allocation", 28),
+            runs,
+        )
         points = by_id(read_table(C, "oks-ap", 181), "id")
         for key, r in points.items():
             raw = saved["COCO", key]

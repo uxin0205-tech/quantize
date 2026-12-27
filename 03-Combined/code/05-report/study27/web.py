@@ -417,6 +417,15 @@ def both(doc):
         parts.extend(
             [
                 details("原本的 4 位元方法與兩種模型的分數", image(doc, C, "methods")),
+                title("18 至 19 MB，先壓哪個模型？"),
+                paragraph(
+                    "以精簡版作為出發點。第一條路把 YOLO 四區降為 4 位元，保留 MambaPose 6/4/6/7。第二條路保留 YOLO 6/4/6/6，改壓 MambaPose 的前三區。下表每一列都是第二條路相對於第一條路的差值。"
+                ),
+                image(doc, C, "allocation"),
+                paragraph(
+                    "依實際兩份權重檔篩選，總容量落在同一範圍。兩條路的碼表、訓練及確切大小也不同。先看到第一階段分數才提出這項比較，僅供部署取捨。",
+                    "note",
+                ),
                 title("舊 LSQ4 補訓後，和分布碼表還差多少？"),
                 paragraph(
                     "YOLO 只補訓 LSQ4 融合區，以原 T4 為固定對照。MambaPose 將兩種起點都補訓 392 步。對照分布組使用每個矩陣的平均格寬，這樣可將按位置調整格寬的效果另外檢查。"

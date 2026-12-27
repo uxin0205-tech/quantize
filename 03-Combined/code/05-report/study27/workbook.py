@@ -133,6 +133,12 @@ def build(base=DATA, preview=False):
         )
         add_updates("02", m)
         add(
+            "03 容量分配",
+            "各列保留精簡版 YOLO，改壓 M04。對照為全區 T4 YOLO 搭配 W6467，兩邊總容量均在 18 至 19 MB。19 個舊方法和 9 個新方法分開校正。",
+            table(base / "allocation.csv"),
+            "stage=階段 name=姿態配置 bits=姿態位元 trials=次數 bytes=平均總容量~B extra_bytes=多用~B AP=Pose~AP base_AP=對照~AP difference=差值 sim_low=共同下限 sim_high=共同上限 low95=單項下限 high95=單項上限 members=組合~ID",
+        )
+        add(
             "03 補訓前後",
             "同一 4 位元區域的量化差距。YOLO 的 T4 固定，M04 的兩種起點都做聯合訓練。八項比較共用 95% 誤差半寬。",
             table(base / "starting-points.csv"),

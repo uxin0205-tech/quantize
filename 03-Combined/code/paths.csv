@@ -485,7 +485,8 @@
 03-Combined/code/02-comparisons/THRESHOLDS.md,study27/THRESHOLDS.md,15b58a6a976d925d6fe7b67cfa04521e63fc6566b8361e7143c9ba2768767cf9
 03-Combined/code/02-comparisons/TRANSITIONS.md,study27/TRANSITIONS.md,492903213d8031c8d6013cafc17946079ff67cd30d50fce58af8e378f01ef6b2
 03-Combined/code/04-queue/study27/__init__.py,study27/__init__.py,9eeccf6fd3ad598e2cc3ffde920a8487e48fcb00f4b54c1b7adf9ddc0806a7bb
-03-Combined/code/05-report/study27/archive.py,study27/archive.py,48857df517736df0dbfb996c2b9640002d5ac1e82c4666853d630e96746841e6
+03-Combined/code/02-comparisons/allocation.py,study27/allocation.py,bfbe25fcbbf217edf4f4ff765240afa2245cb771f4c3bfce769500ae43e37ee3
+03-Combined/code/05-report/study27/archive.py,study27/archive.py,30db1ce660324a06ead3d9930c2deed806f4151f999c885e445ed28c1668814f
 01-YOLO/code/05-fusion-qat/attention.py,study27/attention.py,8f198826e7ee6baed26932ed9ab7fadb6406c6d2c62305419ae62e4b37569442
 03-Combined/code/02-comparisons/bands.py,study27/bands.py,608831292f09d30d8d3090a24cd60db5a6d330bf4c36ca86f5fa0c073cb9a4a0
 01-YOLO/code/05-fusion-qat/baseball.py,study27/baseball.py,aea8807a3e23ee82d4bbd9939c06ddf9f17c93ebef2cfc19c34bd07cce886bdf
@@ -498,7 +499,7 @@
 03-Combined/code/05-report/study27/charts.py,study27/charts.py,505137566fbc10ca633744bb47c2a4dc2b4b402c653181b969bd5d05d0de3290
 02-MambaPose/code/08-grid-qat/check_pose_grid.py,study27/check_pose_grid.py,205db38d370ffd9c97ac13219b32d4931a4cf7cf53623b98e573445487a4e31b
 03-Combined/code/02-comparisons/combination.py,study27/combination.py,0bac586b247f4323e55334ff7229d30910bf667c0d8d9a0ba3e524c5271ad2e1
-03-Combined/code/02-comparisons/comparison.py,study27/comparison.py,9c473b394a4c0be124bd676676e0cff6ca00c668a596a2c90cc60206b3fb5db6
+03-Combined/code/02-comparisons/comparison.py,study27/comparison.py,ab1825b8c922a2dc3fdc04bed209136c1f7843383437c13927eb650e1ca1ebf7
 03-Combined/code/04-queue/study27/control.py,study27/control.py,dfcb4c474ed5f4ff2d6d0d7b1d6255440bbe9d62dfa4791a93cc4eaa824c21af
 03-Combined/code/02-comparisons/coverage.py,study27/coverage.py,ab6c87b4a8222733777fbc31a90aa440d682b3467a3e019456b84f034ee1ede4
 03-Combined/code/02-comparisons/estimate.py,study27/estimate.py,2adefdf0b1d3d0c05ba86e12d4c2d0baa72df8dbf9e3bdfe78affad0e651318e
@@ -584,9 +585,9 @@
 03-Combined/code/02-comparisons/transitions.py,study27/transitions.py,96875b95d9b12c1795b08b4ec5634d02004b2a50b031cca406bd3a6d840afdb7
 03-Combined/code/02-comparisons/trials.py,study27/trials.py,52ce1970dde14f7612caa127cf6cddb1e7dfab2b8f16e0199e2a618b4ded4610
 03-Combined/code/02-comparisons/uncertainty.py,study27/uncertainty.py,5a5d743bd0be317fcd72831aac472dbc207565197006a13c6d55aaaf7d6b73df
-03-Combined/code/05-report/study27/verify_report.py,study27/verify_report.py,b1f4c2b5df356a6218fc02c484d64a5dba068221e621ba618e1312706cfa77f6
-03-Combined/code/05-report/study27/web.py,study27/web.py,fa5d20428df367906518bffd4d15a3749d4b2a076e8ccb1cd58d060ab8314a92
-03-Combined/code/05-report/study27/workbook.py,study27/workbook.py,494cd9f0099b40a47a3c3e82fec227c16507963c6e55bfea1f436f5c8a08b15a
+03-Combined/code/05-report/study27/verify_report.py,study27/verify_report.py,b91bdede09e3941ed0722dcd6e430f2eef6809b4e9e1fd4967f7317d6a48ceee
+03-Combined/code/05-report/study27/web.py,study27/web.py,b1735f710b645db71e15f85c7bb65a764854cdab5403a8116345610adccbbff7
+03-Combined/code/05-report/study27/workbook.py,study27/workbook.py,8862a859d1dd13bf15204c91059bc45f5707621cb40c02eb23ec1bdc94895362
 03-Combined/code/05-report/study_pdf.py,study_pdf.py,81ae7deda924378167972c1295c43757375d18580754ca30ce884edaac789bcd
 03-Combined/code/05-report/study_plots.py,study_plots.py,ea765ea6ad4eda356f564a2826e8a126c6bf7b0f7957c9fc21677b13285c841b
 03-Combined/code/shared/baseline/verify_results.py,verify_results.py,942fbad5f78b6065662707a83de1961b5334bd335bcd2782ba7e492128b74da6
