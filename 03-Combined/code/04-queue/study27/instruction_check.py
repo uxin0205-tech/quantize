@@ -78,6 +78,50 @@ def check_inputs():
     print(report)
 
 
+def trace_counts(det, trace, segments, prior, direct):
+    """A resumed process reads completed shards and rebuilds only its own SASS set."""
+    done = set()
+    counts = Counter()
+    for entry in trace:
+        local = set()
+        pending = None
+        log = (OUT / "tasks" / entry["log"]).read_text()
+        for line in log.splitlines():
+            items = line.split()
+            if line.startswith("instruction checks "):
+                if pending is not None or direct:
+                    raise ValueError(("Unexpected cached disassembly", det))
+                pending = int(items[2]), int(items[5])
+                continue
+            if len(items) != 4 or items[0] != det or items[1] not in segments:
+                continue
+            shape = items[1]
+            samples, total, keys = segments[shape]
+            # Each shard also logs periodic within-shard image counts.
+            if items[2:] != [str(samples), str(total)]:
+                continue
+            if shape in done:
+                if pending is not None:
+                    raise ValueError(("Unexpected repeated shard", det, shape))
+                continue
+            new = keys - local
+            expected = (
+                (len(new & prior), len(new - prior)) if new and not direct else None
+            )
+            if pending != expected:
+                raise ValueError(("Incomplete CPU log", det, shape, pending, expected))
+            counts["match"] += pending[0] if pending else 0
+            counts["new"] += pending[1] if pending else len(new)
+            pending = None
+            done.add(shape)
+            local.update(keys)
+        if pending is not None:
+            raise ValueError(("Incomplete trace at interruption", det))
+    if done != set(segments):
+        raise ValueError(("Missing shard log", det))
+    return counts
+
+
 def results(partial=False, all_direct=False):
     from .share import DATA, save_table
 
@@ -108,33 +152,37 @@ def results(partial=False, all_direct=False):
         )
         trace = read(OUT / "tasks" / (job + ".json"))["attempts"]
         kernels = {}
+        segments = {}
+        images = 0
         for part, digest in p["shapes"].items():
             f = d / "shapes" / (part + ".json")
             if sha(f) != digest:
                 raise ValueError("Incorrect shape report")
-            for k, value in read(f)["machine"]["binaries"].items():
+            record = read(f)
+            images += len(record["ids"])
+            binaries = record["machine"]["binaries"]
+            for k, value in binaries.items():
                 if (
                     kernels.setdefault(k, value) != value
                     or prior.get(k, value) != value
                 ):
                     raise ValueError("Inconsistent evidence")
+            segments[part] = images, len(kernels), set(binaries)
         if p["kernels"] != len(kernels) or p["with_fp_opcode"] or p["batch"] != 1:
             raise ValueError(det)
         machine.require_integer(kernels)
         matched = len(set(prior).intersection(kernels))
-        counts = Counter()
-        for entry in trace:
-            for line in (OUT / "tasks" / entry["log"]).read_text().splitlines():
-                if line.startswith("instruction checks "):
-                    items = line.split()
-                    counts["match"] += int(items[2])
-                    counts["new"] += int(items[5])
-        if first and counts.total():
-            raise ValueError("Historical control used reuse")
+        counts = trace_counts(det, trace, segments, set(prior), first)
         if (
-            not first
-            and len(trace) == 1
-            and (counts["match"] != matched or counts.total() != len(kernels))
+            images != p["images"]
+            or counts.total() < len(kernels)
+            or (
+                len(trace) == 1
+                and (
+                    counts.total() != len(kernels)
+                    or counts["match"] != (0 if first else matched)
+                )
+            )
         ):
             raise ValueError(("Missing CPU audit", det, counts, matched, len(kernels)))
         records.append(
@@ -146,9 +194,16 @@ def results(partial=False, all_direct=False):
                 "unique_binaries": len(kernels),
                 "same_as_index": matched,
                 "reused_disassemblies": counts["match"],
-                "new_disassemblies": len(kernels) if first else counts["new"],
+                "new_disassemblies": counts["new"],
+                "attempts": len(trace),
+                "repeat_checks_after_resume": counts.total() - len(kernels),
+                "elapsed_is_lower_bound": any(
+                    v["state"] == "running" for v in trace[:-1]
+                ),
                 "fp_opcodes": 0,
-                "seconds_including_audit": round(sum(v["elapsed"] for v in trace), 1),
+                "seconds_including_audit": round(
+                    sum(v.get("elapsed", 0) for v in trace), 1
+                ),
                 "sha256": sha(d / "proof.json"),
             }
         )

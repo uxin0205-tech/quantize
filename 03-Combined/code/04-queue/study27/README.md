@@ -95,10 +95,18 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 ../mambapose/.venv/bin/python -B -m study27.share --final
 ../mambapose/.venv/bin/python -B -m study27.materials
 ../mambapose/.venv/bin/python -B -m study27.comparison
+python3 -B -m study27.statistics_report
+python3 -B -m study27.charts
+python3 -B -m study27.workbook
+python3 -B -m study27.archive
 ```
 
 核對指令需要當時的 Triton 快取。程式會逐一重讀不同的 `.cubin`，比對當時的 SASS 摘要與指令統計。這涵蓋有留下紀錄的自訂 Triton 核心。未涵蓋無法展開的供應商函式、訓練、影像處理及評分。模型檔的位元配置、推論時的型別及機器指令分開核對，三者的範圍不同。
 
 配對瀏覽器將原系統、固定原版人框及整數串接分開。探索比較以同一批影像重抽 10,000 次，分別產生 Pose AP 和 F1 的兩兩 95% 百分位區間。另以每次重抽後「各模型分數減去各自原始分數」的最大值減最小值，取這個範圍的第 95 百分位，提供各指標所有模型差的共同誤差半寬。這項全組檢視比逐對區間保守，僅作探索診斷。事前指定的主要比較仍使用各研究計畫中的校正區間。種子平均是三份獨立評分的平均，沒有合併模型輸出。
+
+**訓練種子的敏感度。** 配對影像區間固定三個種子等權。另做事後檢查，從三個實測種子等機率、有放回選三次，列舉 27 種順序，對同一次影像抽樣套用每個順序。對照兩側共用種子和影像。這能檢查結論對三次實測的相對比重有多敏感，無法代表未來重訓的真實分布。正式推論仍用原來的配對區間。
+
+報告程式使用含有 NumPy 的 Python。產生資料包前請先完成查表硬體章節的獨立驗證。第一階段的原資料包保留在 `runs/final06/thesis/review/audit/study.zip`。後續整併的輸出位於 `runs/final06/study27/share/`，使用不同目錄，以便核對原始實驗紀錄。
 
 查表電路的執行順序另見 [FPGA 驗證](../../03-lookup-tables/fpga/README.md)。完成對應查表量測及模型核對後，`python3 -B -m study27.share` 可將方法、進度與已核對的摘要輸出至 `runs/final06/study27/share/`。

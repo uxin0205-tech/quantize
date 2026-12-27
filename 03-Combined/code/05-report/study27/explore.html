@@ -1,0 +1,213 @@
+<div id="lab">
+<style>
+#lab{--ink:#17384b;--green:#067466;--muted:#466476;--edge:#cbdde1;--blue:#285e97;color:var(--ink);border:1px solid var(--edge);background:white;border-radius:14px;margin:20px 0 28px;min-width:0;overflow:hidden}
+#lab *{box-sizing:border-box}#lab button,#lab input,#lab select{font:inherit;min-height:36px;max-width:100%;min-width:0;margin:0;color:var(--ink);border-radius:6px;border:1px solid #b9cfd4;background:#fff;padding:5px 10px}
+#lab button:not(:disabled),#lab select{cursor:pointer}#lab button:hover{border-color:var(--green);color:var(--green)}#lab :focus-visible{outline:3px solid #b96324;outline-offset:2px}
+#lab input,#lab select{display:block;width:100%}#lab label{font-size:14px;font-weight:540;color:var(--muted);display:block;margin:0;min-width:0}
+#lab label span{display:block;font-size:13px;margin-bottom:4px}#lab p{font-size:14px;line-height:1.7;margin:7px 0;color:var(--muted)}
+#lab .band{padding:18px 20px 14px}#lab .mode{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#lab .mode div{padding:3px;background:#ebf3f4;border-radius:9px}#lab .mode button{background:none;font-size:14px;border:0;padding:4px 12px}
+#lab .mode button[aria-pressed=true]{background:var(--ink);color:white}#lab .pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:12px;margin-top:13px}
+#lab .metrics{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:10px;margin:14px 0}
+#lab .metrics div{padding:10px 14px;border-radius:7px;background:#f0f5f7;min-width:0}#lab .metrics div:last-child{background:#e7f5f1}
+#lab .metrics b{display:block;font-size:25px;font-variant-numeric:tabular-nums;line-height:1.5;letter-spacing:-.4px;color:var(--ink);overflow-wrap:anywhere}#lab .metrics span,#lab .metrics small{display:block;font-size:13px;color:var(--muted);line-height:1.65}
+#lab .metrics div:last-child b{color:var(--green)}#lab .hint{border-top:1px solid var(--edge);padding-top:8px}
+#lab .bar{padding:13px 20px;background:#f6f9fa;display:grid;grid-template-columns:1.7fr 1fr 1.15fr .9fr;gap:11px;border-block:1px solid var(--edge)}
+#lab svg{display:block;width:100%;height:auto;min-width:560px;background:white}
+#lab svg [data-row]{cursor:pointer;stroke:#fff;stroke-width:1.35;transition:opacity .15s}
+#lab svg [data-row]:hover,#lab svg [data-row]:focus{opacity:1;stroke:var(--ink);stroke-width:2.8}
+#lab .chart,#lab .list{overflow:auto;overscroll-behavior:contain}
+#lab .pair:has(button[hidden]){grid-template-columns:1fr 1fr}
+#lab .zoom{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;margin:12px 19px 0;color:var(--muted);font-size:13px}
+#lab .zoom button{min-height:30px;font-size:13px}#lab .zoom button[aria-pressed=true]{background:#e2f3ee;color:var(--green);border-color:var(--green)}
+#lab .list{max-height:423px;border-block:1px solid var(--edge)}
+#lab table{margin:0;font-size:13px;min-width:804px;width:100%;border-spacing:0;border-collapse:separate;table-layout:auto}
+#lab th,#lab td{font-size:13px;padding:8px 11px;border:0;border-bottom:1px solid #dfebee;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;line-height:1.45;background:inherit;color:inherit}
+#lab th{position:sticky;top:0;background:#234654;color:white;text-align:right;z-index:1}#lab th:first-child,#lab td:first-child,#lab th:nth-child(2),#lab td:nth-child(2){text-align:left}
+#lab tbody tr{background:#fff}#lab tbody tr:hover{background:#f4f8fa}#lab tbody tr.chosen{background:#e5f5f1}
+#lab td button{font-size:13px;display:block;color:var(--green);padding:2px 4px;background:none;min-height:27px;border:1px solid transparent;text-align:left;font-weight:650}
+#lab td small{font-size:12px;color:var(--muted);display:block;padding-left:4px}#lab .foot{padding:8px 20px 15px}
+#lab .legend{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:0 20px 10px}
+#lab [hidden]{display:none!important}#lab #lhover{min-height:1.6em;color:var(--ink);font-weight:600}
+@media(max-width:760px){#lab .metrics{grid-template-columns:1fr 1fr}#lab .metrics div:last-child{grid-column:span 2}#lab .pair{display:flex;flex-direction:column;align-items:stretch;gap:8px}#lab .bar{grid-template-columns:1fr 1fr;padding:12px}#lab .band{padding:13px}#lab .foot{padding:10px 13px}#lab #lswitch{align-self:flex-start;font-size:13px}}
+@media print{#lab .list,#lab .bar,#lab .foot,#lab .mode,#lab .pair,#lab #ldetail{display:none!important}#lab svg{min-width:0}#lab .chart{overflow:hidden}}
+</style>
+<div class="band">
+  <div class="mode">
+    <strong>固定評分流程，比較兩種設定</strong>
+    <div role="group" aria-label="切換平均或單次評分">
+      <button id="lgroup" aria-pressed="true">依方法彙整</button>
+      <button id="lone" aria-pressed="false">逐次比較</button>
+    </div>
+  </div>
+  <p id="lhow"></p>
+  <div class="pair">
+    <label><span>觀察組 A</span><select id="la"></select></label>
+    <button id="lswitch" type="button">互換</button>
+    <label><span>對照組 B</span><select id="lb"></select></label>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="metrics" id="lmetric"></div>
+    <p id="lnames"></p>
+    <p id="lother"></p>
+    <p id="lwide" class="hint"></p>
+  </div>
+  <button id="ldetail" type="button">逐次查看這三個種子</button>
+</div>
+<div class="bar">
+  <label><span>搜尋模型、區域或編號</span><input type="search" id="lquery" placeholder="例如 SS2D、1221"></label>
+  <label><span>容量上限，MB</span><input type="number" id="lmb" min="0" step=".1" placeholder="不限"></label>
+  <label><span>圖表與清單範圍</span><select id="lscope"><option value="all">整數串接</option><option value="front">容量與精度前緣</option><option value="seeds">三種子研究</option><option value="controls">含原版和固定框</option></select></label>
+  <label><span>排序方式</span><select id="lorder"><option value="AP">Pose AP 優先</option><option value="bytes">小檔案優先</option><option value="F1">F1 優先</option></select></label>
+</div>
+<div class="zoom"><span id="lplotted"></span><button type="button" id="lzoom" aria-pressed="false">放大 Pose AP ≥ 69 的範圍</button></div>
+<div class="chart"><svg id="lchart" viewBox="0 0 900 300" role="group" aria-label="整數模型容量與 Pose AP，選取一點可更換觀察組"></svg></div>
+<div class="legend"><span id="lcount"></span><span id="lhover" aria-live="polite"></span></div>
+<div class="list" tabindex="0" role="region" aria-label="可捲動模型比較清單">
+  <table><thead><tr><th>選擇觀察組 A</th><th>YOLO ／ MambaPose</th><th id="lunit">次數</th><th>Pose AP</th><th>A − B</th><th>F1</th><th>MB</th></tr></thead><tbody id="lrows"></tbody></table>
+</div>
+<div class="foot">
+  <p>圖中只放兩份模型都有整數封裝的組合。橘色為觀察組 A，依方法彙整時以綠色標記前緣。越靠左檔案越小，越往上 Pose AP 越高。容量只計兩份 QMS 檔，以十進位 MB 表示。</p>
+  <p>前緣表示在所有整數方法中，找不到同時更小且 AP 不低，或同樣大小且 AP 更高的設定。這只描述觀測值。清單的篩選不會更換上方的兩組比較。</p>
+</div>
+<script type="application/json" id="ldata">@@DATA@@</script>
+<script>
+(()=>{
+'use strict';
+const lab=document.getElementById('lab'), el=id=>lab.querySelector('#l'+id);
+const {runs,families,ranges,radius,refs}=JSON.parse(el('data').textContent);
+const n=runs.length, runBy=new Map(runs.map((r,i)=>[r.id,i])), groupBy=new Map(families.map((g,i)=>[g.family,i]));
+const index={a:el('a'),b:el('b')};
+const where=id=>groupBy.get(runs[runBy.get(id)].family);
+const format=(x,k=3)=>Number(x).toFixed(k);
+const signed=x=>(x>0?'+':'')+format(x);
+const interval=(l,h)=>'['+signed(l)+', '+signed(h)+']';
+const name=r=>r.yolo+' × '+r.mamba;
+const vol=r=>r.bytes?format(r.bytes/1e6)+' MB':r.id==='reference'||r.type==='原始系統'?'原版未採 QMS':'固定框不列總容量';
+const info=(r,z)=>name(r)+(z?'　'+r.id:(r.trials===3?'　3 次平均':''));
+const resetControl='reference';
+let grouped=true, rows=families, a=where('balanced-w6467'), b=runBy.get(resetControl);
+const make=(t,s)=>{const x=document.createElement(t);if(s!=null)x.textContent=s;return x};
+function individualRanges(i,j){
+ if(i===j)return [0,0,0,0];
+ if(i>j){const [l,h,p,q]=individualRanges(j,i);return [-h,-l,-q,-p]}
+ return ranges[i*(2*n-i-1)/2+j-i-1];
+}
+function options(drop,values,selected,isRun){
+ drop.replaceChildren();
+ for(const [row,i] of values){const o=make('option',info(row,isRun));o.value=i;drop.add(o)}
+ drop.value=String(selected);
+}
+function chooseGroup(next){
+ const trial=grouped?runBy.get(rows[a].ids[0]):a;
+ grouped=next;rows=grouped?families:runs;
+ a=grouped?where(runs[trial].id):trial;
+ if(grouped&&!refs.includes(runs[b].id))b=runBy.get(resetControl);
+ el('group').setAttribute('aria-pressed',String(grouped));
+ el('one').setAttribute('aria-pressed',String(!grouped));
+ el('unit').textContent=grouped?'次數':'種子';
+ el('scope').querySelector('[value=front]').disabled=!grouped;
+ if(!grouped&&el('scope').value==='front')el('scope').value='all';
+ el('how').textContent=grouped?'每個方法保留全部種子。多次訓練顯示平均分數和平均容量，可選五組固定對照。':'任選兩次評分。兩組都使用同一批 5,000 張 COCO 影像，按影像配對重抽 10,000 次。';
+ options(index.a,rows.map((r,i)=>[r,i]),a,!grouped);
+ const controls=grouped?refs.map(k=>[runs[runBy.get(k)],runBy.get(k)]):runs.map((r,i)=>[r,i]);
+ options(index.b,controls,b,true);
+ update();
+}
+function metric(label,value,extra){
+ const item=make('div');item.append(make('span',label),make('b',value),make('small',extra));return item;
+}
+function update(){
+ const A=rows[a],B=runs[b],d=A.AP-B.AP, f=A.F1-B.F1;
+ const bounds=grouped?A.ci[B.id]:individualRanges(a,b);
+ index.a.value=String(a);index.b.value=String(b);
+ el('metric').replaceChildren(
+   metric('觀察組 Pose AP',format(A.AP),vol(A)),
+   metric('對照組 Pose AP',format(B.AP),vol(B)),
+   metric('AP 差，A − B',signed(d),'配對 95% 區間 '+interval(...bounds.slice(0,2))));
+ el('names').textContent='A　'+info(A,!grouped)+'　｜　B　'+name(B);
+ let desc='F1 差 '+signed(f);
+ if(!grouped)desc+='，配對 95% 區間 '+interval(...bounds.slice(2));
+ if(A.bytes&&B.bytes)desc+='。A 的權重檔'+(A.bytes<=B.bytes?'少 ':'多 ')+format(Math.abs(100*(A.bytes/B.bytes-1)),2)+'%。';
+ if(grouped&&A.trials===3)desc+='　A 的三次 AP 從 '+format(A.min_AP)+' 到 '+format(A.max_AP)+'。';
+ el('other').textContent=desc;
+ el('wide').textContent=grouped?'逐對區間只反映影像抽樣，未校正同時查看多組的影響。正式主比較請看各章的校正區間。':'若同時看全部 '+ranges.length.toLocaleString('en-US')+' 對，AP 的共同誤差半寬約 '+format(radius.AP)+' 點。這是針對本批固定輸出的探索診斷，未估計重訓變異。';
+ el('detail').hidden=!grouped||A.trials!==3;
+ el('switch').hidden=grouped;
+ draw();
+}
+function draw(){
+ const q=el('query').value.trim().toLowerCase(),cap=el('mb').value,scope=el('scope').value,key=el('order').value;
+ const visible=[];
+ rows.forEach((r,i)=>{
+  const words=[r.id,r.family,r.yolo,r.mamba,r.seed,r.s16_bits,r.m04_bits,...(r.ids||[])].join(' ').toLowerCase();
+  if(q&&!words.includes(q))return;
+  if(scope!=='controls'&&!r.bytes)return;
+  if(scope==='seeds'&&!(grouped?r.trials===3:r.seed))return;
+  if(scope==='front'&&!r.front)return;
+  if(cap!==''&&(!r.bytes||r.bytes/1e6>Number(cap)))return;
+  visible.push([r,i]);
+ });
+ visible.sort(([l],[r])=>key==='bytes'?(l.bytes||Infinity)-(r.bytes||Infinity):r[key]-l[key]);
+ el('count').textContent='清單顯示 '+visible.length+' / '+rows.length+(grouped?' 組方法':' 筆評分');
+ el('hover').textContent='點選圖中圓點或表格名稱，切換觀察組。';
+ const body=el('rows'),items=document.createDocumentFragment();
+ for(const [r,i] of visible){
+   const tr=make('tr'),td=make('td'),button=make('button',name(r));
+   if(i===a)tr.className='chosen';
+   button.type='button';button.onclick=()=>{a=i;update();index.a.focus()};
+   td.append(button,make('small',grouped?r.family:r.id));
+   tr.append(td,...[(r.s16_bits||'原框')+' ／ '+(r.m04_bits||'原版'),grouped?r.trials:r.seed||'—',format(r.AP),signed(r.AP-runs[b].AP),format(r.F1),r.bytes?format(r.bytes/1e6):'—'].map(v=>make('td',v)));
+   items.appendChild(tr);
+ }
+ body.replaceChildren(items);
+ plot(visible.filter(([r])=>r.bytes));
+}
+function plot(list){
+ const svg=el('chart'),NS='http://www.w3.org/2000/svg';
+ const zoom=el('zoom').getAttribute('aria-pressed')==='true',count=list.length;
+ if(zoom)list=list.filter(([r])=>r.AP>=69);
+ el('plotted').textContent=(zoom?'放大區域':'全部範圍')+'　圖中顯示 '+list.length+' / '+count+' 個整數組合';
+ svg.replaceChildren();
+ function add(t,attr,txt){const item=document.createElementNS(NS,t);for(const [k,v] of Object.entries(attr))item.setAttribute(k,String(v));if(txt!=null)item.textContent=txt;svg.append(item);return item}
+ function label(x,y,t,anchor='middle',color='#466476'){return add('text',{x,y,'font-size':14,'text-anchor':anchor,fill:color},t)}
+ if(!list.length){label(450,138,'目前範圍沒有完整整數模型，請調整篩選或縮放。');return}
+ const xs=list.map(([r])=>r.bytes/1e6),ys=list.map(([r])=>r.AP);
+ const x0=Math.floor(Math.min(...xs)*2)/2-.1,x1=Math.ceil(Math.max(...xs)*2)/2+.1;
+ const y0=Math.floor(Math.min(...ys)*2)/2-.05,y1=Math.ceil(Math.max(...ys)*2)/2+.05;
+ const X=v=>76+789*(v-x0)/(x1-x0),Y=v=>249-210*(v-y0)/(y1-y0);
+ label(22,23,'Pose AP','start');label(856,290,'兩份模型的容量（MB）','end');
+ for(let i=0;i<6;i++){
+   const m=y0+(y1-y0)*i/5,x=x0+(x1-x0)*i/5;
+   add('line',{x1:76,y1:Y(m),x2:865,y2:Y(m),stroke:'#dae5e8'});
+   label(64,Y(m)+5,format(m,2),'end');label(X(x),270,format(x,2));
+ }
+ for(const [r,i] of [...list].sort((p,q)=>(p[1]===a)-(q[1]===a))){
+   const desc=info(r,!grouped)+'　'+vol(r)+'　AP '+format(r.AP);
+   const circle=add('circle',{cx:X(r.bytes/1e6),cy:Y(r.AP),r:i===a?7.5:5.3,fill:i===a?'#ae4c16':r.front?'#067466':'#346599',opacity:i===a?1:.72,'data-row':i,role:'button',tabindex:0,'aria-label':desc});
+   const title=document.createElementNS(NS,'title');title.textContent=desc;circle.append(title);
+   circle.onmouseenter=circle.onfocus=()=>el('hover').textContent=desc;
+   circle.onclick=()=>{a=i;update();index.a.focus({preventScroll:true})};
+   circle.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();circle.onclick()}};
+ }
+}
+el('group').onclick=()=>{if(!grouped)chooseGroup(true)};
+el('one').onclick=()=>{if(grouped)chooseGroup(false)};
+el('zoom').onclick=()=>{
+ const show=el('zoom').getAttribute('aria-pressed')!=='true';
+ el('zoom').setAttribute('aria-pressed',String(show));
+ el('zoom').textContent=show?'回到全部 AP 範圍':'放大 Pose AP ≥ 69 的範圍';
+ draw();
+};
+index.a.onchange=()=>{a=Number(index.a.value);update()};
+index.b.onchange=()=>{b=Number(index.b.value);update()};
+el('switch').onclick=()=>{if(!grouped){[a,b]=[b,a];update()}};
+el('detail').onclick=()=>{
+ chooseGroup(false);
+ el('query').value=runs[a].family;el('mb').value='';el('scope').value='seeds';draw();
+};
+for(const id of ['query','mb','scope','order'])el(id).addEventListener('input',draw);
+chooseGroup(true);
+})();
+</script>
+</div>

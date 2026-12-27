@@ -1,0 +1,308 @@
+"""Independent, standard-library-only checks for the completed offline report."""
+
+import base64
+import csv
+import hashlib
+import io
+import json
+import math
+from collections import Counter
+from itertools import combinations, product
+from statistics import mean
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+C = "03-Combined"
+Y = "01-YOLO"
+M = "02-MambaPose"
+KEYS = ("1221", "1222", "1223")
+
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def near(a, b, eps=1e-9):
+    if not math.isclose(float(a), float(b), abs_tol=eps, rel_tol=0):
+        raise ValueError(("Inconsistent numeric result", a, b))
+
+
+def at(seq, prob):
+    t = (len(seq) - 1) * prob
+    k = math.floor(t)
+    return seq[k] + (t - k) * (seq[min(k + 1, len(seq) - 1)] - seq[k])
+
+
+def quantiles(seq, span, low, high):
+    ordered = sorted(seq)
+    p = (100 - float(span)) / 200
+    near(at(ordered, p), low)
+    near(at(ordered, 1 - p), high)
+
+
+def records(b, n=None):
+    rows = list(csv.DictReader(io.StringIO(b.decode("utf-8-sig"))))
+    if n is not None and n != len(rows):
+        raise ValueError(("Wrong row count", n, len(rows)))
+    if not rows or any(None in r or None in r.values() for r in rows):
+        raise ValueError("Empty or ragged table")
+    return rows
+
+
+def by_id(rows, key):
+    index = {r[key]: r for r in rows}
+    if len(index) != len(rows) or "" in index:
+        raise ValueError(("Repeated or missing entry", key))
+    return index
+
+
+def check_pairs(results, families, pairs):
+    by = by_id(results, "id")
+    base = int(by["w8-w8"]["bytes"])
+    visited = set()
+    for g in families:
+        ids = g["members"].split(" | ")
+        members = [by[k] for k in ids]
+        if (
+            len(members) != int(g["trials"])
+            or any(x["family"] != g["family"] for x in members)
+            or visited.intersection(ids)
+            or (len(members) > 1 and sorted(x["seed"] for x in members) != list(KEYS))
+        ):
+            raise ValueError("Incomplete or duplicated method")
+        visited.update(ids)
+        for k in ("AP", "F1", "bytes"):
+            if g[k]:
+                near(mean(float(x[k]) for x in members), g[k])
+        if g["bytes"]:
+            b = float(g["bytes"])
+            v = float(g["AP"])
+            near(100 * (1 - b / base), g["saved_vs_dual_pct"])
+            dominated = any(
+                float(h["bytes"]) <= b
+                and float(h["AP"]) >= v
+                and (float(h["bytes"]) < b or float(h["AP"]) > v)
+                for h in families
+                if h["bytes"]
+            )
+            if g["nondominated"] != str(not dominated):
+                raise ValueError("Wrong capacity frontier")
+    if visited != set(by):
+        raise ValueError("Missing method")
+    for (a, b), r in zip(combinations(results, 2), pairs, strict=True):
+        if a["id"] != r["left"] or b["id"] != r["right"]:
+            raise ValueError("Unexpected order of paired contrasts")
+        for k in ("AP", "F1"):
+            near(float(a[k]) - float(b[k]), r[k])
+            if not float(r[k + "_low"]) <= float(r[k + "_high"]):
+                raise ValueError("Reversed interval")
+
+
+def check_draws(rows, keys, base, source, value, lo, hi, span):
+    if [int(r[base]) for r in rows] != list(range(10001)) or set(rows[0]) != {
+        base,
+        *keys,
+    }:
+        raise ValueError("Missing bootstrap columns or rows")
+    for key in keys:
+        x = source[key]
+        near(rows[0][key], x[value])
+        quantiles(
+            [float(r[key]) for r in rows[1:]],
+            float(x[span]) if isinstance(span, str) else span,
+            x[lo],
+            x[hi],
+        )
+
+
+def check_intervals(z, read_table):
+    def draws(category, name):
+        return records(z.read(category + "/audit/" + name + ".csv"), 10001)
+
+    primary = by_id(
+        [r for r in read_table(C, "contrasts") if r["primary"] == "True"], "draw_column"
+    )
+    if Counter(r["family"] for r in primary.values()) != {
+        "yolo": 4,
+        "mamba": 5,
+        "combined.lsq4": 1,
+        "combined.deployment": 1,
+        "external": 1,
+    }:
+        raise ValueError("Wrong primary families")
+    d = draws(C, "paired-draws")
+    s = draws(C, "seed-draws")
+    check_draws(d, primary, "draw", primary, "mean", "low", "high", "coverage_pct")
+    estimates = by_id(read_table(C, "seed-sensitivity", 12), "comparison")
+    for name, e in primary.items():
+        if e["metric"] != "Pose AP":
+            raise ValueError(e["metric"])
+        block = [[float(r[name + "." + key]) for key in KEYS] for r in s]
+        for i, (sample, a, b) in enumerate(zip(block, s, d, strict=True)):
+            if str(i) != a["draw"]:
+                raise ValueError("Draw order changed")
+            near(sum(sample) / 3, b[name])
+        for k, j in enumerate(KEYS):
+            near(block[0][k], e[j])
+            near((sum(block[0]) - block[0][k]) / 2, e["without_" + j])
+        diag = estimates[name]
+        near(e["mean"], diag["estimate"])
+        # Fully expand the 27 orders as an independent check on the count matrix.
+        orders = list(product(range(3), repeat=3))
+        expanded = [(v[i] + v[j] + v[k]) / 3 for v in block[1:] for i, j, k in orders]
+        quantiles(
+            expanded,
+            e["coverage_pct"],
+            diag["images_plus_seed_weights_low"],
+            diag["images_plus_seed_weights_high"],
+        )
+    corrections = {
+        r["before"] + "_" + r["metric"]: r
+        for r in read_table(Y, "calibration-differences", 4)
+    }
+    if len(corrections) != 4:
+        raise ValueError("Calibration contrasts changed")
+    check_draws(
+        draws(Y, "calibration-draws"),
+        corrections,
+        "index",
+        corrections,
+        "difference",
+        "lo9875",
+        "hi9875",
+        98.75,
+    )
+
+
+def check_evidence(z, read_table, read_json):
+    kernels = read_json(C, "kernels")
+    if kernels["summary"]["with_fp_opcode"] or kernels["ttir_ptx_with_float"]:
+        raise ValueError("Unexpected inference operation")
+    for name, h in kernels["files"].items():
+        b = z.read(C + "/audit/instructions/" + name)
+        if digest(b) != h:
+            raise ValueError(name)
+        if name == "coverage.csv":
+            seen = Counter(r["set"] + "-" + r["model"] for r in records(b))
+            if (
+                seen != kernels["receipts"]
+                or seen["COCO-m04"] != 180
+                or seen["OCHuman-m04"] != 22
+            ):
+                raise ValueError("Kernel coverage changed")
+    models = by_id(read_table(C, "integer-models"), "qms")
+    for r in models.values():
+        if (
+            r["allow_float_escape"] != "False"
+            or int(r["max_storage_bits"]) > 16
+            or int(r["regions"]) != 4
+            or len(r["policy"].split("/")) != 4
+        ):
+            raise ValueError("Storage classification changed")
+    for r in read_table(C, "systems", 181):
+        for prefix in ("s16", "m04"):
+            stream = r[prefix + "_sha256"]
+            if not stream:
+                if r["type"] == "整數串接":
+                    raise ValueError("Missing deployment record")
+                continue
+            m = models[stream]
+            if (
+                m["bytes"] != r[prefix + "_bytes"]
+                or m["model"] != prefix
+                or m["policy"] != r[prefix + "_bits"]
+            ):
+                raise ValueError("Different weight archive")
+    if len({r["profile"] for r in read_table(C, "rom-profiles", 44)}) != 44:
+        raise ValueError("Lookup bindings missing")
+    jobs = read_table(C, "jobs", 215)
+    raw = json.loads(z.read(C + "/audit/receipts.json"))
+    for a, b in zip(jobs, raw, strict=True):
+        if (
+            a["task"] != b["task"]
+            or a["sha256"] != b["sha256"]
+            or a["status"] != "done"
+        ):
+            raise ValueError("Work receipt mismatch")
+    if any(r["state"] != "done" for r in read_table(C, "calibration-jobs", 14)):
+        raise ValueError("Unfinished calibration")
+    if any(
+        r["last_for_task"] == "True" and r["state"] != "complete"
+        for r in read_table(C, "attempts")
+    ):
+        raise ValueError("Task has no successful completion")
+    read_table(C, "instructions", 20)
+    read_table(M, "ochuman", 22)
+
+
+def check(root, page):
+    combined = root / C
+    data = combined / "data"
+
+    def entry(area, filename):
+        return root / area / "data" / ("1227" if area == C else "") / filename
+
+    def read_table(area, name, n=None):
+        return records(entry(area, name + ".csv").read_bytes(), n)
+
+    def read_json(area, name):
+        return json.loads(entry(area, name + ".json").read_bytes())
+
+    report = json.loads((data / "validation.json").read_bytes())
+    with ZipFile(data / "study.zip") as z:
+        for key in ("AP", "QAT", "effects"):
+            if digest((data / (key + ".csv")).read_bytes()) != report[key]:
+                raise ValueError("Wrong summary table")
+        for path in z.namelist():
+            parts = path.split("/")
+            if (
+                len(parts) == 3
+                and parts[1] == "1227"
+                and entry(parts[0], parts[2]).read_bytes() != z.read(path)
+            ):
+                raise ValueError(("Changed public table", path))
+        ap = by_id(records((data / "AP.csv").read_bytes(), 181), "id")
+        q = records((data / "QAT.csv").read_bytes(), 75)
+        if len(by_id(q, "score_id")) != 75:
+            raise ValueError("Repeated training")
+        for r in q:
+            c = float(ap[r["score_id"]]["Pose_AP"])
+            near(c, r["Pose_AP"])
+            near(c - float(ap[r["control_id"]]["Pose_AP"]), r["delta_AP"])
+        comparison = read_json(C, "comparison")
+        runs = read_table(C, "systems", 181)
+        for r in runs:
+            a = ap[r["id"]]
+            near(a["Pose_AP"], r["AP"])
+            near(a["F1"], r["F1"])
+            if a["boxes"] != r["boxes"] or a["images"] != "5000":
+                raise ValueError("Inputs changed")
+        for f, h in comparison["sha256"].items():
+            path = (
+                C
+                + ("/1227/" if f in ("systems.csv", "families.csv") else "/audit/")
+                + f
+            )
+            if digest(z.read(path)) != h:
+                raise ValueError("Changed paired comparison")
+        check_pairs(
+            runs,
+            read_table(C, "families", 99),
+            records(z.read(C + "/audit/pairwise.csv"), 16290),
+        )
+        check_intervals(z, read_table)
+        check_evidence(z, read_table, read_json)
+        book = z.read("study.xlsx")
+        if (
+            book != (combined / "study.xlsx").read_bytes()
+            or base64.b64encode(book) not in page
+        ):
+            raise ValueError("Workbook not synchronized")
+        with ZipFile(io.BytesIO(book)) as excel:
+            if excel.testzip():
+                raise ValueError("Damaged Excel file")
+            for file in excel.namelist():
+                ET.fromstring(excel.read(file))
+    print(
+        "核對 181 筆 COCO、75 次 QAT、22 筆遮擋評分及 16,290 組配對，已重算 12 項主要和 4 項補測的區間。"
+    )

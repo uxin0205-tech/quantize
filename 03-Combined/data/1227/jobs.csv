@@ -41,10 +41,10 @@
 40,score,yolo,stage detect n27p1221,done,3c0794a6e434ba66ffaa574d25260c442563228bdaf2350e44a900c2dbd1f250,1,617.0,125.4,236.0,2026-12-27T13:56:57+08:00,2026-12-27T14:07:14+08:00
 41,score,cpu,stage crop n27p1221,done,a5b4663da4f7f50d63066ccce12da1f4a87d6e4effc1bf0dcd02153bc5e9bced,,12.0,,,2026-12-27T14:07:14+08:00,2026-12-27T14:07:26+08:00
 42,score,mambapose,stage pose n27p1221,done,2ad6fcf8cf7b255ec17c3746e250a37f81c9f661ef587cc5a341bcb25cf7b820,1,844.0,154.1,228.0,2026-12-27T14:07:36+08:00,2026-12-27T14:21:40+08:00
-43,score,yolo,stage detect n27r1221,running,,,,,,,
-44,score,cpu,stage crop n27r1221,pending,,,,,,,
-45,score,mambapose,stage pose n27r1221,pending,,,,,,,
-46,score,yolo,stage detect n27s1222,pending,,,,,,,
+43,score,yolo,stage detect n27r1221,done,3d560828e0937bddeacae5ebbe9393d45dc4db425f27d17a294ec25b1bb9841e,2,255.7,125.4,204.0,2026-12-27T14:28:58+08:00,2026-12-27T14:33:14+08:00
+44,score,cpu,stage crop n27r1221,done,ba60add26bb739fc72b4ef2c5514f48d834e1328f34e8b192fe6d6aefbb45488,,11.4,,,2026-12-27T14:33:14+08:00,2026-12-27T14:33:25+08:00
+45,score,mambapose,stage pose n27r1221,done,3aead92aab0f8b965de66ef2548ad6c20a4ceaf7acd8d22736348bdef9351e78,1,832.2,154.1,228.0,2026-12-27T14:33:35+08:00,2026-12-27T14:47:27+08:00
+46,score,yolo,stage detect n27s1222,running,,,,,,,
 47,score,cpu,stage crop n27s1222,pending,,,,,,,
 48,score,mambapose,stage pose n27s1222,pending,,,,,,,
 49,score,yolo,stage detect n27w1222,pending,,,,,,,

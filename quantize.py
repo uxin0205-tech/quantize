@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 import os
+import runpy
 import shutil
 import sys
 import zipfile
@@ -309,6 +310,14 @@ def verify_publication():
         ):
             raise ValueError(f"{file} 與收尾紀錄不符")
     print(f"資料包 {len(seen)} 份檔案、報告、主佇列及追加佇列核對通過。")
+    validation = json.loads((data / "validation.json").read_bytes())
+    if "new_jobs" in validation or study_snapshot()[1]["complete"]:
+        check_file = BOOK / "code/05-report/study27/verify_report.py"
+        runpy.run_path(str(check_file))["check"](ROOT, page)
+    elif validation["unique_pose_evaluations"] != 124 or any(
+        validation[name] != checksum(data / f"{name}.csv") for name in ("AP", "effects")
+    ):
+        raise ValueError("第一階段評分或比較表有異動")
 
 
 def prepare():
