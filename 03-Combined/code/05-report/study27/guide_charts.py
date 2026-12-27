@@ -978,6 +978,96 @@ def agreement(rows):
     )
 
 
+def joint_example(folder):
+    """Join existing detector and pose receipts for the first registered seed only."""
+    detectors = ("ynlsq4", "n27j1221", "compact")
+    poses = ("lsq4", "p27uj1221", "w6467")
+    cells, columns, rows = {}, {}, {}
+    for area, key in ((C, "1227/pairs"), (Y, "fusion-results"), (M, "grid-results")):
+        for r in table(folder, area, key):
+            d, p = r["det"], r["pose"]
+            if d not in detectors or p not in poses:
+                continue
+            if area == C and r["seed"] != "1221":
+                continue
+            ident = d + "-" + p
+            y = (r["det_sha"], int(r["s16_bytes"]), int(r["boxes"]))
+            m = (r["pose_sha"], int(r["m04_bytes"]))
+            result = (r["scores_sha"], float(r["AP"]), int(r["total_bytes"]))
+            if (
+                r["code" if area == C else "id"] != ident
+                or rows.setdefault(d, y) != y
+                or columns.setdefault(p, m) != m
+                or cells.setdefault((d, p), result) != result
+                or result[2] != y[1] + m[1]
+            ):
+                raise ValueError(("Mismatched score or checkpoint", ident))
+    if len(cells) != 9 or len({k[0] for k in cells.values()}) != 9:
+        raise ValueError("Nine distinct COCO evaluations required")
+    items = [
+        label(28, 125, "YOLO 融合區", 19, bold=True),
+        label(28, 155, "4 位元，另三區固定", 16, color=NOTE),
+    ]
+    for j, title in enumerate(("姿態原 LSQ4", "姿態聯合補訓", "姿態混合位元")):
+        x = 399 + 267 * j
+        items.extend(
+            [
+                mid(x, 125, title, 19, INK, True),
+                mid(x, 155, "4/4/4/8" if j < 2 else "6/4/6/7", 16, NOTE),
+            ]
+        )
+    for i, (d, name) in enumerate(
+        zip(detectors, ("原 LSQ4", "聯合補訓", "原 T4"), strict=True)
+    ):
+        y = 177 + 110 * i
+        items.extend(
+            [
+                label(28, y + 39, name, 21, bold=True),
+                label(28, y + 72, f"{rows[d][2]:,} 個人框", 17, color=NOTE),
+            ]
+        )
+        for j, p in enumerate(poses):
+            x = 399 + 267 * j
+            _, ap, size = cells[d, p]
+            shade, ink = (
+                (GREY, BLUE)
+                if i == 2 or j == 2
+                else ((WARM, ORANGE) if i == j == 0 else (PAPER, COLOR))
+            )
+            items.extend(
+                [
+                    box(x - 125, y, 250, 96, shade, 1, 8),
+                    mid(x, y + 42, fmt(ap), 28, ink, True),
+                    mid(x, y + 74, f"{size / 1e6:.3f} MB", 17, NOTE),
+                ]
+            )
+    items.extend(
+        [
+            line(28, 515, 1076, 515),
+            label(
+                28,
+                551,
+                "左上四格比較同一個 LSQ4 起點。灰色格子把原有的 T4 融合區或 6/4/6/7 姿態模型接回來。",
+                17,
+                color=NOTE,
+            ),
+            label(
+                28,
+                582,
+                "同列共用一批人物裁切，同欄共用一份姿態權重。每格依序列出串接 Pose AP 和兩份權重的總容量。",
+                17,
+                color=NOTE,
+            ),
+        ]
+    )
+    return canvas(
+        "固定一邊，另一邊換成補訓模型，分數會怎麼變？",
+        "COCO val2017 共 5,000 張。YOLO 固定 6/4/6/6。用第一個種子 1221 展示配對，未補訓的對照直接沿用。",
+        608,
+        items,
+    )
+
+
 def draw(folder=SHARE, save=write_figure):
     verify_screening(folder)
     fits = [
@@ -1018,6 +1108,7 @@ def draw(folder=SHARE, save=write_figure):
         save(site, "decision-path", replay_chart(site, group))
     save(C, "scoring", scoring_map())
     save(C, "paired-path", joint(systems, pairs))
+    save(C, "paired-example", joint_example(folder))
 
 
 if __name__ == "__main__":
@@ -1025,7 +1116,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--public",
         action="store_true",
-        help="Read only the published CSVs and verify the 18 figures.",
+        help="Read only the published CSVs and verify the 19 figures.",
     )
     args = p.parse_args()
     if args.public:
@@ -1038,7 +1129,7 @@ if __name__ == "__main__":
             seen.add(path)
 
         draw(PROJECT, verify)
-        if len(seen) != 18:
+        if len(seen) != 19:
             raise ValueError("Incomplete public chart set")
         print("Reproduced", len(seen), "SVG charts from published tables")
     else:

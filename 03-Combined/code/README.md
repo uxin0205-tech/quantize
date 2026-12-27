@@ -47,7 +47,7 @@ python3 quantize.py verify
 
 ## 重畫四區圖解與核對紀錄
 
-[四區圖解程式](05-report/study27/guide_charts.py)從各章公開的 CSV 重畫 18 張 SVG，逐一檢查與現有圖檔相同。這個檢查在記憶體中完成，不會啟動 GPU。首頁與三章的 README 提供 25 篇圖解。下方第二行會再讀取分組實驗表，加入 5 頁已完成的訓練、校正及遮擋驗證。完整佇列完成後的整合報告另含雙模型配對及硬體分析頁。
+[四區圖解程式](05-report/study27/guide_charts.py)從各章公開的 CSV 重畫 19 張 SVG，逐一檢查與現有圖檔相同。這個檢查在記憶體中完成，不會啟動 GPU。首頁與三章的 README 提供 26 篇圖解。下方第二行會再讀取分組實驗表，加入 5 頁已完成的訓練、校正及遮擋驗證。完整佇列完成後的整合報告另含雙模型配對及硬體分析頁。
 
 ```bash
 python3 -B quantize.py run study27.guide_charts --public

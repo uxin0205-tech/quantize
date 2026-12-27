@@ -18,14 +18,15 @@ NAMES = {
     "home": "intro basics scores",
     "yolo": "yweights yselect ywalk yscreen yformal ylearn yqat",
     "mamba": "mweights mscan merrors mselect mwalk mscreen mformal mqat mlearn mresult",
-    "system": "cpath cbudget cproxy clut ccontribution",
+    "system": "cpath cbudget cqat cproxy clut ccontribution",
 }
 ORDER = [name for group in NAMES.values() for name in group.split()]
 ADDENDA = {
     "yqat": ("fusion", "people", "repair"),
     "mqat": ("ochuman",),
     "mlearn": ("grid", "cell"),
-    "cbudget": ("overview", "pairs"),
+    "cbudget": ("overview",),
+    "cqat": ("pairs",),
     "clut": ("hardware", "shifts", "placement"),
     "ccontribution": ("conclusion",),
 }
