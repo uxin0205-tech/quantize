@@ -277,7 +277,7 @@ class Report(Book):
             "格寬取原碼值與左右鄰碼的平均距離，端點取單邊。對照和骨幹均用矩陣平均格寬。",
         )
         self.plot(M, "updates")
-        self.plot(M, "transitions")
+        self.plot(M, "factorial")
         effects = d.contrasts
         self.notice(
             f"探索性比較的 SS2D 平均效果為 {signed(effects['mamba', 'SS2D']['mean'])} 點，Transformer 為 {signed(effects['mamba', 'Transformer']['mean'])} 點。兩區交互作用為 {judgment(effects['mamba', 'interaction'])}。"

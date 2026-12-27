@@ -89,10 +89,14 @@
 
 **想知道為什麼要測這些方法**，先看[同樣六個候選的排序](03-Combined/figures/screening.svg)，再看[候選最多擴至 21 個時的結果](02-MambaPose/figures/error-ranking.svg)。兩張圖共用既有紀錄，示範輸入特徵能幫什麼忙、哪些選擇仍要實測。
 
+**想知道補訓值不值得**，先看[兩種量化起點的差距](03-Combined/figures/starting-points.svg)。MambaPose 的等距組和非等距組都練 392 步後，平均差距從 3.561 縮到 0.147 AP。再看[固定整數碼或讓它換碼](02-MambaPose/figures/primary.svg)，比較同樣步數下不同更新方式的差異。
+
 ## 後續實驗與完成狀態
 
 <!-- study27 results -->
-YOLO 的 [15 次融合區補訓](01-YOLO/README.md)和 [14 步校正補測](03-Combined/data/1227/calibration-jobs.csv)均已核對。MambaPose 完成 [9 種訓練，各 3 次](02-MambaPose/README.md)，共 27 份整數封裝。固定 YOLO 人框的 5,000 張評分完成 **18 / 27** 次。另有 [雙模型交叉驗證](03-Combined/README.md)完成 0 / 13 次。
+YOLO 的 [15 次融合區補訓](01-YOLO/README.md)和 [14 步校正補測](03-Combined/data/1227/calibration-jobs.csv)均已核對。MambaPose 完成 [9 種訓練，各 3 次](02-MambaPose/README.md)，共 27 份整數封裝。固定 YOLO 人框的 5,000 張評分完成 **27 / 27** 次。另有 [雙模型交叉驗證](03-Combined/README.md)完成 0 / 13 次。
+
+非等距碼表固定整數碼、只調倍率，三次平均 Pose AP 為 70.255。讓權重按矩陣平均格寬移動並調倍率，相對鎖碼差 −0.158 點，99% 區間 [−0.500, −0.009]。兩區局部格寬比平均格寬多 0.057 點，比移位對照多 0.045 點，這兩個 99% 區間都涵蓋零。
 
 GitHub 上的[實驗狀態](03-Combined/data/1227/status.json)為上傳時的紀錄。訓練、封裝和評分分開計步。
 <!-- end study27 results -->

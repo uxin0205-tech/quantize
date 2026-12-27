@@ -1,0 +1,23 @@
+{
+  "area": "mamba",
+  "rows": 420,
+  "people": 6352,
+  "oks": [
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "anchor": "685735e8c7bc3e79d848ba29fa54db32541dcecc14503eaa2ca23fa3d7329833",
+  "thresholds": "d4bb354084d01447791afe4869976d4d9258294d4ede2c4019c749a247056802",
+  "design": "15b58a6a976d925d6fe7b67cfa04521e63fc6566b8361e7143c9ba2768767cf9",
+  "analysis": "519485c8824131c128fb73c45163072a282856b6d8d998a75ad47a5c20bad255",
+  "matching": "ab6c87b4a8222733777fbc31a90aa440d682b3467a3e019456b84f034ee1ede4",
+  "figure": "dd138bbd31750246b9ff8a3ae233da25e644c16e3bba909fe520234ecb77cf69"
+}

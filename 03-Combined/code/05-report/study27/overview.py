@@ -325,13 +325,14 @@ class Study:
         )
 
     def mamba_message(self):
-        a = self.by_method(M, "db")
-        v = self.contrasts["mamba", "db-dm"]
-        z = self.contrasts["mamba", "db-dr"]
+        fixed = self.by_method(M, "df")
+        free = self.contrasts["mamba", "dm-df"]
+        avg = self.contrasts["mamba", "db-dm"]
+        roll = self.contrasts["mamba", "db-dr"]
         return (
-            f"兩區都依局部格寬訓練，串接 Pose AP 為 {a:.3f}。"
-            f"與各矩陣用平均格寬相比，差 {judgment(v)}，{status_message(v)}。"
-            f"與保留格寬分布的錯位對照相比，差 {judgment(z)}，{status_message(z)}。"
+            f"非等距碼表固定整數碼、只調倍率，三次平均 Pose AP 為 {fixed:.3f}。"
+            f"讓權重按矩陣平均格寬移動並調倍率，相對鎖碼差 {judgment(free)}。"
+            f"兩區局部格寬比平均格寬多 {float(avg['mean']):.3f} 點，比移位對照多 {float(roll['mean']):.3f} 點，這兩個 99% 區間都涵蓋零。"
         )
 
     def combined_message(self):

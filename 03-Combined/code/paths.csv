@@ -425,7 +425,7 @@
 01-YOLO/code/03-crop-qat/heads.py,research06/heads.py,216417cb110a2f313bb8c604efcd3536dd9a5b36d086f8fa0c13c9216e89c016
 03-Combined/code/05-report/layout.html,research06/layout.html,3459d6564462018633ffc432df921d81252496350456093baa6516aa6d03dd69
 03-Combined/code/04-queue/light.py,research06/light.py,c132c00f392c641ffd7f76de8b8f11a98ff1523a24aede39ef444b408c83c4ac
-03-Combined/methods.md,research06/notes.md,ba9bd2b0afbac873bea7cca8e667cabb4944725dd39e986b291be216a5b56307
+03-Combined/methods.md,research06/notes.md,a8ca698c1d87ac2ca75d9dc055f502f466a0e01d7bf541d7ba248f632031f47d
 03-Combined/code/04-queue/plan.py,research06/plan.py,9a454f9e126f6cc5f62b03dea8a4b5b7ccefed1c7be32fc5710099661d0ec095
 03-Combined/code/04-queue/queue.py,research06/queue.py,7da4141615bdd0b6a7da2db192c11a1bbc2457c6d0dcaee4304f9306f7ce5529
 03-Combined/code/04-queue/recover.py,research06/recover.py,6e2908c83e70e14f2e57364dee0a1de45782a3c38309173d0c30c8ccbbfe642a
@@ -461,7 +461,7 @@
 03-Combined/history/models.csv,results/03-System/models.csv,d01efd8120d30a54e3e31a0beefc8bf3bb9809691a464f87053c2681ee112f91
 03-Combined/history/size-ap.png,results/03-System/size-ap.png,8205a10652628ef337ea2977de019727af98d03c8b410a7cf9584474f01b3b2c
 03-Combined/history/transfer.png,results/03-System/transfer.png,c7662999b5ee72bf97364a48a4c2f371d65939d34771f499e7dc80a6daaf57c5
-03-Combined/innovation/README.md,results/04-Innovation/README.md,7f6c2aa403ae86ff6800897d7dec194666a1242e1fbad6d9255eb7a06b323448
+03-Combined/innovation/README.md,results/04-Innovation/README.md,8bfdf8af844a08058aff1c1e762b4667ef81176a05b3911d3ff0d53c289dca16
 03-Combined/innovation/controls.csv,results/04-Innovation/controls.csv,647f6cfbdf666bec9612633f51f168f133f92486b3c0633f58d32f0f050a9263
 03-Combined/innovation/data.csv,results/04-Innovation/data.csv,243220fc82b0304a993b6a30bd009db0d6a7e10d347aa636e4f9f639f57c4ad0
 03-Combined/innovation/factorial.png,results/04-Innovation/factorial.png,c5d8872fbdda79416333d694330c88b5a93cbc869b7fa247a6d9facb2ae6ae19
@@ -491,7 +491,7 @@
 03-Combined/code/02-comparisons/bands.py,study27/bands.py,608831292f09d30d8d3090a24cd60db5a6d330bf4c36ca86f5fa0c073cb9a4a0
 01-YOLO/code/05-fusion-qat/baseball.py,study27/baseball.py,aea8807a3e23ee82d4bbd9939c06ddf9f17c93ebef2cfc19c34bd07cce886bdf
 03-Combined/code/04-queue/study27/batch.py,study27/batch.py,caf09fa8264bdbc01befcae03eb48e86d0b6cc2d1074553db0d3f3c0294d6a40
-03-Combined/code/05-report/study27/book.py,study27/book.py,4cd89468ac4374c429a935f42c4b5f0eea6157ecea8bdf5b13e6dd3e511352db
+03-Combined/code/05-report/study27/book.py,study27/book.py,d0372c41f5a882fb17e59a5fd1dd8465e0a91f079d031b40f65c0c24af6f5aa7
 03-Combined/code/05-report/study27/bundle.py,study27/bundle.py,3bc920118336d1fec2e6292f9197fc8355c24edc2ce1f3e294709af5dd491d74
 01-YOLO/code/06-calibration/cal_results.py,study27/cal_results.py,7ec37e9d3660fb08dcfd279897919cc02b9cb0d46fd55657ca1bb6c101dc6dde
 01-YOLO/code/06-calibration/calibrate.py,study27/calibrate.py,7b7a3db8e78152ab8e329dd9251a23c87b285fc499ad5101dcd4977061acfc22
@@ -510,14 +510,14 @@
 02-MambaPose/code/05-evaluation/ochuman/external_results.py,study27/external_results.py,11a708105ad863f52dacad0fc4820cfcce08d9f30cdf3a29e7b062ae51fc0971
 03-Combined/code/05-report/study27/figures.py,study27/figures.py,23a477625d7baf26ab48b26726dde87364260e78f2ecbe03b6ed09339ec8ea30
 03-Combined/code/04-queue/study27/finish.py,study27/finish.py,8e8a14f5c3e1e9aeca0a3a30f4255634c1465008922f7eb664a314f47c439613
-03-Combined/code/05-report/study27/guide.py,study27/guide.py,05207257274fe2bffdb2c054b5014e777b9043950e866bb879a2826cb1fa947f
+03-Combined/code/05-report/study27/guide.py,study27/guide.py,aed239402a1b74901d5475e8f5ee2846c801b6d01c3afa174228602cfba7f7b0
 03-Combined/code/05-report/study27/guide_charts.py,study27/guide_charts.py,a4997d05bb90e1a401ad50e3248c8ea7cdbf2f8e6f4f84f824571320d1df2dc5
 03-Combined/code/05-report/study27/guide_diagnostic.py,study27/guide_diagnostic.py,32e2fe38b38d86523e9e906fac90cf47d8b6973461a26a288a9f313fc6855412
 03-Combined/code/05-report/study27/guide_interactive.html,study27/guide_interactive.html,88e84659c7d0419787ec1974bf1b98bf9acdba2c5af11c2b79619f18a37b74b2
 03-Combined/code/05-report/study27/guide_methods.py,study27/guide_methods.py,cb7bd7a5671e7e877437993f8d8514998692c59aaefb9d6c3ef1c7f20095611e
-03-Combined/code/05-report/study27/guide_pdf.py,study27/guide_pdf.py,7f3a32c84201eb5c0314bea71992c7f898cadfb4377cb6f4b7a471855181b432
+03-Combined/code/05-report/study27/guide_pdf.py,study27/guide_pdf.py,c0aae79460395b3a4b7c9e9c11ee53150a01c402a6871ff9861f0c1dc4988271
 03-Combined/code/05-report/study27/guide_sheets.py,study27/guide_sheets.py,7142ef423fa800fc52dbac9fafc33894f4443017dc1c18b88d3fb194a1071caf
-03-Combined/code/05-report/study27/guide_web.py,study27/guide_web.py,a9bb4e1970a78ce0449de62a73dc4d1ad429256e24a30f735f9fd4190939ead7
+03-Combined/code/05-report/study27/guide_web.py,study27/guide_web.py,636f4360df1fab8f33cc8d14a351f2fcd01ee8c740503c11b33e12005750b8c8
 03-Combined/code/03-lookup-tables/fpga/MATCHED.md,study27/hardware/MATCHED.md,62d7d194fbc27ad9167f27cb3f122030883a6532172e8bf0c3e3866ba5079f55
 03-Combined/code/03-lookup-tables/fpga/PORTS.md,study27/hardware/PORTS.md,a2aa893cd91763b263a2159a20c69eda38440e60916f0b8607647a421d906277
 03-Combined/code/03-lookup-tables/fpga/SHAPES.md,study27/hardware/SHAPES.md,1cef4649461f46a2fde4cc31d99811bdb6c6c80d1d9ac26175700c376f92f7f8
@@ -572,7 +572,7 @@
 03-Combined/code/03-lookup-tables/narrow_rom.py,study27/narrow_rom.py,ca8fc02436fb4c09c048ff9b8a64b623896607367b238d92f3b0d1a7cef56afe
 01-YOLO/code/05-fusion-qat/neck.py,study27/neck.py,5bb8853c4edeabc56252adc66c2efbae8dddebf5ed61bf4b8c5956a27d8fbd88
 02-MambaPose/code/05-evaluation/ochuman/outer.py,study27/outer.py,1fd4315a4efef764f410538096d70f20200b9203b222c43e683e7c156b2d53bd
-03-Combined/code/05-report/study27/overview.py,study27/overview.py,f0f7514cb37bf786db8b4b7e96622c527eaf8c2f96770f1c1df34ecb66d08709
+03-Combined/code/05-report/study27/overview.py,study27/overview.py,d80feeae6b42b6ec6deb8c44ad64946ab1c4de8b6af6c7100ab0ea2e2ca4fac0
 03-Combined/code/02-comparisons/paired_results.py,study27/paired_results.py,ce77af6116a660ac2319ed9fd6dd4af09fbfa4408f6d8c8ecc562517e2aafe8a
 02-MambaPose/code/05-evaluation/ochuman/paired_sides.py,study27/paired_sides.py,281a8980da10d65a0d789c4b92b6e0a6eee3eb7e800602e5cbc825ee80bf9d22
 03-Combined/code/05-report/study27/path_evidence.py,study27/path_evidence.py,6cb981e207be5943ab24b81b64e31e2857ef01873ea0cd2820afbba519f82e2f

@@ -46,6 +46,7 @@ JUMPS = {
         "預測框驗證",
         "座標與格寬",
         "逐輪檢核",
+        "同預算對照",
     ],
     "system": ["一步步替換", "容量取捨", "選法驗證", "查表加法", "論文貢獻"],
 }
@@ -269,12 +270,28 @@ def progress(rows, read):
     html += [
         "</tbody></table></div>",
         '<p class="takeaway">前三列從 LSQ4 的 66.653 開始，後六列從 T4 / M4 / F4 的 70.214 開始。破折號代表本份資料尚無完整評分。最右欄使用人工標註的 1,654 個人框，未經 YOLO，請分開判讀。</p>',
-        "<p>「只學步階」移動了量化邊界，可能連整數碼也改變。「固定碼值」把原來的整數碼鎖住，只調整倍率。即使兩者都只更新步階，限制與起點也不同。</p>",
-        '<div class="study-figure" tabindex="0"><img src="'
-        + data_uri(read(M + "/updates.svg"), "image/svg+xml")
-        + '" alt="每區碼值及步階變化的比例"></div></div>',
     ]
-    return "".join(html)
+
+    def plot(key, alt):
+        src = data_uri(read(f"{M}/{key}.svg"), "image/svg+xml")
+        html.append(
+            f'<div class="study-figure" tabindex="0"><img src="{src}" alt="{escape(alt)}"></div>'
+        )
+
+    if completed == 27:
+        html.extend(
+            [
+                "<h3>同一起點、同一個訓練預算，方法之間差多少？</h3>",
+                "<p>五個事先指定的主要比較都按相同影像配對重抽 10,000 次。區間包含零時，仍無法確認差異方向。接著分開看 SS2D、Transformer 及兩者交互作用，後三項屬探索。</p>",
+            ]
+        )
+        plot("primary", "五個主要比較的 AP 差與影像配對區間")
+        plot("factorial", "兩種模組的格寬效果與交互作用")
+    html.append(
+        "<p>「只學步階」移動了量化邊界，可能連整數碼也改變。「固定碼值」把原來的整數碼鎖住，只調整倍率。即使兩者都只更新步階，限制與起點也不同。</p>"
+    )
+    plot("updates", "每區碼值及步階變化的比例")
+    return "".join(html) + "</div>"
 
 
 def compare_models(rows):
@@ -544,12 +561,23 @@ def extended_zip(original, project, workbook):
     base[Y + "/guide/fusion-results.csv"] = (
         project / Y / "data/fusion-results.csv"
     ).read_bytes()
-    base[M + "/guide/ochuman.csv"] = (project / M / "data/ochuman.csv").read_bytes()
+    for table_name in ("ochuman", "coordinate-oks-bands", "oks-bands", "thresholds"):
+        base[f"{M}/guide/{table_name}.csv"] = (
+            project / M / "data" / f"{table_name}.csv"
+        ).read_bytes()
     for name in ("coordinate-scores", "grid-fit", "grid-epochs", "grid-results"):
         src = project / M / "data" / (name + ".csv")
         if src.exists():
             base[M + "/guide/" + src.name] = src.read_bytes()
-    for name in ("jobs.csv", "status.json", "calibration-jobs.csv", "pairs.csv"):
+    for name in (
+        "jobs.csv",
+        "status.json",
+        "calibration-jobs.csv",
+        "pairs.csv",
+        "contrasts.csv",
+        "allocation.csv",
+        "starting-points.csv",
+    ):
         f = project / C / "data/1227" / name
         if f.is_file():
             base[C + "/guide/" + name] = f.read_bytes()

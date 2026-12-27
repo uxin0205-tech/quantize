@@ -17,13 +17,14 @@ SITES = {"home": "", "yolo": Y, "mamba": M, "system": C}
 NAMES = {
     "home": "intro basics scores",
     "yolo": "yweights yselect ywalk yscreen yformal ylearn yqat",
-    "mamba": "mweights mscan merrors mselect mwalk mscreen mformal mqat mlearn",
+    "mamba": "mweights mscan merrors mselect mwalk mscreen mformal mqat mlearn mresult",
     "system": "cpath cbudget cproxy clut ccontribution",
 }
 ORDER = [name for group in NAMES.values() for name in group.split()]
 ADDENDA = {
     "yqat": ("fusion", "people", "repair"),
-    "mlearn": ("grid", "cell", "ochuman"),
+    "mqat": ("ochuman",),
+    "mlearn": ("grid", "cell"),
     "cbudget": ("overview", "pairs"),
     "clut": ("hardware", "shifts", "placement"),
     "ccontribution": ("conclusion",),
@@ -97,8 +98,8 @@ def reading_order(book, primer=None):
 
     for topic, page in chapters(primer if primer is not None else PROJECT).items():
         yield partial(pdf_page, book, page)
-        if primer is None:
-            for name in ADDENDA.get(topic, ()):
+        for name in ADDENDA.get(topic, ()):
+            if primer is None or name in book.doc.supplements:
                 yield getattr(book, name)
 
 
