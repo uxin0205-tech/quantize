@@ -172,6 +172,81 @@ def matrices(area, read):
                 near(value, median(float(v[name[7:]]) for v in group))
 
 
+def curves(read):
+    """Match every plotted trajectory to its fit, seed, integer hash and two endpoint metrics."""
+    neck = read(Y, "fusion-fit")
+    fits = read(M, "grid-fit")
+    epochs = read(M, "grid-epochs")
+    seeds = (1221, 1222, 1223)
+
+    def key(r):
+        return r["arm"], int(r["seed"])
+
+    require(
+        len(neck) == 15
+        and {key(r) for r in neck}
+        == {
+            (a, s)
+            for a in ("scale", "weight", "joint", "person", "roll")
+            for s in seeds
+        }
+        and len({r["qms"] for r in neck}) == len(neck),
+        "YOLO seeds",
+    )
+    for r in neck:
+        require(
+            int(r["steps"]) == 404
+            and int(r["parameters"]) == 7416064
+            and int(r["groups"]) == 110336
+            and int(r["codes"]) <= int(r["effective_weights"]) <= 7416064
+            and all(0 < float(r[f"holdout_nmse_{t}"]) < 1 for t in range(5)),
+            key(r),
+        )
+    arms = ("us", "uw", "uj", "df", "dm", "ds", "dt", "db", "dr")
+    curves = {(*key(r), int(r["epoch"])): r for r in epochs}
+    tags = {(*key(r), r["zone"]): r for r in fits}
+    require(
+        len(curves) == len(epochs) == 243 and len(tags) == len(fits) == 81,
+        "MambaPose trajectories",
+    )
+    require(
+        len({r["qms"] for r in fits}) == 27
+        and {key(r) for r in fits} == {(a, s) for a in arms for s in seeds},
+        "MambaPose seeds",
+    )
+    beginnings = {}
+    for (a, s, z), f in tags.items():
+        require(
+            z in {"backbone", "ss2d", "transformer"}
+            and int(f["steps"]) == 392
+            and int(f["fit"]) + int(f["check"]) == 2048,
+            a,
+            s,
+            z,
+        )
+        if a == "df":
+            require(int(f["changed_codes"]) == 0, "fixed codes", s, z)
+        for t in range(9):
+            r = curves[a, s, t]
+            require(
+                all(r[k] == f[k] for k in ("tag", "fit_sha", "check"))
+                and 0 < float(r["vector_nmse"]) < 1
+                and 0 <= float(r["changed_cell_fraction"]) <= 1,
+                a,
+                s,
+                z,
+                t,
+            )
+            if t in (0, 8):
+                part = "initial" if t == 0 else "final"
+                near(r["vector_nmse"], f[part + "_nmse"])
+                near(r["changed_cell_fraction"], f[part + "_cell_change"])
+        v = curves[a, s, 0]["vector_nmse"]
+        require(
+            beginnings.setdefault((a[0], s), v) == v, "different starting error", a, s
+        )
+
+
 def check(root, archive):
     def read(area, name):
         file = name + ".csv"
@@ -187,6 +262,7 @@ def check(root, archive):
     for area in REGIONS:
         selection(area, read)
         matrices(area, read)
+    curves(read)
     read(C, "screening")
     runpy.run_path(str(Path(__file__).with_name("guide_diagnostic.py")))["verify"](root)
     scores = {r["id"]: float(r["Pose_AP"]) for r in read(C, "AP")}
@@ -215,4 +291,6 @@ def check(root, archive):
         require(half > 0 and float(r["low95"]) <= float(r["high95"]), k)
         near(r["simultaneous_high95"], d + half)
         near(r["simultaneous_low95"], d - half)
-    print("已核對 1,629 筆開發配置、216 個矩陣、16 組單區排序和 25 項串接差值。")
+    print(
+        "已核對 1,629 筆開發配置、216 個矩陣、16 組單區排序、42 次補訓軌跡和 25 項串接差值。"
+    )

@@ -27,7 +27,15 @@ TITLES = {
 }
 JUMPS = {
     "home": ["我做了什麼", "量化入門", "讀懂分數"],
-    "yolo": ["四區分布", "骨幹決選", "逐區回看", "同為 4 位元", "串接驗證", "補訓"],
+    "yolo": [
+        "四區分布",
+        "骨幹決選",
+        "逐區回看",
+        "同為 4 位元",
+        "串接驗證",
+        "步階與換碼",
+        "補訓",
+    ],
     "mamba": [
         "四區分布",
         "狀態與初篩",
@@ -36,7 +44,8 @@ JUMPS = {
         "逐區回看",
         "同為 4 位元",
         "預測框驗證",
-        "訓練",
+        "座標與格寬",
+        "逐輪檢核",
     ],
     "system": ["一步步替換", "容量取捨", "選法驗證", "查表加法", "論文貢獻"],
 }
@@ -439,11 +448,14 @@ def extended_zip(original, project, workbook):
             if name in base and base[name] != f.read_bytes():
                 raise ValueError(("Modified original chart", name))
             base[name] = f.read_bytes()
+    base[Y + "/guide/fusion-fit.csv"] = (
+        project / Y / "data/fusion-fit.csv"
+    ).read_bytes()
     base[Y + "/guide/fusion-results.csv"] = (
         project / Y / "data/fusion-results.csv"
     ).read_bytes()
     base[M + "/guide/ochuman.csv"] = (project / M / "data/ochuman.csv").read_bytes()
-    for name in ("coordinate-scores", "grid-fit", "grid-results"):
+    for name in ("coordinate-scores", "grid-fit", "grid-epochs", "grid-results"):
         src = project / M / "data" / (name + ".csv")
         if src.exists():
             base[M + "/guide/" + src.name] = src.read_bytes()
@@ -455,7 +467,7 @@ def extended_zip(original, project, workbook):
 
 每個模型的 guide/development.csv 可固定三欄再比較第四欄。用同一模型的 method-key.csv 查欄中代碼的實作和位元，兩模型的同名字母可能表示不同操作。YOLO 依原圖和翻轉損失加權，MambaPose 依兩批標註框 AP 平均。決選排名僅在自己的容量組內有效。region-tests.csv 是單區比較，各自的 fixed 欄列出固定條件。這兩表可能共用成績，不能累加筆數。
 
-weight-regions.csv 是區域統計，weight-matrices.csv 是逐矩陣診斷，weight-histogram.csv 為 W8 組內 RMS 標準化直方圖。03-Combined/guide/screening.csv 檢查用不同誤差排列候選的結果。03-Combined/guide/path-pairs.csv 為固定權重、配對影像重抽的探索性比較。各類別的 SVG 可直接開啟。另列已完成的融合區訓練與 OCHuman 評估。
+weight-regions.csv 是區域統計，weight-matrices.csv 是逐矩陣診斷，weight-histogram.csv 為 W8 組內 RMS 標準化直方圖。03-Combined/guide/screening.csv 檢查用不同誤差排列候選的結果。03-Combined/guide/path-pairs.csv 為固定權重、配對影像重抽的探索性比較。各類別的 SVG 可直接開啟。YOLO 的 fusion-fit.csv 與 MambaPose 的 grid-epochs.csv 可重現各輪檢核圖，grid-results.csv 只放已核對的串接結果。
 
 ## 原始對照的計數範圍
 

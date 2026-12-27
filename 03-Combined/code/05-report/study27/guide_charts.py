@@ -2,7 +2,20 @@
 
 import argparse
 
-from .figures import BLUE, COLOR, INK, LIGHT, NOTE, ORANGE, box, canvas, label, line
+from .figures import (
+    BLUE,
+    COLOR,
+    INK,
+    LIGHT,
+    NOTE,
+    ORANGE,
+    box,
+    canvas,
+    fusion_fit,
+    label,
+    line,
+    pose_curve,
+)
 from .guide import PROJECT
 from .guide_diagnostic import METHODS, table
 from .guide_diagnostic import verify as verify_screening
@@ -967,6 +980,18 @@ def agreement(rows):
 
 def draw(folder=SHARE, save=write_figure):
     verify_screening(folder)
+    fits = [
+        {
+            "arm": row["arm"],
+            "curves": [[float(row[f"holdout_nmse_{i}"])] for i in range(5)],
+            "totals": {
+                k: int(row[k]) for k in ("parameters", "codes", "effective_weights")
+            },
+        }
+        for row in table(folder, Y, "fusion-fit")
+    ]
+    save(Y, "fusion-fit", fusion_fit(fits))
+    save(M, "grid-epochs", pose_curve(table(folder, M, "grid-epochs")))
     diag = table(folder, C, "screening")
     save(M, "error-ranking", cross_groups(diag))
     save(C, "screening", agreement(diag))
@@ -1000,7 +1025,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--public",
         action="store_true",
-        help="Read only the published CSVs and verify the 16 figures.",
+        help="Read only the published CSVs and verify the 18 figures.",
     )
     args = p.parse_args()
     if args.public:
@@ -1013,7 +1038,7 @@ if __name__ == "__main__":
             seen.add(path)
 
         draw(PROJECT, verify)
-        if len(seen) != 16:
+        if len(seen) != 18:
             raise ValueError("Incomplete public chart set")
         print("Reproduced", len(seen), "SVG charts from published tables")
     else:

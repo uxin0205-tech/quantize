@@ -16,14 +16,14 @@ TOPICS = {
 SITES = {"home": "", "yolo": Y, "mamba": M, "system": C}
 NAMES = {
     "home": "intro basics scores",
-    "yolo": "yweights yselect ywalk yscreen yformal yqat",
-    "mamba": "mweights mscan merrors mselect mwalk mscreen mformal mqat",
+    "yolo": "yweights yselect ywalk yscreen yformal ylearn yqat",
+    "mamba": "mweights mscan merrors mselect mwalk mscreen mformal mqat mlearn",
     "system": "cpath cbudget cproxy clut ccontribution",
 }
 ORDER = [name for group in NAMES.values() for name in group.split()]
 ADDENDA = {
     "yqat": ("fusion", "people", "repair"),
-    "mqat": ("grid", "cell", "ochuman"),
+    "mlearn": ("grid", "cell", "ochuman"),
     "cbudget": ("overview", "pairs"),
     "clut": ("hardware", "shifts", "placement"),
     "ccontribution": ("conclusion",),

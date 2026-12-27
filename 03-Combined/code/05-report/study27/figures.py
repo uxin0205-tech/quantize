@@ -1,5 +1,6 @@
 """Paper figures from frozen numeric records. Render as accessible standalone SVG."""
 
+from itertools import pairwise
 from statistics import mean
 
 from study_plots import COLOR, INK, LIGHT, NOTE, ORANGE, canvas, label
@@ -189,6 +190,100 @@ def fusion_fit(fits):
         "YOLO 融合區學到了什麼？",
         "固定 42 個矩陣、7,416,064 個權重。64 張檢核圖的等權相對特徵均方誤差，取三個種子的平均。",
         513,
+        items,
+    )
+
+
+def pose_curve(epochs):
+    """Show common-scale changes within each starting family, never mixed AP."""
+    keys = {(r["arm"], int(r["seed"]), int(r["epoch"])): r for r in epochs}
+    seeds = (1221, 1222, 1223)
+    if len(keys) != len(epochs) or set(keys) != {
+        (arm, seed, t) for arm in M_NAMES for seed in seeds for t in range(9)
+    }:
+        raise ValueError("Expected 27 complete trajectories")
+    items = []
+
+    def note(x, y, txt, c=INK, bold=False, size=17):
+        items.append(label(x, y, txt, size, "end", c, bold))
+
+    for j, (arm, name) in enumerate(M_NAMES.items()):
+        dist = arm[0] == "d"
+        tint = BLUE if dist else COLOR
+        y = 165 + j * 46 + (58 if dist else 0)
+        if j in (0, 3):
+            items.extend(
+                [
+                    box(22, y - 64, 1056, 38, tint, 0.09),
+                    label(
+                        33,
+                        y - 39,
+                        "非等距 T4 / M4 / F4" if dist else "等距 LSQ4",
+                        18,
+                        color=tint,
+                        bold=True,
+                    ),
+                ]
+            )
+            note(
+                516,
+                y - 39,
+                "8 輪變化，最高 " + ("0.016" if dist else "0.050"),
+                NOTE,
+                False,
+                16,
+            )
+            for x, txt in (
+                (623, "起點"),
+                (738, "第 1 輪"),
+                (857, "第 8 輪"),
+                (1063, "最終選格不同率"),
+            ):
+                note(x, y - 39, txt, INK, True, 16)
+
+        def avg(t, key, arm=arm):
+            return mean(float(keys[arm, s, t][key]) for s in seeds)
+
+        values = [avg(t, "vector_nmse") for t in range(9)]
+        limit = 0.016 if dist else 0.05
+        if not 0 < min(values) <= max(values) <= limit:
+            raise ValueError("Out of plot range")
+        items.extend(
+            [label(33, y + 6, name, 17, bold=True), line(278, y + 15, 511, y + 15)]
+        )
+        points = [(280 + t * 28, y + 15 - 33 * v / limit) for t, v in enumerate(values)]
+        for (x, v), (u, w) in pairwise(points):
+            items.append(line(x, v, u, w, tint, 2))
+        for t, (x, v) in enumerate(points):
+            items.append(
+                f'<circle cx="{x:.2f}" cy="{v:.2f}" r="{3.8 if t in (0, 8) else 2.5}" fill="{tint}"/>'
+            )
+        for x, t in ((623, 0), (738, 1), (857, 8)):
+            note(x, y + 6, f"{values[t]:.5f}", tint if t == 8 else INK, t == 8)
+        note(1063, y + 6, f"{100 * avg(8, 'changed_cell_fraction'):.2f}%", INK, True)
+    items.extend(
+        [
+            line(27, 625, 1073, 625),
+            label(
+                30,
+                661,
+                "由左至右為起點與第 1 至 8 輪的檢核向量誤差，越低越好。兩組縱軸均從零開始，刻度上限不同。",
+                16,
+                color=NOTE,
+            ),
+            label(
+                30,
+                691,
+                "最右欄為第 8 輪時，模型與 W8 教師選到不同位置格子的關節比例。這裡沒有使用人工關節標註。",
+                16,
+                color=NOTE,
+            ),
+        ]
+    )
+    return canvas(
+        "同樣訓練 8 輪，兩種起點的反應有何不同？",
+        "固定前三區各 4 位元、讀出 8 位元。以下為三個種子各自檢核後的平均，兩組都使用同一批次序與教師。",
+        720,
         items,
     )
 

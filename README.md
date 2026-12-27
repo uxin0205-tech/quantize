@@ -92,7 +92,7 @@
 ## 後續實驗與完成狀態
 
 <!-- study27 results -->
-YOLO 的 [15 次融合區補訓](01-YOLO/README.md)和 [14 步校正補測](03-Combined/data/1227/calibration-jobs.csv)均已核對。MambaPose 完成 [9 種訓練，各 3 次](02-MambaPose/README.md)，共 27 份整數封裝。固定 YOLO 人框的 5,000 張評分完成 **0 / 27** 次。另有 [雙模型交叉驗證](03-Combined/README.md)完成 0 / 13 次。
+YOLO 的 [15 次融合區補訓](01-YOLO/README.md)和 [14 步校正補測](03-Combined/data/1227/calibration-jobs.csv)均已核對。MambaPose 完成 [9 種訓練，各 3 次](02-MambaPose/README.md)，共 27 份整數封裝。固定 YOLO 人框的 5,000 張評分完成 **1 / 27** 次。另有 [雙模型交叉驗證](03-Combined/README.md)完成 0 / 13 次。
 
 GitHub 上的[實驗狀態](03-Combined/data/1227/status.json)為上傳時的紀錄。訓練、封裝和評分分開計步。
 <!-- end study27 results -->

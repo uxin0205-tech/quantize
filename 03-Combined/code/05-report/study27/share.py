@@ -150,6 +150,27 @@ def basic():
         raise ValueError("Incorrect starting code frequencies")
     write(SHARE / M / "data/grid-start.json", initial)
     write_figure(M, "grid-spacing", figures.spacing(initial))
+    audit_pose = OUT / "pose/audit.json"
+    if audit_pose.exists():
+        curves = []
+        for f in read(audit_pose)["fits"]:
+            signature = OUT / "pose/fits" / (f["tag"] + ".json")
+            if (
+                sha(signature) != f["fit_sha"]
+                or read(signature)["training"]["epochs"] != f["epochs"]
+            ):
+                raise ValueError(("Different fitting record", f["tag"]))
+            for epoch, metrics in enumerate(f["epochs"]):
+                curves.append(
+                    {
+                        **{k: f[k] for k in ("tag", "arm", "seed", "check", "fit_sha")},
+                        "epoch": epoch,
+                        **metrics,
+                    }
+                )
+        plot = figures.pose_curve(curves)
+        save_table(SHARE / M / "data/grid-epochs.csv", curves)
+        write_figure(M, "grid-epochs", plot)
     hardware = read(OUT / "rtl/evidence.json")
     write(DATA / "fpga.json", hardware)
     write_figure(C, "fpga", figures.hardware(hardware))
