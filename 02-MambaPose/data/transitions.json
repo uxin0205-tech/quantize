@@ -1,0 +1,16 @@
+{
+  "model": "mamba",
+  "study": "492903213d8031c8d6013cafc17946079ff67cd30d50fce58af8e378f01ef6b2",
+  "code": "96875b95d9b12c1795b08b4ec5634d02004b2a50b031cca406bd3a6d840afdb7",
+  "audit": "69f5c0d4aaed37414df1148c8ebbe45332cb90be565725dae3053c9e1b10d5d9",
+  "results": "407b53b2ebbb66008a95988dbef299c11b56626ef4dffa4dd71654ff5d2240f0",
+  "source_models": 27,
+  "cells": [
+    "center",
+    "near",
+    "limit",
+    "outward"
+  ],
+  "rows": 4050,
+  "observations": 350842320
+}

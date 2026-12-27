@@ -5,6 +5,7 @@ No images, names of people, samples of the weights, or fitted tensors are export
 All divisions here are offline descriptive statistics, outside the inference path.
 """
 
+import csv
 import math
 from contextlib import ExitStack
 from statistics import median
@@ -42,6 +43,7 @@ def decode(block, n, count):
 def calibration(source, tag, key, d):
     """Same block diagonal E[xx^T] for every candidate within one matrix."""
     h = []
+    full = []
     groups = set()
     for f in source:
         attr = "global" if tag == "s16" else "flat"
@@ -54,6 +56,7 @@ def calibration(source, tag, key, d):
         else:
             g, c, _ = raw.shape
             groups.add(g)
+            full.append(np.ldexp(raw.astype(float), -e[:, None, None]))
             k = c // d
             u = (
                 raw.reshape(g, k, d, k, d)
@@ -67,7 +70,8 @@ def calibration(source, tag, key, d):
     gram = sum(h) / len(h)
     if gram.shape[0] % g or gram.shape[-2:] != (d, d) or not np.isfinite(gram).all():
         raise ValueError(("Unexpected second moments", tag, key, d, gram.shape))
-    return g, gram
+    # MambaPose retained the complete second moment for each operator group.
+    return g, gram, (sum(full) / len(full) if full else None)
 
 
 def energy(x, g, gram):
@@ -82,7 +86,28 @@ def energy(x, g, gram):
     return max(0.0, float(np.sum((mat @ gram) * mat)))
 
 
-def add_matrix(bank, key, z, ref, cache):
+def measured_methods(bank, dest):
+    """Use every individually evaluated option, including the 3-bit controls."""
+
+    def table(name):
+        with (dest / name).open(encoding="utf-8-sig", newline="") as f:
+            return list(csv.DictReader(f))
+
+    index = {r["method"]: r["source_sha256"] for r in table("method-key.csv")}
+    by_zone = {zone: set() for zone in REGIONS[bank.tag]}
+    for r in table("region-tests.csv"):
+        method, zone = r["method"], r["zone"]
+        if not method:
+            continue
+        if bank.info(method)["sha256"] != index[method]:
+            raise ValueError(
+                ("Different quantization parameters", bank.tag, zone, method)
+            )
+        by_zone[zone].add(method)
+    return by_zone
+
+
+def add_matrix(bank, key, z, ref, cache, additional):
     tag = bank.tag
     e = bank.entries[key]
     n = math.prod(e["shape"])
@@ -120,8 +145,15 @@ def add_matrix(bank, key, z, ref, cache):
         "w8_tail_energy": float(np.square(x[tail]).sum()),
     }
     histogram = np.histogram(scaled.clip(-6, 6), bins=BINS)[0]
-    groups, H = calibration(cache, tag, key, d)
+    groups, H, full = calibration(cache, tag, key, d)
     base = energy(x, groups, H)
+    if full is not None:
+        width = full.shape[-1]
+        if full.shape != (groups, width, width) or width % d:
+            raise ValueError(("Full input layout mismatch", key))
+        full_base = energy(x.reshape(-1, width), groups, full)
+        if not np.isfinite(full_base) or full_base <= 0:
+            raise ValueError(("Invalid full input energy", key))
     if base <= 0:
         raise ValueError((name, "No signal"))
     if tag == "s16":
@@ -130,7 +162,7 @@ def add_matrix(bank, key, z, ref, cache):
         extras = ("p4", "b4", "v4", "t6", "f6", "c7", "p7") + (
             ("m4", "d4") if z == "ss2d" else ()
         )
-    methods = CODES + extras
+    methods = CODES + extras + tuple(sorted(additional - set(CODES + extras)))
     for m in methods:
         trial = decode(bank.data(m)[key], n, deployed)
         if trial.shape != x.shape:
@@ -138,6 +170,16 @@ def add_matrix(bank, key, z, ref, cache):
         delta = trial - x
         row[f"{m}_weight_pct"] = 100 * math.sqrt(float(np.square(delta).sum()) / sse)
         row[f"{m}_input_pct"] = 100 * math.sqrt(energy(delta, groups, H) / base)
+        if full is not None:
+            value = 100 * math.sqrt(
+                energy(delta.reshape(-1, width), groups, full) / full_base
+            )
+            if not np.isfinite(value) or (
+                width == d
+                and not math.isclose(value, row[f"{m}_input_pct"], abs_tol=1e-9)
+            ):
+                raise ValueError(("Inconsistent full input check", key, m))
+            row[f"{m}_full_pct"] = value
     return row, histogram
 
 
@@ -145,6 +187,7 @@ def run(tag):
     b = Bank(tag)
     site = Y if tag == "s16" else M
     dest = SHARE / site / "data"
+    methods = measured_methods(b, dest)
     base = b.root / "moments_1220"
     ref = read(base / "summary.json")
     if ref["source"] != b.origin.meta["source_sha256"] or b.origin.meta["steps"] != 24:
@@ -166,7 +209,7 @@ def run(tag):
             for k, v in b.matrices.items():
                 if v != z:
                     continue
-                r, h = add_matrix(b, k, z, ref, cache)
+                r, h = add_matrix(b, k, z, ref, cache, methods[z])
                 rows.append(r)
                 hist += h
                 books.add(tuple(int(i) for i in b.data("t4")[k]["alphabet"]))
@@ -198,7 +241,7 @@ def run(tag):
                 "t4_grid": " ".join(map(str, book)),
             }
             for k in rows[0]:
-                if k.endswith(("_weight_pct", "_input_pct")):
+                if k.endswith(("_weight_pct", "_input_pct", "_full_pct")):
                     r["median_" + k] = median(x[k] for x in rows)
             records.append(r)
             distributions.extend(

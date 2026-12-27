@@ -47,7 +47,7 @@ python3 quantize.py verify
 
 ## 重畫四區圖解與核對紀錄
 
-[四區圖解程式](05-report/study27/guide_charts.py)從各章公開的 CSV 重畫 14 張 SVG，逐一檢查與現有圖檔相同。這個檢查在記憶體中完成，不會啟動 GPU。PDF 的 20 篇圖解由首頁和三章的 README 產生，表格、圖和文字共用同一份來源。完整實驗結束後的 PDF 另含訓練與硬體分析頁。
+[四區圖解程式](05-report/study27/guide_charts.py)從各章公開的 CSV 重畫 16 張 SVG，逐一檢查與現有圖檔相同。這個檢查在記憶體中完成，不會啟動 GPU。PDF 的 22 篇圖解由首頁和三章的 README 產生，表格、圖和文字共用同一份來源。完整實驗結束後的 PDF 另含訓練與硬體分析頁。
 
 ```bash
 python3 -B quantize.py run study27.guide_charts --public
@@ -61,6 +61,7 @@ python3 -B quantize.py run study27.guide_pdf ../../.cache/guide.pdf
 | 配置、篩選、翻轉與第二次確認 | [decision_evidence.py](05-report/study27/decision_evidence.py) | 原本鎖定的逐次分數與決選紀錄 |
 | 代碼對應的操作及位元數 | [guide_methods.py](05-report/study27/guide_methods.py) | 量化配方和各組權重摘要 |
 | 216 個矩陣的近零、尾端和輸入加權誤差 | [weight_evidence.py](05-report/study27/weight_evidence.py) | 整數權重與校正時保留的輸入二階統計 |
+| 局部誤差能否找出單區實測第一名 | [guide_diagnostic.py](05-report/study27/guide_diagnostic.py) | 分區誤差表和受控單區比較，使用 `--public` 重畫時也會核對 |
 | 25 項探索性對照的逐項及共同區間 | [path_evidence.py](05-report/study27/path_evidence.py) | 固定模型在同一批影像上的配對重抽資料 |
 | 離線選一區、固定其他三區 | [guide_web.py](05-report/study27/guide_web.py) 和 [瀏覽器互動](05-report/study27/guide_interactive.html) | 各章圖表、方法表、開發配置與原始離線頁面 |
 

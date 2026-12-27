@@ -17,8 +17,8 @@ SITES = {"home": "", "yolo": Y, "mamba": M, "system": C}
 NAMES = {
     "home": "intro basics scores",
     "yolo": "yweights yselect ywalk yscreen yformal yqat",
-    "mamba": "mweights mscan mselect mwalk mscreen mformal mqat",
-    "system": "cpath cbudget clut ccontribution",
+    "mamba": "mweights mscan merrors mselect mwalk mscreen mformal mqat",
+    "system": "cpath cbudget cproxy clut ccontribution",
 }
 ORDER = [name for group in NAMES.values() for name in group.split()]
 ADDENDA = {

@@ -1,11 +1,11 @@
 """Generate the readable, method-first charts from audited public tables only."""
 
 import argparse
-import csv
-from pathlib import Path
 
 from .figures import BLUE, COLOR, INK, LIGHT, NOTE, ORANGE, box, canvas, label, line
 from .guide import PROJECT
+from .guide_diagnostic import METHODS, table
+from .guide_diagnostic import verify as verify_screening
 from .share import SHARE, C, M, Y, write_figure
 
 META = {
@@ -20,13 +20,6 @@ PAPER = "#edf5f4"
 GREY = "#f2f6f9"
 WARM = "#fff3e6"
 PURPLE = "#735383"
-METHODS = ("w4", "lsq4", "sd4", "lssd4", "f4", "t4")
-
-
-def table(folder, site, name):
-    path = Path(folder) / site / "data" / (name + ".csv")
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f))
 
 
 def fmt(v, d=3):
@@ -802,7 +795,181 @@ def scoring_map():
     )
 
 
+def ordinal(row):
+    a, b = row["winner_proxy_rank"], row["winner_proxy_rank_end"]
+    return a if a == b else a + "–" + b
+
+
+def cross_groups(rows):
+    cases = {}
+    for row in rows:
+        if row["menu"] == "all" and row["design"].startswith("w8_except_one_"):
+            cases.setdefault((row["design"][-1], row["zone"]), {})[row["proxy"]] = row
+    if len(cases) != 8:
+        raise ValueError("Incomplete W8 screens")
+    items = []
+    for x, name in [
+        (54, "位元"),
+        (246, "區域"),
+        (345, "候選數"),
+        (535, "實測第一與 AP"),
+        (688, "只看權重"),
+        (851, "計入組內"),
+        (1013, "加入跨組"),
+    ]:
+        items.append(
+            label(
+                x, 125, name, 17, "middle" if x == 54 or x > 550 else "end", NOTE, True
+            )
+        )
+    for idx, (k, v) in enumerate(cases.items()):
+        bits, part = k
+        actual = v["weight"]
+        y = 161 + idx * 46 + (12 if idx >= 4 else 0)
+        if idx == 4:
+            items.append(line(24, y - 33, 1085, y - 33, LIGHT, 1.5))
+        items.extend(
+            [
+                mid(54, y + 5, bits, 20, BLUE, True),
+                right(246, y + 5, META[M][1][REGIONS[M].index(part)], 18, INK, True),
+                right(345, y + 5, actual["options"], 18, NOTE),
+                right(417, y + 5, actual["winner"].upper(), 18, INK, True),
+                right(535, y + 5, fmt(actual["winning_score"]), 18, INK),
+            ]
+        )
+        for j, field in enumerate(("weight", "input", "full")):
+            row = v[field]
+            rank = int(row["winner_proxy_rank_end"])
+            x = 688 + j * 162
+            tone, ink = (
+                (COLOR, "white")
+                if rank == 1
+                else (PAPER, COLOR)
+                if rank <= 3
+                else (GREY, NOTE)
+            )
+            items.extend(
+                [
+                    box(x - 72, y - 21, 144, 38, tone, 1, 5),
+                    mid(x, y + 5, ordinal(row), 19, ink, rank <= 3),
+                ]
+            )
+    for j, field in enumerate(("weight", "input", "full")):
+        winners = sum(
+            int(v[field]["winner_proxy_rank_end"]) == 1 for v in cases.values()
+        )
+        items.append(
+            mid(
+                688 + j * 162,
+                y + 57,
+                f"{winners} / 8",
+                19,
+                COLOR if winners else NOTE,
+                True,
+            )
+        )
+    items.extend(
+        [
+            right(535, y + 57, "排在第一的次數", 17, INK, True),
+            line(27, y + 83, 1084, y + 83, LIGHT),
+            label(
+                28,
+                y + 115,
+                "深綠代表預測第一，淺綠代表排在前 3 名。名次範圍表示誤差相同。排名採未四捨五入的原始數值。",
+                16,
+                color=NOTE,
+            ),
+        ]
+    )
+    return canvas(
+        "先用局部誤差排序，實測第一名會排在哪裡？",
+        "MambaPose 其餘三區固定 W8。每次先按標註框 AP 找出第一名，再查看三種誤差各把它排在第幾名。",
+        y + 137,
+        items,
+    )
+
+
+def agreement(rows):
+    cases = {}
+    for row in rows:
+        if row["menu"] == "common" and row["design"] == "four_bit":
+            cases.setdefault((row["area"], row["zone"]), {})[row["proxy"]] = row
+    if len(cases) != 7:
+        raise ValueError("Missing common tests")
+    items = [
+        label(28, 127, "只換的區域", 17, color=NOTE, bold=True),
+        label(323, 127, "只看權重", 17, color=BLUE, bold=True),
+        label(602, 127, "加入組內輸入", 17, color=COLOR, bold=True),
+        right(1081, 127, "實測第一名", 17, NOTE, True),
+    ]
+    for idx, ((site, z), v) in enumerate(cases.items()):
+        y = 166 + idx * 51 + (17 if idx >= 4 else 0)
+        if idx == 4:
+            items.append(line(22, y - 36, 1086, y - 36, LIGHT, 2))
+        model, names, _ = META[site]
+        items.extend(
+            [
+                label(28, y + 6, model, 17, color=NOTE),
+                right(289, y + 6, names[REGIONS[site].index(z)], 18, INK, True),
+            ]
+        )
+        for j, field in enumerate(("weight", "input")):
+            r = v[field]
+            x = 323 + 279 * j
+            correct = int(r["correct"])
+            if int(r["pairs"]) != 15 or int(r["ties"]):
+                raise ValueError("Need to show ties")
+            tone = BLUE if not j else COLOR
+            for n in range(15):
+                items.append(
+                    box(x + 11 * n, y - 11, 8, 20, tone if n < correct else LIGHT, 1, 1)
+                )
+            items.extend(
+                [
+                    right(x + 199, y + 6, str(correct), 17, tone, True),
+                    right(x + 250, y + 6, r["picked"].upper(), 16, INK),
+                ]
+            )
+        items.append(right(1063, y + 6, r["winner"].upper(), 19, INK, True))
+    for j, field in enumerate(("weight", "input")):
+        total = sum(int(v[field]["correct"]) for v in cases.values())
+        x = 323 + 279 * j
+        items.append(
+            label(
+                x,
+                y + 59,
+                f"{total} / 105　{total / 105:.1%}",
+                20,
+                color=BLUE if not j else COLOR,
+                bold=True,
+            )
+        )
+    items.extend(
+        [
+            right(289, y + 59, "合計", 17, INK, True),
+            line(28, y + 85, 1080, y + 85, LIGHT),
+            label(
+                28,
+                y + 121,
+                "每格代表一對方法。著色表示排序和該區實測方向相同，右側是相符對數及按誤差選出的第一名。",
+                16,
+                color=NOTE,
+            ),
+        ]
+    )
+    return canvas(
+        "只看權重，和把輸入也算進去，哪個排序較接近實測？",
+        "每區比較 W4、LSQ4、SD4、LSSD4、F4、T4。六種方法兩兩比較共 15 對。各區使用自己的任務指標。",
+        y + 146,
+        items,
+    )
+
+
 def draw(folder=SHARE, save=write_figure):
+    verify_screening(folder)
+    diag = table(folder, C, "screening")
+    save(M, "error-ranking", cross_groups(diag))
+    save(C, "screening", agreement(diag))
     systems = table(PROJECT, C, "system-baseball")
     pairs = table(folder, C, "path-pairs")
     save(C, "how-it-works", map_overview())
@@ -833,7 +1000,7 @@ if __name__ == "__main__":
     p.add_argument(
         "--public",
         action="store_true",
-        help="Read only the published CSVs and verify the 14 figures.",
+        help="Read only the published CSVs and verify the 16 figures.",
     )
     args = p.parse_args()
     if args.public:
@@ -846,7 +1013,7 @@ if __name__ == "__main__":
             seen.add(path)
 
         draw(PROJECT, verify)
-        if len(seen) != 14:
+        if len(seen) != 16:
             raise ValueError("Incomplete public chart set")
         print("Reproduced", len(seen), "SVG charts from published tables")
     else:

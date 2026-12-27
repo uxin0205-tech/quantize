@@ -9,6 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from final06.overview_book import NS, export
 
+from . import guide_sheets
 from .explore import table
 from .share import DATA, SHARE, C, M, Y
 
@@ -100,6 +101,8 @@ def build(base=DATA, preview=False):
                 "arm=方法 control=對照 zone=分區 cell=起始位置 n=權重位置數 share_pct=占該區~% changed_codes_pct=換碼~% changed_values_pct=改變實際值~% both_pct=都換碼~% only_method_pct=僅本組換碼~% only_control_pct=僅對照換碼~% different_final_code_pct=最終碼不同~% closer_pct=更靠近W8~% farther_pct=更遠離W8~%",
             )
 
+        guide_sheets.orientation(add)
+        guide_sheets.selection(add, Y)
         add(
             "01 YOLO",
             "固定 6/4/6/7 MambaPose。人框 AP 與串接 Pose AP 分列。球和球棒用 BBAT，球 F1 用 MLB。空格表示本組未測。",
@@ -113,6 +116,8 @@ def build(base=DATA, preview=False):
             "after=修正後 before=修正前 metric=指標 difference=差值 lo9875=下限 hi9875=上限 lo95=95%下限 hi95=95%上限",
         )
         add_updates("01", y)
+        guide_sheets.selection(add, M)
+        guide_sheets.coordinates(add)
         add(
             "02 MambaPose",
             "相同精簡版 YOLO 人框。標註框測試用 586 張影像及 1,654 個人，與完整 5,000 張評分分開。",
@@ -132,6 +137,7 @@ def build(base=DATA, preview=False):
             "part=部位 pairs=配對數 images=影像數 people=人數 visible_left=左側可見 visible_right=右側可見 visible_vector=可見向量 visible_scale=可見尺度 visible_gain=可見增益 occluded_vector=遮擋向量 occluded_scale=遮擋尺度 occluded_gain=遮擋增益 difference=兩側增益差 low95=95%下限 high95=95%上限",
         )
         add_updates("02", m)
+        guide_sheets.paired(add)
         add(
             "03 容量分配",
             "各列保留精簡版 YOLO，改壓 M04。對照為全區 T4 YOLO 搭配 W6467，兩邊總容量均在 18 至 19 MB。19 個舊方法和 9 個新方法分開校正。",
@@ -288,6 +294,35 @@ def generate(path=BOOK, base=DATA, preview=False):
     picks = [row for row in PICKS if row[1] in data["runs"]]
     if not preview and len(picks) != len(PICKS):
         raise ValueError("Missing reference")
+    render(path, data, tabs, notes, picks)
+
+
+def primer(path, project):
+    data, tabs, notes = guide_sheets.primer(project)
+    picks = [row for row in PICKS if row[1] in data["runs"]]
+    render(path, data, tabs, notes, picks)
+
+
+def worksheet(payload, name):
+    # The shared XML writer has a historical run number in every title.
+    title = "整數量化　／　" if name == "總覽" else "回到總覽　／　"
+    text = payload.decode("utf-8").replace("06    /    ", title, 1)
+    if name != "總覽":
+        text = text.replace(
+            "</mergeCells>",
+            '</mergeCells><hyperlinks><hyperlink ref="A1" location="&apos;總覽&apos;!A1" tooltip="回到總覽"/></hyperlinks>',
+        )
+    if name in ("分區和方法", "方法代碼") or name.endswith("初篩"):
+        header, body = text.split('</row><row r="4"', 1)
+        text = header + '</row><row r="4"' + body.replace('ht="21"', 'ht="46"')
+    if name.startswith("01 "):
+        text = text.replace("FF12665E", "FF195C95", 1)
+    if name.startswith("02 "):
+        text = text.replace("FF12665E", "FF79558A", 1)
+    return text.encode("utf-8")
+
+
+def render(path, data, tabs, notes, picks):
     with TemporaryDirectory() as d:
         file = Path(d) / "book.xlsx"
         export(
@@ -300,8 +335,16 @@ def generate(path=BOOK, base=DATA, preview=False):
         )
         path.parent.mkdir(parents=True, exist_ok=True)
         with ZipFile(file) as src, ZipFile(path, "w") as out:
+            labels = {
+                f"xl/worksheets/sheet{i}.xml": title
+                for i, title in enumerate(("總覽", *tabs), 1)
+            }
             for name in src.namelist():
                 payload = src.read(name)
+                if name in labels:
+                    payload = worksheet(payload, labels[name])
+                if name == "xl/styles.xml":
+                    payload = payload.replace(b'wrapText="0"', b'wrapText="1"')
                 ET.fromstring(payload)
                 i = ZipInfo(name, (2026, 12, 27, 0, 0, 0))
                 out.writestr(i, payload, compress_type=ZIP_DEFLATED)
@@ -313,6 +356,9 @@ def generate(path=BOOK, base=DATA, preview=False):
             raise ValueError("Missing links")
         for i, tab in enumerate(tabs.values(), 2):
             xml = ET.fromstring(z.read(f"xl/worksheets/sheet{i}.xml"))
+            back = xml.find(f".//{{{NS}}}hyperlink")
+            if back is None or back.attrib["location"] != "'總覽'!A1":
+                raise ValueError("Missing workbook navigation")
             if len(xml.findall(f".//{{{NS}}}row")) != len(tab["rows"]) + 3:
                 raise ValueError("Worksheet size mismatch")
     print("Workbook", len(tabs) + 1, "sheets", path.stat().st_size, "bytes")

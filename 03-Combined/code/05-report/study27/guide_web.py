@@ -8,13 +8,15 @@ import io
 import json
 from html import escape
 from pathlib import Path
+from statistics import mean
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from bs4 import BeautifulSoup
 
 from final06.protocol import ROOT
 
-from .guide import NAMES, PROJECT, SITES, chapters
+from .guide import NAMES, ORDER, PROJECT, SITES, chapters
+from .guide_sheets import training
 from .share import C, M, Y
 
 TITLES = {
@@ -29,13 +31,14 @@ JUMPS = {
     "mamba": [
         "四區分布",
         "狀態與初篩",
+        "輸入誤差",
         "容量決選",
         "逐區回看",
         "同為 4 位元",
         "預測框驗證",
         "訓練",
     ],
-    "system": ["一步步替換", "容量取捨", "查表加法", "論文貢獻"],
+    "system": ["一步步替換", "容量取捨", "選法驗證", "查表加法", "論文貢獻"],
 }
 NEXT = {
     "home": ("yolo", "01　到 YOLO 看骨幹和融合區怎麼選"),
@@ -222,6 +225,49 @@ def parts(dom, markup):
         dom.append(tag.extract())
 
 
+def progress(rows, read):
+    """Show partial individual scores with no unpaired averages or selection."""
+
+    def fmt(value):
+        return "—" if value is None else f"{value:.3f}"
+
+    completed = sum(r["AP"] is not None for r in rows)
+    html = [
+        '<div class="lesson-progress lesson" tabindex="-1" id="pose-progress">',
+        "<h2>9 種 4 位元補訓，接回 YOLO 後的成績如何？</h2>",
+        '<p class="lesson-lead">27 次訓練與整數封裝都已完成。每次固定讀出 W8，更新前三區 392 步。表內的三個種子使用相同的 10,750 個 YOLO 人框，按 5,000 張 COCO 影像重算 Pose AP。這份報告已核對 <strong>'
+        + str(completed)
+        + " / 27</strong> 次串接。</p>",
+        '<div class="wrap" tabindex="0" role="region" aria-label="補訓與串接評分"><table><thead><tr>',
+        "".join(
+            '<th scope="col">' + t + "</th>"
+            for t in ("訓練設定", "1221", "1222", "1223", "串接平均", "標註框平均")
+        ),
+        "</tr></thead><tbody>",
+    ]
+    for i in range(0, len(rows), 3):
+        group = rows[i : i + 3]
+        values = [r["AP"] for r in group]
+        avg = mean(values) if None not in values else None
+        gt = mean(float(r["confirmation_AP"]) for r in group)
+        html.append(
+            "<tr><td>"
+            + escape(group[0]["method"])
+            + "</td>"
+            + "".join("<td>" + fmt(v) + "</td>" for v in [*values, avg, gt])
+            + "</tr>"
+        )
+    html += [
+        "</tbody></table></div>",
+        '<p class="takeaway">前三列從 LSQ4 的 66.653 開始，後六列從 T4 / M4 / F4 的 70.214 開始。破折號代表本份資料尚無完整評分。最右欄使用人工標註的 1,654 個人框，未經 YOLO，請分開判讀。</p>',
+        "<p>「只學步階」移動了量化邊界，可能連整數碼也改變。「固定碼值」把原來的整數碼鎖住，只調整倍率。即使兩者都只更新步階，限制與起點也不同。</p>",
+        '<div class="study-figure" tabindex="0"><img src="'
+        + data_uri(read(M + "/updates.svg"), "image/svg+xml")
+        + '" alt="每區碼值及步階變化的比例"></div></div>',
+    ]
+    return "".join(html)
+
+
 def decorate(dom, doc=None, project=PROJECT):
     # Keep all previously published filters, matched trials and raw evidence reachable.
     done = doc is not None
@@ -253,6 +299,7 @@ def decorate(dom, doc=None, project=PROJECT):
         )
 
     guide = chapters(project)
+    fits = training(project) if not done else []
     for tab, site in SITES.items():
         sec = dom.select_one("#" + tab)
         if tab == "home":
@@ -286,6 +333,10 @@ def decorate(dom, doc=None, project=PROJECT):
                 0,
                 f'<button type="button" class="jump-lab" data-guide-scroll="try-{tab}">試換一區</button>',
             )
+        if tab == "mamba" and fits:
+            shortcuts.append(
+                '<button type="button" data-guide-scroll="pose-progress">已完成的補訓</button>'
+            )
         caption = (
             EXTRA[tab]
             if not done
@@ -308,6 +359,8 @@ def decorate(dom, doc=None, project=PROJECT):
                 sec.select_one("#lesson-intro h2").decompose()
             if k in ("ywalk", "mwalk"):
                 parts(sec, controls(site, data(site), data(site, "method-key")))
+        if tab == "mamba" and fits:
+            parts(sec, progress(fits, payload))
         if tab == "home":
             parts(sec, '<div class="guide-route">' + shortcuts[-1] + "</div>")
         next_id, next_title = NEXT[tab]
@@ -339,12 +392,15 @@ def decorate(dom, doc=None, project=PROJECT):
             ext.append(node)
         sec.append(ext)
     dom.body.append(source.find("script", id="region-controller").extract())
-    if len(dom.select(".lesson")) != 20 or len(dom.select(".guide-lab")) != 2:
+    if (
+        len(dom.select(".lesson[id^=lesson-]")) != len(ORDER)
+        or len(dom.select(".guide-lab")) != 2
+    ):
         raise ValueError("Missing guide pages")
     return dom
 
 
-def extended_zip(original, project):
+def extended_zip(original, project, workbook):
     """Distribute the unchanged fixed COCO comparison and the added explanatory tables."""
     buf = io.BytesIO()
     with ZipFile(io.BytesIO(original)) as old:
@@ -372,7 +428,7 @@ def extended_zip(original, project):
                 "weight-histogram",
             ]
             if site != C
-            else ["path-pairs", "system-baseball"]
+            else ["path-pairs", "system-baseball", "screening"]
         )
         for k in needed:
             base[f"{site}/guide/{k}.csv"] = (
@@ -387,12 +443,19 @@ def extended_zip(original, project):
         project / Y / "data/fusion-results.csv"
     ).read_bytes()
     base[M + "/guide/ochuman.csv"] = (project / M / "data/ochuman.csv").read_bytes()
+    for name in ("coordinate-scores", "grid-fit", "grid-results"):
+        src = project / M / "data" / (name + ".csv")
+        if src.exists():
+            base[M + "/guide/" + src.name] = src.read_bytes()
+    base["study.xlsx"] = workbook
     base["README.md"] = (
         """# 四區量化與完整串接
 
+先開 study.xlsx。可按總覽中的表名跳轉，再用左上標題返回。分區和方法整理兩個模型，初篩與決選分頁列出，串接成績另列 68 組及原系統。
+
 每個模型的 guide/development.csv 可固定三欄再比較第四欄。用同一模型的 method-key.csv 查欄中代碼的實作和位元，兩模型的同名字母可能表示不同操作。YOLO 依原圖和翻轉損失加權，MambaPose 依兩批標註框 AP 平均。決選排名僅在自己的容量組內有效。region-tests.csv 是單區比較，各自的 fixed 欄列出固定條件。這兩表可能共用成績，不能累加筆數。
 
-weight-regions.csv 是區域統計，weight-matrices.csv 是逐矩陣診斷，weight-histogram.csv 為 W8 組內 RMS 標準化直方圖。03-Combined/guide/path-pairs.csv 為固定權重、配對影像重抽的探索性比較。各類別的 SVG 可直接開啟。另列已完成的融合區訓練與 OCHuman 評估。
+weight-regions.csv 是區域統計，weight-matrices.csv 是逐矩陣診斷，weight-histogram.csv 為 W8 組內 RMS 標準化直方圖。03-Combined/guide/screening.csv 檢查用不同誤差排列候選的結果。03-Combined/guide/path-pairs.csv 為固定權重、配對影像重抽的探索性比較。各類別的 SVG 可直接開啟。另列已完成的融合區訓練與 OCHuman 評估。
 
 ## 原始對照的計數範圍
 
@@ -411,10 +474,16 @@ weight-regions.csv 是區域統計，weight-matrices.csv 是逐矩陣診斷，we
 
 
 def interim(source, pdf, dest, project=PROJECT):
+    from .workbook import primer
+
+    dest.mkdir(parents=True, exist_ok=True)
+    excel = dest / "study.xlsx"
+    primer(excel, project)
+    xlsx = excel.read_bytes()
     dom = BeautifulSoup(source.read_text(encoding="utf-8"), "html.parser")
     raw = dom.select_one('a[download$=".zip"]')
     archive = extended_zip(
-        base64.b64decode(raw["href"].split(",")[1], validate=True), project
+        base64.b64decode(raw["href"].split(",")[1], validate=True), project, xlsx
     )
     raw["href"] = data_uri(archive, "application/zip")
     raw["download"] = "study.zip"
@@ -423,12 +492,20 @@ def interim(source, pdf, dest, project=PROJECT):
     p["href"] = data_uri(pdf.read_bytes(), "application/pdf")
     p["download"] = "summary.pdf"
     p.string = "下載四區圖解 PDF"
+    x = dom.new_tag(
+        "a",
+        href=data_uri(
+            xlsx, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        ),
+        download="study.xlsx",
+    )
+    x.string = "下載四區篩選 Excel"
+    p.insert_after(x)
     dom.select_one("article header span").string = "從量化入門到實測驗證"
     dom.select_one("footer span").string = "可離線閱讀　·　工作紀錄只計已核對的實驗"
     dom.select_one('nav a[href="#queue"]').contents[-1].replace_with("實驗紀錄")
     dom.select_one("#queue h1").string = "原始對照的工作與核對紀錄"
     decorate(dom, None, project)
-    dest.mkdir(parents=True, exist_ok=True)
     (dest / "index.html").write_text(str(dom), encoding="utf-8")
     (dest / "study.zip").write_bytes(archive)
     print(

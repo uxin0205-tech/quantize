@@ -3,7 +3,9 @@
 import csv
 import io
 import math
+import runpy
 from collections import Counter, defaultdict
+from pathlib import Path
 from statistics import mean, median
 
 Y, M, C = "01-YOLO", "02-MambaPose", "03-Combined"
@@ -185,6 +187,8 @@ def check(root, archive):
     for area in REGIONS:
         selection(area, read)
         matrices(area, read)
+    read(C, "screening")
+    runpy.run_path(str(Path(__file__).with_name("guide_diagnostic.py")))["verify"](root)
     scores = {r["id"]: float(r["Pose_AP"]) for r in read(C, "AP")}
     pairs = read(C, "path-pairs")
     counts = Counter(r["family"] for r in pairs)
@@ -211,4 +215,4 @@ def check(root, archive):
         require(half > 0 and float(r["low95"]) <= float(r["high95"]), k)
         near(r["simultaneous_high95"], d + half)
         near(r["simultaneous_low95"], d - half)
-    print("已核對 1,629 筆開發配置、216 個矩陣、單區實驗排名和 25 項串接差值。")
+    print("已核對 1,629 筆開發配置、216 個矩陣、16 組單區排序和 25 項串接差值。")

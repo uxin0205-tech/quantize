@@ -384,7 +384,7 @@ def verify_publication():
     data = BOOK / "data"
     summary = json.loads((data / "snapshot.json").read_bytes())
     page = (ROOT / "index.html").read_bytes()
-    for path in (data / "study.zip", BOOK / "summary.pdf"):
+    for path in (data / "study.zip", BOOK / "summary.pdf", BOOK / "study.xlsx"):
         if base64.b64encode(path.read_bytes()) not in page:
             raise ValueError(f"下載檔與網頁內容不一致 {path.name}")
     with zipfile.ZipFile(data / "study.zip") as archive:
@@ -398,6 +398,8 @@ def verify_publication():
             archive.namelist()
         ):
             raise ValueError("資料包清單不完整")
+        if archive.read("study.xlsx") != (BOOK / "study.xlsx").read_bytes():
+            raise ValueError("資料包內的工作簿與網頁下載不符")
         guide = BOOK / "code/05-report/study27/verify_guide.py"
         runpy.run_path(str(guide))["check"](ROOT, archive)
         for name in ("AP", "QAT", "effects"):

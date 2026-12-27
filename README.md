@@ -1,7 +1,7 @@
 # YOLO × MambaPose 如何做四區整數量化
 
 <!-- study27 files -->
-[**看圖解 PDF**](03-Combined/summary.pdf) · [下載後離線試換一區](index.html) · [主要訓練對照](03-Combined/data/QAT.csv) · [實驗資料包](03-Combined/data/study.zip)
+[**看圖解 PDF**](03-Combined/summary.pdf) · [下載後離線試換一區](index.html) · [四區篩選 Excel](03-Combined/study.xlsx) · [主要訓練對照](03-Combined/data/QAT.csv) · [實驗資料包](03-Combined/data/study.zip)
 <!-- end study27 files -->
 
 [**01　YOLO 怎麼選骨幹、融合區與兩個輸出頭**](01-YOLO/)　→　[**02　MambaPose 怎麼分開測 SS2D 與 Transformer**](02-MambaPose/)　→　[**03　兩個模型接起來值不值得**](03-Combined/)
@@ -23,7 +23,7 @@
 
 ### 這次重讀紀錄又補了什麼？
 
-核對 YOLO 的 449 筆和 MambaPose 的 1,180 筆開發配置，從整數檔重算 216 個矩陣的分布與局部誤差，並重做串接的影像配對比較。這些是對既有實驗的分析，配置筆數包含共用權重的紀錄。
+核對 YOLO 的 449 筆和 MambaPose 的 1,180 筆開發配置，從整數檔重算 216 個矩陣的分布與局部誤差。再用 16 組單區實驗檢查能否靠誤差選到第一名，並重做串接的影像配對比較。這些是對既有實驗的分析，配置筆數包含共用權重的紀錄。
 
 > 實際搜尋保留多個候選再組合。下文逐區解說時，每一欄都標出固定條件。只有完整配置通過的測試，才能算該組合的成績。
 <!-- /guide -->
@@ -85,12 +85,16 @@
 | [02　MambaPose](02-MambaPose/) | 三個單區第一名合在一起，為什麼輸給三區 T4？ | [固定條件](02-MambaPose/data/region-tests.csv) · [SS2D 的兩批資料](02-MambaPose/figures/selection.svg) |
 | [03　一起評估](03-Combined/) | 換同一個姿態模型，為什麼兩個 YOLO 的結果方向相反？ | [配對圖](03-Combined/figures/paired-path.svg) · [查表怎麼省 31.53%](03-Combined/figures/lookup.svg) |
 
-**想自己試換一區**，下載 [index.html](index.html) 後在瀏覽器開啟。進入 YOLO 或 MambaPose，選一區看候選，再把其中一個設為新起點。表中只顯示實際測過的配置。
+**想自己試換一區**，下載 [index.html](index.html) 後在瀏覽器開啟。進入 YOLO 或 MambaPose，選一區看候選，再把其中一個設為新起點。表中只顯示實際測過的配置。也可以在 [Excel 總覽](03-Combined/study.xlsx)點「分區和方法」看八個區域，再到「初篩」或「決選」固定三欄。用「選法驗證」回看權重誤差能否預測任務排名。點每張表左上的標題就能回到總覽。
+
+**想知道為什麼要測這些方法**，先看[同樣六個候選的排序](03-Combined/figures/screening.svg)，再看[候選最多擴至 21 個時的結果](02-MambaPose/figures/error-ranking.svg)。兩張圖共用既有紀錄，示範輸入特徵能幫什麼忙、哪些選擇仍要實測。
 
 ## 後續實驗與完成狀態
 
 <!-- study27 results -->
-YOLO 已完成 [5 種融合區 QAT 各 3 次](01-YOLO/README.md)及 [14 步校正補測](03-Combined/data/1227/calibration-jobs.csv)。MambaPose 的 [9 種等位元 QAT](02-MambaPose/code/08-grid-qat/) 另列訓練、封裝與串接評分。兩個模型各自確認後，再做交叉驗證。詳見[進度紀錄](03-Combined/data/1227/status.json)。
+YOLO 的 [15 次融合區補訓](01-YOLO/README.md)和 [14 步校正補測](03-Combined/data/1227/calibration-jobs.csv)均已核對。MambaPose 完成 [9 種訓練，各 3 次](02-MambaPose/README.md)，共 27 份整數封裝。固定 YOLO 人框的 5,000 張評分完成 **0 / 27** 次。另有 [雙模型交叉驗證](03-Combined/README.md)完成 0 / 13 次。
+
+GitHub 上的[實驗狀態](03-Combined/data/1227/status.json)為上傳時的紀錄。訓練、封裝和評分分開計步。
 <!-- end study27 results -->
 
 ## 論文、資料與程式

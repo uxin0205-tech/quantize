@@ -163,7 +163,7 @@ system 6080a77，COCO val2017 全部 5,000 張。以原系統 Pose AP 70.941 為
 ## 建議閱讀順序
 
 - 從 YOLO 和 MambaPose 各自的 1227/development.csv 固定三個分區、切換第四區。同模型的 method-key.csv 解釋代碼與實際位元。region-tests.csv 保留不同起點的單區比較，請依 design、zone、fixed 分組查看。
-- weight-matrices.csv 和 weight-regions.csv 記錄 216 個矩陣與分區統計。weight-histogram.csv 是組內 RMS 標準化直方圖。03-Combined/checks/path-pairs.csv 另列固定模型的 25 項探索性配對對照。
+- weight-matrices.csv 和 weight-regions.csv 記錄 216 個矩陣與分區統計。weight-histogram.csv 是組內 RMS 標準化直方圖。03-Combined/checks/screening.csv 是不同誤差與單區實測排序的比對。03-Combined/checks/path-pairs.csv 另列固定模型的 25 項探索性配對對照。
 - 03-Combined/checks/AP.csv 有 {summary["unique_pose_evaluations"]} 筆 COCO 評分，含原系統、固定原版人框兩筆與整數串接。QAT.csv 有 {summary["training_rows"]} 筆主要訓練。舊版第一階段的三份同名表保存在 stage1/checks，請勿重複相加。
 - 03-Combined/1227/systems.csv 提供模型位元、大小、各指標與檔案摘要。families.csv 將三種子實驗取平均。pairs.csv 的 24 個位置共用 20 個不同配對。03-Combined/audit/pairwise.csv 只列上三角，反向比較時差值改號、區間取負並對調端點。
 - 03-Combined/1227/contrasts.csv 的 primary 欄標記 12 個主要比較。draw_column 是 audit/paired-draws.csv 的同名欄，0 為原始差值，其餘 10,000 列為按影像配對重抽的結果。交互作用依兩次替換的差中之差計算。影像區間不涵蓋重訓變異。
