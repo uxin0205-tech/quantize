@@ -14,7 +14,19 @@
 
 ![68 組串接模型的姿態精度、權重大小與吞吐量](03-Combined/figures/comparison.png)
 
-## 1227 研究結果
+## 1227 後續研究進行中
+
+先固定 [215 個步驟](03-Combined/data/1227/jobs.csv)和[各項主要比較](03-Combined/data/1227/plan.json)，依序評估下列問題。前一階段的 PDF 與離線報告保留當時的版本。新增訓練、封裝與評分分開計步，215 步中有 42 次正式 QAT。
+
+| 分類 | 研究問題 | 目前可讀的資料 |
+|---|---|---|
+| YOLO | 只調步階、只調權重、兩者一起學，或額外按人物位置加權，哪一種比較好？ | [5 種方法 × 3 個種子](01-YOLO/code/05-fusion-qat/)已完成訓練和封裝。[檢核誤差與實際整數碼變動](01-YOLO/figures/fusion-fit.svg) |
+| MambaPose | SS2D 和 Transformer 需要不同的更新幅度嗎？遮擋時，人體尺度監督有用嗎？ | [9 種同位元對照](02-MambaPose/code/08-grid-qat/)及 [OCHuman 外部測試](02-MambaPose/code/05-evaluation/ochuman/)的設計已固定。 |
+| 兩者串接 | 同時換兩個模型的效果能相加嗎？差值查表需要多少 FPGA 資源？ | [模型交叉實驗](03-Combined/code/02-comparisons/combination.py)已規劃。[4 種查表電路](03-Combined/code/03-lookup-tables/fpga/)已通過逐值驗證。 |
+
+本機執行 `python3 quantize.py status` 可讀目前處理到哪一步。GitHub 上的[進度紀錄](03-Combined/data/1227/status.json)反映上傳當時的狀態。
+
+## 1227 第一階段結果
 
 主佇列共 164 步，執行 116 步、沿用 48 步。另完成 20 步追加驗證。重算 [124 筆串接 Pose AP](03-Combined/data/AP.csv)，涵蓋原版、模型比較、訓練與控制組。以下差值均為 AP 點數。
 
@@ -25,7 +37,7 @@
 | 同時修改兩個模型有效嗎？ | 12 次交叉評分，兩項監督同時更換提高 0.060，交互作用 −0.045。 | 仍無法確認兩個方法會互相增強。 |
 | INT16 基準加 INT8 差值省多少？ | 25 張表中 9 張適合壓縮。含標頭從 212,418 B 減到 145,443 B。 | 查表省 31.53%，10,639 個人框與 180,863 組關節輸出一致。原始權重大小不變，GPU 未加速。 |
 
-測試方法和信賴區間見[論文方法](03-Combined/methods.md)及[創新與消融](03-Combined/innovation/)。完整 LSQ 聯合訓練與獨立資料驗證另行研究。
+測試方法和信賴區間見[論文方法](03-Combined/methods.md)及[創新與消融](03-Combined/innovation/)。後續研究沿用相同的 06 組模型與評分方式。
 
 ## 怎麼看完整報告
 

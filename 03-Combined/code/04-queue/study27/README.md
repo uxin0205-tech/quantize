@@ -1,0 +1,72 @@
+# 1227 後續實驗與重現順序
+
+[回到程式目錄](../../README.md) · [研究設計與來源摘要](../../../data/1227/plan.json) · [每一步的狀態](../../../data/1227/jobs.csv)
+
+`catalog.py` 列出每個步驟及預期輸出，只讀取進度和驗證結果。各階段由前景程序依序執行，每次處理一個工作。研究清單共有 215 步，涵蓋 15 次 YOLO 和 27 次 MambaPose 正式訓練。其餘步驟包括短測、挑學習率、封裝、偵測、裁切及評分。CPU 的重抽統計和 FPGA 電路驗證另計。
+
+| 工作 | 步數 | 驗證重點 |
+|---|---:|---|
+| YOLO | 30 | 5 個方法 × 3 個種子，每組訓練及封裝 |
+| COCO 串接 | 45 | 15 組各自重新偵測、裁切及估計姿態 |
+| 球與球棒 | 16 | 先重現 LSQ4，再驗證 15 組融合區權重 |
+| OCHuman | 28 | 3 組偵測及裁切，22 組姿態，包括標註框診斷 |
+| MambaPose 短測 | 1 | 5 個模式的整數輸出、梯度及記憶體 |
+| MambaPose | 55 | 1 次學習率比較，9 個方法 × 3 個種子，各自訓練及封裝 |
+| 固定人框 | 27 | 相同精簡版 YOLO 輸入，各重跑一次完整 COCO 驗證 |
+| 兩者串接 | 13 | 2 組交叉實驗，共 20 個不同配對，7 個有既有分數 |
+
+## 執行前
+
+只查進度可在專案根目錄執行 `python3 quantize.py status`。執行下列實驗另外需要前一階段的 06 組權重庫、訓練樣本快取、COCO、BBAT、MLB、指定 OCHuman 鏡像、system 工作樹及兩個虛擬環境。資料集及模型保留在本機，公開版提供程式、對照表、設定、資料摘要及結果，不含資料集或權重。新工作區可先依[建立工作區](../../README.md)執行 `python3 quantize.py prepare`。
+
+以下指令都在 `.work/quantize/` 內依序執行。先核對 `nvidia-smi`，使用本機單張 GPU 的設定。`control.py` 僅於 2 次間隔 10 秒的查詢均通過時啟動 GPU 工作。每次執行設定 8,192 MiB 的 PyTorch 配置器上限，另有 CUDA 及驅動程式開銷。執行中每隔 20 秒檢查，若發現其他計算工作或可用顯存低於 16 GiB，會停止自己的子程序。這是共用主機的保護措施，仍可能有短暫競爭。
+
+## 1　YOLO 與資料核對
+
+```bash
+python3 -B -m study27.plan
+python3 -B -m study27.control yolo neck capture
+python3 -B -m study27.control yolo neck tune
+python3 -B -m study27.batch train
+CUDA_VISIBLE_DEVICES="" ../yolo/.venv/bin/python -B -m study27.inspect_fit
+CUDA_VISIBLE_DEVICES="" ../yolo/.venv/bin/python -B -c 'from study27.baseball import audit; audit()'
+CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.holdout
+CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.external crop gt
+python3 -B -m study27.catalog --register
+python3 -B -m study27.batch score
+python3 -B -m study27.baseball
+```
+
+清單雜湊鎖定各項比較。若已有同名工作，先看每步是否完成及輸入是否改動。重跑同一階段會核對已完成步驟並保留通過驗證的輸出。輸入或程式版本不相符會停止，避免拿不同版本的成績拼在一起。
+
+## 2　外部驗證、MambaPose 與串接
+
+```bash
+python3 -B -m study27.outer
+CUDA_VISIBLE_DEVICES="" ../mambapose/.venv/bin/python -B -m study27.check_pose_grid
+python3 -B -m study27.control mambapose pose_fit probe
+python3 -B -m study27.pose_queue train
+python3 -B -m study27.pose_queue score
+python3 -B -m study27.combination
+python3 -B -m study27.catalog --final
+```
+
+## 3　統計及圖表
+
+使用原本的 COCO 和 OKS 評分，按影像進行 10,000 次配對重抽。每次都重新計算 AP，再取三個固定種子的差值平均。每一個種子沿用相同抽樣。若只想檢查進行中的評分，可在 `study27.estimate yolo` 或 `study27.estimate mamba` 加入 `--partial`，此時不輸出完整差值結論。
+
+```bash
+export CUDA_VISIBLE_DEVICES=""
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+../mambapose/.venv/bin/python -B -m study27.estimate yolo
+../mambapose/.venv/bin/python -B -m study27.person_results
+../mambapose/.venv/bin/python -B -m study27.person_results --baseball
+../mambapose/.venv/bin/python -B -m study27.external_results
+../mambapose/.venv/bin/python -B -m study27.estimate mamba
+../mambapose/.venv/bin/python -B -m study27.paired_results
+../mambapose/.venv/bin/python -B -m study27.rom_binding reference
+../mambapose/.venv/bin/python -B -m study27.rom_binding yolo
+../mambapose/.venv/bin/python -B -m study27.rom_binding mamba
+```
+
+查表電路的執行順序另見 [FPGA 驗證](../../03-lookup-tables/fpga/README.md)。完成對應查表量測及模型核對後，`python3 -B -m study27.share` 可將方法、進度與已核對的摘要輸出至 `runs/final06/study27/share/`。

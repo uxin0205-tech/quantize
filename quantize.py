@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parent
 BOOK = ROOT / "03-Combined"
 WORK = ROOT / ".work/quantize"
 QUEUE = Path("runs/final06/thesis/review/04-main/queue.json")
+STUDY = WORK / "runs/final06/study27"
+RECORDS = BOOK / "data/1227"
 
 
 def paths():
@@ -41,6 +43,57 @@ def verify():
             raise ValueError(f"與程式清單不符，請檢查 {v['source']}")
     print(f"已核對 {len(records)} 個程式與研究檔案。")
     verify_publication()
+    verify_study(records)
+
+
+def study_snapshot():
+    plan = json.loads((RECORDS / "plan.json").read_bytes())
+    status = json.loads((RECORDS / "status.json").read_bytes())
+    with (RECORDS / "jobs.csv").open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    return plan, status, rows
+
+
+def verify_study(records):
+    plan, snapshot, rows = study_snapshot()
+    paths_by_id = {r["runtime"]: r["sha256"] for r in records}
+    if (
+        snapshot["plan_sha256"] != checksum(RECORDS / "plan.json")
+        or snapshot["jobs_sha256"] != checksum(RECORDS / "jobs.csv")
+        or plan["jobs"] != snapshot["total"]
+        or [int(r["id"]) for r in rows] != list(range(1, plan["jobs"] + 1))
+        or Counter(r["phase"] for r in rows)
+        != {s["id"]: s["steps"] for s in plan["stages"]}
+        or Counter(r["status"] for r in rows) != snapshot["counts"]
+        or snapshot["complete"] != all(r["status"] == "done" for r in rows)
+        or any(r["status"] == "done" and len(r["sha256"]) != 64 for r in rows)
+        or any(paths_by_id["study27/" + k] != v for k, v in plan["protocols"].items())
+    ):
+        raise ValueError("1227 研究步驟或比較設計與封存紀錄不一致")
+    for entry in plan["studies"].values():
+        blob = (json.dumps(entry["data"], ensure_ascii=False, indent=2) + "\n").encode()
+        if hashlib.sha256(blob).hexdigest() != entry["sha256"]:
+            raise ValueError("研究設計原始記錄已變更")
+    rom = json.loads((RECORDS / "fpga.json").read_bytes())
+    tables = rom["tables"]
+    if (
+        len(tables) != 25
+        or sum(bool(v["stride"]) for v in tables) != 9
+        or sum(v["stored"] for v in tables) != 145443
+        or sum(v["raw"] for v in tables) != 212418
+        or sum(v["entries"] for v in tables) != 105143
+        or len(rom["implementations"]) != 4
+        or any(
+            r["test"]["unique"] != 105143
+            or not r["clocked"]["met"]
+            or r["bram36"] + r["bram18"] / 2 != r["bram_equiv"]
+            for r in rom["implementations"]
+        )
+    ):
+        raise ValueError("查表容量或 FPGA 資源核對失敗")
+    print(
+        f"1227 研究設計與 {len(rows)} 步紀錄已核對，完成 {snapshot['counts'].get('done', 0)} 步。"
+    )
 
 
 def verify_publication():
@@ -148,8 +201,49 @@ def status():
         with (BOOK / "data/followup.csv").open(encoding="utf-8-sig") as f:
             followup = list(csv.DictReader(f))
     else:
-        return
-    print(f"追加驗證　{sum(j['status'] == 'done' for j in followup)} / {len(followup)}")
+        followup = []
+    if followup:
+        print(
+            f"追加驗證　{sum(j['status'] == 'done' for j in followup)} / {len(followup)}"
+        )
+    study_status()
+
+
+def study_status():
+    plan, archived, rows = study_snapshot()
+    live = (STUDY / "itinerary.json").is_file()
+    if live and checksum(STUDY / "itinerary.json") != plan["itinerary"]:
+        print("本機研究清單不同，以下顯示上傳版紀錄。")
+        live = False
+    stamp = "本機" if live else f"上傳版 {archived['updated']}"
+    print(f"\n1227 後續研究　{stamp}")
+    total = 0
+    for stage in plan["stages"]:
+        phase = stage["id"]
+        jobs = [r for r in rows if r["phase"] == phase]
+        path = STUDY / (phase + "-queue.json")
+        if live and path.is_file():
+            jobs = json.loads(path.read_bytes())["jobs"]
+            if len(jobs) != stage["steps"]:
+                raise ValueError(f"本機 {phase} 工作數不符")
+        elif live:
+            status = "planned"
+            if phase == "probe":
+                if (STUDY / "pose/probe.json").is_file():
+                    status = "done"
+                elif (p := STUDY / "tasks/pose_fit-probe.json").is_file():
+                    status = json.loads(p.read_bytes())["attempts"][-1]["state"]
+            jobs = [{**r, "status": status} for r in jobs]
+        n = sum(r["status"] == "done" for r in jobs)
+        total += n
+        print(f"  {stage['title']}　{n} / {stage['steps']}")
+        for item in jobs:
+            flag = item["status"]
+            if flag in {"running", "interrupted", "failed", "blocked"}:
+                desc = item.get("task") or " ".join([item["module"], *item["args"]])
+                prefix = "處理中" if flag == "running" else "待處理"
+                print(f"    {prefix}　{desc}")
+    print(f"  合計　{total} / {plan['jobs']}")
 
 
 def main():

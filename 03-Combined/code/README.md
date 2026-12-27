@@ -11,6 +11,16 @@
 | [05-report](05-report/) | `report.py` 建立離線報告，`snapshot.py` 輸出成績表，`figures.py` 以 Matplotlib 重畫三張主圖。 |
 | [shared](shared/) | 先前共用方法按校準、分區、串接、執行與早期基準分組。 |
 
+## 1227 後續研究入口
+
+| 研究目的 | 程式與方法 |
+|---|---|
+| YOLO 融合區 W4 | [訓練與封裝](../../01-YOLO/code/05-fusion-qat/)與[逐模型檢核數據](../../01-YOLO/data/fusion-fit.csv) |
+| MambaPose 量化格寬 | [兩種起點和九組控制](../../02-MambaPose/code/08-grid-qat/) |
+| 遮擋資料的驗證 | [OCHuman 實驗設計、資料檢查與評分](../../02-MambaPose/code/05-evaluation/ochuman/) |
+| 查表的記憶體與邏輯開銷 | [FPGA 實驗設計、RTL、佈局繞線與驗證](03-lookup-tables/fpga/) |
+| 串接統計與進度 | [補充診斷](02-comparisons/DIAGNOSTICS.md)、[配對估計](02-comparisons/paired_results.py)、[215 步重現順序](04-queue/study27/) |
+
 ## 只看結果
 
 開啟根目錄的 `index.html` 即可。以下指令在專案根目錄執行，只需 Python 3.10 以上，無須 GPU 或額外套件。
