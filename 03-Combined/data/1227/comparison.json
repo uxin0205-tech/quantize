@@ -1,0 +1,27 @@
+{
+  "rows": 181,
+  "types": {
+    "原始系統": 1,
+    "整數串接": 178,
+    "固定原版人框": 2
+  },
+  "distinct_qms_pairs": 177,
+  "paired_contrasts": 16290,
+  "families": 99,
+  "three_seeds": 41,
+  "dual_w8_bytes": 31137597,
+  "all_pair_halfwidth_95": {
+    "AP": 1.1579530653665404,
+    "F1": 1.199540268047854
+  },
+  "draws": 10000,
+  "seed": 1213,
+  "unit": "image",
+  "images": 5000,
+  "sha256": {
+    "systems.csv": "fa7c84fd6e520fd89228fa5237caa548f9341a64f938d2ecc71b71f10028c330",
+    "families.csv": "a58dbdb4f2e71376bd89b84ca00cad2ee1f91b3c72bfb45f6e4c71c2219f1736",
+    "pairwise.csv": "7a4b049d7a4f2e4a541b8c98370a93d62d3293c8672dae859ec56423faaf64b0",
+    "maximum.csv": "4b9957051c98620a1779e9a63cd70d0c23d7b5b10a8407233082d6b28c76d788"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "identity": {
+    "source": "c2e1fe13811e2b99d7d64dc0bed7937ccef69e55a4ad6c4e251e110b3810cf7e",
+    "precision": "302049fa06889f82bfbd1c98cd0bf2b47b0c685a9592bc65316cdc373c38482e",
+    "machine": "72b12f80bae573270f5ef9cd5f1a2028e6b4ac71e99e8452e8146e251d89724f",
+    "tool": "1080bc909a3020761ff4c78a9b7bd9b4937bdb9c0978709cbe52381de612a1f2"
+  },
+  "summary": {
+    "kernels": 9280,
+    "with_fp_opcode": 0,
+    "with_rcp": 0,
+    "hfma2_literals": 0,
+    "opcodes": {
+      "BAR": 103023,
+      "BPT": 6434,
+      "BRA": 711894,
+      "BSSY": 652060,
+      "BSYNC": 652060,
+      "CGAERRBAR": 17978,
+      "DEPBAR": 15514,
+      "ENDCOLLECTIVE": 1,
+      "ERRBAR": 17978,
+      "EXIT": 18560,
+      "IABS": 76,
+      "IADD": 2634067,
+      "IADD3": 3318958,
+      "IMAD": 2238570,
+      "IMMA": 511720,
+      "IMNMX": 6,
+      "ISETP": 994363,
+      "LDC": 107362,
+      "LDG": 521396,
+      "LDGDEPBAR": 25974,
+      "LDGSTS": 26157,
+      "LDL": 1160750,
+      "LDS": 632416,
+      "LDSM": 68471,
+      "LEA": 7947,
+      "LOP3": 1784365,
+      "MEMBAR": 17978,
+      "MOV": 17836923,
+      "NOP": 791063,
+      "P2R": 250538,
+      "PLOP3": 392719,
+      "PRMT": 8784699,
+      "R2UR": 1241562,
+      "S2R": 40893,
+      "SEL": 428573,
+      "SGXT": 129904,
+      "SHF": 3735889,
+      "SHFL": 1,
+      "STG": 73228,
+      "STL": 956518,
+      "STS": 669489,
+      "STSM": 1680,
+      "VIADD": 14,
+      "VIMNMX": 230,
+      "WARPSYNC": 684895
+    },
+    "functions": {
+      "_depth": 1173,
+      "_matmul": 6,
+      "_product": 7937,
+      "_quotient": 150,
+      "_recode": 7,
+      "_scan_inputs": 3,
+      "_silu": 1,
+      "_state": 3
+    }
+  },
+  "files": {
+    "kernels.csv": "d28b0eb76e9c31f71c7f0cc71e98eb915d38c3df25a44a9dd7f100d475accc67",
+    "coverage.csv": "43e0442e39b7847b4c39b7e044a3d5e3424fd592747fbe115bdfc6129de05f6e"
+  },
+  "ttir_ptx_with_float": 0,
+  "unique_by_domain": {
+    "s16": 8989,
+    "m04": 291
+  },
+  "receipts": {
+    "COCO-s16": 44,
+    "COCO-m04": 180,
+    "OCHuman-s16": 3,
+    "OCHuman-m04": 22
+  },
+  "scope": "Recorded custom Triton kernels for detector and pose inference, excluding opaque vendor kernels, training, preprocessing and evaluation."
+}

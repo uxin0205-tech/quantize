@@ -1,0 +1,16 @@
+{
+  "type": "Post hoc descriptive sensitivity, not a new primary interval",
+  "training_seeds": [
+    1221,
+    1222,
+    1223
+  ],
+  "image_resamples": 10000,
+  "paired_seed_orders": 27,
+  "unique_multiplicities": 10,
+  "paired_seed_draws_sha256": "ccea35a9485b8ade3a5d115055e8389d2a2ab9ac516ef2d55e94917d3c816dae",
+  "summary_sha256": "57a7bb88ae22203be1ae4484ada41e682f2d15a47a09a6d24b3eadecb1882a56",
+  "primary": 12,
+  "fixed_excludes_zero": 4,
+  "remaining_under_sensitivity": 3
+}
