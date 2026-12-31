@@ -1,0 +1,132 @@
+{
+  "source": {
+    "model": "m04",
+    "key": "n5_n6_h5_n7",
+    "policy": {
+      "backbone": "n5",
+      "ss2d": "n6",
+      "transformer": "h5",
+      "readout": "n7"
+    },
+    "model_bytes": 9192580,
+    "matrix_mean_bits": 5.258219404551401,
+    "payload_sha256": "62b72141bdc3d05907774316aae48313b36f13a7805c6e8931d30ab5d4694b6b",
+    "bank_hashes": {
+      "h5": "73665d3f80aa803e2b0bd537594709ba55a6bde07308f1f33915b2a09ef001ca",
+      "n5": "430c845fbabb6ca15a44d7bd795d064cde79ade7d56cfe5f8f14f5067af4fb07",
+      "n6": "4ebbaa808bda91f887f0f81270316e027763903aa7d6e06f7c9660d22f982528",
+      "n7": "a40c08eb80d2ed48ac18068313c52d020f6db1e11307a7869b3625495263b253"
+    }
+  },
+  "seed_data": {
+    "1221": {
+      "input": "2cdfca848dee493be72efcafc41c9ae907ee69bc96b14e33baa045f41ee4e703",
+      "fit": 1558,
+      "check": 423,
+      "removed_from_check": 67,
+      "teacher": [
+        "e89553cd6dd26199c13d940e24d2c0358f8e878b4fedb997e157fdcff767e565",
+        "9dcbbb6ac224429a7aa62248da6859807551b64640d53ddf9c7d658515b5e1bd",
+        "f018ee08801dce2b8a61696375811e52c9a2da8a0f3c7c885e5964c7226d8d87",
+        "0e673cf8288815ab31f59e7c1bd58bea53ed4d62e30e905a824760b1d254b5bb"
+      ]
+    },
+    "1222": {
+      "input": "6850f0ee9b05d20d408afc46d52f353917954f448536ff06ee9150a1e812ec9f",
+      "fit": 1557,
+      "check": 429,
+      "removed_from_check": 62,
+      "teacher": [
+        "7c61e320eb00499b3215918b1409d6bebe0badc0b36a6a5ac2766e06618a4b04",
+        "d13e21e42f6223acce3046666a0c960b0f94d52ae93034c184a63145be776e01",
+        "66659a0ed5575da374151082880ebb1e0efc53f6551971aea1a04d98c13a075e",
+        "35bf19a9258e3a03013c25a777b93149734805228b33dd823fc59e18abfca820"
+      ]
+    },
+    "1223": {
+      "input": "a37c0eea6d915b190eeb66ab93aa09cdb947f0e8da5e4f474359c86666d2e308",
+      "fit": 1565,
+      "check": 433,
+      "removed_from_check": 50,
+      "teacher": [
+        "584e4df645e323c764d0666829b8994ae71f396db5692f3f95d147c32fa2a2aa",
+        "f34cb35b470c0e12fb651be3a630cb94c56fdbd1ad99081b47125f63a2517385",
+        "8ce61db0023778ab40791ec4c64b1b7ab9c690bb6cdf7bb82b5252aa8ed9076f",
+        "2aafc3d3160e10baf618f759cdd7a66b55409695dd16f3d76008e0a4797f2f0c"
+      ]
+    }
+  },
+  "scopes": {
+    "t": "Transformer",
+    "s": "SS2D",
+    "b": "Backbone",
+    "r": "Readout",
+    "bst": "First three",
+    "bstr": "All four"
+  },
+  "arms": {
+    "f": "Fixed Code",
+    "w": "Weight Only",
+    "j": "Joint"
+  },
+  "batch": 32,
+  "epochs": 8,
+  "steps": 392,
+  "pilot": 48,
+  "rate_pairs": [
+    [
+      0.0002,
+      5e-05
+    ],
+    [
+      0.001,
+      0.00025
+    ],
+    [
+      0.003,
+      0.00075
+    ]
+  ],
+  "pilot_seed": 1221,
+  "teacher": "w8_w8_w8_w8",
+  "order": "per-seed permutation",
+  "choose": "minimum holdout objective after 48 updates",
+  "checkpoint": "last",
+  "objective": "W8 q,v vector NMSE. For readout, detached local W8 probability, direct, offset and logit NMSE.",
+  "ratio": [
+    0.75,
+    1.25
+  ],
+  "optimizer": "Adam",
+  "clip_norm": 1.0,
+  "codes": {
+    "design.py": "9773001d4e7153e4535194c8e71de7908c98371e97ead244ce0ff6ab371b748a",
+    "mixed.py": "2f77634b7786d9e6e245e5a857b446cbf84c346a84da6398c39152d97bb29f84",
+    "train.py": "3810603595a1170fc77ef54feb0a68a8c5fdecc6d4edb10e8f9f686d20741a62"
+  },
+  "engine": {
+    "study27/pose_grid.py": "7c2f492d694377d27878409fef1aa484f198363892f519b8334178d197d29243",
+    "study27/pose_fit.py": "9c4a1217b38521e8a2a0f6ddce86829bb98146eaab354a0876b4131dc376ce68",
+    "adaptive/m04_qat.py": "853af2e4565ae4c6bafe5af317182e8d959dfb4ac4e439bb745e71547728faa8",
+    "adaptive/m04_block.py": "ecc8784bd631d2ae7cb90a2140c36a16e108f3f620bf0493efcc09870d566ca1",
+    "adaptive/m04_local.py": "2d5b9306f35a563a9a5b7bc736c073c1433c9939879420d60ba5c832d522fb53",
+    "adaptive/m04_scan_fit.py": "51611aa43a2d1b87b2affe74ac793f8ef295e3ed6da54df6f9e84911374cb768",
+    "adaptive/m04_adjoint.py": "deaf653375f25c547087074cca38b1b16f0e947e324a230ad965f421f69e48aa",
+    "adaptive/grids.py": "9015beb8a09f2cf8fcd1114399ce5206d76404da61498e025bf1f4287bb532b3",
+    "adaptive/storage.py": "aa11f8ceb8c511b3d5d8ed880bc79ae62d0a3fd199151117e2d39c11c3dd77bc",
+    "region_fit.py": "a21d067175451d170692ae6d675759e64a25b7f8c0fd1102ecd2e529829a05cf",
+    "integer_ops.py": "6d08b4f0527006835ef41adc109703e022a862f95d4cef3ec198d45f769627c3",
+    "m04_integer.py": "1f72c5a0a7b5b23319fa80ad1577550ac02364b9b4bf8ece4f2500b3b031d2da"
+  },
+  "detectors": [
+    "c6ptq",
+    "c6q1221",
+    "c6q1222",
+    "c6q1223",
+    "c6d20s1221",
+    "c6d20s1222",
+    "c6d20s1223"
+  ],
+  "comparisons": "7 x 55, paired by 5000 image IDs, 10000 draws, seed 1213",
+  "main": "18 arms vs PTQ with YOLO C6 PTQ. Other combinations are exploratory."
+}

@@ -1,0 +1,324 @@
+﻿network,region,kind,site,group,code,step_bits,step_units
+YOLO,backbone,feature,0,8,A(b),16,1
+YOLO,backbone,feature,1,8,A(b),16,1
+YOLO,backbone,feature,2.cv1,8,A(b),16,1
+YOLO,backbone,feature,2.m.0.cv1,8,A(b),16,1
+YOLO,backbone,feature,2.m.0.m.0.cv1,8,A(b),16,1
+YOLO,backbone,feature,2.m.0.m.0.cv2,8,A(b),16,1
+YOLO,backbone,feature,2.m.0.m.0.skip,8,A(b),16,1
+YOLO,backbone,feature,2.m.0.m.1.cv1,8,A(b),16,1
+YOLO,backbone,feature,2.m.0.m.1.cv2,8,A(b),16,1
+YOLO,backbone,feature,2.m.0.m.1.skip,8,A(b),16,1
+YOLO,backbone,feature,2.m.0.cv2,8,A(b),16,1
+YOLO,backbone,feature,2.m.0.cv3,8,A(b),16,1
+YOLO,backbone,feature,2.cv2,8,A(b),16,1
+YOLO,backbone,feature,3,8,A(b),16,1
+YOLO,backbone,feature,4.cv1,8,A(b),16,1
+YOLO,backbone,feature,4.m.0.cv1,8,A(b),16,1
+YOLO,backbone,feature,4.m.0.m.0.cv1,8,A(b),16,1
+YOLO,backbone,feature,4.m.0.m.0.cv2,8,A(b),16,1
+YOLO,backbone,feature,4.m.0.m.0.skip,8,A(b),16,1
+YOLO,backbone,feature,4.m.0.m.1.cv1,8,A(b),16,1
+YOLO,backbone,feature,4.m.0.m.1.cv2,8,A(b),16,1
+YOLO,backbone,feature,4.m.0.m.1.skip,8,A(b),16,1
+YOLO,backbone,feature,4.m.0.cv2,8,A(b),16,1
+YOLO,backbone,feature,4.m.0.cv3,8,A(b),16,1
+YOLO,backbone,feature,4.cv2,8,A(b),16,1
+YOLO,backbone,feature,5.spatial,8,A(b),16,1
+YOLO,backbone,feature,5.expand,8,A(b),16,1
+YOLO,backbone,feature,6.cv1,8,A(b),16,1
+YOLO,backbone,feature,6.m.0.cv1,8,A(b),16,1
+YOLO,backbone,feature,6.m.0.m.0.cv1,8,A(b),16,1
+YOLO,backbone,feature,6.m.0.m.0.cv2,8,A(b),16,1
+YOLO,backbone,feature,6.m.0.m.0.skip,8,A(b),16,1
+YOLO,backbone,feature,6.m.0.m.1.cv1,8,A(b),16,1
+YOLO,backbone,feature,6.m.0.m.1.cv2,8,A(b),16,1
+YOLO,backbone,feature,6.m.0.m.1.skip,8,A(b),16,1
+YOLO,backbone,feature,6.m.0.cv2,8,A(b),16,1
+YOLO,backbone,feature,6.m.0.cv3,8,A(b),16,1
+YOLO,backbone,feature,6.cv2,8,A(b),16,1
+YOLO,backbone,feature,7.spatial,8,A(b),16,1
+YOLO,backbone,feature,7.expand,8,A(b),16,1
+YOLO,backbone,feature,8.cv1,8,A(b),16,1
+YOLO,backbone,feature,8.m.0.cv1,8,A(b),16,1
+YOLO,backbone,feature,8.m.0.m.0.cv1,8,A(b),16,1
+YOLO,backbone,feature,8.m.0.m.0.cv2,8,A(b),16,1
+YOLO,backbone,feature,8.m.0.m.0.skip,8,A(b),16,1
+YOLO,backbone,feature,8.m.0.m.1.cv1,8,A(b),16,1
+YOLO,backbone,feature,8.m.0.m.1.cv2,8,A(b),16,1
+YOLO,backbone,feature,8.m.0.m.1.skip,8,A(b),16,1
+YOLO,backbone,feature,8.m.0.cv2,8,A(b),16,1
+YOLO,backbone,feature,8.m.0.cv3,8,A(b),16,1
+YOLO,backbone,feature,8.cv2,8,A(b),16,1
+YOLO,backbone,feature,9.cv1,8,A(b),16,1
+YOLO,backbone,feature,9.max0,8,A(b),16,1
+YOLO,backbone,feature,9.max1,8,A(b),16,1
+YOLO,backbone,feature,9.max2,8,A(b),16,1
+YOLO,backbone,feature,9.cv2,8,A(b),16,1
+YOLO,backbone,feature,9.skip,8,A(b),16,1
+YOLO,backbone,feature,10.cv1,8,A(b),16,1
+YOLO,backbone,feature,10.m.0.attn.qkv.q,8,A(b),16,1
+YOLO,backbone,feature,10.m.0.attn.qkv.k,8,A(b),16,1
+YOLO,backbone,feature,10.m.0.attn.qkv.v,8,A(b),16,1
+YOLO,backbone,feature,10.m.0.attn.mix,8,A(b),16,1
+YOLO,backbone,feature,10.m.0.attn.pe,8,A(b),16,1
+YOLO,backbone,input,10.m.0.attn.proj.conv,8,A(b),16,1
+YOLO,backbone,feature,10.m.0.attn.proj,8,A(b),16,1
+YOLO,backbone,feature,10.m.0.attention_skip,8,A(b),16,1
+YOLO,backbone,feature,10.m.0.ffn.0,8,A(b),16,1
+YOLO,backbone,feature,10.m.0.ffn.1,8,A(b),16,1
+YOLO,backbone,feature,10.m.0.ffn_skip,8,A(b),16,1
+YOLO,backbone,feature,10.cv2,8,A(b),16,1
+YOLO,neck,feature,13.cv1,8,A(b),16,1
+YOLO,neck,feature,13.m.0.cv1,8,A(b),16,1
+YOLO,neck,feature,13.m.0.m.0.cv1,8,A(b),16,1
+YOLO,neck,feature,13.m.0.m.0.cv2,8,A(b),16,1
+YOLO,neck,feature,13.m.0.m.0.skip,8,A(b),16,1
+YOLO,neck,feature,13.m.0.m.1.cv1,8,A(b),16,1
+YOLO,neck,feature,13.m.0.m.1.cv2,8,A(b),16,1
+YOLO,neck,feature,13.m.0.m.1.skip,8,A(b),16,1
+YOLO,neck,feature,13.m.0.cv2,8,A(b),16,1
+YOLO,neck,feature,13.m.0.cv3,8,A(b),16,1
+YOLO,neck,feature,13.cv2,8,A(b),16,1
+YOLO,neck,feature,16.cv1,8,A(b),16,1
+YOLO,neck,feature,16.m.0.cv1,8,A(b),16,1
+YOLO,neck,feature,16.m.0.m.0.cv1,8,A(b),16,1
+YOLO,neck,feature,16.m.0.m.0.cv2,8,A(b),16,1
+YOLO,neck,feature,16.m.0.m.0.skip,8,A(b),16,1
+YOLO,neck,feature,16.m.0.m.1.cv1,8,A(b),16,1
+YOLO,neck,feature,16.m.0.m.1.cv2,8,A(b),16,1
+YOLO,neck,feature,16.m.0.m.1.skip,8,A(b),16,1
+YOLO,neck,feature,16.m.0.cv2,8,A(b),16,1
+YOLO,neck,feature,16.m.0.cv3,8,A(b),16,1
+YOLO,neck,feature,16.cv2,8,A(b),16,1
+YOLO,neck,feature,17.spatial,8,A(b),16,1
+YOLO,neck,feature,17.expand,8,A(b),16,1
+YOLO,neck,feature,19.cv1,8,A(b),16,1
+YOLO,neck,feature,19.m.0.cv1,8,A(b),16,1
+YOLO,neck,feature,19.m.0.m.0.cv1,8,A(b),16,1
+YOLO,neck,feature,19.m.0.m.0.cv2,8,A(b),16,1
+YOLO,neck,feature,19.m.0.m.0.skip,8,A(b),16,1
+YOLO,neck,feature,19.m.0.m.1.cv1,8,A(b),16,1
+YOLO,neck,feature,19.m.0.m.1.cv2,8,A(b),16,1
+YOLO,neck,feature,19.m.0.m.1.skip,8,A(b),16,1
+YOLO,neck,feature,19.m.0.cv2,8,A(b),16,1
+YOLO,neck,feature,19.m.0.cv3,8,A(b),16,1
+YOLO,neck,feature,19.cv2,8,A(b),16,1
+YOLO,neck,feature,20.spatial,8,A(b),16,1
+YOLO,neck,feature,20.expand,8,A(b),16,1
+YOLO,neck,feature,22.cv1,8,A(b),16,1
+YOLO,neck,feature,22.m.0.0.cv1,8,A(b),16,1
+YOLO,neck,feature,22.m.0.0.cv2,8,A(b),16,1
+YOLO,neck,feature,22.m.0.0.skip,8,A(b),16,1
+YOLO,neck,feature,22.m.0.1.attn.qkv.q,8,A(b),16,1
+YOLO,neck,feature,22.m.0.1.attn.qkv.k,8,A(b),16,1
+YOLO,neck,feature,22.m.0.1.attn.qkv.v,8,A(b),16,1
+YOLO,neck,feature,22.m.0.1.attn.mix,8,A(b),16,1
+YOLO,neck,feature,22.m.0.1.attn.pe,8,A(b),16,1
+YOLO,neck,input,22.m.0.1.attn.proj.conv,8,A(b),16,1
+YOLO,neck,feature,22.m.0.1.attn.proj,8,A(b),16,1
+YOLO,neck,feature,22.m.0.1.attention_skip,8,A(b),16,1
+YOLO,neck,feature,22.m.0.1.ffn.0,8,A(b),16,1
+YOLO,neck,feature,22.m.0.1.ffn.1,8,A(b),16,1
+YOLO,neck,feature,22.m.0.1.ffn_skip,8,A(b),16,1
+YOLO,neck,feature,22.cv2,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv2.0.0,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv2.0.1,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.0.0.0,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.0.0.1,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.0.1.0,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.0.1.1,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv2.1.0,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv2.1.1,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.1.0.0,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.1.0.1,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.1.1.0,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.1.1.1,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv2.2.0,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv2.2.1,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.2.0.0,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.2.0.1,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.2.1.0,8,A(b),16,1
+YOLO,person,feature,23.detect_head.one2one_cv3.2.1.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv2.0.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv2.0.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.0.0.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.0.0.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.0.1.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.0.1.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv4.0.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv4.0.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv2.1.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv2.1.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.1.0.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.1.0.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.1.1.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.1.1.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv4.1.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv4.1.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv2.2.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv2.2.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.2.0.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.2.0.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.2.1.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv3.2.1.1,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv4.2.0,8,A(b),16,1
+YOLO,ball_bat,feature,23.pose_head.one2one_cv4.2.1,8,A(b),16,1
+MambaPose,backbone,feature,rgb,1,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.patch_embed.0,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.patch_embed.2,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.patch_embed.4,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.patch_embed.5,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.patch_embed.7,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.0.blocks.0.norm,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.0.blocks.0.op.deploy,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.0.blocks.0.residual,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.0.blocks.0.norm2,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.0.blocks.0.mlp.fc1,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.0.blocks.0.mlp.act,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.0.blocks.0.mlp.fc2,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.0.blocks.0.mlp.skip,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.0.downsample.1,16,A(b),32,1
+MambaPose,backbone,feature,model.model.base.backbone.layers.0.downsample.3,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.1.blocks.0.norm,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.in_proj,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.conv2d,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.act,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.bc.0,2,A(b),16,1 or 32
+MambaPose,ss2d,input,model.model.base.backbone.layers.1.blocks.0.op.dt_projs_weight,4,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.step.0,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.bc.1,2,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.step.1,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.bc.2,2,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.step.2,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.bc.3,2,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.step.3,16,A(b),16,1 or 32
+MambaPose,ss2d,input,model.model.base.backbone.layers.1.blocks.0.op.phase_mixer,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.phase_mixer,16,A(b),32,1
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.out_norm,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.1.blocks.0.op.out_proj,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.1.blocks.0.residual,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.1.blocks.0.norm2,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.1.blocks.0.mlp.fc1,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.1.blocks.0.mlp.act,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.1.blocks.0.mlp.fc2,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.1.blocks.0.mlp.skip,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.1.downsample.1,16,A(b),32,1
+MambaPose,backbone,feature,model.model.base.backbone.layers.1.downsample.3,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.0.norm,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.0.op.in_proj,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.0.op.conv2d,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.0.op.act,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.0.op.bc.0,2,A(b),16,1 or 32
+MambaPose,ss2d,input,model.model.base.backbone.layers.2.blocks.0.op.dt_projs_weight,4,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.0.op.step.0,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.0.op.bc.1,2,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.0.op.step.1,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.0.op.directions,16,A(b),32,1
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.0.op.scan,16,A(b),32,1
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.0.op.out_norm,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.0.op.out_proj,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.0.residual,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.0.norm2,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.0.mlp.fc1,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.0.mlp.act,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.0.mlp.fc2,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.0.mlp.skip,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.1.norm,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.1.op.in_proj,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.1.op.conv2d,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.1.op.act,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.1.op.bc.0,2,A(b),16,1 or 32
+MambaPose,ss2d,input,model.model.base.backbone.layers.2.blocks.1.op.dt_projs_weight,4,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.1.op.step.0,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.1.op.bc.1,2,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.1.op.step.1,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.1.op.directions,16,A(b),32,1
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.1.op.scan,16,A(b),32,1
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.1.op.out_norm,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.2.blocks.1.op.out_proj,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.1.residual,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.1.norm2,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.1.mlp.fc1,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.1.mlp.act,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.1.mlp.fc2,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.blocks.1.mlp.skip,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.downsample.1.0,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.downsample.1.1,16,A(b),32,1
+MambaPose,backbone,feature,model.model.base.backbone.layers.2.downsample.3,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.3.blocks.0.norm,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.3.blocks.0.op.in_proj,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.3.blocks.0.op.conv2d,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.3.blocks.0.op.act,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.3.blocks.0.op.bc.0,2,A(b),16,1 or 32
+MambaPose,ss2d,input,model.model.base.backbone.layers.3.blocks.0.op.dt_projs_weight,4,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.3.blocks.0.op.step.0,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.3.blocks.0.op.bc.1,2,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.3.blocks.0.op.step.1,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.3.blocks.0.op.directions,16,A(b),32,1
+MambaPose,ss2d,feature,model.model.base.backbone.layers.3.blocks.0.op.scan,16,A(b),32,1
+MambaPose,ss2d,feature,model.model.base.backbone.layers.3.blocks.0.op.out_norm,16,A(b),16,1 or 32
+MambaPose,ss2d,feature,model.model.base.backbone.layers.3.blocks.0.op.out_proj,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.3.blocks.0.residual,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.3.blocks.0.norm2,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.3.blocks.0.mlp.fc1,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.3.blocks.0.mlp.act,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.3.blocks.0.mlp.fc2,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.layers.3.blocks.0.mlp.skip,16,A(b),16,1 or 32
+MambaPose,backbone,feature,model.model.base.backbone.outnorm3,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.patch_to_embedding,2,A(b),32,1
+MambaPose,transformer,feature,joint_and_visual1,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.0.0.fn.norm,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.0.0.fn.fn.to_qkv,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.0.0.fn.attention,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.0.0.fn.fn.to_out.0,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.0.0.fn.attn.skip,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.0.1.fn.norm,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.0.1.fn.fn.net.0,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.0.1.fn.fn.net.1,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.0.1.fn.fn.net.3,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.0.0.fn.mlp.skip,2,A(b),32,1
+MambaPose,transformer,feature,joint_and_visual0,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.1.0.fn.norm,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.1.0.fn.fn.to_qkv,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.1.0.fn.attention,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.1.0.fn.fn.to_out.0,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.1.0.fn.attn.skip,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.1.1.fn.norm,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.1.1.fn.fn.net.0,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.1.1.fn.fn.net.1,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.1.1.fn.fn.net.3,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.1.0.fn.mlp.skip,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.2.0.fn.norm,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.2.0.fn.fn.to_qkv,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.2.0.fn.attention,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.2.0.fn.fn.to_out.0,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.2.0.fn.attn.skip,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.2.1.fn.norm,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.2.1.fn.fn.net.0,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.2.1.fn.fn.net.1,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.2.1.fn.fn.net.3,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.2.0.fn.mlp.skip,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.3.0.fn.norm,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.3.0.fn.fn.to_qkv,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.3.0.fn.attention,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.3.0.fn.fn.to_out.0,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.3.0.fn.attn.skip,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.3.1.fn.norm,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.transformer.layers.3.0.fn.mlp.skip,2,A(b),32,1
+MambaPose,transformer,feature,model.model.base.head.tokenpose.pose_interaction.core.within_norm_2,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.pose_interaction.core.within_norm,16,A(b),16,1 or 32
+MambaPose,transformer,feature,model.model.base.head.tokenpose.mlp_head.0,16,A(b),16,1 or 32
+MambaPose,readout,input,model.project_cell,16,A(b),16,1 or 32
+MambaPose,readout,feature,model.project_cell,8,A(b),16,1 or 32
+MambaPose,readout,feature,model.student.local,16,A(b),16,1 or 32
+MambaPose,readout,feature,local.relu,16,A(b),16,1 or 32
+MambaPose,readout,feature,model.project_query,8,A(b),16,1 or 32
+MambaPose,readout,feature,model.student.delta,8,A(b),16,1 or 32
+MambaPose,readout,feature,query.skip,8,A(b),16,1 or 32
+MambaPose,readout,feature,pairs,8,A(b),16,1 or 32
+MambaPose,readout,feature,model.model.reader.selector.0,16,A(b),16,1 or 32
+MambaPose,readout,feature,model.model.reader.selector.1,16,A(b),16,1 or 32
+MambaPose,readout,feature,model.model.reader.direct.0,16,A(b),16,1 or 32
+MambaPose,readout,feature,model.model.reader.direct.1,16,A(b),16,1 or 32
+MambaPose,readout,feature,confidence_input,4,A(b),16,1 or 32

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MambaPose QAT 串接比較</title>
+<style>
+:root{--ink:#142e40;--muted:#496174;--green:#006d5e;--light:#f1f6fa;--rule:#d9e3e9;--blue:#135b9f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;padding:0 5vw 42px;max-width:1320px;color:var(--ink);font:16px/1.65 "Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;background:#fff}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;padding:24px 0 16px;border-bottom:2px solid var(--ink);gap:12px}
+a{color:var(--blue);text-underline-offset:4px}
+header span{font-weight:bold;letter-spacing:.06em;font-size:.89rem}
+nav{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.9rem}
+h1{font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.26;letter-spacing:.01em;margin:30px 0 12px}
+h2{font-size:1.32rem;margin:30px 0 8px;font-weight:750}
+p{margin:.36em 0;color:var(--muted)}.lead{font-size:1.04rem;color:var(--ink);max-width:64em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.cards section{border-top:3px solid var(--green);background:var(--light);padding:13px 18px 14px}
+.cards section+section{border-color:var(--blue)}
+.cards small,.note,footer,figcaption{font-size:.88rem;color:var(--muted)}
+strong,td,.cards{font-variant-numeric:tabular-nums}
+.cards b{display:block;font-weight:650;font-size:1.83rem;line-height:1.4}
+.cards span{font-size:.93rem}
+.cards b em{font-weight:500;font-style:normal;font-size:.96rem;color:var(--muted);margin-left:10px}
+.controls,fieldset{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0;padding:0;border:0}
+fieldset{margin:12px 0;gap:6px}
+button,select,input{font:inherit;font-size:.92rem;color:var(--ink);border-radius:5px;border:1px solid #adbfcc;background:white;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green);background:var(--light)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e68114;outline-offset:3px}
+figure{margin:8px auto 0;text-align:center}
+figure img{max-width:100%;width:920px;height:auto;display:block;margin:auto}
+figcaption{margin:0 auto 10px;max-width:67em}
+label{font-size:.91rem;display:flex;gap:6px;align-items:center}
+input{width:160px;cursor:text}
+.controls{padding:10px 0}
+.scroll{overflow:auto;max-height:660px;border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:.887rem}
+td,th{padding:8px 11px;text-align:right}
+thead th{position:sticky;top:0;z-index:3;color:white;background:var(--ink)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;z-index:2}
+thead th:first-child{z-index:4}
+td:first-child{min-width:16em}
+tbody td{background:white;border-bottom:1px solid var(--rule)}
+tbody tr:nth-child(even) td{background:var(--light)}
+tbody tr[data-ref] td{background:#dff3ee;font-weight:bold;color:#065d53}
+tbody tr:hover td{background:#ffefd9}
+th button{font:inherit;background:none;border:0;padding:0;border-radius:0;color:white}
+th button:hover{background:transparent;text-decoration:underline}
+th button:focus-visible{outline-offset:1px}
+th[aria-sort=ascending] button:after{content:" ↑"}
+th[aria-sort=descending] button:after{content:" ↓"}
+#count{margin-left:auto;color:var(--muted);font-size:.92rem}
+#hint{padding:3px 0 9px}
+details{margin:14px 0;border-top:1px solid var(--rule);padding-top:12px}
+summary{color:var(--green);font-weight:700;cursor:pointer}
+footer{border-top:1px solid var(--rule);margin-top:26px;padding-top:18px;display:flex;flex-wrap:wrap;gap:18px}
+@media(max-width:770px){body{padding:0 16px 28px;font-size:15px}.cards{grid-template-columns:1fr;gap:8px}
+.cards section{border-top:0;border-left:3px solid var(--green);padding:8px 12px}.cards b{display:inline-block;margin-left:14px;font-size:1.3rem}.cards span{display:block}
+td:first-child{min-width:0;max-width:10.6em;white-space:normal}td,th{padding:8px;font-size:.82rem}
+button,select{padding:6px 8px}#count{margin-left:0}figure img{width:100%}.scroll{max-height:66vh}}
+</style>
+<header><span>MambaPose QAT</span>
+<nav><a href="#charts">折線圖</a><a href="#compare">成績表</a><a href="#sports">偵測細項</a><a href="tables.xlsx">Excel</a><a href="figures.pdf">圖表 PDF</a><a href="tables.pdf">數值 PDF</a></nav></header>
+<main>
+<h1>補訓之後，哪一組 Pose AP 最高？</h1>
+<p class="lead">@@LEAD@@</p>
+<p>兩側分開訓練，再交叉串接。姿態模型固定 N5 / N6 / H5 / N7，YOLO 固定 C6 / H5 / C7 / H6。每個配對都評估 COCO val2017 的 5,000 張原圖。</p>
+<div class="cards">@@CARDS@@</div>
+<h2 id="charts">分層比較</h2>
+<fieldset id="tabs" aria-label="選擇圖表"></fieldset>
+<figure><img id="graph" alt="姿態 AP"><figcaption id="caption"></figcaption></figure>
+<h2 id="compare">模型成績</h2>
+<p class="lead">@@SINGLE@@</p>
+<p class="note">點欄名可排序。先看各方法的種子平均，再切換到單一配對，查出實際可用的模型名稱。</p>
+<fieldset id="modes" aria-label="比較內容"></fieldset>
+<div class="controls">
+<label>YOLO<select id="y"><option value="PTQ">PTQ</option><option value="Original">QAT</option><option value="Reduced">QAT × 1/20</option><option value="">全部</option></select></label>
+<label>姿態區域<select id="scope"><option value="">全部</option></select></label>
+<label>更新方式<select id="arm"><option value="">全部</option></select></label>
+<label id="lookup" hidden>模型<input type="search" id="search" placeholder="例如 tj1222" autocomplete="off"></label>
+<button id="rank" type="button">看全部配對排名</button><button id="reset" type="button">重設</button><span id="count" aria-live="polite"></span></div>
+<p id="hint" class="note"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="模型成績與比較"><table id="results"></table></div>
+<details><summary>怎麼讀這些分數？</summary>
+<p>Fixed Code 只調分組乘數。Weight Only 只改權重的整數碼。Joint 允許兩者一起動。First three 同時更新 Backbone、SS2D、Transformer。All four 再加 Readout。</p>
+<p>Δ AP 以兩側都使用 PTQ 為基準。配對 95% 區間來自 10,000 次影像重抽樣。區間包含 0 時，這批影像仍不足以確認改善方向。Excel 另列 18 個主要比較的多重校正區間。</p>
+<p>兩側都用 QAT 時，以 3 個偵測器和 3 個姿態模型交叉計算 9 個配對的平均值。它們會共用模型。種子平均無法當作單一模型直接部署。</p>
+<p>手腕和手肘以 PCK 表示，分母包含未成功配對的人物。含球棒和含球場景分別使用有該類標註的 COCO 影像，兩組重疊 32 張，畫面內其他人也會計分。</p>
+</details>
+<h2 id="sports">YOLO 偵測細項</h2>
+<p class="note">前三個 AP 欄來自 COCO 的 5,000 張影像，球類含多種運動。BBAT 的 683 張影像專門評估棒球和球棒，MLB 的 408 張測試影像只評球。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="偵測細項"><table id="det"></table></div>
+</main>
+<footer><a href="README.md">實驗紀錄</a><a href="summary.csv">平均成績 CSV</a><a href="results.csv">各配對 CSV</a><a href="arms.csv">手臂定位 CSV</a><a href="sports.csv">運動場景 CSV</a><a href="early/results.csv">補充輪次對照</a><a href="models/index.csv">模型索引</a><a href="models/README.md">單張推論</a><a href="code/README.md">重建步驟</a></footer>
+<script>
+"use strict";
+const db=@@DATA@@;
+const $=k=>document.getElementById(k);
+const yols={PTQ:"PTQ",Original:"QAT",Reduced:"QAT × 1/20"};
+const pick=[["label","MambaPose"],["yolo","YOLO"],["n","配對數"]];
+const main=[["AP","Pose AP"],["AP50","AP50"],["AP75","AP75"],["delta","Δ AP","d"]];
+const joint=[["wrists","手腕 PCK"],["elbows","手肘 PCK"]];
+const pck=[["arms","手腕與手肘 PCK"],["delta_arms","Δ PCK","d"],["ci","Δ PCK 的 95% 區間"]];
+const scene=[...pick,["AP","Pose AP"],["AP50","AP50"],["AP75","AP75"],["delta_AP","Δ AP","d"],...pck];
+const modes={
+mean:["方法平均",db.means,[...pick,...main,["ci","Δ AP 的 95% 區間"],["wins","高於基準"],...joint],"雙 PTQ 標成綠底。高於基準的次數依單一模型配對計算。"],
+pairs:["單一配對",db.raw,[["pose","姿態模型"],["detector","偵測器"],["label","MambaPose"],...main,["pose_effect","只換姿態","d"],["yolo_effect","只換 YOLO","d"],["ci","Δ AP 的 95% 區間"],...joint,["person_AP","人框 AP"],["ball_AP","BBAT 球 AP"],["bat_AP","BBAT 棒 AP"],["pair_qms_bytes","合計 QMS (B)"]],"每列對應兩份 QMS 權重。只換一側時另一側固定為當列模型。區間未校正挑選最高分的影響。"],
+factor:["分開看兩側",db.means,[...pick,["AP","Pose AP"],["delta","Δ AP","d"],["pose_effect","換姿態","d"],["yolo_effect","換 YOLO","d"],["interaction","交互作用","d"],["nonpilot_AP","排除 1221"]],"換姿態和換 YOLO 分別固定另一側，改用該側的 PTQ 當對照。交互作用衡量兩側一起替換時，超出單獨替換效果相加的部分。"],
+bat:["含球棒場景",db.sports,scene,"97 張含球棒標註的 COCO 影像，共 426 個有效人物標註及 1,240 個手腕與手肘標註。此處的 AP 是姿態分數。"],
+ball:["含球場景",db.ball,scene,"169 張含運動用球標註的 COCO 影像，涵蓋多種球類。共 520 個有效人物標註及 1,610 個手腕與手肘標註。此處的 AP 是姿態分數。"],
+arms:["手臂定位",db.arms,[...pick,...pck,["pose_arms","只換姿態","d"],["arm_wins","高於基準"],...joint,["AP","Pose AP"]],"全體 5,000 張影像共 16,671 個手腕與手肘標註。Δ PCK 以雙 PTQ 為基準，只換姿態則固定同一組 YOLO。差值以百分點表示。校正後的區間見 Excel。"]
+};
+function element(tag,t) {const el=document.createElement(tag);if(t!==undefined)el.textContent=t;return el}
+function tabs(id,items,action) {
+ const panel=$(id);
+ for (const [key,[label]] of Object.entries(items)) {
+  let btn=element("button",label);btn.type="button";btn.dataset.key=key;
+  btn.onclick=()=>{for(const el of panel.children)el.setAttribute("aria-pressed",String(el===btn));action(key)};
+  panel.appendChild(btn)
+ }
+ panel.children[0].click()
+}
+function format(v,key,type) {
+ if (key==="yolo")return yols[v];
+ if (typeof v!=="number")return v;
+ if (type==="d")return (v>0.000049?"+":"")+ (Math.abs(v)<.00005?0:v).toFixed(4);
+ if (["n","wins","arm_wins","pair_qms_bytes"].includes(key))return v.toLocaleString("en-US");
+ return v.toFixed(4)
+}
+function table(id,cols,values,order) {
+ const box=$(id);box.replaceChildren();
+ const header=box.createTHead().insertRow();
+ for(const [key,label] of cols){
+  const th=element("th");th.scope="col";
+  if(order){
+   const toggle=element("button",label);toggle.type="button";toggle.onclick=()=>{
+    if(key===order.key)order.dir*=-1;else{order.key=key;order.dir=typeof values[0]?.[key]==="number"?-1:1}
+    render();$(id).querySelectorAll("th")[cols.findIndex(c=>c[0]===key)].firstElementChild.focus({preventScroll:true})
+   };
+   if(order.key===key)th.setAttribute("aria-sort",order.dir===1?"ascending":"descending");
+   th.append(toggle)
+  }else th.textContent=label;
+  header.append(th)
+ }
+ const body=box.createTBody();
+ if(!values.length){
+   const c=body.insertRow().insertCell();c.colSpan=cols.length;c.textContent="目前沒有符合的配對，可重設篩選條件。";return
+ }
+ for (const row of values) {
+  const tr=body.insertRow();
+  if (row.yolo==="PTQ"&&row.group==="ptq"||id==="det"&&row.detector==="c6ptq")tr.dataset.ref="true";
+  for(const [k,,type] of cols)tr.insertCell().textContent=format(row[k],k,type)
+ }
+}
+let mode="mean",order={key:"",dir:1};
+function render(){
+ const [,data,cols,note]=modes[mode];
+ const text=$("search").value.trim().toLowerCase();
+ const exact=mode==="pairs"&&db.raw.some(r=>r.pose===text||r.detector===text);
+ const find=r=>exact?(r.pose===text||r.detector===text):(r.pose+" "+r.detector+" "+r.label).toLowerCase().includes(text);
+ const matches=data.filter(r=>(!$("y").value||r.yolo===$("y").value)&&(!$("scope").value||r.scope===$("scope").value)&&(!$("arm").value||r.method===$("arm").value)&&
+  (mode!=="pairs"||find(r)));
+ if (order.key)matches.sort((a,b)=>{const x=a[order.key],y=b[order.key];return order.dir*(typeof x==="number"?x-y:String(x).localeCompare(y))});
+ $("count").textContent=matches.length+" / "+data.length+" 筆";
+ $("lookup").hidden=mode!=="pairs";$("hint").textContent=note;
+ table("results",cols,matches,order);
+ $("results").parentNode.scrollTop=0;
+}
+for (const [k,field] of [["scope","scope"],["arm","method"]])
+ for(const val of new Set(db.means.map(r=>r[field])))$(k).add(new Option(val,val));
+for (const k of ["scope","arm","y","search"])$(k).oninput=render;
+$("reset").onclick=()=>{for(const k of ["scope","arm","search"])$(k).value="";$("y").value="PTQ";$("modes").firstElementChild.click()};
+$("rank").onclick=()=>{for(const k of ["scope","arm","search","y"])$(k).value="";$("modes").children[1].click();order={key:"AP",dir:-1};render();$("results").parentNode.scrollLeft=0};
+tabs("tabs",db.fig,k=>{const [name,description,src]=db.fig[k];$("graph").src=src;$("graph").alt=name;$("caption").textContent=description});
+tabs("modes",modes,k=>{mode=k;order={key:"",dir:1};render();$("results").parentNode.scrollLeft=0});
+table("det",[["detector","偵測器"],["person_AP","Person AP"],["coco_ball_AP","Ball AP"],["coco_bat_AP","Bat AP"],["ball_AP","BBAT 球 AP"],["bat_AP","BBAT 棒 AP"],["endpoints","端點 (%)"],["mlb_AP","MLB 球 AP"]],db.det);
+</script>
+</html>

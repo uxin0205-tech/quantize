@@ -16,13 +16,13 @@ from .figures import (
     line,
     pose_curve,
 )
-from .guide import PROJECT
+from .guide import PROJECT, config_label, method_label
 from .guide_diagnostic import METHODS, table
 from .guide_diagnostic import verify as verify_screening
 from .share import SHARE, C, M, Y, write_figure
 
 META = {
-    Y: ("YOLO", ["骨幹", "融合區", "人框", "球與球棒"], ["T7", "T4", "T7", "P7"]),
+    Y: ("YOLO", ["骨幹", "融合區", "人框", "球與球棒"], ["T7", "T4", "T7", "C7"]),
     M: ("MambaPose", ["骨幹", "SS2D", "Transformer", "讀出"], ["F6", "F4", "F6", "C7"]),
 }
 REGIONS = {
@@ -88,7 +88,7 @@ def map_overview():
     items.extend([line(356, 223, 383, 223, NOTE, 2), line(383, 176, 383, 270, NOTE, 2)])
     arrow(383, 176, 415)
     arrow(383, 270, 415)
-    card(417, 141, 190, "球與球棒", "P7  ·  7 位元")
+    card(417, 141, 190, "球與球棒", "C7  ·  7 位元")
     card(417, 235, 190, "人框", "T7  ·  7 位元")
     items.extend(
         [
@@ -320,7 +320,7 @@ def sweep(area, rows):
         items.extend(
             [
                 mid(x, 125, zones[j], 20, INK, True),
-                mid(x, 153, sample["fixed"].replace("_", " / ").upper(), 16, NOTE),
+                mid(x, 153, config_label(area, sample["fixed"]), 16, NOTE),
                 mid(
                     x,
                     180,
@@ -343,7 +343,7 @@ def sweep(area, rows):
     )
     for i, m in enumerate(methods):
         y = 193 + 51 * i
-        items.append(label(33, y + 30, m.upper(), 19, bold=True))
+        items.append(label(33, y + 30, method_label(area, m), 19, bold=True))
         for j, z in enumerate(cols):
             x = 202 + j * step
             candidates = [r for r in used if r["zone"] == z and r["method"] == m]
@@ -418,12 +418,12 @@ def reversals(area, data):
     y = area == Y
     if y:
         cases = ["p7_t4_t7_p7", "t7_t4_t7_p7"]
-        names = ["P7 骨幹", "T7 骨幹"]
+        names = ["C7 骨幹", "T7 骨幹"]
         fields = ["loss", "mirror_loss", "decision"]
         labels = ["原圖損失", "翻轉圖損失", "加權損失"]
         floor, ceiling = 0, 0.84
-        title = "YOLO｜原圖上 P7 較好，納入翻轉圖後 T7 勝出"
-        sub = "固定融合區 T4、人框 T7、球與球棒 P7。損失越低越好，最後一欄用 65% 原圖和 35% 翻轉圖。"
+        title = "YOLO｜原圖上 C7 較好，納入翻轉圖後 T7 勝出"
+        sub = "固定融合區 T4、人框 T7、球與球棒 C7。損失越低越好，最後一欄用 65% 原圖和 35% 翻轉圖。"
         note = (
             "骨幹 T7 在原圖多損失 0.048，翻轉後少損失 0.234。兩組都通過相同容量上限。"
         )
@@ -497,7 +497,7 @@ def transitions(area, region, systems, weights, pairs):
             ("T4", "t4", "compact"),
         ]
         title = "YOLO 融合區｜局部誤差較小，串接 AP 也會較高嗎？"
-        sub = "骨幹 P6、人框 T6、球類頭 Z1FP 與 MambaPose 6/4/6/7 固定。十組融合區都用 4 位元。"
+        sub = "骨幹 C6、人框 T6、球類頭 Z1FP 與 MambaPose 6/4/6/7 固定。十組融合區都用 4 位元。"
         note = "N4 的局部誤差低於 T4，但串接分數低 0.142。局部誤差採各矩陣的輸入加權相對誤差中位數。"
         extra = "綠色是串接 AP 最高的候選。T4 對 W4 高 2.779，對 L4 只高 0.037，可靠程度不同。"
     else:
@@ -673,7 +673,7 @@ def replay_chart(site, data):
     items = []
     if site == Y:
         topic = "融合區的六個選項，真正能單獨替換的是哪些？"
-        sub = "固定 T7 骨幹、T7 人框和 P7 球類頭。每格取自同一批開發原圖，數字是八項綜合損失，越小越好。"
+        sub = "固定 T7 骨幹、T7 人框和 C7 球類頭。每格取自同一批開發原圖，數字是八項綜合損失，越小越好。"
         labels = {
             "w4": "等距",
             "lsq4": "等距學步階",
@@ -940,10 +940,10 @@ def agreement(rows):
             items.extend(
                 [
                     right(x + 199, y + 6, str(correct), 17, tone, True),
-                    right(x + 250, y + 6, r["picked"].upper(), 16, INK),
+                    right(x + 250, y + 6, method_label(site, r["picked"]), 16, INK),
                 ]
             )
-        items.append(right(1063, y + 6, r["winner"].upper(), 19, INK, True))
+        items.append(right(1063, y + 6, method_label(site, r["winner"]), 19, INK, True))
     for j, field in enumerate(("weight", "input")):
         total = sum(int(v[field]["correct"]) for v in cases.values())
         x = 323 + 279 * j

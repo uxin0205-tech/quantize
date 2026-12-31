@@ -97,7 +97,6 @@ body :is(.guide-route,.guide-shortcuts,.guide-lab,.guide-downloads) :is(a,button
     parent.append(node);
     return node;
   }
-  const pretty = key => key.toUpperCase().split("_").join(" / ");
   const score = (v, d=3) => v === null ? "—" : Number(v).toFixed(d);
   document.querySelectorAll("[data-guide-scroll]").forEach(button=>{
     button.addEventListener("click",()=>{
@@ -111,6 +110,8 @@ body :is(.guide-route,.guide-shortcuts,.guide-lab,.guide-downloads) :is(a,button
     const cfg = JSON.parse(root.querySelector(".candidate-data").textContent);
     const find = sel => root.querySelector(sel);
     const rows = cfg.records;
+    const labelFor = token => cfg.labels[token];
+    const pretty = key => key.split("_").map(labelFor).join(" / ");
     const record = new Map(rows.map(r=>[r.k,r]));
     const yolo = cfg.group === "yolo";
     const tags = yolo ? ["骨幹","融合區","人框","球與球棒"] : ["骨幹","SS2D","Transformer","讀出"];
@@ -163,13 +164,13 @@ body :is(.guide-route,.guide-shortcuts,.guide-lab,.guide-downloads) :is(a,button
     });
     function draw(){
       const base=record.get(key), parts=key.split("_");
-      const pattern=parts.map((s,i)=>i===zone?"?":s.toUpperCase()).join(" / ");
+      const pattern=parts.map((s,i)=>i===zone?"?":labelFor(s)).join(" / ");
       chooser.value=key;
       back.disabled=!track.length;
       zones.forEach((btn,i)=>{
         btn.replaceChildren();
         put("span",btn,(i+1)+"　"+tags[i]);
-        put("b",btn,parts[i].toUpperCase()+"  ·  "+base.b.split("/")[i]+" 位元");
+        put("b",btn,labelFor(parts[i])+"  ·  "+base.b.split("/")[i]+" 位元");
         btn.setAttribute("aria-pressed", String(zone===i));
       });
       const candidates=rows.filter(r=>{
@@ -183,7 +184,7 @@ body :is(.guide-route,.guide-shortcuts,.guide-lab,.guide-downloads) :is(a,button
       put("span",headline,"　共 "+candidates.length+" 筆，含目前起點。");
       const action=find(".guide-action");
       action.replaceChildren();
-      put("strong",action,parts[zone].toUpperCase()+"　");
+      put("strong",action,labelFor(parts[zone])+"　");
       put("span",action,cfg.methods[parts[zone]]);
       const definitions=find(".guide-key dl");
       definitions.replaceChildren();
@@ -192,7 +193,7 @@ body :is(.guide-route,.guide-shortcuts,.guide-lab,.guide-downloads) :is(a,button
       for(const r of candidates){
         const tr=put("tr",body,null,r.k===key?"now":"");
         const token=r.k.split("_")[zone];
-        const method=token.toUpperCase();
+        const method=labelFor(token);
         put("dt",definitions,method);
         put("dd",definitions,cfg.methods[token]);
         const pick=put("button",put("td",tr,null),method+(r.k===key?" ✓":" →"),"pick");
@@ -212,7 +213,7 @@ body :is(.guide-route,.guide-shortcuts,.guide-lab,.guide-downloads) :is(a,button
       const metricText=first+(yolo?"越低越好":" 越高越好");
       let explanation = candidates.length===1 ?
         "只有起點這一筆。這個條件下沒有可比較的替代組合，不能由此宣稱最佳。" :
-        metricText+"。目前候選中，"+best.k.split("_")[zone].toUpperCase()+" 的"+first+(yolo?"為 ":" 為 ")+score(best.a,4)+"，排第一。";
+        metricText+"。目前候選中，"+labelFor(best.k.split("_")[zone])+" 的"+first+(yolo?"為 ":" 為 ")+score(best.a,4)+"，排第一。";
       if (yolo && key.endsWith("_t4_t7_p7") && zone===0 && candidates.length===2)
         explanation+=" 納入翻轉圖後 T7 的加權損失較低，選擇會逆轉。";
       if (!yolo && key.endsWith("_f6_c7") && key.startsWith("f6_") && zone===1 && candidates.some(r=>r.k==="f6_d4_f6_c7") && candidates.some(r=>r.k==="f6_f4_f6_c7"))

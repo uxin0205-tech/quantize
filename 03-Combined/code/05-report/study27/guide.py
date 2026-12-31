@@ -43,6 +43,20 @@ class Page:
     body: tuple
 
 
+def method_label(area, token):
+    """YOLO's compensation labels differ from its immutable experiment IDs."""
+    if area == Y:
+        if re.fullmatch(r"p[3-7]", token):
+            return "C" + token[1]
+        if re.fullmatch(r"c[3-7]", token):
+            return token + "（組內）"
+    return token.upper()
+
+
+def config_label(area, key):
+    return " / ".join(method_label(area, part) for part in key.split("_"))
+
+
 def plain(s):
     return s.replace("**", "")
 

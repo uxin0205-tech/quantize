@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>YOLO 四區量化實驗｜T、三元與其他方法</title>
+<style>
+:root{--paper:#f6f7f4;--ink:#173448;--slate:#4a6271;--teal:#00685e;--mint:#e0f2ed;--line:#dce5e5;--rust:#984117;--sand:#fcf1e3;--blue:#1b5584}
+*{box-sizing:border-box}
+html{scroll-padding:22px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Noto Sans CJK TC","Microsoft JhengHei",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{max-width:1232px;margin:auto;padding:0 26px}
+nav{display:flex;gap:26px;align-items:center;font-size:14px;min-height:65px;flex-wrap:wrap}
+nav strong{font-size:15px;letter-spacing:.06em;margin-right:auto}
+a{color:var(--teal);text-underline-offset:4px}
+button,select{font:inherit;font-size:14px;border:1px solid #b5c7cd;padding:7px 13px;background:#fff;border-radius:7px;color:var(--ink);cursor:pointer}
+button{font-weight:550}button:hover,select:hover{border-color:var(--teal);background:#f0faf6}
+button.on,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #cb7726;outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.55vw,46px);line-height:1.3;letter-spacing:-.025em;margin:8px 0 14px}
+h2{font-size:clamp(23px,2.3vw,30px);line-height:1.35;margin:5px 0 10px}
+h3{font-size:20px;margin:12px 0 6px}
+section,header{background:#fff;border:1px solid var(--line);border-radius:16px;padding:27px 30px;margin:0 0 22px}
+header{background:#15354a;color:white;padding:33px 34px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:34px}
+header p{color:#d7e5e9;font-size:16px;max-width:39em}header .over{color:#95decd}
+.over{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:.12em}
+.stats{border-left:1px solid #497083;padding-left:32px;display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.stats p{font-size:13px}.stats strong{display:block;font-size:26px;color:white;white-space:nowrap;line-height:1.35}
+.stats .wide{grid-column:span 2}.stats .wide strong{font-size:23px;color:#a8eedc}
+.lead{color:var(--slate);max-width:68em;font-size:16px}
+.bar,.filters{display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px}
+.bar{justify-content:space-between}.bar .filters{gap:6px}.bar .filters button{font-size:14px}
+#stages{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 16px}
+#stages button{padding:16px 17px;text-align:left;min-width:0}
+#stages strong{display:block;font-size:25px;margin:4px 0 7px}
+#stages span{font-size:15px}
+#stages small{display:block;font-size:13px;font-weight:400;white-space:nowrap}
+#stages button.on{background:#e6f5f0;color:#005e55;border-color:var(--teal);box-shadow:inset 0 3px var(--teal)}
+.insight{background:#eff4f7;border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:9px 28px}
+.insight p{font-size:15px;color:var(--slate)}
+.insight b{display:block;margin-bottom:4px;font-size:17px}
+.filters{margin:15px 0;font-size:14px}label{display:flex;align-items:center;gap:6px}.muted,small{color:var(--slate)}.muted{font-size:14px}.filters .muted{margin-left:auto}
+.scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:9px;margin:8px 0 12px}
+table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;line-height:1.4;font-size:14px;text-align:right}
+th,td{padding:11px 12px;border-bottom:1px solid #e2eaea}
+th{background:#eff4f5;color:var(--slate);font-size:13px;position:sticky;z-index:1;top:0;font-weight:600}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;z-index:1;background:#fff}
+th:first-child{z-index:2;background:#eff4f5}
+tr:last-child td{border-bottom:0}tr:hover td{background:#f3f8fa}
+tr.pick td{color:#005f54;background:var(--mint);font-weight:650}
+tr.base td{color:var(--slate);background:#f0f2f5}
+tr.focus td{background:var(--sand);color:var(--rust)}
+#ranking table{font-size:13px}
+#ranking th,#ranking td{padding:9px 10px}
+#ranking{max-height:535px}
+.method{padding:2px 5px;border:none;background:transparent;text-decoration:underline;text-underline-offset:3px;color:inherit}
+#explain{padding:10px 14px;background:#f9f2e5;margin-top:12px;border-left:3px solid #ce8a40;font-size:15px}
+details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}summary{cursor:pointer;color:var(--teal);font-weight:600}
+details p{margin:10px 0;color:var(--slate)}
+figure{margin:18px 0 10px;overflow:auto}
+svg{display:block;width:100%;min-width:810px;height:auto}
+.conclusion{margin:10px 0;padding:13px 16px;background:var(--mint);font-size:15px;border-radius:8px}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin:12px 0}.defs div{border-bottom:1px solid var(--line);padding:10px 0;color:var(--slate);font-size:15px}
+.defs b{color:var(--ink);display:block}
+#formal{max-height:480px}
+#budget,#alpha{width:min(420px,92%);accent-color:var(--teal);cursor:pointer}
+#tradeoff{margin-top:2px}#tradeoff svg{min-width:720px}
+#offer{font-weight:600;color:var(--teal)}
+footer{padding-bottom:38px;font-size:14px;color:var(--slate)}
+@media(max-width:950px){header{grid-template-columns:1fr;gap:24px}.stats{border:0;padding:0;grid-template-columns:2fr 1fr 1fr}.stats .wide{grid-column:span 1}#stages{grid-template-columns:repeat(2,1fr)}.bar{align-items:flex-start}.bar .filters{margin:9px 0}.defs{grid-template-columns:1fr}}
+@media(max-width:650px){main,nav,footer{padding-left:12px;padding-right:12px}nav{font-size:13px;gap:6px 12px;padding-top:13px;padding-bottom:13px}nav strong{width:100%;font-size:14px}
+section,header{padding:18px 15px;border-radius:11px;margin-bottom:14px}
+header p,.lead{font-size:15px}.stats{grid-template-columns:1fr 1fr;gap:11px}.stats .wide{grid-column:span 2}.stats strong{font-size:22px}.stats .wide strong{font-size:20px}
+#stages{gap:7px;margin-top:15px}#stages button{padding:11px 9px}#stages span{font-size:14px}#stages small{font-size:11px;white-space:normal}
+#stages strong{font-size:21px;margin:1px 0}.insight{grid-template-columns:1fr;padding:13px;gap:14px}
+.bar .filters button,select{font-size:13px;padding:6px 8px}
+.filters{gap:9px;margin:12px 0}.filters .muted{margin-left:0;width:100%}.muted,footer{font-size:13px}
+table{font-size:13px}th,td{padding:9px 10px}svg{min-width:880px}
+}
+@media print{body{background:white}header,section{break-inside:avoid;padding:8px}main{padding:0}.scroll{max-height:none!important}svg{min-width:0}nav,.filters,footer{display:none}}
+</style>
+</head>
+<body>
+<nav><strong>YOLO　/　量化實驗</strong><a href="#cost">容量取捨</a><a href="#select">逐區選型</a><a href="#test">T 的排名</a><a href="#trits">三元</a><a href="#system">串接分數</a><a href="#a8">Activation</a><a href="#how">方法</a></nav>
+<main>
+<header>
+<div><div class="over">四區權重實驗　／　YOLO × MambaPose</div>
+<h1>多省 1 MB，會少多少 AP？</h1><p id="takeaway"></p></div>
+<div class="stats"><p class="wide">下方條件內最小的實測配置<strong id="best"></strong></p><p>串接 Pose AP<strong id="ap"></strong></p><p>YOLO 部署權重<strong id="bytes"></strong></p></div>
+</header>
+<section id="cost">
+<div class="over">容量和準確度　／　固定 MambaPose 6/4/6/7</div>
+<h2>能接受多少退步？</h2>
+<p class="lead">串接姿態和原系統 70.941 比。人框、球與球棒等八項各自和相同條件的 YOLO 全 W8 比。選擇容許退步，再從達標的實測配置中挑最小的。</p>
+<div class="filters">
+<label>Pose AP 最多退<select id="poseLimit"></select></label>
+<label>八項各最多退<select id="taskLimit"></select></label>
+<button type="button" id="resetCost">回到示例條件</button>
+</div>
+<div class="conclusion" id="choice" aria-live="polite"></div>
+<div class="scroll" id="limits" tabindex="0"></div>
+<p class="muted">綠底為目前的選擇。這裡使用正式驗證結果做部署比較，包含五組先前基準。先前 QAT 用相同門檻另外核對全部種子。達標只代表分數點估計符合條件。</p>
+<details open><summary>開發時怎麼決定哪些容量值得正式驗證？</summary>
+<p id="frontNote"></p>
+<figure>@@cost@@</figure>
+<p>前兩區固定後，人框頭的結果和球類頭的結果可交叉配對。每份權重都實際封裝，入圍者再跑整個模型，核對兩個視角的八項分數。開發選型先完成，正式結果只用來驗證和做部署比較。</p>
+<div class="scroll" id="offers" tabindex="0"></div>
+</details>
+<details><summary>如果有做融合區 QAT，取捨會不會不同？</summary>
+<p>先前 6/4/6/6 的五種訓練各有三個種子。表內是三次平均、樣本標準差及各次是否符合現在的條件。三次都會列入計算。</p>
+<div class="scroll" id="previousQat" tabindex="0"></div>
+</details>
+</section>
+<section id="select">
+<div class="bar"><div><div class="over">01　從全 W8 開始</div><h2>先挑一條路線，再點一區</h2></div><div class="filters" id="routes"></div></div>
+<p class="lead">每一步只替換一區，之前選好的方法固定，後面還沒試的區域維持 W8。點選上方路線可以固定每區的位元，單獨比較量化方法。</p>
+<div id="stages"></div>
+<div class="insight"><div><b id="start"></b><p id="why"></p></div><div><b id="result"></b><p id="runner"></p></div></div>
+<div class="filters">
+<label>位元<select id="width"></select></label><label>任務成績<select id="view"><option value="dev">開發原圖</option><option value="mirror">開發翻轉圖</option></select></label>
+<label>排序<select id="sort"><option value="score">入選名次</option><option value="bytes">檔案由小到大</option></select></label><span class="muted" id="count"></span></div>
+<div class="scroll" id="ranking" tabindex="0" aria-label="候選量化配置與各任務成績"></div>
+<p class="muted">點方法名稱查看做法。表格可左右捲動。排名使用原圖 65% 加翻轉圖 35% 的損失，愈低愈好。切換成績或排序只影響顯示。</p>
+<div id="explain" aria-live="polite"></div>
+<details id="budgetPanel"><summary>如果容量更小，這一步應該換哪個方法？</summary>
+<p>移動上限，從目前位元範圍內找出檔案放得下、原排名最高的候選。只試算這一步，後續各區仍採用原來選定的起點。</p>
+<label for="budget">整份 YOLO 權重上限　<output id="budgetValue"></output></label>
+<input id="budget" type="range" min="0" step="1">
+<p id="offer" aria-live="polite"></p>
+<figure id="tradeoff"></figure>
+<p class="muted">左邊檔案較小，上面排名較高。橘色菱形為符合目前上限的最高名次。名次間隔不代表實際 AP 差距。</p>
+</details>
+<details><summary>這一步怎麼算？為什麼 W8 不參加入選？</summary>
+<p>W8 是保留現況的對照。本實驗要求每一區都嘗試壓縮，故只從壓縮候選挑選。自由路線在每一步比較 47 種候選，固定路線只允許該區指定的位元。</p>
+<p>每個視角都以該視角全 W8 為基準。前兩區把八項指標的正向損失取平均，再加 0.35 倍的最大損失。人框頭直接比較人框 AP 的有號差值。球類頭採用前面的損失公式，去掉人框 AP。分數相同時先比單一人類別的原始整數檔大小，再比代號。</p>
+<p>開發集有 600 筆 BBAT、384 張 COCO train2017 和 256 張 MLB。水平翻轉的是同一批圖。正式串接 AP 在鎖定配置後才計算。自由路線沒有把檔案大小列入加權損失，亦未窮舉所有四區組合。</p>
+</details>
+<details><summary>查看三條完整路線及每步串接成績</summary><figure>@@path@@</figure></details>
+</section>
+<section id="test"><div class="over">02　同位元比較</div><h2>把 T 和同區的其他方法放在一起</h2>
+<p class="lead">T 會依權重分布學碼表，再用全圖和物件附近的輸入統計補償組間誤差。要看補償的效果，先比較 N、L 和 T。</p>
+<figure>@@methods@@</figure>
+<div id="stability" class="conclusion"></div>
+<details open><summary>骨幹 4 bit 的排名反轉</summary><figure>@@reversal@@</figure></details>
+<details><summary>把原圖比重從 0% 調到 100%，T 還會贏嗎？</summary>
+<div class="filters">
+<label for="alpha">原圖比重 <output id="alphaValue"></output></label>
+<input type="range" id="alpha" min="0" max="1000" value="650" step="1">
+<button type="button" id="restoreAlpha">回到 65%</button>
+</div>
+<p>同一個起點，換個比重。每格顯示該位元的入選方法與損失。前面區域仍固定為原本選型的結果。</p>
+<div class="scroll" id="selection" tabindex="0"></div>
+<p id="change" aria-live="polite"></p>
+<p>同一區、同一位元下，每個方法的總損失都是原圖和翻轉損失的加權平均。逐一求出 T 損失不高於其他候選的範圍，包含並列。表內是原圖可占的比重，其餘比重給翻轉圖。</p>
+<div id="bands" class="scroll" tabindex="0"></div>
+<p id="robust"></p>
+</details>
+<details open><summary>四區的權重長什麼樣？</summary><figure>@@weights@@</figure></details>
+<details><summary>只看還原誤差，能找到任務分數最好的方法嗎？</summary>
+<p>每個格子左側是權重相對平方誤差中位數最低的方法，右側是同位元任務損失最低的方法。兩者相同時只列一個名稱。點第一節的方法名稱可以查看該區誤差和新增的全零輸出通道。</p>
+<div class="scroll" id="proxy" tabindex="0"></div>
+<p id="proxyNote"></p>
+</details>
+<details><summary>4 bit 的 16 個代碼放在哪裡？</summary><figure>@@codebook@@</figure></details>
+</section>
+<section id="trits"><div class="over">03　把位元和方法分開</div><h2>三元和跨組補償可以一起用</h2>
+<p class="lead">2 bit 可存四個代碼。三元只用 −1、0、+1，四階則依分布學四個值。下表固定輸入統計，讓兩者各自試一次有無跨組補償。</p>
+<div class="filters"><label>調整區<select id="twoZone"></select></label><label>起點<select id="context"><option value="final">自由比較最終配置</option><option value="step">該步尚未選型時</option></select></label></div>
+<div class="scroll" id="matched" tabindex="0"></div>
+<p class="muted" id="matchNote"></p>
+<p id="interaction"></p>
+<figure>@@two-bit@@</figure>
+<p class="muted">主選型另有 Exact、Paper、Filter 和 Group 四種三元法。在第 1 節選自由比較與 2 bit 可看完整六個候選。Tri+ 和 T2 是另加的成對實驗，保留主選型結果。</p>
+</section>
+<section id="system"><div class="over">04　固定 MambaPose 6/4/6/7</div><h2>換上 YOLO 後，姿態和球類成績如何？</h2>
+<p class="lead">人框來自表列的 YOLO，接著由同一份 MambaPose 預測 17 個關節。COCO val2017 共 5,000 張，單張推論，信心門檻 0.25，使用 Joint4。原始系統的 70.941 是另一個參考點。</p>
+<div class="filters"><label>範圍<select id="scope"><option value="final">三條入選路線與既有基準</option><option value="value">容量篩選</option><option value="chain">每一步</option><option value="all">所有獨立配置</option></select></label>
+<label>BBAT<select id="repeats"><option value="all">原始 683 筆</option><option value="unique">去重 670 張</option></select></label></div>
+<div id="formal" class="scroll" tabindex="0"></div>
+<p class="muted" id="formalNote"></p>
+<figure>@@effects@@</figure>
+</section>
+<section id="a8"><div class="over">05　固定權重再換 activation</div><h2>INT8 碼值和實際儲存量</h2>
+<p id="activationConfig"></p>
+<p class="lead">原本的卷積輸入已使用動態 A8，但多處跨層特徵是 INT32。先測提前編碼，再壓縮殘差和中間特徵，最後才調整注意力的 Q、K 表示。</p>
+<figure>@@activations@@</figure>
+<p class="muted">每 8 個 INT8 碼共用一個 INT16 尺度。雙符號方法將原始值與 Hadamard 轉換後的正負號放進同一個位元組，供兩次二值內積使用。算子內部的乘加、注意力分數與座標解碼仍可用較寬整數。</p>
+</section>
+<section id="how"><div class="over">06　讀懂方法與限制</div><h2>同樣的位元可以做不同的事</h2>
+<p class="lead">數字代表權重位元。例如 T4 是 T 方法配 4 bit。這一輪為訓練後量化，LSQ 和 LSSD 在固定權重下學習 24 步尺度，沒有重新訓練整個模型。</p>
+<div class="defs" id="terms"></div>
+<details><summary>資料切分、重複影像與不確定性</summary>
+<p>校正集每個來源各 128 張。九個資料子集之間以解碼後像素比對，沒有發現相同影像。BBAT 開發集中有 12 對重複影像，正式集中有 13 對。每對的標註檔相同。原本的排名與正式分數都保留，另外對入圍者做去重敏感度檢查。</p>
+<p id="dups"></p>
+<p>每組配置只使用同一組校正資料。區間反映這批驗證圖的抽樣差異，無法涵蓋重新校正、未見資料或選型本身的不確定性。重用人框時要求座標、分數、順序及檔案雜湊完全相同。</p></details>
+<div id="downloads" class="filters"></div>
+</section>
+</main>
+<footer>單位採十進位 MB。原圖及翻轉圖的開發分數只用於比較候選。球與球棒 AP 來自 BBAT，MLB 球 F1 另計。此頁內嵌圖表、表格與測量資料，可以離線瀏覽。</footer>
+<script id="study" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('study').textContent);
+const el=id=>document.getElementById(id), value=id=>el(id).value;
+const lab=m=>D.legend[m][0], conf=k=>k.split('_').map(lab).join(' / '), num=(n,p=3)=>Number(n).toFixed(p), mb=n=>num(n/1e6);
+const fields=Object.keys(D.labels);
+const option=(v,t)=>'<option value="'+v+'">'+t+'</option>';
+const note=(id,msg)=>el(id).textContent=msg;
+const box=(tag,kind)=>D.comparisons.find(x=>x.kind===kind&&x.region===tag);
+const final=t=>box(4,t).tag;
+const D0=D.results.w8;
+const desc=tag=>D.previous[tag]||conf(D.results[tag].key);
+const costPoint=t=>D.operating.rows.find(r=>r.tag===t);
+const trialName=c=>c.peak!==undefined?'最多退 '+c.peak+' 點':c.id==='size23'?'W8 × 2/3':'W8 × 3/4';
+let track='free',stage=1,detail='';
+const current=()=>D.steps.find(s=>s.track===track&&s.stage===stage);
+function table(id,heads,body){
+ el(id).innerHTML='<table><thead><tr>'+heads.map(t=>'<th scope="col">'+t+'</th>').join('')+
+ '</tr></thead><tbody>'+body.map(([kind,cells])=>'<tr class="'+kind+'">'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ el(id).scrollTo(0,0)
+}
+function switcher(id,options,key,change){
+ const node=el(id);
+ node.innerHTML=options.map(([k,t])=>'<button type="button" aria-pressed="'+(k===key)+'" data-k="'+k+'" class="'+(k===key?'on':'')+'">'+t+'</button>').join('');
+ node.querySelectorAll('button').forEach(b=>b.onclick=()=>change(b.dataset.k))
+}
+function explain(m){
+ const [symbol,bits,name,text]=D.legend[m];
+ const s=D.regions[current().zone].methods[m];
+ el('explain').innerHTML='<b>'+symbol+'　'+name+' · '+bits+' bit</b>　'+text+
+   '<br>本區的逐層相對平方誤差中位數為 '+num(s.error,5)+'%。量化後有 '+num(s.zero,2)+'% 的權重為零，新增 '+s.erased+' 個全零輸出通道。';
+}
+function budget(items){
+ const caps=[...new Set(items.map(r=>r.bytes))].sort((a,b)=>a-b),slider=el('budget');
+ const xmax=caps[caps.length-1],xmin=caps[0],bottom=Math.max(...items.map(r=>r.rank)),top=Math.min(...items.map(r=>r.rank));
+ slider.max=caps.length-1;
+ slider.value=slider.max;
+ const X=n=>xmin===xmax?535:90+890*(n-xmin)/(xmax-xmin);
+ const Y=n=>bottom===top?127:38+178*(n-top)/(bottom-top);
+ slider.oninput=()=>{
+  const x=caps[Number(slider.value)],pick=items.find(r=>r.bytes<=x);
+  note('budgetValue',num(x/1e6,6)+' MB');
+  note('offer',lab(pick.method)+'　原第 '+pick.rank+' 名，部署權重 '+pick.bytes.toLocaleString('en-US')+' B，損失 '+num(pick.score,4)+'。');
+  let figure='<svg viewBox="0 0 1060 265" role="img" aria-label="容量和名次的關係" font-size="15" fill="#36596a"><rect x="80" y="24" width="'+(X(x)-80)+'" height="206" fill="#e1f4eb"/><path d="M80 24V230H990" fill="none" stroke="#547283"/><text x="15" y="18">名次</text>';
+  for(const r of new Set([top,Math.round((top+bottom)/2),bottom]))figure+='<text x="56" text-anchor="end" y="'+(Y(r)+5)+'">'+r+'</text>';
+  for(const n of new Set([xmin,(xmin+xmax)/2,xmax]))figure+='<text text-anchor="middle" x="'+X(n)+'" y="255">'+num(n/1e6,4)+' MB</text>';
+  for(const r of items)figure+='<circle cx="'+X(r.bytes)+'" cy="'+Y(r.rank)+'" r="5" fill="'+(r.bytes<=x?'#00685e':'#849baa')+'"><title>'+lab(r.method)+'　'+r.bytes+' B　損失 '+num(r.score,4)+'</title></circle>';
+  const px=X(pick.bytes),py=Y(pick.rank);
+  figure+='<rect x="'+(px-7)+'" y="'+(py-7)+'" width="14" height="14" fill="#cc591f" stroke="white" transform="rotate(45 '+px+' '+py+')"/><text x="'+(px>860?px-15:px+15)+'" text-anchor="'+(px>860?'end':'start')+'" y="'+(py+4)+'" fill="#8a3810" stroke="white" stroke-width="4" paint-order="stroke" font-weight="700">'+lab(pick.method)+'</text></svg>';
+  el('tradeoff').innerHTML=figure;
+ };
+ slider.oninput();
+}
+function rank(){
+ const s=current(),w=value('width'),v=value('view'),sort=value('sort');
+ const rows=s.rows.slice(1).filter(r=>w==='any'||r.bits===Number(w));
+ rows.sort((a,b)=>sort==='score'?a.rank-b.rank:sort==='bytes'?a.bytes-b.bytes||a.rank-b.rank:b[v][sort]-a[v][sort]||a.rank-b.rank);
+ const cols=stage===3?['person_AP',...fields.filter(f=>f!=='person_AP')]:fields;
+ const leaders=[...rows].sort((a,b)=>a.rank-b.rank);
+ budget(leaders);
+ detail=leaders[0].method;
+ note('count',rows.length+' 個候選 ＋ 本區 W8 對照');
+ table('ranking',['方法','名次','位元','損失','MB',...cols.map(k=>D.labels[k])],
+ [s.rows[0],...rows].map(r=>[!r.rank?'base':r.rank===1?'pick':r.method===detail?'focus':'',
+ ['<button class="method" data-id="'+r.method+'">'+lab(r.method)+'</button>',
+ r.rank||'對照',r.bits,num(r.score,4),mb(r.bytes),...cols.map(k=>num(r[v][k],2))]]));
+ el('ranking').querySelectorAll('button').forEach(b=>b.onclick=()=>explain(b.dataset.id));
+ explain(detail)
+}
+function zone(){
+ const s=current(),top=s.rows[1],second=s.rows[2],old=s.rows[0];
+ switcher('routes',Object.entries(D.tracks),track,k=>{track=k;zone()});
+ switcher('stages',D.steps.filter(z=>z.track===track).map((z,i)=>{
+   let m=z.rows[1],r=D.results[box(i+1,track).tag];
+   return [z.stage,'<span>'+z.stage+'　'+D.names[i]+'</span><strong>'+lab(m.method)+'</strong><small>'+mb(m.bytes)+' MB　Pose '+num(r.pose_AP)+'</small>']
+ }),stage,k=>{stage=Number(k);zone()});
+ const bits=[...new Set(s.rows.slice(1).map(r=>r.bits))].sort(),prior=value('width');
+ el('width').innerHTML=option('any','本區全部')+bits.map(b=>option(b,b+' bit')).join('');
+ if(bits.includes(Number(prior)))el('width').value=prior;
+ note('start','起點　'+conf(s.start));
+ note('why',['骨幹影響所有下游特徵，先看人框、球、球棒等八項指標。','保留選定的骨幹，檢查不同尺度特徵融合後，哪一種量化方法較能兼顧任務。','這一區只輸出人框，排名只看人框 AP。球類輸出另做一致性檢查。','只看球、球棒、端點和 MLB 的七項指標。這一區不產生送往 MambaPose 的人框。'][stage-1]);
+ note('result','入選　'+conf(s.winner));
+ note('runner',lab(top.method)+' 的損失為 '+num(top.score,4)+'，第二名 '+lab(second.method)+' 為 '+num(second.score,4)+'。本步部署權重減少 '+mb(old.bytes-top.bytes)+' MB。'+(top.score>old.score?'保留 W8 的損失較低，這是壓縮的代價。':''));
+ rank()
+}
+function matched(){
+ const i=Number(value('twoZone')),v=value('context');
+ const items=D.matched.filter(r=>r.stage===i&&r.context===v);
+ const order=['aware','trif','quad','t2'];
+ items.sort((a,b)=>order.indexOf(a.method)-order.indexOf(b.method));
+ const metric=(r,f,k)=>num(v==='final'?f[k]:r.dev[k],2), prefix=v==='final'?'正式':'原圖';
+ table('matched',['方法','數值個數','跨組補償','開發損失',prefix+'人框 AP',prefix+'球 AP',prefix+'球棒 AP','部署 MB','串接 Pose AP'],items.map(r=>{
+  const f=Object.values(D.results).find(k=>k.key===r.key&&k.mode==='original');
+  return ['', [lab(r.method),order.indexOf(r.method)<2?3:4,order.indexOf(r.method)%2===1?'有':'無',num(r.score,4),...['person_AP','ball_AP','bat_AP'].map(k=>metric(r,f,k)),mb(r.bytes),f?num(f.pose_AP):'未做串接']]
+ }));
+ note('matchNote','原配置為 '+conf(items[0].start)+'。有串接驗證的配置才會列出 Pose AP。');
+ const e=D.interactions[i-1], k=i===4?'ball_AP':'pose_AP', [a,b,q,t]=e.tags.map(tag=>D.results[tag][k]);
+ const signed=x=>(x>0?'+':'')+num(x);
+ note('interaction',v==='final'?'加上補償後，'+(i===4?'球 AP':'Pose AP')+' 在三元配置變化 '+signed(b-a)+' 點，在四階配置變化 '+signed(t-q)+' 點。四階的變化減去三元為 '+signed(e.effects[k])+' 點。'+(i===4?'球類頭不會改變人框，請關注球類指標。':'四區校正後的配對區間為 ['+signed(e.adjusted_low)+', '+signed(e.adjusted_high)+']。'):'這一組的後續區域仍是 W8。選擇「自由比較最終配置」可看正式成績及跨組補償的影響。');
+}
+function cost(){
+ const p=Number(value('poseLimit')), k=Number(value('taskLimit'));
+ const chosen=D.operating.picks.find(o=>o.pose===p&&o.task===k);
+ const tag=chosen.tag, r=D.results[tag];
+ note('best',tag?desc(tag):'沒有達標配置');note('bytes',tag?mb(r.bytes)+' MB':'—');note('ap',tag?num(r.pose_AP):'—');
+ if(tag){
+   const entry=costPoint(tag),weak=entry.peak?'退步最多的是'+D.labels[entry.weak]+'，低 '+num(entry.peak)+' 點。':'八項都沒有退步。';
+   note('choice',chosen.feasible+' 組達標，最小的是 '+desc(tag)+'。比全 W8 少 '+mb(D0.bytes-r.bytes)+' MB，加上姿態模型共 '+mb(D.mamba+r.bytes)+' MB。'+weak);
+ }else note('choice','目前沒有同時達標的配置。可調整任一條件，查看是否有可行選擇。');
+ const few=[...new Set([tag,...Object.values(D.budget.tags),...Object.keys(D.tracks).map(final),'compact','balanced','w8'].filter(Boolean))];
+ few.sort((a,b)=>D.results[a].bytes-D.results[b].bytes);
+ table('limits',['四區配置','YOLO MB','合計 MB','Pose AP','球 AP','球棒 AP','MLB F1','八項最大退步','符合條件'],few.map(t=>{
+  const q=D.results[t],a=costPoint(t);
+  return [t===tag?'pick':t==='w8'?'base':'',[desc(t),mb(q.bytes),mb(q.bytes+D.mamba),num(q.pose_AP),num(q.ball_AP,2),num(q.bat_AP,2),num(q.mlb_F1,2),num(a.peak),a.peak<=k&&a.pose_drop<=p?'是':'否']];
+ }));
+ table('previousQat',['融合區 QAT','平均 YOLO MB','平均 Pose AP','標準差','平均 MLB 球 F1','達標次數'],Object.values(D.previous_qat).map(q=>{
+  const pass=q.rows.filter(row=>70.941-row.pose_AP<=p&&row.peak<=k).length;
+  return [pass===3?'pick':'',[q.title,mb(q.bytes),num(q.pose_AP),num(q.sd),num(q.average.mlb_F1,2),pass+' / 3']];
+ }));
+ formal()
+}
+function formal(){
+ const scope=value('scope'),unique=value('repeats')==='unique',records=[];
+ const rows=Object.entries(D.results);
+ if(scope==='final'){
+  for(const [t,n] of Object.entries(D.tracks))records.push([final(t),n]);
+  for(const [t,n] of Object.entries(D.previous))records.push([t,n]);
+ }else if(scope==='value'){
+  for(const c of D.budget.offers)if(c.key) records.push([D.budget.tags[c.id],trialName(c)]);
+ }else if(scope==='chain'){
+  for(const s of D.steps)records.push([box(s.stage,s.track).tag,D.tracks[s.track]+' · '+D.names[s.stage-1]]);
+ }else for(const [t] of rows)records.push([t,D.previous[t]||t]);
+ table('formal',['比較','YOLO 配置','特徵儲存','YOLO MB','人框 AP','Pose AP','球 AP','球棒 AP','MLB F1','姿態來源'],
+ records.map(([tag,title])=>{
+ const r=D.results[tag],b=unique?D.unique[tag]:r;
+ const choice=D.operating.picks.find(p=>p.pose===Number(value('poseLimit'))&&p.task===Number(value('taskLimit')));
+ return [tag===choice?.tag?'pick':tag==='w8'?'base':'',
+ [title,D.previous[tag]||conf(r.key),D.modes[r.mode],mb(r.bytes),num(r.person_AP),num(r.pose_AP),b?num(b.ball_AP):'—',b?num(b.bat_AP):'—',num(r.mlb_F1),!r.pose_source?'無人框':r.pose_source===tag?'本組':r.pose_source]]
+ }));
+ note('formalNote',(unique?'先前基準缺少逐筆去重輸出，保留空白。':'')+'人框檔完全相同時使用同一份姿態結果。若沒有達到門檻的人框，記為零分。')
+}
+const winners=D.steps.slice(0,4).flatMap(s=>[3,4,5,6,7].map(b=>{
+ const rows=s.rows.filter(r=>r.bits===b),t=rows.find(r=>r.method==='t'+b);
+ return [t.score===rows[0].score,rows.filter(r=>r.score===rows[0].score).length>1,rows.reduce((a,b)=>a.dev_loss<=b.dev_loss?a:b).method===rows.reduce((a,b)=>a.mirror_loss<=b.mirror_loss?a:b).method]
+}));
+const min=winners.filter(r=>r[0]).length,tied=winners.filter(r=>r[0]&&r[1]).length;
+const band=x=>!x.length?'無':x[0]===0&&x[1]===1?'全範圍':x[0]===x[1]?num(100*x[0],1)+'%':num(100*x[0],1)+'–'+num(100*x[1],1)+'%';
+table('bands',['區域','3 bit','4 bit','5 bit','6 bit','7 bit'],D.names.map((n,i)=>['',[n,...D.bands.filter(b=>b.stage===i+1).map(b=>band(b.range))]]));
+const alpha=el('alpha');
+alpha.oninput=()=>{
+ const p=Number(alpha.value)/1000, score=r=>p*r.dev_loss+(1-p)*r.mirror_loss;
+ let changed=0, ts=0;
+ note('alphaValue',num(100*p,1)+'%');
+ table('selection',['區域','3 bit','4 bit','5 bit','6 bit','7 bit'],D.steps.slice(0,4).map((s,i)=>['',[D.names[i],...[3,4,5,6,7].map(bits=>{
+   const group=s.rows.filter(r=>r.bits===bits), initial=group[0];
+   const chosen=group.sort((a,b)=>score(a)-score(b)||a.raw-b.raw||(a.method<b.method?-1:a.method>b.method?1:0))[0];
+   if(initial!==chosen)changed++;
+   if(score(group.find(r=>r.method==='t'+bits))===score(chosen))ts++;
+   return lab(chosen.method)+'　'+num(score(chosen),4);
+ })]]));
+ note('change','T 在 20 組中有 '+ts+' 組達到最低損失，含並列。與既定比重相比，有 '+changed+' 組改選。');
+};
+el('restoreAlpha').onclick=()=>{alpha.value=650;alpha.oninput()};
+alpha.oninput();
+let hits=0;
+table('proxy',['區域','2 bit','3 bit','4 bit','5 bit','6 bit','7 bit'],D.steps.slice(0,4).map((s,i)=>{
+ const stat=D.regions[s.zone].methods;
+ return ['', [D.names[i],...[2,3,4,5,6,7].map(bits=>{
+  const group=s.rows.filter(r=>r.bits===bits), lead=group[0];
+  const proxy=group.slice().sort((a,b)=>stat[a.method].error-stat[b.method].error||a.raw-b.raw||(a.method<b.method?-1:a.method>b.method?1:0))[0];
+  if(proxy.score===lead.score) hits++;
+  return proxy.method===lead.method?lab(lead.method):lab(proxy.method)+' → '+lab(lead.method);
+ })]]
+}));
+note('proxyNote','用誤差挑選的方法，在 24 組中有 '+hits+' 組達到同位元的最低任務損失，含並列。各區沿用原本的起點。');
+note('robust','20 組中有 '+D.bands.filter(b=>band(b.range)==='全範圍').length+' 組在任何比重下都能由 T 達最低損失，另有 '+D.bands.filter(b=>b.range.length===0).length+' 組在任何比重下都由其他方法勝出。這是事後的敏感度檢查，主選型仍固定使用 65% 原圖。');
+note('frontNote','在 '+D.budget.trunks.rows.length+' 種前段中，保留 '+D.budget.trunks.selected.length+' 種做輸出頭交叉比較。共測量 '+D.budget.rows.length.toLocaleString('en-US')+' 份權重的實際大小，'+D.budget.front.length+' 組位於容量和最大退步的 Pareto 前緣。');
+note('activationConfig','本節固定開發階段選定的 '+desc(D.activation_parent)+'。上方調整容許退步不會改變實驗權重。');
+table('offers',['開發限制','符合組數','驗證配置','YOLO MB','開發最大退步','正式最大退步','Pose AP'],D.budget.offers.map(c=>{
+ if(!c.key)return ['',[trialName(c),0,'無','—','—','—','—']];
+ const t=D.budget.tags[c.id],r=D.results[t];
+ return [c.id==='risk10'?'pick':'',[trialName(c),c.feasible,desc(t),mb(r.bytes),num(D.budget.rows.find(m=>m.key===c.key).peak),num(costPoint(t).peak),num(r.pose_AP)]];
+}));
+for(const [key,attr] of [['poseLimit','pose'],['taskLimit','task']]){
+ el(key).innerHTML=Array.from(new Set(D.operating.picks.map(r=>r[attr])),v=>option(v,v+' 點')).join('');
+ el(key).onchange=cost;
+}
+el('resetCost').onclick=()=>{el('poseLimit').value=D.operating.target.pose;el('taskLimit').value=D.operating.target.task;cost()};
+note('takeaway','自由比較的 20 組同位元對照裡，T 有 '+min+' 組達到最低損失，其中 '+tied+' 組並列。先看每區如何入選，再看更換一區後的正式分數。');
+note('stability','只看原圖與只看翻轉圖時，20 組中有 '+winners.filter(r=>r[2]).length+' 組的最低損失方法一致。同分時依原綜合排名取第一個。兩個視角來自同一批影像。');
+note('dups','固定原本入圍者後，'+D.subset.length+' 組比較中有 '+D.subset.filter(z=>z.original!==z.subset).length+' 組在去重後換了第一名。人框頭只依 COCO 人框評分，無須重算 BBAT。');
+const terms=new Map();
+for(const [id,[l,b,title,text]] of Object.entries(D.legend)){
+ if(!terms.has(title))terms.set(title,[['trif','t2'].includes(id)?l:l.replace(/[0-9]+$/,''),text]);
+}
+el('terms').innerHTML=Array.from(terms,([title,[abbr,text]])=>'<div><b>'+abbr+'　'+title+'</b>'+text+'</div>').join('');
+el('sort').innerHTML+=fields.map(f=>option(f,D.labels[f]+' 由高到低')).join('');
+el('twoZone').innerHTML=D.names.map((name,i)=>option(i+1,name)).join('');
+for(const id of ['width','view','sort'])el(id).onchange=rank;
+for(const id of ['twoZone','context'])el(id).onchange=matched;
+for(const id of ['scope','repeats'])el(id).onchange=formal;
+for(const [name,rows] of Object.entries(D.downloads)){
+ const a=document.createElement('a');
+ a.textContent=name+' CSV';
+ a.download='YOLO-'+name+'.csv';
+ a.href=URL.createObjectURL(new Blob([rows],{type:'text/csv;charset=utf-8'}));
+ el('downloads').append(a)
+}
+zone();matched();el('resetCost').click();
+</script>
+</body>
+</html>

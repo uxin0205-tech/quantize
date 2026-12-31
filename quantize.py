@@ -46,6 +46,9 @@ def verify():
     print(f"已核對 {len(records)} 個程式與研究檔案。")
     verify_publication()
     verify_study(records)
+    if (ROOT / "01-YOLO/data/stepwise/manifest.json").is_file():
+        replay = ROOT / "01-YOLO/code/07-stepwise/verify.py"
+        runpy.run_path(str(replay))["verify"](ROOT)
 
 
 def study_snapshot():
@@ -469,6 +472,9 @@ def prepare():
 
 
 def status():
+    if (WORK / "runs/final06/stepwise/design.json").is_file():
+        stepwise_status()
+        print("\n先前實驗")
     live = WORK / QUEUE
     if live.exists():
         state = json.loads(live.read_bytes())
@@ -503,6 +509,11 @@ def status():
             f"追加驗證　{sum(j['status'] == 'done' for j in followup)} / {len(followup)}"
         )
     study_status()
+
+
+def stepwise_status():
+    program = ROOT / "01-YOLO/code/07-stepwise/status.py"
+    runpy.run_path(str(program))["show"](ROOT)
 
 
 def study_status():
@@ -571,7 +582,7 @@ def main():
     parser = argparse.ArgumentParser(description="YOLO、MambaPose、兩者串接")
     parser.add_argument(
         "action",
-        choices=("status", "verify", "prepare", "run", "lookup"),
+        choices=("status", "stepwise", "verify", "prepare", "run", "lookup"),
         nargs="?",
         default="status",
     )
@@ -579,6 +590,8 @@ def main():
     cmd = parser.parse_args()
     if cmd.action == "status":
         return status()
+    if cmd.action == "stepwise":
+        return stepwise_status()
     if cmd.action == "verify":
         return verify()
     if cmd.action == "lookup":

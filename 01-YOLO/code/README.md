@@ -11,6 +11,7 @@
 | 5. 誤差診斷 | [geometry.py](04-evaluation/geometry.py)、[roi_paths.py](04-evaluation/roi_paths.py) | 邊界變化經裁切與座標映回後造成多少影響？ |
 | 6. 融合區 QAT | [設計](05-fusion-qat/)、[聯合訓練](05-fusion-qat/joint.py) | 只調步階、只調權重或聯合訓練時，如何比較人物加權？ |
 | 7. 人框校正 | [標註檢查](06-calibration/labels.py)、[重測](06-calibration/) | 多邊形標註如何轉成人框？修正前後如何比較？ |
+| 8. 從全 W8 逐步選型 | [重現說明](07-stepwise/)、[逐區比較](07-stepwise/screen.py)、[兩位元對照](07-stepwise/matched.py) | T、等距、LSQ、三元等方法在相同起點下效果如何？ |
 
 本機以 YOLO 虛擬環境讀取偵測器。完整串接的姿態評分使用 MambaPose 環境。分組校準與碼表搜尋程式放在[共用方法](../../03-Combined/code/02-comparisons/)。
 

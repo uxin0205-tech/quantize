@@ -2,7 +2,7 @@
 
 from .explore import table
 from .figures import M_NAMES
-from .guide import PROJECT
+from .guide import PROJECT, config_label, method_label
 from .share import C, M, Y
 
 ZONES = {
@@ -28,10 +28,6 @@ TIERS = {
 }
 
 
-def pretty(key):
-    return key.upper().replace("_", " / ")
-
-
 def source(area, name, project=PROJECT):
     return table(project / area / "data" / (name + ".csv"))
 
@@ -50,10 +46,10 @@ def orientation(add, project=PROJECT):
                 dict(
                     r,
                     model=title,
-                    name=r["method"].upper(),
-                    fixed=pretty(r["fit_context"]),
+                    name=method_label(area, r["method"]),
+                    fixed=config_label(area, r["fit_context"]),
                     used="、".join(ZONES[z] for z in r["regions"].split()),
-                    base=r["parent"].upper(),
+                    base=method_label(area, r["parent"]),
                 )
             )
         for r, k in zip(
@@ -64,7 +60,7 @@ def orientation(add, project=PROJECT):
                     r,
                     model=title,
                     part=ZONES[r["zone"]],
-                    chosen=k.upper(),
+                    chosen=method_label(area, k),
                     action=index[k]["explanation"],
                 )
             )
@@ -96,8 +92,8 @@ def selection(add, area, project=PROJECT):
         r.update(
             stage=STAGES[r["design"]],
             part=ZONES.get(r["zone"], "多區"),
-            name=r["method"].upper(),
-            setup=pretty(r["fixed"] or r["key"]),
+            name=method_label(area, r["method"]),
+            setup=config_label(area, r["fixed"] or r["key"]),
             action=index[r["method"]]["explanation"] if r["method"] else "見配置欄",
             aim={"loss": "綜合損失 ↓", "AP": "標註框 AP ↑", "person_AP": "人框 AP ↑"}[
                 r["metric"]
@@ -114,7 +110,7 @@ def selection(add, area, project=PROJECT):
         r["budget"] = TIERS[area].get(r["tier"], "未列決選")
         for z in ZONES:
             if z in r:
-                r[z] = r[z].upper()
+                r[z] = method_label(area, r[z])
     rows.sort(
         key=lambda r: (
             list(TIERS[area]).index(r["tier"]) if r["tier"] else 9,
@@ -156,8 +152,8 @@ def paired(add, project=PROJECT):
                 "full": "保留跨組項",
             }[rec["proxy"]],
             position=lo if lo == hi else f"{lo}–{hi}",
-            predicted=rec["picked"].upper(),
-            observed=rec["winner"].upper(),
+            predicted=method_label(rec["area"], rec["picked"]),
+            observed=method_label(rec["area"], rec["winner"]),
             aim={"loss": "損失 ↓", "person_AP": "人框 AP ↑", "AP": "標註框 AP ↑"}[
                 rec["metric"]
             ],
@@ -337,8 +333,8 @@ def primer(project=PROJECT):
             dict(
                 r,
                 key=i,
-                yolo=pretty(r["YOLO 配置"]),
-                pose=pretty(r["M04 配置"]),
+                yolo=config_label(Y, r["YOLO 配置"]),
+                pose=config_label(M, r["M04 配置"]),
                 ap=r["Pose AP"],
                 mb=r["QMS MB"],
                 ybits=r["YOLO 位元"],

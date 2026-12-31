@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MambaPose @@region@@ AP@@suffix@@</title>
+<style>
+*{box-sizing:border-box}
+body{color:#192430;background:white;font:16px/1.65 system-ui,sans-serif;margin:0}
+main{width:min(100%,1040px);margin:auto;padding:24px clamp(12px,3vw,38px)}
+h1{font-size:clamp(21px,3vw,28px);margin:0}
+p{margin:0;color:#516171;font-size:14px}
+nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:20px 0 5px;border-bottom:1px solid #cfd7df}
+button{background:none;border:0;color:#415874;cursor:pointer;font:inherit;padding:6px 0;border-bottom:3px solid transparent}
+button[aria-pressed=true]{color:#125898;font-weight:700;border-color:currentColor}
+main img{display:block;width:100%;height:auto;max-width:930px;margin:auto}
+#sheet{max-width:745px}
+footer{border-top:1px solid #cfd7df;padding-top:12px}
+a{color:#175d9a;margin-right:16px}
+#scale{text-align:center;margin:0 0 12px}
+[hidden]{display:none!important}
+@media(max-width:610px){nav{gap:14px}button,footer,#scale{font-size:14px}}
+</style>
+<main>
+<h1>MambaPose @@region@@ AP</h1>
+<p>COCO val2017　·　@@detail@@</p>
+<nav aria-label="顯示內容">
+<button aria-pressed="true">Pose AP</button><button aria-pressed="false">AP50</button><button aria-pressed="false">AP75</button><button aria-pressed="false">數值表</button>
+</nav>
+<section aria-label="Python Matplotlib 圖表">
+<img alt="Pose AP，OKS 0.50 到 0.95，@@methods@@ 從 7b 到 4b" src="data:image/svg+xml;base64,@@AP@@">
+<img alt="Pose AP50，OKS 0.50，@@methods@@ 從 7b 到 4b" hidden src="data:image/svg+xml;base64,@@AP50@@">
+<img alt="Pose AP75，OKS 0.75，@@methods@@ 從 7b 到 4b" hidden src="data:image/svg+xml;base64,@@AP75@@">
+<img id="sheet" alt="24 組 MambaPose @@region@@ 三項 AP 分數表" hidden src="data:image/png;base64,@@table@@">
+<p id="scale">縱軸若有雙斜線，表示省略區間。各段刻度不同，精確差距請看數值表。</p>
+</section>
+@@comparison@@
+<footer>
+<a href="../mamba_@@otherpath@@/index.html">查看 @@other@@ 比較</a>
+<a href="@@pdf@@">三張折線圖 PDF</a><a href="ap_table.pdf">數值表 PDF</a><a href="results.csv">完整精度 CSV</a>
+</footer>
+</main>
+<script>
+const controls=document.querySelectorAll("button"), images=document.querySelectorAll("img");
+function select(i){
+ controls.forEach((btn,k)=>btn.setAttribute("aria-pressed",i===k));
+ images.forEach((im,k)=>im.hidden=k!==i);
+ document.getElementById("scale").hidden=images[i].id==="sheet";
+}
+controls.forEach((btn,i)=>btn.onclick=()=>select(i));
+select(0);
+</script>
+</html>

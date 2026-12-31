@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activation precision · YOLO &amp; MambaPose</title>
+<style>
+:root{--ink:#152f44;--muted:#506678;--edge:#d7e2e8;--accent:#006d5c;--lite:#e4f5ef;--paper:#fff;--blue:#155593}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f9;color:var(--ink);font:16px/1.62 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,footer{max-width:1150px;margin:auto;padding:0 28px}
+header{background:#132f46;color:#fff;border-bottom:4px solid #2a9a8c}
+header>div{padding-block:34px 27px}h1{margin:4px 0 7px;font-size:clamp(26px,4.4vw,39px);line-height:1.24;letter-spacing:-.02em}
+h2{margin:0 0 5px;font-size:22px;line-height:1.34}p{margin:8px 0 12px}header p{margin:9px 0 12px;color:#e2edf3}.eyebrow{font-size:13px;font-weight:650;letter-spacing:.11em;color:#a2e0d3}
+nav,.links,.choose,.tilegroup{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+nav{margin-top:17px}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}nav a{color:white;font-size:14px}
+article{margin:20px 0;background:var(--paper);padding:24px;border:1px solid var(--edge);border-radius:13px;scroll-margin-top:15px}
+small,.note,footer{font-size:14px;color:var(--muted)}.note{margin:9px 0 0}.lead{color:#324f61;font-size:15px}
+.links{font-size:14px;padding-top:18px}.wrap{overflow-x:auto;margin-top:15px;border:1px solid var(--edge);border-radius:8px}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}
+th,td{padding:10px 13px;border-bottom:1px solid #e3ebf0}th{color:#264960;background:#ecf3f7;font-size:13px}th:first-child,td:first-child{text-align:left;font-weight:650;position:sticky;left:0}
+td:first-child{background:#fff;color:var(--accent)}tr:last-child td{border-bottom:0}td:nth-child(2){font-weight:650}tr:hover td{background:#f2f9f8}
+strong{color:var(--accent)}label{display:flex;align-items:center;gap:7px;font-size:14px;color:#405d70}
+select,button{font:inherit;color:var(--ink);background:#fff;border-radius:6px;border:1px solid #a7bdca;padding:6px 9px;cursor:pointer}
+:focus-visible{outline:3px solid #e9912d;outline-offset:2px}.choose{margin:11px 0}
+#matrix{min-width:565px;table-layout:fixed;text-align:center}#matrix th{background:#f2f6f8}#matrix td{padding:4px;font-weight:500;background:white}#matrix td:first-child,#matrix th:first-child{text-align:center}
+#matrix button{border:2px solid transparent;width:100%;background:#f2f6f8;font-size:15px}
+#matrix .same{color:var(--accent);background:var(--lite);font-weight:650}
+#matrix button:hover{border-color:#66a9a1}#matrix button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+#detail{border-left:3px solid var(--accent);padding:9px 14px;background:#f0f7f6;margin:12px 0 0;font-size:15px}
+.tilegroup{align-items:flex-start;gap:4px 24px}#key{font-weight:650}
+figure{margin:0}#chart{display:block;width:100%;max-width:865px;height:auto;margin:auto}figcaption{text-align:center}
+details{margin-top:14px}summary{color:var(--accent);cursor:pointer;font-weight:650}
+footer{padding-block:4px 28px}
+@media(max-width:680px){main,header>div,footer{padding-inline:13px}article{padding:15px 12px;margin:12px 0}header>div{padding-block:24px}body{font-size:15px}
+h2{font-size:19px}label{flex-wrap:wrap;max-width:100%}select{max-width:100%;min-width:0}td,th{padding:9px 10px}#matrix{min-width:490px}.links{gap:5px 16px}nav{gap:6px 14px}}
+@media print{body{background:#fff}article{break-inside:avoid;border:0;padding:0}header{background:#fff;color:#123}header p,header .eyebrow{color:#123}nav,.links{display:none}.wrap{overflow:visible}table{font-size:11px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">YOLO × MambaPose　 /　 PTQ</div>
+<h1>Activation precision · 8–4 bit</h1>
+<p>固定 YOLO C6 / H5 / C7 / H6 與 MambaPose N5 / N6 / H5 / N7 的量化權重。</p>
+<nav><a href="#summary">同位元</a><a href="#cross">交叉比較</a><a href="#fig">Python 圖</a><a href="#range">步階範圍</a><a href="#groups">通道分組</a><a href="#objects">球與球棒</a><a href="#methods">量化位置</a></nav>
+</div></header>
+<main>
+<div class="links"><a href="tables.xlsx">Excel 數據</a><a href="results.csv">主表 CSV</a><a href="figures.pdf">折線圖 PDF</a><a href="tables.pdf">數值表 PDF</a><a href="README.md">實驗說明</a></div>
+<article id="summary"><h2>兩個模型使用相同位元</h2>
+<p class="lead" id="overview"></p>
+<p id="takeaway"></p>
+<div class="wrap" tabindex="0"><table id="primary"></table></div>
+<p class="note">Pose AP、AP50、AP75 採百分制。主表差值以同一配置的 A8 為基準。95% 區間來自 10,000 次影像配對重抽樣。最後一欄比較原始 A8。</p>
+<div class="wrap" tabindex="0"><table id="side"></table></div>
+<p class="note">只改一端時，另一端固定在主表 A8。手腕與手肘以所有標註的 PCK 計算，包含沒有配對到人物的關節。</p></article>
+<article id="cross"><h2>固定其中一端比較</h2>
+<div class="choose"><label>量化範圍 <select id="scope"></select></label>
+<label>指標 <select id="metric"><option value="AP">Pose AP</option><option>AP50</option><option>AP75</option><option value="arms">手腕與手肘 PCK</option></select></label></div>
+<p class="lead" id="definition"></p>
+<p class="note">由上往下改 YOLO，由左往右改 MambaPose。淺綠對角線是同位元設定。點選格子可查看該組明細。</p>
+<div class="wrap" tabindex="0"><table id="matrix"></table></div>
+<div id="detail" aria-live="polite"><div class="tilegroup" id="key"></div><div id="effect"></div></div>
+<p class="note"><a href="tables/factorial.csv">交叉比較與交互作用</a>　<a href="tables/all_pairs.csv">全部實測</a>　<a href="tables/equal_width.csv">各配置同位元</a></p>
+</article>
+<article id="fig"><h2>折線圖</h2><div class="choose"><label>切換圖表 <select id="which"></select></label><a id="png" href="#">PNG</a><a id="svg" href="#">SVG</a></div>
+<figure><img alt="" id="chart" width="1800" height="1144"><figcaption class="note" id="caption"></figcaption></figure>
+<p class="note">橫軸由 8 bit 降到 4 bit。雙斜線標示縱軸省略區間，各區段刻度可能不同。所有實測點都保留。</p></article>
+<article id="range"><h2>同樣的 activation 位元，改變步階範圍</h2>
+<p class="lead">同一列使用同一批人框與相同通道分組。一般 INT16 步階最高到 32,767。INT32 對照讓數值範圍接近 A8。主表保留 16 bit 欄位，只有超過上限時改用 32 的倍數記錄步階。</p>
+<div class="wrap" tabindex="0"><table id="stepcompare"></table></div>
+<p class="note">前三個數值為 Pose AP。差值是主表減去一般 INT16。延伸比例以 MambaPose 一般 16 bit 步階總數為分母。三種設定都保留相同的特殊步階。</p>
+<p class="note"><a href="tables/range_check.csv">下載逐組截斷數、成本與配對區間</a></p>
+</article>
+<article id="groups"><h2>縮小分組能找回多少精度</h2>
+<p class="lead">此表固定使用一般 INT16 步階。每一列的 YOLO、人物裁切和 activation 位元都相同。各欄只改 MambaPose 每個步階最多共用幾個通道。18 處特殊分組維持每 2 個通道一組。</p>
+<div class="choose"><label>比較項目 <select id="groupmetric"><option value="AP">Pose AP</option><option>AP50</option><option>AP75</option><option value="vs_g16_delta">相對每組最多 16 個通道的 AP 差</option><option value="ideal_bpv">含步階的理想 bit / 值</option></select></label><a href="tables/group_costs.csv">數值與 95% 區間</a></div>
+<div class="wrap" tabindex="0"><table id="groupcost"></table></div>
+<p class="note" id="groupnote"></p></article>
+<article id="objects"><h2>球、球棒與人框</h2>
+<p class="lead">以下是 YOLO 的偵測 AP。COCO 的 Sports Ball 包含多種運動用球。BBAT 使用 683 張驗證影像，MLB 使用 408 張測試影像。</p>
+<div class="wrap" tabindex="0"><table id="objectscores"></table></div>
+<details><summary>與 YOLO A8 的配對差異</summary>
+<div class="choose"><label>資料集與類別 <select id="dataset"></select></label></div>
+<div class="wrap" tabindex="0"><table id="ci"></table></div>
+<p class="note">配對重抽 2,000 次。COCO 與 MLB 按影像抽樣，BBAT 將同一來源的多個版本歸入同一組，共 258 組。</p></details>
+<details><summary>有球棒或運動用球的畫面，人物姿態表現如何</summary>
+<p class="note">COCO 畫面中所有人物都列入，兩個子集有重疊。下表與 BBAT、MLB 的偵測 AP 分開計算。</p>
+<div class="wrap" tabindex="0"><table id="sports"></table></div></details>
+<p class="note"><a href="tables/detectors.csv">完整偵測數據</a>　<a href="tables/sports_frames.csv">運動畫面</a>　<a href="tables/joints.csv">各關節 PCK</a></p>
+</article>
+<article id="methods"><h2>哪些值保留原精度</h2>
+<p>YOLO 的相機輸入保留 RGB 8 bit。矩陣累加、正規化內部計算、SS2D 遞迴狀態、注意力分數運算和最後的座標解碼沿用原整數精度。這些值與層間特徵分開計算。</p>
+<p id="rule"></p>
+<p>本實驗用 INT8 容器限制有效碼值。位元數描述 activation 可用的量化級數。每組還需保存縮放值，實際 GPU 記憶體和速度需另行量測。</p>
+<div class="links"><a href="tables/activation_map.csv">逐層配置</a><a href="tables/regions.csv">分層統計</a><a href="tables/coverage.csv">碼字與步階成本</a><a href="tables/sensitivity.csv">逐處敏感度</a><a href="audit/sites.csv">各處截斷統計</a></div>
+</article>
+</main>
+<footer id="footer"></footer>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent),M=D.meta,R=M.results;
+const el=id=>document.getElementById(id),fmt=n=>n.toFixed(4),diff=n=>(n>0?'+':'')+fmt(n);
+const ci=r=>'['+diff(r.low_95)+', '+diff(r.high_95)+']';
+const scopeNames={input:'只改矩陣輸入',uniform:'層間特徵・原範圍',scaled:'放寬三處步階',protected:'四處保留 A8',grouped:'局部分組・一般步階',compact:'局部分組・延伸步階（主表）'};
+const definitions={
+ input:'只量化矩陣輸入。A8 對應前次雙 PTQ 的原始部署設定。',
+ uniform:'矩陣輸入與層間特徵共用指定的位元。三處下採樣的步階上限造成大量截斷，這組保留作為診斷。',
+ scaled:'放寬 MambaPose 三處下採樣輸出的步階範圍，activation 碼字仍維持指定位元。',
+ protected:'在三處步階修正之上，將訓練集選出的四處 Transformer 特徵保留 A8。其他特徵採指定位元。',
+ grouped:'放寬三處下採樣的步階範圍，並調整 Transformer 的 18 處分組與步階。其餘 INT16 步階直接儲存原值。',
+ compact:'主表的量化矩陣輸入和層間特徵全部採指定位元。MambaPose 一般步階用 16 bit 儲存，數值較大時以 32 為單位。'
+};
+const options=(id,entries)=>entries.forEach(([k,v])=>el(id).add(new Option(v,k)));
+function table(id,headers,rows){
+ const t=el(id);t.replaceChildren();
+ const head=t.createTHead().insertRow();
+ for(const h of headers){const th=document.createElement('th');th.textContent=h;th.scope='col';head.append(th)}
+ const body=t.createTBody();
+ for(const r of rows){const tr=body.insertRow();for(const val of r){let td=tr.insertCell();if(val instanceof Node)td.append(val);else td.textContent=val}}
+}
+const B=[8,7,6,5,4];
+el('overview').textContent='COCO val2017 全部 5,000 張，單次推論、不翻轉。原始 A8 的 Pose AP 為 '+fmt(M.original_AP)+'。'+definitions[M.primary];
+el('takeaway').textContent='兩個模型同時降到 A7，Pose AP 下降 '+fmt(-R[1].delta)+' 點。只把 YOLO 降到 A7，MambaPose 使用 A8，Pose AP 為 '+fmt(R[1].yolo_only_AP)+'。';
+table('primary',['位元','Pose AP','AP50','AP75','差值','95% 區間','相對原始 A8'],R.map(r=>['A'+r.bits,fmt(r.AP),fmt(r.AP50),fmt(r.AP75),diff(r.delta),ci(r),diff(r.original_delta)]));
+table('side',['位元','雙模型 AP','只改 YOLO','只改 MambaPose','手腕 %','手肘 %','合併 %'],R.map(r=>['A'+r.bits,...['AP','yolo_only_AP','pose_only_AP','wrists','elbows','arms'].map(k=>fmt(r[k]))]));
+options('scope',M.policies.map(s=>[s,scopeNames[s]]));el('scope').value=M.primary;
+let y=7,m=7;
+function detail(){
+ const r=D.factorial.find(r=>r.scope===el('scope').value&&r.yolo_bits===y&&r.pose_bits===m);
+ el('key').replaceChildren();
+ for(const part of ['YOLO A'+y+' × MambaPose A'+m,'Pose AP '+fmt(r.AP),'AP50 '+fmt(r.AP50),'AP75 '+fmt(r.AP75),'人框 '+r.boxes.toLocaleString('en-US')]){let v=document.createElement('span');v.textContent=part;el('key').append(v)}
+ el('effect').textContent='Pose AP 相對此配置雙 A8 的差值為 '+diff(r.delta)+'，95% 區間 '+ci(r)+'。手腕與手肘 PCK 為 '+fmt(r.arms)+'%。';
+ for(const b of el('matrix').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.id===y+'-'+m));
+}
+function matrix(){
+ const s=el('scope').value,metric=el('metric').value;
+ el('definition').textContent=definitions[s];
+ table('matrix',['YOLO ↓',...B.map(b=>'Pose A'+b)],B.map(det=>['A'+det,...B.map(pose=>{
+  const r=D.factorial.find(r=>r.scope===s&&r.yolo_bits===det&&r.pose_bits===pose);
+  const b=document.createElement('button');b.textContent=fmt(r[metric]);b.dataset.id=det+'-'+pose;
+  b.setAttribute('aria-label','YOLO A'+det+' MambaPose A'+pose+' '+metric+' '+b.textContent);
+  if(det===pose)b.classList.add('same');
+  b.onclick=()=>{y=det;m=pose;detail()};return b
+ })]));
+ detail();
+}
+el('scope').onchange=matrix;el('metric').onchange=matrix;matrix();
+options('which',D.plots.map(r=>[r.key,r.title]));
+function showplot(){
+ const q=D.plots.find(z=>z.key===el('which').value);
+ el('chart').src='data:image/png;base64,'+q.png;el('chart').alt=q.title+'，橫軸為 8 到 4 bit';
+ for(const ext of ['png','svg'])el(ext).href='figures/'+q.key+'.'+ext;
+ el('caption').textContent=q.key==='step_range'?'固定分組與碼字位元。藍線是主表的延伸 INT16 步階，綠線是一般 INT16，橘線是 INT32 對照。':q.key==='group_costs'?'各條曲線代表每組的通道數上限，固定使用一般 INT16 步階。通道分組表可查各設定的步階成本。':q.key==='pose_policies'?'各條曲線代表不同量化範圍。Excel 的各配置同位元工作表提供完整數字。':q.key==='arms'?'以 COCO 所有相應標註關節為分母，未配對人物計入未命中。':q.key.startsWith('pose_')?'實線分別改動雙模型、僅 YOLO、僅 MambaPose。灰色虛線是原始雙 PTQ。':'藍線加入層間特徵，綠線只調整矩陣輸入。';
+}
+el('which').onchange=showplot;showplot();
+table('stepcompare',['位元','一般 INT16','INT32 對照','延伸 INT16（主表）','差值','延伸比例'],D.range_check.map(r=>['A'+r.bits,fmt(r.literal_AP),fmt(r.range_AP),fmt(r.compact_AP),diff(r.vs_g16_delta),fmt(r.extended_pct)+'%']));
+const byGroup=(bits,n)=>D.group_costs.find(r=>r.bits===bits&&r.max_group===n);
+function showGroups(){
+ const k=el('groupmetric').value;
+ const show=k==='vs_g16_delta'?diff:fmt;
+ const limits=[16,8,4,2];
+ table('groupcost',['位元','最多 16','最多 8','最多 4','最多 2'],B.map(b=>['A'+b,...limits.map(n=>show(byGroup(b,n)[k]))]));
+ el('groupnote').textContent='縮小分組需要更多步階。A6 每組最多 8 個通道時，MambaPose 理想成本為 '+fmt(byGroup(6,8).ideal_bpv)+' bit / 值，每組最多 16 個通道的 A7 為 '+fmt(byGroup(7,16).ideal_bpv)+' bit / 值。這裡只計算 MambaPose 碼字與步階。';
+}
+el('groupmetric').onchange=showGroups;showGroups();
+table('objectscores',['位元','COCO Person','Sports Ball','COCO Bat','BBAT Ball','BBAT Bat','MLB Ball'],R.map(r=>['A'+r.bits,...['person_AP','ball_AP','bat_AP','bbat_ball_AP','bbat_bat_AP','mlb_ball_AP'].map(k=>fmt(r[k]))]));
+const metrics={bbat_ball_AP:'BBAT Ball',bbat_bat_AP:'BBAT Bat',mlb_ball_AP:'MLB Ball',person_AP:'COCO Person',ball_AP:'COCO Sports Ball',bat_AP:'COCO Baseball Bat'};
+options('dataset',Object.entries(metrics));
+function intervals(){
+ const rows=[...D.detector_intervals,...D.sports_intervals].filter(r=>r.reference==='uniform8'&&r.metric===el('dataset').value);
+ table('ci',['YOLO','AP','A8 差值','95% 區間'],rows.map(r=>['A'+r.detector.slice(-1),fmt(r.AP),diff(r.delta),ci(r)]));
+}
+el('dataset').onchange=intervals;intervals();
+table('sports',['位元','球棒 97 張 AP','球棒 PCK %','運動用球 169 張 AP','運動用球 PCK %'],R.map(r=>{
+ let find=t=>D.sports_frames.find(z=>z.detector===r.detector&&z.pose===r.pose&&z.subset===t);
+ return ['A'+r.bits,...['baseball bat','sports ball'].flatMap(t=>[fmt(find(t).AP),fmt(find(t).arms)])];
+}));
+el('rule').textContent='主表在 MambaPose 的 Transformer 有 18 處改為每 2 個通道共用一個 INT32 步階。這些位置占 MambaPose 原量化值的 1.33%。三處下採樣也採用 INT32 步階，activation 仍使用各欄指定位元。';
+el('footer').textContent=M.pose_runs+' 組完整串接實測　·　相同權重與評分規則　·　離線頁面，圖表由 Python 繪製。';
+</script>
+</body>
+</html>

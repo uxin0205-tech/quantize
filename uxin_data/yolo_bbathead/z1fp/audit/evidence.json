@@ -1,0 +1,4620 @@
+{
+  "frozen": [
+    "C6",
+    "H5",
+    "C7"
+  ],
+  "system": "6080a77c2f968b1f9a680273a6b7e517f9627758",
+  "activation": "dynamic grouped A8",
+  "rom": "29a0717c2b22ae9017e8083f1a0076aabf360e4ba2ab742fe0452d50bda4d2c6",
+  "rom_format": "direct signed INT16",
+  "splits": {
+    "views": {
+      "development_person": {
+        "images": 384,
+        "common_pixels": 0
+      },
+      "development_mlb": {
+        "images": 256,
+        "common_pixels": 0
+      },
+      "development_bbat": {
+        "images": 600,
+        "common_pixels": 0,
+        "common_groups": 0
+      },
+      "formal_mlb": {
+        "images": 408,
+        "common_pixels": 0
+      },
+      "formal_bbat": {
+        "images": 683,
+        "common_pixels": 0,
+        "common_groups": 0
+      }
+    },
+    "train": {
+      "bbat": 256,
+      "mlb": 256,
+      "person": 256
+    },
+    "distinct": 768,
+    "image_digest": "0bea3922eefcdd145228e259008ca14d30dae7c1641bba8f1cee9943aab73f49",
+    "label_digest": "e86cb097df0674d0132545f8cfb12a4b017f9e34922f6223f514e306733d531f",
+    "seed": 1221,
+    "bb_groups": 256,
+    "design": "4fec8c28a78a95e7d8fa83fe976749f5792c477c2d0cf4507f33b78cdf1b24ac"
+  },
+  "source": {
+    "bbat": 600,
+    "bbat_ids": "b32d5932cf5869bf821f4b4045a6a999d798f0482ce722d953f0f55299272bb3",
+    "person": 384,
+    "person_ids": "b2c8c77007d1fd15c972e27d35e808a44549f417e3ef355e07489002d449ff60",
+    "person_annotations": 827,
+    "source_sha256": "610fce4944abdeb15354cc765333805529359d12d88f2f711393ca586901d01d",
+    "mlb": 256,
+    "mlb_ids": "dcb275b06f6181446947cea49d4868e505d3c4ea2e8974ef50b23bef73057957"
+  },
+  "all_W8": {
+    "dev": {
+      "ball_AP": 68.48746124470657,
+      "ball_F1": 94.56066945606695,
+      "bat_AP": 79.51187765824143,
+      "bat_F1": 96.46107178968654,
+      "endpoints": 94.70954356846472,
+      "person_AP": 60.31232805381508,
+      "mlb_AP": 17.011909139931863,
+      "mlb_F1": 49.04632152588556
+    },
+    "mirror": {
+      "ball_AP": 52.12715880583395,
+      "ball_F1": 82.6923076923077,
+      "bat_AP": 69.10411424422368,
+      "bat_F1": 87.86008230452676,
+      "endpoints": 79.46058091286307,
+      "person_AP": 58.627157801764895,
+      "mlb_AP": 17.23859470900835,
+      "mlb_F1": 53.05039787798409
+    }
+  },
+  "original_weight": 0.65,
+  "reference": "vh6",
+  "main": [
+    "vh6",
+    "zh6fp",
+    "vp6",
+    "zc6fp",
+    "bh5",
+    "zh5fp",
+    "vp5",
+    "zc5fp",
+    "vh7",
+    "zh7fp",
+    "vp7",
+    "zc7fp",
+    "vh4",
+    "zh4fp",
+    "vp4",
+    "zc4fp"
+  ],
+  "posthoc": [
+    "zh6cls",
+    "zh6box",
+    "zc6cls",
+    "zc6box"
+  ],
+  "records": {
+    "vh6": {
+      "key": "vp6_nh5_vp7_vh6",
+      "qms_bytes": 12720753,
+      "qms_sha256": "97a4c5e2ff041001dc6842c9170bcdfc6c7ec3a13a2fde3adc0f838a9d230fef",
+      "head_bytes": 1681440,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vh6": "e4b08dcb7d9314b136e0e2fabea09b6514b6bbb0747cb4338f2fdd1eef448b7d",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "one_class": {
+        "source_sha256": "7c175e77f32ccfb80dd0bd2f1f4f43d6b5546a1fb388b273113969d87318dad9",
+        "sha256": "d732b81d47d20410c179a26d1f6aa3cb25e3cbca2c2fe013876dbc69c7ecce55",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14405496,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14468477
+      },
+      "model_file": ".work/z1fp/models/vh6.qms",
+      "dev": {
+        "metrics": {
+          "ball_AP": 68.10573665124915,
+          "ball_F1": 94.83960948396096,
+          "bat_AP": 79.6339687157883,
+          "bat_F1": 96.35627530364373,
+          "endpoints": 94.91701244813278,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.456177583331204,
+          "mlb_F1": 52.01072386058981
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 340,
+          "pred": 355,
+          "gt": 362,
+          "precision": 0.9577464788732394,
+          "recall": 0.9392265193370166,
+          "f1": 0.9483960948396095,
+          "false_positive": 15,
+          "miss": 22
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 499,
+          "tp": 476,
+          "visible_points": 964,
+          "correct_points": 915,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9539078156312625,
+          "recall": 0.9734151329243353,
+          "f1": 0.9635627530364372,
+          "endpoint_fraction": 0.9491701244813278
+        },
+        "points": {
+          "visible": 964,
+          "point02": 460,
+          "point05": 820,
+          "point10": 915,
+          "point15": 924
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 97,
+          "pred": 117,
+          "gt": 256,
+          "precision": 0.8290598290598291,
+          "recall": 0.37890625,
+          "f1": 0.5201072386058981,
+          "false_positive": 20,
+          "miss": 159
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "621e1f47c631166522a03715feef8dc552e892a73412bd4dff57591775c57525"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "3f6d7aa521c7042706ab8ce3c30251d0750116991a1aa6c76daed542eb21109a"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.765953532369245,
+          "ball_F1": 81.92771084337349,
+          "bat_AP": 67.94136209076306,
+          "bat_F1": 88.42975206611571,
+          "endpoints": 79.66804979253112,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.708508322205255,
+          "mlb_F1": 53.58090185676393
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 306,
+          "pred": 385,
+          "gt": 362,
+          "precision": 0.7948051948051948,
+          "recall": 0.8453038674033149,
+          "f1": 0.8192771084337349,
+          "false_positive": 79,
+          "miss": 56
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 479,
+          "tp": 428,
+          "visible_points": 964,
+          "correct_points": 768,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.8935281837160751,
+          "recall": 0.8752556237218814,
+          "f1": 0.8842975206611571,
+          "endpoint_fraction": 0.7966804979253111
+        },
+        "points": {
+          "visible": 964,
+          "point02": 266,
+          "point05": 633,
+          "point10": 768,
+          "point15": 788
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 101,
+          "pred": 121,
+          "gt": 256,
+          "precision": 0.8347107438016529,
+          "recall": 0.39453125,
+          "f1": 0.5358090185676393,
+          "false_positive": 20,
+          "miss": 155
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "2e42105322f1ecb77509f0f5adad5a0b17dabef72edba2f883fc0e4f1215ed74"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "03c17bab356be1e3282174f7c5aa5062646e3db345faa63a9fb100ff993a7c49"
+      },
+      "diagnostics": {}
+    },
+    "zh6fp": {
+      "key": "vp6_nh5_vp7_zh6fp",
+      "qms_bytes": 12720751,
+      "qms_sha256": "ef4a21d8a3a346255267b98317d79e76e8e52fd1c2eb8d897af9c4cc6eda6d24",
+      "head_bytes": 1681440,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zh6fp": "baa0049022172e19b1b4ccbba7a492d13ae05a81a7e56462815ad04a5e971738"
+      },
+      "one_class": {
+        "source_sha256": "ed453d1df11ee70f1bf0af41cb09e9a4396ed026e5a54e9e8a5c6fc227d05b49",
+        "sha256": "69b5e3e3b295727ccc91ed706042828a1591001c70db6bec429cb01ac86a0667",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14405496,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14468479
+      },
+      "model_file": ".work/z1fp/models/zh6fp.qms",
+      "recipe": {
+        "images": "0bea3922eefcdd145228e259008ca14d30dae7c1641bba8f1cee9943aab73f49",
+        "seed": 1221,
+        "n": 256,
+        "teacher": "w8",
+        "student": "vp6_nh5_vp7_vh6",
+        "parent": "vh6",
+        "option": "f",
+        "view": "focus",
+        "fraction": 0.7,
+        "bias_only": false,
+        "cls_only": false,
+        "parent_hashes": {
+          "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+          "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+          "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+          "vh6": "e4b08dcb7d9314b136e0e2fabea09b6514b6bbb0747cb4338f2fdd1eef448b7d"
+        },
+        "rom": "29a0717c2b22ae9017e8083f1a0076aabf360e4ba2ab742fe0452d50bda4d2c6",
+        "solver": "0c930b7555dd5379e7f09c0fb65ae12b64ca86eabf9d51bb958cb0609128084e"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 67.95204100983342,
+          "ball_F1": 94.72222222222221,
+          "bat_AP": 79.122064000633,
+          "bat_F1": 96.37096774193549,
+          "endpoints": 95.02074688796681,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.151159747306384,
+          "mlb_F1": 51.33689839572193
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 341,
+          "pred": 358,
+          "gt": 362,
+          "precision": 0.952513966480447,
+          "recall": 0.9419889502762431,
+          "f1": 0.9472222222222222,
+          "false_positive": 17,
+          "miss": 21
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 503,
+          "tp": 478,
+          "visible_points": 964,
+          "correct_points": 916,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9502982107355865,
+          "recall": 0.9775051124744376,
+          "f1": 0.9637096774193549,
+          "endpoint_fraction": 0.950207468879668
+        },
+        "points": {
+          "visible": 964,
+          "point02": 467,
+          "point05": 832,
+          "point10": 916,
+          "point15": 926
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 96,
+          "pred": 118,
+          "gt": 256,
+          "precision": 0.8135593220338984,
+          "recall": 0.375,
+          "f1": 0.5133689839572193,
+          "false_positive": 22,
+          "miss": 160
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "f1456ec54805b63a2cbbe3a4c99967b00823d9c2faf10226f96512b69bf61fa9"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "a2dd99ebe6812443513b261e19fd0d2c5e8caf6496ccb66f38303ffcdf638ff7"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.42068757769972,
+          "ball_F1": 81.98924731182797,
+          "bat_AP": 68.15100955427162,
+          "bat_F1": 88.09034907597535,
+          "endpoints": 79.66804979253112,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.072554553529052,
+          "mlb_F1": 52.51989389920424
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 305,
+          "pred": 382,
+          "gt": 362,
+          "precision": 0.7984293193717278,
+          "recall": 0.8425414364640884,
+          "f1": 0.8198924731182796,
+          "false_positive": 77,
+          "miss": 57
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 485,
+          "tp": 429,
+          "visible_points": 964,
+          "correct_points": 768,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.8845360824742268,
+          "recall": 0.8773006134969326,
+          "f1": 0.8809034907597536,
+          "endpoint_fraction": 0.7966804979253111
+        },
+        "points": {
+          "visible": 964,
+          "point02": 284,
+          "point05": 642,
+          "point10": 768,
+          "point15": 792
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 99,
+          "pred": 121,
+          "gt": 256,
+          "precision": 0.8181818181818182,
+          "recall": 0.38671875,
+          "f1": 0.5251989389920424,
+          "false_positive": 22,
+          "miss": 157
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "2448183ea087124b89687e9b6d708febb6935131431bf0bb9fd769ff2f49ed94"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "ee5dc352fdb0cb0ba4eccc3303514ed5620ce4e91e8db5f4e5d443578e491206"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv3.0.2": {
+          "initial": 0.0,
+          "final": -0.06656669080257416,
+          "changed": 241,
+          "changed_steps": 0,
+          "improved_rows": 2,
+          "residual_before": 2.7361369132995605,
+          "residual_target": 2.598252773284912,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.0.2": {
+          "initial": 0.0,
+          "final": -0.0017062004189938307,
+          "changed": 62,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.06767045706510544,
+          "residual_target": 0.063392274081707,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.0": {
+          "initial": 0.0,
+          "final": -0.007686646655201912,
+          "changed": 76,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.347711443901062,
+          "residual_target": 0.3240727186203003,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.1.2": {
+          "initial": 0.0,
+          "final": -1.330122947692871,
+          "changed": 375,
+          "changed_steps": 1,
+          "improved_rows": 2,
+          "residual_before": 12.807875633239746,
+          "residual_target": 10.236129760742188,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.1.2": {
+          "initial": 0.0,
+          "final": -0.0013868659734725952,
+          "changed": 54,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.07075585424900055,
+          "residual_target": 0.06749661266803741,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.1": {
+          "initial": 0.0,
+          "final": -0.003390189725905657,
+          "changed": 84,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.24468514323234558,
+          "residual_target": 0.23346155881881714,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.2.2": {
+          "initial": 0.0,
+          "final": -0.07188079506158829,
+          "changed": 341,
+          "changed_steps": 2,
+          "improved_rows": 2,
+          "residual_before": 2.150496482849121,
+          "residual_target": 2.008925676345825,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.2.2": {
+          "initial": 0.0,
+          "final": -0.0005814484320580959,
+          "changed": 30,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.0834355279803276,
+          "residual_target": 0.08159036934375763,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.2": {
+          "initial": 0.0,
+          "final": -0.001245315303094685,
+          "changed": 72,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.09528236091136932,
+          "residual_target": 0.08984549343585968,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        }
+      }
+    },
+    "vp6": {
+      "key": "vp6_nh5_vp7_vp6",
+      "qms_bytes": 12725194,
+      "qms_sha256": "d8fe69166cbccf4496318cfc8c75e95bb5e6a3957ce93e67692cf4d1cea408c9",
+      "head_bytes": 1681440,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "one_class": {
+        "source_sha256": "a43c9606b289b5cab1a65ba21099ee874cfc665de404a3e9b3dd3e7244f003dc",
+        "sha256": "3d79a99c714821b66db39900ac6c8708072e9de87ad77a83388264d76f9b9624",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14405496,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14468477
+      },
+      "model_file": ".work/z1fp/models/vp6.qms",
+      "dev": {
+        "metrics": {
+          "ball_AP": 67.81407289037705,
+          "ball_F1": 94.57579972183588,
+          "bat_AP": 79.86460275193578,
+          "bat_F1": 96.24365482233502,
+          "endpoints": 94.50207468879668,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.143904590219183,
+          "mlb_F1": 52.2911051212938
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 340,
+          "pred": 357,
+          "gt": 362,
+          "precision": 0.9523809523809523,
+          "recall": 0.9392265193370166,
+          "f1": 0.9457579972183588,
+          "false_positive": 17,
+          "miss": 22
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 496,
+          "tp": 474,
+          "visible_points": 964,
+          "correct_points": 911,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9556451612903226,
+          "recall": 0.9693251533742331,
+          "f1": 0.9624365482233502,
+          "endpoint_fraction": 0.9450207468879668
+        },
+        "points": {
+          "visible": 964,
+          "point02": 462,
+          "point05": 818,
+          "point10": 911,
+          "point15": 919
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 97,
+          "pred": 115,
+          "gt": 256,
+          "precision": 0.8434782608695652,
+          "recall": 0.37890625,
+          "f1": 0.522911051212938,
+          "false_positive": 18,
+          "miss": 159
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "d1832ee707f9764caffcd19c6e7e289f7ac32593530c3e59d0a315f23141ac98"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "f902a3e7875f54133c7ffb1e07512b0c2a114f415295f90060f7c15d86bea30b"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.2872946038187,
+          "ball_F1": 81.98924731182797,
+          "bat_AP": 67.98108017831952,
+          "bat_F1": 88.6576482830385,
+          "endpoints": 79.66804979253112,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 16.88126389354068,
+          "mlb_F1": 52.800000000000004
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 305,
+          "pred": 382,
+          "gt": 362,
+          "precision": 0.7984293193717278,
+          "recall": 0.8425414364640884,
+          "f1": 0.8198924731182796,
+          "false_positive": 77,
+          "miss": 57
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 472,
+          "tp": 426,
+          "visible_points": 964,
+          "correct_points": 768,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.902542372881356,
+          "recall": 0.8711656441717791,
+          "f1": 0.886576482830385,
+          "endpoint_fraction": 0.7966804979253111
+        },
+        "points": {
+          "visible": 964,
+          "point02": 255,
+          "point05": 631,
+          "point10": 768,
+          "point15": 787
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 99,
+          "pred": 119,
+          "gt": 256,
+          "precision": 0.8319327731092437,
+          "recall": 0.38671875,
+          "f1": 0.528,
+          "false_positive": 20,
+          "miss": 157
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "c86c91bb88104ff56e13b6e8349d6e68011801cf188b44daea40f3caa4d0a9b7"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "26c90203607850ffda10ba875f4104c35bf0debda8ef3f11192e03b2eed59f98"
+      },
+      "diagnostics": {}
+    },
+    "zc6fp": {
+      "key": "vp6_nh5_vp7_zc6fp",
+      "qms_bytes": 12725197,
+      "qms_sha256": "fb0298eff59672eab8702fe09399ef31b8a0729949654bf54e3e9cf3819eac85",
+      "head_bytes": 1681440,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zc6fp": "5d9eccabdc18d0f5e1a5715f00f2b522ce2fee99ec27b0c36c47f026c9ce60ca"
+      },
+      "one_class": {
+        "source_sha256": "5e04708652db605e74257fb621d89a9c4b4da1226bfd650e7d95a1e00a887143",
+        "sha256": "d2d5d2499de41503f6a7bda334377006f25d0262346698362dd92a33124fa883",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14405496,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14468479
+      },
+      "model_file": ".work/z1fp/models/zc6fp.qms",
+      "recipe": {
+        "images": "0bea3922eefcdd145228e259008ca14d30dae7c1641bba8f1cee9943aab73f49",
+        "seed": 1221,
+        "n": 256,
+        "teacher": "w8",
+        "student": "vp6_nh5_vp7_vp6",
+        "parent": "vp6",
+        "option": "f",
+        "view": "focus",
+        "fraction": 0.7,
+        "bias_only": false,
+        "cls_only": false,
+        "parent_hashes": {
+          "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+          "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+          "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+        },
+        "rom": "29a0717c2b22ae9017e8083f1a0076aabf360e4ba2ab742fe0452d50bda4d2c6",
+        "solver": "0c930b7555dd5379e7f09c0fb65ae12b64ca86eabf9d51bb958cb0609128084e"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 68.23439965025538,
+          "ball_F1": 94.88243430152143,
+          "bat_AP": 79.27631769898026,
+          "bat_F1": 96.45390070921985,
+          "endpoints": 94.91701244813278,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.141634267059867,
+          "mlb_F1": 51.474530831099194
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 343,
+          "pred": 361,
+          "gt": 362,
+          "precision": 0.9501385041551247,
+          "recall": 0.9475138121546961,
+          "f1": 0.9488243430152143,
+          "false_positive": 18,
+          "miss": 19
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 498,
+          "tp": 476,
+          "visible_points": 964,
+          "correct_points": 915,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9558232931726908,
+          "recall": 0.9734151329243353,
+          "f1": 0.9645390070921985,
+          "endpoint_fraction": 0.9491701244813278
+        },
+        "points": {
+          "visible": 964,
+          "point02": 463,
+          "point05": 829,
+          "point10": 915,
+          "point15": 922
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 96,
+          "pred": 117,
+          "gt": 256,
+          "precision": 0.8205128205128205,
+          "recall": 0.375,
+          "f1": 0.514745308310992,
+          "false_positive": 21,
+          "miss": 160
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "a292f44075320a45b3c5750f4858ad133e95cdcb988a0980c26f33bf951f8aed"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "f2821f6e3468fc58792034eeb661e8fe900e24b49c95419daad54af60bdbf85b"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 51.03627968347829,
+          "ball_F1": 81.94070080862534,
+          "bat_AP": 68.6674435748494,
+          "bat_F1": 88.41025641025641,
+          "endpoints": 80.08298755186722,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 16.862839228483402,
+          "mlb_F1": 53.54330708661418
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 304,
+          "pred": 380,
+          "gt": 362,
+          "precision": 0.8,
+          "recall": 0.8397790055248618,
+          "f1": 0.8194070080862533,
+          "false_positive": 76,
+          "miss": 58
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 486,
+          "tp": 431,
+          "visible_points": 964,
+          "correct_points": 772,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.8868312757201646,
+          "recall": 0.8813905930470347,
+          "f1": 0.884102564102564,
+          "endpoint_fraction": 0.8008298755186722
+        },
+        "points": {
+          "visible": 964,
+          "point02": 279,
+          "point05": 647,
+          "point10": 772,
+          "point15": 797
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 102,
+          "pred": 125,
+          "gt": 256,
+          "precision": 0.816,
+          "recall": 0.3984375,
+          "f1": 0.5354330708661418,
+          "false_positive": 23,
+          "miss": 154
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "162fb7539175702472fa110e6b39a99e4e3d5fb8ca3f0401decd6fe43484cbc6"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "3e148a317495cd9eddec42702e0f51bc6acd567d4cabf82ee60f8c5737b02f97"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv3.0.2": {
+          "initial": 0.0,
+          "final": -0.07212214171886444,
+          "changed": 239,
+          "changed_steps": 0,
+          "improved_rows": 2,
+          "residual_before": 2.774811267852783,
+          "residual_target": 2.6116554737091064,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.0.2": {
+          "initial": 0.0,
+          "final": -0.0017449946608394384,
+          "changed": 50,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.06708379089832306,
+          "residual_target": 0.06341472268104553,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.0": {
+          "initial": 0.0,
+          "final": -0.007299395278096199,
+          "changed": 87,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.34656041860580444,
+          "residual_target": 0.32391881942749023,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.1.2": {
+          "initial": 0.0,
+          "final": -1.2443132400512695,
+          "changed": 378,
+          "changed_steps": 1,
+          "improved_rows": 2,
+          "residual_before": 12.547935485839844,
+          "residual_target": 10.06309700012207,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.1.2": {
+          "initial": 0.0,
+          "final": -0.001492080045863986,
+          "changed": 59,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.0706702172756195,
+          "residual_target": 0.06729783862829208,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": false
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.1": {
+          "initial": 0.0,
+          "final": -0.003990272060036659,
+          "changed": 85,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.24528849124908447,
+          "residual_target": 0.2337384819984436,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.2.2": {
+          "initial": 0.0,
+          "final": -0.0642981007695198,
+          "changed": 334,
+          "changed_steps": 2,
+          "improved_rows": 2,
+          "residual_before": 2.1192736625671387,
+          "residual_target": 1.9929535388946533,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.2.2": {
+          "initial": 0.0,
+          "final": -0.0005369862774387002,
+          "changed": 34,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.08282320201396942,
+          "residual_target": 0.08151689171791077,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.2": {
+          "initial": 0.0,
+          "final": -0.0011702256742864847,
+          "changed": 75,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.09451296925544739,
+          "residual_target": 0.08957459032535553,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        }
+      }
+    },
+    "bh5": {
+      "key": "vp6_nh5_vp7_bh5",
+      "qms_bytes": 12445935,
+      "qms_sha256": "48b0afe566136d0d6915932d46bd09d4c3f0a2c0feafc3129c344918ec5a8607",
+      "head_bytes": 1401200,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "bh5": "537d1cb4407e4ecf1f098575a691870727ed22733f742cb3a7c776b34148780a",
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "one_class": {
+        "source_sha256": "ec807382cf9c4aa487632464c63ecc25c13257d923bdc32853a64238718b300a",
+        "sha256": "c0d13d56d68859122b7d6a559b427225f5ac6a4dc4ce087d71e2f197f49c9e05",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14125256,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14188235
+      },
+      "model_file": ".work/z1fp/models/bh5.qms",
+      "dev": {
+        "metrics": {
+          "ball_AP": 67.54064873740836,
+          "ball_F1": 94.98607242339833,
+          "bat_AP": 78.90805844325546,
+          "bat_F1": 96.34146341463415,
+          "endpoints": 94.39834024896265,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.03967949284292,
+          "mlb_F1": 51.733333333333334
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 341,
+          "pred": 356,
+          "gt": 362,
+          "precision": 0.9578651685393258,
+          "recall": 0.9419889502762431,
+          "f1": 0.9498607242339833,
+          "false_positive": 15,
+          "miss": 21
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 495,
+          "tp": 474,
+          "visible_points": 964,
+          "correct_points": 910,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9575757575757575,
+          "recall": 0.9693251533742331,
+          "f1": 0.9634146341463414,
+          "endpoint_fraction": 0.9439834024896265
+        },
+        "points": {
+          "visible": 964,
+          "point02": 424,
+          "point05": 816,
+          "point10": 910,
+          "point15": 920
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 97,
+          "pred": 119,
+          "gt": 256,
+          "precision": 0.8151260504201681,
+          "recall": 0.37890625,
+          "f1": 0.5173333333333333,
+          "false_positive": 22,
+          "miss": 159
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "e624df62a17a1528e43e5c0046d125b51dae6ad897cc1a2386e910642e25e3dc"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "1d5a21004fdfc4b0eca4cc4f100223414af1b53cea47e12e2119162ff0bf0496"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.30982462258922,
+          "ball_F1": 82.00270635994588,
+          "bat_AP": 67.35816519878094,
+          "bat_F1": 88.1675392670157,
+          "endpoints": 78.7344398340249,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 16.812899603885782,
+          "mlb_F1": 53.43915343915344
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 303,
+          "pred": 377,
+          "gt": 362,
+          "precision": 0.8037135278514589,
+          "recall": 0.8370165745856354,
+          "f1": 0.8200270635994588,
+          "false_positive": 74,
+          "miss": 59
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 466,
+          "tp": 421,
+          "visible_points": 964,
+          "correct_points": 759,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9034334763948498,
+          "recall": 0.8609406952965235,
+          "f1": 0.881675392670157,
+          "endpoint_fraction": 0.7873443983402489
+        },
+        "points": {
+          "visible": 964,
+          "point02": 251,
+          "point05": 627,
+          "point10": 759,
+          "point15": 783
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 101,
+          "pred": 122,
+          "gt": 256,
+          "precision": 0.8278688524590164,
+          "recall": 0.39453125,
+          "f1": 0.5343915343915344,
+          "false_positive": 21,
+          "miss": 155
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "2989c18dcac3efff612a2d9f12d130700f4843df92e25e05dd9a8a157b325377"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "07b710694c1baed0ac4f88cd89994b2894bc15fff4f4616a0036a7b5a08f1197"
+      },
+      "diagnostics": {}
+    },
+    "zh5fp": {
+      "key": "vp6_nh5_vp7_zh5fp",
+      "qms_bytes": 12445945,
+      "qms_sha256": "d2fcdadddb112e8a8b325daa91bb6073542597357f5e49e44100f58bf34a4b2a",
+      "head_bytes": 1401200,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zh5fp": "9a577ca1d3fffdbf56825cb6e11899ba9c82131f453d44ba8615b33ae8cb7aef"
+      },
+      "one_class": {
+        "source_sha256": "7dcaf234f3bcb9a87519e3678c6b9f856e234e90d4a8b59da87367cc3bd08246",
+        "sha256": "45e6614a90df68ad7b14fe3831988f33d4310cd85a3eb44fa3e78a24260837a7",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14125256,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14188237
+      },
+      "model_file": ".work/z1fp/models/zh5fp.qms",
+      "recipe": {
+        "images": "0bea3922eefcdd145228e259008ca14d30dae7c1641bba8f1cee9943aab73f49",
+        "seed": 1221,
+        "n": 256,
+        "teacher": "w8",
+        "student": "vp6_nh5_vp7_bh5",
+        "parent": "bh5",
+        "option": "f",
+        "view": "focus",
+        "fraction": 0.7,
+        "bias_only": false,
+        "cls_only": false,
+        "parent_hashes": {
+          "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+          "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+          "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+          "bh5": "537d1cb4407e4ecf1f098575a691870727ed22733f742cb3a7c776b34148780a"
+        },
+        "rom": "29a0717c2b22ae9017e8083f1a0076aabf360e4ba2ab742fe0452d50bda4d2c6",
+        "solver": "0c930b7555dd5379e7f09c0fb65ae12b64ca86eabf9d51bb958cb0609128084e"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 67.88137457966982,
+          "ball_F1": 95.11854951185495,
+          "bat_AP": 79.36955651818619,
+          "bat_F1": 96.67003027245207,
+          "endpoints": 95.22821576763485,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.183634859610798,
+          "mlb_F1": 51.75202156334232
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 341,
+          "pred": 355,
+          "gt": 362,
+          "precision": 0.9605633802816902,
+          "recall": 0.9419889502762431,
+          "f1": 0.9511854951185496,
+          "false_positive": 14,
+          "miss": 21
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 502,
+          "tp": 479,
+          "visible_points": 964,
+          "correct_points": 918,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.954183266932271,
+          "recall": 0.9795501022494888,
+          "f1": 0.9667003027245207,
+          "endpoint_fraction": 0.9522821576763485
+        },
+        "points": {
+          "visible": 964,
+          "point02": 435,
+          "point05": 825,
+          "point10": 918,
+          "point15": 927
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 96,
+          "pred": 115,
+          "gt": 256,
+          "precision": 0.8347826086956521,
+          "recall": 0.375,
+          "f1": 0.5175202156334232,
+          "false_positive": 19,
+          "miss": 160
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "b5e1e90f73dbfb5b6e782bc6ee1adb83793addf287ccc0eb9f66439e7449a9b7"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "a5908af2cd03286e00212dd20905ec2d1c4f9866cf18dc4f30623ab2d6cd0528"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.5530038755501,
+          "ball_F1": 81.94070080862534,
+          "bat_AP": 67.75266171900216,
+          "bat_F1": 87.39669421487604,
+          "endpoints": 79.149377593361,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 16.70027711332695,
+          "mlb_F1": 53.43915343915344
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 304,
+          "pred": 380,
+          "gt": 362,
+          "precision": 0.8,
+          "recall": 0.8397790055248618,
+          "f1": 0.8194070080862533,
+          "false_positive": 76,
+          "miss": 58
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 479,
+          "tp": 423,
+          "visible_points": 964,
+          "correct_points": 763,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.8830897703549061,
+          "recall": 0.8650306748466258,
+          "f1": 0.8739669421487604,
+          "endpoint_fraction": 0.7914937759336099
+        },
+        "points": {
+          "visible": 964,
+          "point02": 273,
+          "point05": 638,
+          "point10": 763,
+          "point15": 788
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 101,
+          "pred": 122,
+          "gt": 256,
+          "precision": 0.8278688524590164,
+          "recall": 0.39453125,
+          "f1": 0.5343915343915344,
+          "false_positive": 21,
+          "miss": 155
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "37e75fdcf21c194c87358ac0494493c1a154db267e0a960a8a37122f72c16194"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "c39f29898ca6c4c57f0b7e3a1d7cc6baaef1f6d34e81ebd0a26459c5279e834a"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv3.0.2": {
+          "initial": 0.0,
+          "final": -0.07636097073554993,
+          "changed": 159,
+          "changed_steps": 1,
+          "improved_rows": 2,
+          "residual_before": 2.9524874687194824,
+          "residual_target": 2.784440279006958,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.0.2": {
+          "initial": 0.0,
+          "final": -0.001631124527193606,
+          "changed": 25,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.06961088627576828,
+          "residual_target": 0.06561899185180664,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.0": {
+          "initial": 0.0,
+          "final": -0.005572337657213211,
+          "changed": 29,
+          "changed_steps": 0,
+          "improved_rows": 5,
+          "residual_before": 0.3574826419353485,
+          "residual_target": 0.3332441747188568,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.1.2": {
+          "initial": 0.0,
+          "final": -1.5297273397445679,
+          "changed": 361,
+          "changed_steps": 3,
+          "improved_rows": 2,
+          "residual_before": 13.559401512145996,
+          "residual_target": 10.537811279296875,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.1.2": {
+          "initial": 0.0,
+          "final": -0.0013024227228015661,
+          "changed": 21,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.07266711443662643,
+          "residual_target": 0.06971818208694458,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.1": {
+          "initial": 0.0,
+          "final": -0.0030223762150853872,
+          "changed": 43,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.25358885526657104,
+          "residual_target": 0.24145975708961487,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.2.2": {
+          "initial": 0.0,
+          "final": -0.08175180107355118,
+          "changed": 280,
+          "changed_steps": 2,
+          "improved_rows": 2,
+          "residual_before": 2.2178444862365723,
+          "residual_target": 2.059117078781128,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.2.2": {
+          "initial": 0.0,
+          "final": -0.00024028777261264622,
+          "changed": 15,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.08427014201879501,
+          "residual_target": 0.08338819444179535,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.2": {
+          "initial": 0.0,
+          "final": -0.0009873297531157732,
+          "changed": 27,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.09688043594360352,
+          "residual_target": 0.09196950495243073,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        }
+      }
+    },
+    "vp5": {
+      "key": "vp6_nh5_vp7_vp5",
+      "qms_bytes": 12445628,
+      "qms_sha256": "62414185673a2145b33e07dedcb5886a895ad4f9dfdb12af92bcf0b03cae94e6",
+      "head_bytes": 1401200,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp5": "87d3e562f253c10f225fdf3189a5b8eb73ac672af543299b5f861f9281fce1cc",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "one_class": {
+        "source_sha256": "6e531c6115f07e784875110f526778ddc5c02f6c300be3b42287b3ef97908fa2",
+        "sha256": "e6f077a277ce44fb6f98a0852255b1c90bdfa0fd2f8e21ee1f91d67d174818d0",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14125256,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14188235
+      },
+      "model_file": ".work/z1fp/models/vp5.qms",
+      "dev": {
+        "metrics": {
+          "ball_AP": 67.55350396496836,
+          "ball_F1": 95.13212795549374,
+          "bat_AP": 79.28829648629458,
+          "bat_F1": 96.43947100712106,
+          "endpoints": 93.98340248962656,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.524854314448625,
+          "mlb_F1": 52.910052910052904
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 342,
+          "pred": 357,
+          "gt": 362,
+          "precision": 0.957983193277311,
+          "recall": 0.9447513812154696,
+          "f1": 0.9513212795549374,
+          "false_positive": 15,
+          "miss": 20
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 494,
+          "tp": 474,
+          "visible_points": 964,
+          "correct_points": 906,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9595141700404858,
+          "recall": 0.9693251533742331,
+          "f1": 0.9643947100712106,
+          "endpoint_fraction": 0.9398340248962656
+        },
+        "points": {
+          "visible": 964,
+          "point02": 424,
+          "point05": 809,
+          "point10": 906,
+          "point15": 921
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 100,
+          "pred": 122,
+          "gt": 256,
+          "precision": 0.819672131147541,
+          "recall": 0.390625,
+          "f1": 0.5291005291005291,
+          "false_positive": 22,
+          "miss": 156
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "b0259a4dfbbba9159d42132f4c329b33c6072f93162b1201f2054ec1cd2dc7f0"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "38c35a9102e8203c88da608b45caf566b63b522138eb123a3bd7da741e346e40"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 49.98004098252482,
+          "ball_F1": 81.72043010752688,
+          "bat_AP": 67.71810893014086,
+          "bat_F1": 88.53838065194533,
+          "endpoints": 78.83817427385893,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.443581864047918,
+          "mlb_F1": 53.68421052631579
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 304,
+          "pred": 382,
+          "gt": 362,
+          "precision": 0.7958115183246073,
+          "recall": 0.8397790055248618,
+          "f1": 0.8172043010752689,
+          "false_positive": 78,
+          "miss": 58
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 462,
+          "tp": 421,
+          "visible_points": 964,
+          "correct_points": 760,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9112554112554112,
+          "recall": 0.8609406952965235,
+          "f1": 0.8853838065194533,
+          "endpoint_fraction": 0.7883817427385892
+        },
+        "points": {
+          "visible": 964,
+          "point02": 268,
+          "point05": 638,
+          "point10": 760,
+          "point15": 784
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 102,
+          "pred": 124,
+          "gt": 256,
+          "precision": 0.8225806451612904,
+          "recall": 0.3984375,
+          "f1": 0.5368421052631579,
+          "false_positive": 22,
+          "miss": 154
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "044179e35d07b1463c9b33ee06153b7cc47c055b5fe9f8b73d97954c020ec174"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "3eebd0af54bbb534b95a16929ca45b60cb3e373e8469e7a4a6528867bf54ac89"
+      },
+      "diagnostics": {}
+    },
+    "zc5fp": {
+      "key": "vp6_nh5_vp7_zc5fp",
+      "qms_bytes": 12445636,
+      "qms_sha256": "66f90eefd5c5af3b8661218db9becd8989c58e8e85fbaedf0cfeb562a54b9f0b",
+      "head_bytes": 1401200,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zc5fp": "d5eb9b8bf61a3bd89ed386732184838c06242849dfce3f0e428b19f43e3d10ee"
+      },
+      "one_class": {
+        "source_sha256": "32328f43f7db989a71cb95755604bcf440144a58443fb8a9143a93291affa45c",
+        "sha256": "d936cef832ab903545146ac61263e7d6aee033c19e85aa8bd7c191d34ec65db2",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14125256,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14188237
+      },
+      "model_file": ".work/z1fp/models/zc5fp.qms",
+      "recipe": {
+        "images": "0bea3922eefcdd145228e259008ca14d30dae7c1641bba8f1cee9943aab73f49",
+        "seed": 1221,
+        "n": 256,
+        "teacher": "w8",
+        "student": "vp6_nh5_vp7_vp5",
+        "parent": "vp5",
+        "option": "f",
+        "view": "focus",
+        "fraction": 0.7,
+        "bias_only": false,
+        "cls_only": false,
+        "parent_hashes": {
+          "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+          "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+          "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+          "vp5": "87d3e562f253c10f225fdf3189a5b8eb73ac672af543299b5f861f9281fce1cc"
+        },
+        "rom": "29a0717c2b22ae9017e8083f1a0076aabf360e4ba2ab742fe0452d50bda4d2c6",
+        "solver": "0c930b7555dd5379e7f09c0fb65ae12b64ca86eabf9d51bb958cb0609128084e"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 67.73696769561303,
+          "ball_F1": 94.86823855755895,
+          "bat_AP": 79.25250045384169,
+          "bat_F1": 96.25884732052579,
+          "endpoints": 94.70954356846472,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.304341557956775,
+          "mlb_F1": 53.05039787798409
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 342,
+          "pred": 359,
+          "gt": 362,
+          "precision": 0.9526462395543176,
+          "recall": 0.9447513812154696,
+          "f1": 0.9486823855755895,
+          "false_positive": 17,
+          "miss": 20
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 500,
+          "tp": 476,
+          "visible_points": 964,
+          "correct_points": 913,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.952,
+          "recall": 0.9734151329243353,
+          "f1": 0.9625884732052579,
+          "endpoint_fraction": 0.9470954356846473
+        },
+        "points": {
+          "visible": 964,
+          "point02": 438,
+          "point05": 827,
+          "point10": 913,
+          "point15": 923
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 100,
+          "pred": 121,
+          "gt": 256,
+          "precision": 0.8264462809917356,
+          "recall": 0.390625,
+          "f1": 0.5305039787798409,
+          "false_positive": 21,
+          "miss": 156
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "d050faf2281435e48d7a4d1fa7d6fbb87f250b19b9b73f4a3189507fee5f2336"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "6321ff4937701debde9a512d91606c05ac41d286b60b8be9e10937d50b8c2d35"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 49.988482594897285,
+          "ball_F1": 81.92771084337349,
+          "bat_AP": 67.57651234805915,
+          "bat_F1": 88.49740932642487,
+          "endpoints": 79.25311203319502,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.470228571471583,
+          "mlb_F1": 53.58090185676393
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 306,
+          "pred": 385,
+          "gt": 362,
+          "precision": 0.7948051948051948,
+          "recall": 0.8453038674033149,
+          "f1": 0.8192771084337349,
+          "false_positive": 79,
+          "miss": 56
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 476,
+          "tp": 427,
+          "visible_points": 964,
+          "correct_points": 764,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.8970588235294118,
+          "recall": 0.8732106339468303,
+          "f1": 0.8849740932642487,
+          "endpoint_fraction": 0.7925311203319502
+        },
+        "points": {
+          "visible": 964,
+          "point02": 271,
+          "point05": 641,
+          "point10": 764,
+          "point15": 789
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 101,
+          "pred": 121,
+          "gt": 256,
+          "precision": 0.8347107438016529,
+          "recall": 0.39453125,
+          "f1": 0.5358090185676393,
+          "false_positive": 20,
+          "miss": 155
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "178340c250ce0835426b909ed53279ce1fe183c6859db6cd5e0742e45218218f"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "d95046ad2b51b76a4237ba0b91f805fbbd482aee3602a2849b59b89f6c291110"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv3.0.2": {
+          "initial": 0.0,
+          "final": -0.1217014342546463,
+          "changed": 166,
+          "changed_steps": 3,
+          "improved_rows": 2,
+          "residual_before": 3.1956682205200195,
+          "residual_target": 2.8050966262817383,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.0.2": {
+          "initial": 0.0,
+          "final": -0.0013889595866203308,
+          "changed": 35,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.06931786239147186,
+          "residual_target": 0.06547246873378754,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.0": {
+          "initial": 0.0,
+          "final": -0.005200054030865431,
+          "changed": 31,
+          "changed_steps": 0,
+          "improved_rows": 5,
+          "residual_before": 0.3527664840221405,
+          "residual_target": 0.33464106917381287,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.1.2": {
+          "initial": 0.0,
+          "final": -1.4539556503295898,
+          "changed": 353,
+          "changed_steps": 3,
+          "improved_rows": 2,
+          "residual_before": 13.463520050048828,
+          "residual_target": 10.603878021240234,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.1.2": {
+          "initial": 0.0,
+          "final": -0.0010927007533609867,
+          "changed": 22,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.07141129672527313,
+          "residual_target": 0.06897008419036865,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.1": {
+          "initial": 0.0,
+          "final": -0.004199797287583351,
+          "changed": 40,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.2570500075817108,
+          "residual_target": 0.2419833540916443,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.2.2": {
+          "initial": 0.0,
+          "final": -0.08380309492349625,
+          "changed": 281,
+          "changed_steps": 2,
+          "improved_rows": 2,
+          "residual_before": 2.240022897720337,
+          "residual_target": 2.075695037841797,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.2.2": {
+          "initial": 0.0,
+          "final": -0.0004230174235999584,
+          "changed": 16,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.08489084243774414,
+          "residual_target": 0.08343538641929626,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.2": {
+          "initial": 0.0,
+          "final": -0.0014109601033851504,
+          "changed": 37,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.09700535237789154,
+          "residual_target": 0.09091930091381073,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        }
+      }
+    },
+    "vh7": {
+      "key": "vp6_nh5_vp7_vh7",
+      "qms_bytes": 12998404,
+      "qms_sha256": "321c847e7a1ac8b0ce0235749e86eb8b011cbee32d0beaf62dacb77ece604f92",
+      "head_bytes": 1961680,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vh7": "400085e48d6677057fdf145e03f3711b4ffa9202975f634b29dd091f092ea4d9",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "one_class": {
+        "source_sha256": "6e9cc24576c769953d8d142c84fbedf134445cbd98e7dea82400d768b55fc8c5",
+        "sha256": "0e5cecbee6abdcb6b8904e17cfb6b1c4118c7d3ca8da888675b1642a520dc78e",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14685736,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14748719
+      },
+      "model_file": ".work/z1fp/models/vh7.qms",
+      "dev": {
+        "metrics": {
+          "ball_AP": 68.06391800808225,
+          "ball_F1": 94.6927374301676,
+          "bat_AP": 79.79283309233855,
+          "bat_F1": 96.34888438133873,
+          "endpoints": 94.50207468879668,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.51477456990437,
+          "mlb_F1": 51.61290322580645
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 339,
+          "pred": 354,
+          "gt": 362,
+          "precision": 0.9576271186440678,
+          "recall": 0.93646408839779,
+          "f1": 0.946927374301676,
+          "false_positive": 15,
+          "miss": 23
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 497,
+          "tp": 475,
+          "visible_points": 964,
+          "correct_points": 911,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9557344064386318,
+          "recall": 0.9713701431492843,
+          "f1": 0.9634888438133874,
+          "endpoint_fraction": 0.9450207468879668
+        },
+        "points": {
+          "visible": 964,
+          "point02": 461,
+          "point05": 822,
+          "point10": 911,
+          "point15": 921
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 96,
+          "pred": 116,
+          "gt": 256,
+          "precision": 0.8275862068965517,
+          "recall": 0.375,
+          "f1": 0.5161290322580645,
+          "false_positive": 20,
+          "miss": 160
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "52433dacc57b9e51e2833c02f20f2bd5dd382b92ec4c77139405078cc0352f4d"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "a6b6a555d0654f0c4eb51991df0d3e0b2392c6010ff5a7f8e7735c4b5a5e3d33"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.74563519354772,
+          "ball_F1": 81.61073825503355,
+          "bat_AP": 68.53100940213295,
+          "bat_F1": 88.75,
+          "endpoints": 79.46058091286307,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.55401282782489,
+          "mlb_F1": 53.61930294906166
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 304,
+          "pred": 383,
+          "gt": 362,
+          "precision": 0.793733681462141,
+          "recall": 0.8397790055248618,
+          "f1": 0.8161073825503355,
+          "false_positive": 79,
+          "miss": 58
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 471,
+          "tp": 426,
+          "visible_points": 964,
+          "correct_points": 766,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9044585987261147,
+          "recall": 0.8711656441717791,
+          "f1": 0.8875,
+          "endpoint_fraction": 0.7946058091286307
+        },
+        "points": {
+          "visible": 964,
+          "point02": 283,
+          "point05": 633,
+          "point10": 766,
+          "point15": 790
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 100,
+          "pred": 117,
+          "gt": 256,
+          "precision": 0.8547008547008547,
+          "recall": 0.390625,
+          "f1": 0.5361930294906166,
+          "false_positive": 17,
+          "miss": 156
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "622c70fce774ae0d92919855c921a9cfe9626decf942a087b020eed83782c744"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "3809a6c9dd3ddf8a1df1c72e8979d08b32737fc091027af676c3f4d867377d89"
+      },
+      "diagnostics": {}
+    },
+    "zh7fp": {
+      "key": "vp6_nh5_vp7_zh7fp",
+      "qms_bytes": 12998404,
+      "qms_sha256": "a2103b604e82adec24a0fe85e60ed706eb2932e9a91b68515e8383b959f73bb9",
+      "head_bytes": 1961680,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zh7fp": "5a553f6502edef1ad25be6356d792c629eaaa649c10df3322d2c190c2e63e913"
+      },
+      "one_class": {
+        "source_sha256": "f9fcde485ffcf17ca785da7341f96e252279d85fc4705d9514c9efa6d38ffe6c",
+        "sha256": "9bd955c694663949c525cef7fc5edfbd184787c2cfec7a4b3f299bb42faab2ce",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14685736,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14748721
+      },
+      "model_file": ".work/z1fp/models/zh7fp.qms",
+      "recipe": {
+        "images": "0bea3922eefcdd145228e259008ca14d30dae7c1641bba8f1cee9943aab73f49",
+        "seed": 1221,
+        "n": 256,
+        "teacher": "w8",
+        "student": "vp6_nh5_vp7_vh7",
+        "parent": "vh7",
+        "option": "f",
+        "view": "focus",
+        "fraction": 0.7,
+        "bias_only": false,
+        "cls_only": false,
+        "parent_hashes": {
+          "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+          "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+          "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+          "vh7": "400085e48d6677057fdf145e03f3711b4ffa9202975f634b29dd091f092ea4d9"
+        },
+        "rom": "29a0717c2b22ae9017e8083f1a0076aabf360e4ba2ab742fe0452d50bda4d2c6",
+        "solver": "0c930b7555dd5379e7f09c0fb65ae12b64ca86eabf9d51bb958cb0609128084e"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 68.17044751381503,
+          "ball_F1": 94.57579972183588,
+          "bat_AP": 79.23378070400038,
+          "bat_F1": 96.5587044534413,
+          "endpoints": 94.91701244813278,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.442888903971767,
+          "mlb_F1": 51.474530831099194
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 340,
+          "pred": 357,
+          "gt": 362,
+          "precision": 0.9523809523809523,
+          "recall": 0.9392265193370166,
+          "f1": 0.9457579972183588,
+          "false_positive": 17,
+          "miss": 22
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 499,
+          "tp": 477,
+          "visible_points": 964,
+          "correct_points": 915,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9559118236472945,
+          "recall": 0.9754601226993865,
+          "f1": 0.9655870445344129,
+          "endpoint_fraction": 0.9491701244813278
+        },
+        "points": {
+          "visible": 964,
+          "point02": 478,
+          "point05": 835,
+          "point10": 915,
+          "point15": 923
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 96,
+          "pred": 117,
+          "gt": 256,
+          "precision": 0.8205128205128205,
+          "recall": 0.375,
+          "f1": 0.514745308310992,
+          "false_positive": 21,
+          "miss": 160
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "8eb4ba89e75b8d39ad6dd280030b620c628a4a5dfb0d176d8453ea800f574ddc"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "cb149da90adbe3d32d455cd483f77f59514ecea8a7f8fed181930af0b35d5d63"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.69164133386052,
+          "ball_F1": 81.98924731182797,
+          "bat_AP": 68.73678576505206,
+          "bat_F1": 88.29568788501027,
+          "endpoints": 79.97925311203319,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.541500967195546,
+          "mlb_F1": 52.800000000000004
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 305,
+          "pred": 382,
+          "gt": 362,
+          "precision": 0.7984293193717278,
+          "recall": 0.8425414364640884,
+          "f1": 0.8198924731182796,
+          "false_positive": 77,
+          "miss": 57
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 485,
+          "tp": 430,
+          "visible_points": 964,
+          "correct_points": 771,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.8865979381443299,
+          "recall": 0.8793456032719836,
+          "f1": 0.8829568788501027,
+          "endpoint_fraction": 0.799792531120332
+        },
+        "points": {
+          "visible": 964,
+          "point02": 281,
+          "point05": 647,
+          "point10": 771,
+          "point15": 795
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 99,
+          "pred": 119,
+          "gt": 256,
+          "precision": 0.8319327731092437,
+          "recall": 0.38671875,
+          "f1": 0.528,
+          "false_positive": 20,
+          "miss": 157
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "1c98ff36936410385f946d5f1a0e2f2cacba85f2596416a5ce0f7e31fc3213f9"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "4f9d65c932cfe32b84716b8e8362c10692a3e4e44e64ca17e313dec1f78f4b11"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv3.0.2": {
+          "initial": 0.0,
+          "final": -0.08101557940244675,
+          "changed": 356,
+          "changed_steps": 0,
+          "improved_rows": 2,
+          "residual_before": 2.891977310180664,
+          "residual_target": 2.585996150970459,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.0.2": {
+          "initial": 0.0,
+          "final": -0.0017298386665061116,
+          "changed": 107,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.06628739833831787,
+          "residual_target": 0.06247780844569206,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.0": {
+          "initial": 0.0,
+          "final": -0.00861263182014227,
+          "changed": 179,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.3432307839393616,
+          "residual_target": 0.3204634487628937,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.1.2": {
+          "initial": 0.0,
+          "final": -1.2944228649139404,
+          "changed": 373,
+          "changed_steps": 0,
+          "improved_rows": 2,
+          "residual_before": 12.682931900024414,
+          "residual_target": 10.138398170471191,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.1.2": {
+          "initial": 0.0,
+          "final": -0.0015059321885928512,
+          "changed": 104,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.07022854685783386,
+          "residual_target": 0.06695456802845001,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.1": {
+          "initial": 0.0,
+          "final": -0.004344634246081114,
+          "changed": 167,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.24479347467422485,
+          "residual_target": 0.23204362392425537,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.2.2": {
+          "initial": 0.0,
+          "final": -0.06645706295967102,
+          "changed": 377,
+          "changed_steps": 0,
+          "improved_rows": 2,
+          "residual_before": 2.128390073776245,
+          "residual_target": 1.9997056722640991,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.2.2": {
+          "initial": 0.0,
+          "final": -0.0005745490198023617,
+          "changed": 74,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.0830240249633789,
+          "residual_target": 0.08128896355628967,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.2": {
+          "initial": 0.0,
+          "final": -0.0015968908555805683,
+          "changed": 150,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.09524472057819366,
+          "residual_target": 0.08933985233306885,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        }
+      }
+    },
+    "vp7": {
+      "key": "vp6_nh5_vp7_vp7",
+      "qms_bytes": 13005605,
+      "qms_sha256": "d185dc482268d7dbf13f13a58ffa64efc21bbb348f55d37268811cb9c90402ae",
+      "head_bytes": 1961680,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "one_class": {
+        "source_sha256": "64c92ea73e5c0670f94882e6613cfda756f136cebb841c2c44adb4978f9fbcb2",
+        "sha256": "7e924f026617b40bd6b1d8edae2dd1282128eeffa3cd1da4d8e67c57795f6b01",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14685736,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14748719
+      },
+      "model_file": ".work/z1fp/models/vp7.qms",
+      "dev": {
+        "metrics": {
+          "ball_AP": 67.63941795125264,
+          "ball_F1": 95.13212795549374,
+          "bat_AP": 79.62166870461085,
+          "bat_F1": 96.34146341463415,
+          "endpoints": 94.39834024896265,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.426068583002092,
+          "mlb_F1": 50.673854447439346
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 342,
+          "pred": 357,
+          "gt": 362,
+          "precision": 0.957983193277311,
+          "recall": 0.9447513812154696,
+          "f1": 0.9513212795549374,
+          "false_positive": 15,
+          "miss": 20
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 495,
+          "tp": 474,
+          "visible_points": 964,
+          "correct_points": 910,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9575757575757575,
+          "recall": 0.9693251533742331,
+          "f1": 0.9634146341463414,
+          "endpoint_fraction": 0.9439834024896265
+        },
+        "points": {
+          "visible": 964,
+          "point02": 455,
+          "point05": 819,
+          "point10": 910,
+          "point15": 919
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 94,
+          "pred": 115,
+          "gt": 256,
+          "precision": 0.8173913043478261,
+          "recall": 0.3671875,
+          "f1": 0.5067385444743935,
+          "false_positive": 21,
+          "miss": 162
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "fb5608d6314e81fa65f74e552180f966c116d2d4d2b46486dfe2687fc3f6b4a9"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "cbee8ab4a3bf1c39ef591909e1d85b440850dc838d9ecbcdd56b60709f7715ec"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.77110762484354,
+          "ball_F1": 81.72043010752688,
+          "bat_AP": 68.70907549177633,
+          "bat_F1": 88.84254431699688,
+          "endpoints": 79.77178423236515,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.701997352667696,
+          "mlb_F1": 53.2258064516129
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 304,
+          "pred": 382,
+          "gt": 362,
+          "precision": 0.7958115183246073,
+          "recall": 0.8397790055248618,
+          "f1": 0.8172043010752689,
+          "false_positive": 78,
+          "miss": 58
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 470,
+          "tp": 426,
+          "visible_points": 964,
+          "correct_points": 769,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9063829787234042,
+          "recall": 0.8711656441717791,
+          "f1": 0.8884254431699687,
+          "endpoint_fraction": 0.7977178423236515
+        },
+        "points": {
+          "visible": 964,
+          "point02": 278,
+          "point05": 640,
+          "point10": 769,
+          "point15": 790
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 99,
+          "pred": 116,
+          "gt": 256,
+          "precision": 0.853448275862069,
+          "recall": 0.38671875,
+          "f1": 0.532258064516129,
+          "false_positive": 17,
+          "miss": 157
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "8adecb8707a6940992791dbc115d526f75e598b4058cddc2877d6f49e832df26"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "a15331574c777fa02a2c54d3dd9ab81dd7701c173660ee1ff5cd096c8aa7f7a7"
+      },
+      "diagnostics": {}
+    },
+    "zc7fp": {
+      "key": "vp6_nh5_vp7_zc7fp",
+      "qms_bytes": 13005614,
+      "qms_sha256": "79f089df6bee6b7311f8f0e1be071fc736bc2086d5494b11e6261a58f6b33c6b",
+      "head_bytes": 1961680,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zc7fp": "76293ce911e11b0e415bdb7ccecf423741916ae916ef5f7f3dadca73f58f332c"
+      },
+      "one_class": {
+        "source_sha256": "a6b0dfc9dcaf49e6fd352511088266d235e9af6b8d78d9be3a8d2acc87b8f393",
+        "sha256": "707e7191ff6dae07a6a53f5fe96e435ff0295b74ac098f158931009b26e150c7",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14685736,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14748721
+      },
+      "model_file": ".work/z1fp/models/zc7fp.qms",
+      "recipe": {
+        "images": "0bea3922eefcdd145228e259008ca14d30dae7c1641bba8f1cee9943aab73f49",
+        "seed": 1221,
+        "n": 256,
+        "teacher": "w8",
+        "student": "vp6_nh5_vp7_vp7",
+        "parent": "vp7",
+        "option": "f",
+        "view": "focus",
+        "fraction": 0.7,
+        "bias_only": false,
+        "cls_only": false,
+        "parent_hashes": {
+          "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+          "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+          "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+        },
+        "rom": "29a0717c2b22ae9017e8083f1a0076aabf360e4ba2ab742fe0452d50bda4d2c6",
+        "solver": "0c930b7555dd5379e7f09c0fb65ae12b64ca86eabf9d51bb958cb0609128084e"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 67.8989979721877,
+          "ball_F1": 95.01385041551247,
+          "bat_AP": 79.47427363717556,
+          "bat_F1": 96.5587044534413,
+          "endpoints": 94.91701244813278,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.39424400529375,
+          "mlb_F1": 51.075268817204304
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 343,
+          "pred": 360,
+          "gt": 362,
+          "precision": 0.9527777777777777,
+          "recall": 0.9475138121546961,
+          "f1": 0.9501385041551247,
+          "false_positive": 17,
+          "miss": 19
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 499,
+          "tp": 477,
+          "visible_points": 964,
+          "correct_points": 915,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9559118236472945,
+          "recall": 0.9754601226993865,
+          "f1": 0.9655870445344129,
+          "endpoint_fraction": 0.9491701244813278
+        },
+        "points": {
+          "visible": 964,
+          "point02": 450,
+          "point05": 830,
+          "point10": 915,
+          "point15": 924
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 95,
+          "pred": 116,
+          "gt": 256,
+          "precision": 0.8189655172413793,
+          "recall": 0.37109375,
+          "f1": 0.510752688172043,
+          "false_positive": 21,
+          "miss": 161
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "0382d37e90487c2ff1ce4ea6ae525d1a92293b52ea7e8b3c37d28c66e822a745"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "f0115f259b040805e0b7c92cdbfd74051688ed9738759aa1eee48d803de078d3"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.817564742362734,
+          "ball_F1": 81.92771084337349,
+          "bat_AP": 68.6993795822656,
+          "bat_F1": 88.06584362139918,
+          "endpoints": 79.87551867219916,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.30994342532548,
+          "mlb_F1": 52.910052910052904
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 306,
+          "pred": 385,
+          "gt": 362,
+          "precision": 0.7948051948051948,
+          "recall": 0.8453038674033149,
+          "f1": 0.8192771084337349,
+          "false_positive": 79,
+          "miss": 56
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 483,
+          "tp": 428,
+          "visible_points": 964,
+          "correct_points": 770,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.8861283643892339,
+          "recall": 0.8752556237218814,
+          "f1": 0.8806584362139918,
+          "endpoint_fraction": 0.7987551867219918
+        },
+        "points": {
+          "visible": 964,
+          "point02": 281,
+          "point05": 649,
+          "point10": 770,
+          "point15": 793
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 100,
+          "pred": 122,
+          "gt": 256,
+          "precision": 0.819672131147541,
+          "recall": 0.390625,
+          "f1": 0.5291005291005291,
+          "false_positive": 22,
+          "miss": 156
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "5e0f060c5b08d1acd55f0d7b2f48103e4ad2734fdc9f739fac85eae109af030b"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "5410aa9c72a4107f2f069e65f84f0c60357b864bafbb83f3c14feecf9885ecf1"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv3.0.2": {
+          "initial": 0.0,
+          "final": -0.09500205516815186,
+          "changed": 363,
+          "changed_steps": 0,
+          "improved_rows": 2,
+          "residual_before": 2.96226167678833,
+          "residual_target": 2.6116549968719482,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.0.2": {
+          "initial": 0.0,
+          "final": -0.0018468936905264854,
+          "changed": 107,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.06675612926483154,
+          "residual_target": 0.06265617907047272,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.0": {
+          "initial": 0.0,
+          "final": -0.008899819105863571,
+          "changed": 168,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.34281739592552185,
+          "residual_target": 0.3208646774291992,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.1.2": {
+          "initial": 0.0,
+          "final": -1.314415693283081,
+          "changed": 378,
+          "changed_steps": 0,
+          "improved_rows": 2,
+          "residual_before": 12.723075866699219,
+          "residual_target": 10.170232772827148,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.1.2": {
+          "initial": 0.0,
+          "final": -0.0015280451625585556,
+          "changed": 98,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.07017576694488525,
+          "residual_target": 0.06681717932224274,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.1": {
+          "initial": 0.0,
+          "final": -0.0042860605753958225,
+          "changed": 157,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.24441275000572205,
+          "residual_target": 0.23173026740550995,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.2.2": {
+          "initial": 0.0,
+          "final": -0.06366170197725296,
+          "changed": 373,
+          "changed_steps": 0,
+          "improved_rows": 2,
+          "residual_before": 2.1098203659057617,
+          "residual_target": 1.9894253015518188,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.2.2": {
+          "initial": 0.0,
+          "final": -0.0005752560682594776,
+          "changed": 65,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.08296367526054382,
+          "residual_target": 0.08133186399936676,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.2": {
+          "initial": 0.0,
+          "final": -0.0016445494256913662,
+          "changed": 158,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.09460391849279404,
+          "residual_target": 0.08908677846193314,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        }
+      }
+    },
+    "vh4": {
+      "key": "vp6_nh5_vp7_vh4",
+      "qms_bytes": 12178883,
+      "qms_sha256": "5b5fb268d4cef6f4dc3a5a2bd9456088af94b1dd25adec61a80a741bd8e3bce9",
+      "head_bytes": 1120960,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vh4": "c0b398072752551c372c1792e1f68fbbc79cf96abdd43ddda272b1796b4ba77c",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "one_class": {
+        "source_sha256": "b4f525b4446ac19937c1f7fba7771fb1c0d5996e68500bf549ae59a90a25c6a7",
+        "sha256": "dcac03270eaefe39ae26b33d85a9b58134b07dfe224ff37402e1c92bfd76260a",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 13845016,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 13907995
+      },
+      "model_file": ".work/z1fp/models/vh4.qms",
+      "dev": {
+        "metrics": {
+          "ball_AP": 65.87299991893207,
+          "ball_F1": 92.93785310734464,
+          "bat_AP": 78.15883522610379,
+          "bat_F1": 96.42492339121553,
+          "endpoints": 93.7759336099585,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.403908287744255,
+          "mlb_F1": 51.91256830601093
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 329,
+          "pred": 346,
+          "gt": 362,
+          "precision": 0.9508670520231214,
+          "recall": 0.9088397790055248,
+          "f1": 0.9293785310734464,
+          "false_positive": 17,
+          "miss": 33
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 490,
+          "tp": 472,
+          "visible_points": 964,
+          "correct_points": 904,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.963265306122449,
+          "recall": 0.9652351738241309,
+          "f1": 0.9642492339121552,
+          "endpoint_fraction": 0.9377593360995851
+        },
+        "points": {
+          "visible": 964,
+          "point02": 344,
+          "point05": 787,
+          "point10": 904,
+          "point15": 917
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 95,
+          "pred": 110,
+          "gt": 256,
+          "precision": 0.8636363636363636,
+          "recall": 0.37109375,
+          "f1": 0.5191256830601093,
+          "false_positive": 15,
+          "miss": 161
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "9d920e52522ac2c21c4043c32c398cc6b3cbc6a3c0c8af7280cc9a409714a371"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "5473b1478273b16b3a805b18ca6df348c2d38434e65b0651fcaf1ab2abae7c25"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.22294360329691,
+          "ball_F1": 81.52173913043478,
+          "bat_AP": 66.97835900586435,
+          "bat_F1": 88.74868559411146,
+          "endpoints": 78.3195020746888,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.50324843914204,
+          "mlb_F1": 52.2911051212938
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 300,
+          "pred": 374,
+          "gt": 362,
+          "precision": 0.8021390374331551,
+          "recall": 0.8287292817679558,
+          "f1": 0.8152173913043478,
+          "false_positive": 74,
+          "miss": 62
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 462,
+          "tp": 422,
+          "visible_points": 964,
+          "correct_points": 755,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9134199134199135,
+          "recall": 0.8629856850715747,
+          "f1": 0.8874868559411146,
+          "endpoint_fraction": 0.783195020746888
+        },
+        "points": {
+          "visible": 964,
+          "point02": 230,
+          "point05": 626,
+          "point10": 755,
+          "point15": 779
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 97,
+          "pred": 115,
+          "gt": 256,
+          "precision": 0.8434782608695652,
+          "recall": 0.37890625,
+          "f1": 0.522911051212938,
+          "false_positive": 18,
+          "miss": 159
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "f2ae469a2b5192d2078c4e557a481211dbff976e4a6460d031365a36d0a9a901"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "bce56eddaa4750da487dfde2c104be789b88c7e510c00538ead4a657bdf2437f"
+      },
+      "diagnostics": {}
+    },
+    "zh4fp": {
+      "key": "vp6_nh5_vp7_zh4fp",
+      "qms_bytes": 12178892,
+      "qms_sha256": "4f8c59f0b5136ba2e69fdf44c03de472fb6a94d98ef146be7797af754d97beac",
+      "head_bytes": 1120960,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zh4fp": "118d8360facbe210e849483c2825be8eb1617f71ba02ba4e707470492e92be2f"
+      },
+      "one_class": {
+        "source_sha256": "65896b9ba2dc255de815b685a7503ecce097e2244a158a14061b2a0c753b645c",
+        "sha256": "4dc127701cb213a068c6992ce9cb19587806f5f42438b41d1c91a9c984c56214",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 13845016,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 13907997
+      },
+      "model_file": ".work/z1fp/models/zh4fp.qms",
+      "recipe": {
+        "images": "0bea3922eefcdd145228e259008ca14d30dae7c1641bba8f1cee9943aab73f49",
+        "seed": 1221,
+        "n": 256,
+        "teacher": "w8",
+        "student": "vp6_nh5_vp7_vh4",
+        "parent": "vh4",
+        "option": "f",
+        "view": "focus",
+        "fraction": 0.7,
+        "bias_only": false,
+        "cls_only": false,
+        "parent_hashes": {
+          "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+          "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+          "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+          "vh4": "c0b398072752551c372c1792e1f68fbbc79cf96abdd43ddda272b1796b4ba77c"
+        },
+        "rom": "29a0717c2b22ae9017e8083f1a0076aabf360e4ba2ab742fe0452d50bda4d2c6",
+        "solver": "0c930b7555dd5379e7f09c0fb65ae12b64ca86eabf9d51bb958cb0609128084e"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 65.80525075074127,
+          "ball_F1": 93.55742296918767,
+          "bat_AP": 78.31428148086908,
+          "bat_F1": 96.15384615384616,
+          "endpoints": 93.98340248962656,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 16.440252788869746,
+          "mlb_F1": 51.891891891891895
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 334,
+          "pred": 352,
+          "gt": 362,
+          "precision": 0.9488636363636364,
+          "recall": 0.9226519337016574,
+          "f1": 0.9355742296918768,
+          "false_positive": 18,
+          "miss": 28
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 499,
+          "tp": 475,
+          "visible_points": 964,
+          "correct_points": 906,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9519038076152304,
+          "recall": 0.9713701431492843,
+          "f1": 0.9615384615384616,
+          "endpoint_fraction": 0.9398340248962656
+        },
+        "points": {
+          "visible": 964,
+          "point02": 396,
+          "point05": 811,
+          "point10": 906,
+          "point15": 920
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 96,
+          "pred": 114,
+          "gt": 256,
+          "precision": 0.8421052631578947,
+          "recall": 0.375,
+          "f1": 0.518918918918919,
+          "false_positive": 18,
+          "miss": 160
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "29d7eed313336fa3a3615ee6ebcf83891e4819f3d68ca3483221260747787574"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "8a4ae1b82aa733060ba5220fa17367a66f3a348863e2164986ead70d16286dec"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 49.68154671973524,
+          "ball_F1": 81.40161725067385,
+          "bat_AP": 67.57092629643596,
+          "bat_F1": 88.9119170984456,
+          "endpoints": 79.46058091286307,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 16.4154371254668,
+          "mlb_F1": 52.406417112299465
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 302,
+          "pred": 380,
+          "gt": 362,
+          "precision": 0.7947368421052632,
+          "recall": 0.8342541436464088,
+          "f1": 0.8140161725067385,
+          "false_positive": 78,
+          "miss": 60
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 476,
+          "tp": 429,
+          "visible_points": 964,
+          "correct_points": 766,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9012605042016807,
+          "recall": 0.8773006134969326,
+          "f1": 0.8891191709844559,
+          "endpoint_fraction": 0.7946058091286307
+        },
+        "points": {
+          "visible": 964,
+          "point02": 234,
+          "point05": 638,
+          "point10": 766,
+          "point15": 788
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 98,
+          "pred": 118,
+          "gt": 256,
+          "precision": 0.8305084745762712,
+          "recall": 0.3828125,
+          "f1": 0.5240641711229946,
+          "false_positive": 20,
+          "miss": 158
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "efadd56fb8ee888ca812257dfb4487f4ff37975e1454d411aad3018646bfe52e"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "c012e123d2f742f17794feeda00a8ffc49bf615b0bcfda2784e3e154abf188fd"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv3.0.2": {
+          "initial": 0.0,
+          "final": -0.13034731149673462,
+          "changed": 106,
+          "changed_steps": 2,
+          "improved_rows": 2,
+          "residual_before": 3.786224842071533,
+          "residual_target": 3.394373893737793,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.0.2": {
+          "initial": 0.0,
+          "final": -0.00043766823364421725,
+          "changed": 5,
+          "changed_steps": 1,
+          "improved_rows": 4,
+          "residual_before": 0.07524831593036652,
+          "residual_target": 0.07364347577095032,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.0": {
+          "initial": 0.0,
+          "final": -0.003961569629609585,
+          "changed": 14,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.38793355226516724,
+          "residual_target": 0.3720713257789612,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.1.2": {
+          "initial": 0.0,
+          "final": -1.3897150754928589,
+          "changed": 273,
+          "changed_steps": 4,
+          "improved_rows": 2,
+          "residual_before": 13.68320083618164,
+          "residual_target": 10.991640090942383,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.1.2": {
+          "initial": 0.0,
+          "final": -0.0006156291346997023,
+          "changed": 7,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.07549718022346497,
+          "residual_target": 0.07350542396306992,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.1": {
+          "initial": 0.0,
+          "final": -0.006956278812140226,
+          "changed": 18,
+          "changed_steps": 0,
+          "improved_rows": 5,
+          "residual_before": 0.28836971521377563,
+          "residual_target": 0.26582789421081543,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.2.2": {
+          "initial": 0.0,
+          "final": -0.12628066539764404,
+          "changed": 192,
+          "changed_steps": 3,
+          "improved_rows": 2,
+          "residual_before": 2.6462411880493164,
+          "residual_target": 2.3840482234954834,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.2.2": {
+          "initial": 0.0,
+          "final": -0.0002630848321132362,
+          "changed": 9,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.09135327488183975,
+          "residual_target": 0.0891261100769043,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.2": {
+          "initial": 0.0,
+          "final": -0.0006491903914138675,
+          "changed": 13,
+          "changed_steps": 0,
+          "improved_rows": 5,
+          "residual_before": 0.09963975101709366,
+          "residual_target": 0.09522528201341629,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        }
+      }
+    },
+    "vp4": {
+      "key": "vp6_nh5_vp7_vp4",
+      "qms_bytes": 12176961,
+      "qms_sha256": "e7aaf72c54b69da10e5a92c17fbbda4ba2d8d28f4e1584c05ac61479bfe7d1af",
+      "head_bytes": 1120960,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp4": "d1aa7340837c4d4c0e3e9c5e3430bd0b9402843be90a3555970672037f8b9ef1",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "one_class": {
+        "source_sha256": "bcf97a7893de7b51f119566a69fceb392d6a0ea1a88bb67c41bd9e875b848c23",
+        "sha256": "2963fecb6d6259c0a4ea8abe2d3209a67a3bb08efa1a077dc916b7bd20e4be91",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 13845016,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 13907995
+      },
+      "model_file": ".work/z1fp/models/vp4.qms",
+      "dev": {
+        "metrics": {
+          "ball_AP": 65.32550956133738,
+          "ball_F1": 94.59084604715673,
+          "bat_AP": 76.75896892946088,
+          "bat_F1": 96.7280163599182,
+          "endpoints": 94.19087136929461,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 15.963673475843928,
+          "mlb_F1": 50.40650406504065
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 341,
+          "pred": 359,
+          "gt": 362,
+          "precision": 0.9498607242339833,
+          "recall": 0.9419889502762431,
+          "f1": 0.9459084604715673,
+          "false_positive": 18,
+          "miss": 21
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 489,
+          "tp": 473,
+          "visible_points": 964,
+          "correct_points": 908,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.967280163599182,
+          "recall": 0.967280163599182,
+          "f1": 0.967280163599182,
+          "endpoint_fraction": 0.941908713692946
+        },
+        "points": {
+          "visible": 964,
+          "point02": 362,
+          "point05": 799,
+          "point10": 908,
+          "point15": 915
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 93,
+          "pred": 113,
+          "gt": 256,
+          "precision": 0.8230088495575221,
+          "recall": 0.36328125,
+          "f1": 0.5040650406504065,
+          "false_positive": 20,
+          "miss": 163
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "65761b14fac35a8a658fccd0039d0de296ad1abf334ec55d761fd523721b30b1"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "e9a145ae05d660681ae37519174ea890ec6006196757ea90a9af2d9c4995952d"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 49.7203698523356,
+          "ball_F1": 81.94070080862534,
+          "bat_AP": 66.35624569456702,
+          "bat_F1": 88.79581151832461,
+          "endpoints": 79.46058091286307,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 16.325066068896124,
+          "mlb_F1": 52.770448548812666
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 304,
+          "pred": 380,
+          "gt": 362,
+          "precision": 0.8,
+          "recall": 0.8397790055248618,
+          "f1": 0.8194070080862533,
+          "false_positive": 76,
+          "miss": 58
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 466,
+          "tp": 424,
+          "visible_points": 964,
+          "correct_points": 766,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9098712446351931,
+          "recall": 0.8670756646216768,
+          "f1": 0.8879581151832461,
+          "endpoint_fraction": 0.7946058091286307
+        },
+        "points": {
+          "visible": 964,
+          "point02": 246,
+          "point05": 616,
+          "point10": 766,
+          "point15": 782
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 100,
+          "pred": 123,
+          "gt": 256,
+          "precision": 0.8130081300813008,
+          "recall": 0.390625,
+          "f1": 0.5277044854881267,
+          "false_positive": 23,
+          "miss": 156
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "83fb1d0c52d150310892269b28b006ca02c7afedfea95130fa9d4ba2e9607ac0"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "547fead33fa8e4bb4411852a4f19526ec1dd670030d656d3cd177813c5ecdff4"
+      },
+      "diagnostics": {}
+    },
+    "zc4fp": {
+      "key": "vp6_nh5_vp7_zc4fp",
+      "qms_bytes": 12176983,
+      "qms_sha256": "26edf19c8ddbf36a99c04abf3f2e2f976c7d2b005a521a9801dcf36542dc29e7",
+      "head_bytes": 1120960,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zc4fp": "d3befb8232c851006271b1e1ea87513d6e27ecfe3b0b10e588cbc21cd880befe"
+      },
+      "one_class": {
+        "source_sha256": "042601ecf7eefdbdb4e8e9683ca04c98c9d88b7735c4dc394dc4a406607d8924",
+        "sha256": "94555af1596eaba1aeff77542fee4acc37790ad02cf738807c7e7e30ece7ca59",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 13845016,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 13907997
+      },
+      "model_file": ".work/z1fp/models/zc4fp.qms",
+      "recipe": {
+        "images": "0bea3922eefcdd145228e259008ca14d30dae7c1641bba8f1cee9943aab73f49",
+        "seed": 1221,
+        "n": 256,
+        "teacher": "w8",
+        "student": "vp6_nh5_vp7_vp4",
+        "parent": "vp4",
+        "option": "f",
+        "view": "focus",
+        "fraction": 0.7,
+        "bias_only": false,
+        "cls_only": false,
+        "parent_hashes": {
+          "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+          "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+          "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+          "vp4": "d1aa7340837c4d4c0e3e9c5e3430bd0b9402843be90a3555970672037f8b9ef1"
+        },
+        "rom": "29a0717c2b22ae9017e8083f1a0076aabf360e4ba2ab742fe0452d50bda4d2c6",
+        "solver": "0c930b7555dd5379e7f09c0fb65ae12b64ca86eabf9d51bb958cb0609128084e"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 66.48265001123279,
+          "ball_F1": 95.30386740331491,
+          "bat_AP": 77.31271044484794,
+          "bat_F1": 96.8655207280081,
+          "endpoints": 94.91701244813278,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 15.982262152160315,
+          "mlb_F1": 52.26666666666666
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 345,
+          "pred": 362,
+          "gt": 362,
+          "precision": 0.9530386740331491,
+          "recall": 0.9530386740331491,
+          "f1": 0.9530386740331491,
+          "false_positive": 17,
+          "miss": 17
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 500,
+          "tp": 479,
+          "visible_points": 964,
+          "correct_points": 915,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.958,
+          "recall": 0.9795501022494888,
+          "f1": 0.9686552072800809,
+          "endpoint_fraction": 0.9491701244813278
+        },
+        "points": {
+          "visible": 964,
+          "point02": 380,
+          "point05": 812,
+          "point10": 915,
+          "point15": 925
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 98,
+          "pred": 119,
+          "gt": 256,
+          "precision": 0.8235294117647058,
+          "recall": 0.3828125,
+          "f1": 0.5226666666666666,
+          "false_positive": 21,
+          "miss": 158
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "82f25f87501261f2aba9daca0d412cbea05721a85786dacdd244ee67fa29c68a"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "436783474aba6cbc8fc21739e677ffebdd50e266261a9e324971a6a30ef0871e"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 49.35681589585605,
+          "ball_F1": 81.6599732262383,
+          "bat_AP": 66.918232246758,
+          "bat_F1": 87.94178794178794,
+          "endpoints": 79.35684647302905,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 16.091837952626246,
+          "mlb_F1": 52.083333333333336
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 305,
+          "pred": 385,
+          "gt": 362,
+          "precision": 0.7922077922077922,
+          "recall": 0.8425414364640884,
+          "f1": 0.8165997322623829,
+          "false_positive": 80,
+          "miss": 57
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 473,
+          "tp": 423,
+          "visible_points": 964,
+          "correct_points": 765,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.8942917547568711,
+          "recall": 0.8650306748466258,
+          "f1": 0.8794178794178794,
+          "endpoint_fraction": 0.7935684647302904
+        },
+        "points": {
+          "visible": 964,
+          "point02": 242,
+          "point05": 634,
+          "point10": 765,
+          "point15": 783
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 100,
+          "pred": 128,
+          "gt": 256,
+          "precision": 0.78125,
+          "recall": 0.390625,
+          "f1": 0.5208333333333334,
+          "false_positive": 28,
+          "miss": 156
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "558265fd09e2a0744a5a77bbff3b72bba56e377151e402965634b047424964a4"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "8a953cdf0bcc5b35e1efee96bfd7fb835eb133f7baac0164993a4cdc4862f5b1"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv3.0.2": {
+          "initial": 0.0,
+          "final": -0.08744582533836365,
+          "changed": 98,
+          "changed_steps": 2,
+          "improved_rows": 2,
+          "residual_before": 3.5706915855407715,
+          "residual_target": 3.3411035537719727,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.0.2": {
+          "initial": 0.0,
+          "final": -0.0016644252464175224,
+          "changed": 7,
+          "changed_steps": 1,
+          "improved_rows": 4,
+          "residual_before": 0.07710538804531097,
+          "residual_target": 0.07224445044994354,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.0": {
+          "initial": 0.0,
+          "final": -0.0034487193915992975,
+          "changed": 15,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.3922606110572815,
+          "residual_target": 0.3737955689430237,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.1.2": {
+          "initial": 0.0,
+          "final": -1.6482160091400146,
+          "changed": 282,
+          "changed_steps": 5,
+          "improved_rows": 2,
+          "residual_before": 14.660530090332031,
+          "residual_target": 11.421546936035156,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.1.2": {
+          "initial": 0.0,
+          "final": -0.0009177218307740986,
+          "changed": 8,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.076530322432518,
+          "residual_target": 0.0736333429813385,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.1": {
+          "initial": 0.0,
+          "final": -0.005305908620357513,
+          "changed": 17,
+          "changed_steps": 0,
+          "improved_rows": 6,
+          "residual_before": 0.2967306077480316,
+          "residual_target": 0.2733112871646881,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.2.2": {
+          "initial": 0.0,
+          "final": -0.12254630029201508,
+          "changed": 183,
+          "changed_steps": 3,
+          "improved_rows": 2,
+          "residual_before": 2.657369613647461,
+          "residual_target": 2.40333890914917,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.2.2": {
+          "initial": 0.0,
+          "final": -0.00034704155405052006,
+          "changed": 4,
+          "changed_steps": 1,
+          "improved_rows": 4,
+          "residual_before": 0.09150587022304535,
+          "residual_target": 0.08975048363208771,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv4_kpts.2": {
+          "initial": 0.0,
+          "final": -0.0002460902323946357,
+          "changed": 9,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.09889482706785202,
+          "residual_target": 0.095787912607193,
+          "branch": "kpt",
+          "weights": 384,
+          "encoded_bias_changed": true
+        }
+      }
+    },
+    "zh6cls": {
+      "key": "vp6_nh5_vp7_zh6cls",
+      "qms_bytes": 12720765,
+      "qms_sha256": "bbe5dffeb11e0ebfc7e82e80a6f6045baf01b777be6fe4b4c67495ea4e279aba",
+      "head_bytes": 1681440,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zh6cls": "7584936bf5e9c6ad1714b7001d43055ed8f39d1fe11daa75310ab6c7cd32beee"
+      },
+      "one_class": {
+        "source_sha256": "d28b6a1dc7c7710cb34292612e06f4fe7f1c214692f103268fe07e4b85c6fc0b",
+        "sha256": "25fb829e6adb58932a358ed8d97b7444d7b21bbe5e22d95ca5d4aa269c380ebc",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14405496,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14468480
+      },
+      "model_file": ".work/z1fp/models/zh6cls.qms",
+      "recipe": {
+        "base": "vp6_nh5_vp7_vh6",
+        "from_fit": "zh6fp",
+        "full_sha256": "baa0049022172e19b1b4ccbba7a492d13ae05a81a7e56462815ad04a5e971738",
+        "branch": "cls",
+        "calibration": "inherited"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 68.19916680857006,
+          "ball_F1": 94.72222222222221,
+          "bat_AP": 79.30186985743553,
+          "bat_F1": 96.37096774193549,
+          "endpoints": 95.12448132780084,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.4448904352024,
+          "mlb_F1": 51.33689839572193
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 341,
+          "pred": 358,
+          "gt": 362,
+          "precision": 0.952513966480447,
+          "recall": 0.9419889502762431,
+          "f1": 0.9472222222222222,
+          "false_positive": 17,
+          "miss": 21
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 503,
+          "tp": 478,
+          "visible_points": 964,
+          "correct_points": 917,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9502982107355865,
+          "recall": 0.9775051124744376,
+          "f1": 0.9637096774193549,
+          "endpoint_fraction": 0.9512448132780082
+        },
+        "points": {
+          "visible": 964,
+          "point02": 463,
+          "point05": 827,
+          "point10": 917,
+          "point15": 926
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 96,
+          "pred": 118,
+          "gt": 256,
+          "precision": 0.8135593220338984,
+          "recall": 0.375,
+          "f1": 0.5133689839572193,
+          "false_positive": 22,
+          "miss": 160
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "3b3bacb3cfa7007c62ae2c18663cbb257b60d1a2478555db13b7f5184d4bd074"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "73513eb5aac9131e1558487a3a6e0bb401b66ab17b0b53a632604a7c42d1f8bb"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.40188976123301,
+          "ball_F1": 81.98924731182797,
+          "bat_AP": 67.96037528029494,
+          "bat_F1": 88.09034907597535,
+          "endpoints": 79.87551867219916,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.669042609640194,
+          "mlb_F1": 53.58090185676393
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 305,
+          "pred": 382,
+          "gt": 362,
+          "precision": 0.7984293193717278,
+          "recall": 0.8425414364640884,
+          "f1": 0.8198924731182796,
+          "false_positive": 77,
+          "miss": 57
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 485,
+          "tp": 429,
+          "visible_points": 964,
+          "correct_points": 770,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.8845360824742268,
+          "recall": 0.8773006134969326,
+          "f1": 0.8809034907597536,
+          "endpoint_fraction": 0.7987551867219918
+        },
+        "points": {
+          "visible": 964,
+          "point02": 266,
+          "point05": 635,
+          "point10": 770,
+          "point15": 790
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 101,
+          "pred": 121,
+          "gt": 256,
+          "precision": 0.8347107438016529,
+          "recall": 0.39453125,
+          "f1": 0.5358090185676393,
+          "false_positive": 20,
+          "miss": 155
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "218098c329c526efbd09b8bac33b33ad170d66a0b802dd5c1e695f92eaebce12"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "fd40223673104c430dca539028f77c0b523945183dfdc76156c4f8baa4e2e615"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv3.0.2": {
+          "initial": 0.0,
+          "final": -0.06656669080257416,
+          "changed": 241,
+          "changed_steps": 0,
+          "improved_rows": 2,
+          "residual_before": 2.7361369132995605,
+          "residual_target": 2.598252773284912,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.1.2": {
+          "initial": 0.0,
+          "final": -1.330122947692871,
+          "changed": 375,
+          "changed_steps": 1,
+          "improved_rows": 2,
+          "residual_before": 12.807875633239746,
+          "residual_target": 10.236129760742188,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.2.2": {
+          "initial": 0.0,
+          "final": -0.07188079506158829,
+          "changed": 341,
+          "changed_steps": 2,
+          "improved_rows": 2,
+          "residual_before": 2.150496482849121,
+          "residual_target": 2.008925676345825,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        }
+      }
+    },
+    "zh6box": {
+      "key": "vp6_nh5_vp7_zh6box",
+      "qms_bytes": 12720764,
+      "qms_sha256": "5f1bd4945e0ff1900c120c6c120b958977a0a7d82b638c798eb948b0e6329f4c",
+      "head_bytes": 1681440,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zh6box": "f3cdbb8da6f34368fb456a8553760dce2f05f6bd5d52e4a38dd6d0a6941f8a8f"
+      },
+      "one_class": {
+        "source_sha256": "c09024c52754dd65099e43f3bf58954cad79ce6c4126400815bad2acd90534ef",
+        "sha256": "63e11f322aa6aac83629ba228094c063bfb9b30e00f0803078cfb79cee2305d8",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14405496,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14468480
+      },
+      "model_file": ".work/z1fp/models/zh6box.qms",
+      "recipe": {
+        "base": "vp6_nh5_vp7_vh6",
+        "from_fit": "zh6fp",
+        "full_sha256": "baa0049022172e19b1b4ccbba7a492d13ae05a81a7e56462815ad04a5e971738",
+        "branch": "box",
+        "calibration": "inherited"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 67.86409450400794,
+          "ball_F1": 94.83960948396096,
+          "bat_AP": 79.49623792725664,
+          "bat_F1": 96.35627530364373,
+          "endpoints": 94.91701244813278,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.16881378247677,
+          "mlb_F1": 52.01072386058981
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 340,
+          "pred": 355,
+          "gt": 362,
+          "precision": 0.9577464788732394,
+          "recall": 0.9392265193370166,
+          "f1": 0.9483960948396095,
+          "false_positive": 15,
+          "miss": 22
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 499,
+          "tp": 476,
+          "visible_points": 964,
+          "correct_points": 915,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9539078156312625,
+          "recall": 0.9734151329243353,
+          "f1": 0.9635627530364372,
+          "endpoint_fraction": 0.9491701244813278
+        },
+        "points": {
+          "visible": 964,
+          "point02": 460,
+          "point05": 820,
+          "point10": 915,
+          "point15": 924
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 97,
+          "pred": 117,
+          "gt": 256,
+          "precision": 0.8290598290598291,
+          "recall": 0.37890625,
+          "f1": 0.5201072386058981,
+          "false_positive": 20,
+          "miss": 159
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "0e6394aca25f7f7020873230a587191c5c707464a26636fb7e8890cc23bbc6a5"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "13f980cd3466221c62d151eace5e964325e6587461821065ef3b322438ca9fb3"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.8154389027761,
+          "ball_F1": 81.92771084337349,
+          "bat_AP": 68.19955146205852,
+          "bat_F1": 88.42975206611571,
+          "endpoints": 79.66804979253112,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.111641539770254,
+          "mlb_F1": 52.51989389920424
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 306,
+          "pred": 385,
+          "gt": 362,
+          "precision": 0.7948051948051948,
+          "recall": 0.8453038674033149,
+          "f1": 0.8192771084337349,
+          "false_positive": 79,
+          "miss": 56
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 479,
+          "tp": 428,
+          "visible_points": 964,
+          "correct_points": 768,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.8935281837160751,
+          "recall": 0.8752556237218814,
+          "f1": 0.8842975206611571,
+          "endpoint_fraction": 0.7966804979253111
+        },
+        "points": {
+          "visible": 964,
+          "point02": 266,
+          "point05": 633,
+          "point10": 768,
+          "point15": 788
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 99,
+          "pred": 121,
+          "gt": 256,
+          "precision": 0.8181818181818182,
+          "recall": 0.38671875,
+          "f1": 0.5251989389920424,
+          "false_positive": 22,
+          "miss": 157
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "9567f579b24affb0d03a80b3b7f0adbde15a2e9b116afba5deb2c9ad4a5015c7"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "c4296aa7af33f359d86c713014265039200f94f1ffba3ed9bd0cb24161bc4184"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv2.0.2": {
+          "initial": 0.0,
+          "final": -0.0017062004189938307,
+          "changed": 62,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.06767045706510544,
+          "residual_target": 0.063392274081707,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.1.2": {
+          "initial": 0.0,
+          "final": -0.0013868659734725952,
+          "changed": 54,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.07075585424900055,
+          "residual_target": 0.06749661266803741,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.2.2": {
+          "initial": 0.0,
+          "final": -0.0005814484320580959,
+          "changed": 30,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.0834355279803276,
+          "residual_target": 0.08159036934375763,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        }
+      }
+    },
+    "zc6cls": {
+      "key": "vp6_nh5_vp7_zc6cls",
+      "qms_bytes": 12725207,
+      "qms_sha256": "a6d3cdc07dc90469810f94a112b16ea2b166974c82de3ad8b95b346f9e33b575",
+      "head_bytes": 1681440,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zc6cls": "b04e2564cb3cd33788d3e2ed9a634bd4f7a84e53dd638e71d4791ed582345dbd"
+      },
+      "one_class": {
+        "source_sha256": "438466a72ec05fd5bbc27c199f2e2de21202c3dc0926a5a1e06da60a04669b22",
+        "sha256": "042a428b3565f4bd64e3539e7c5141b1d965d3c1416bb8cce63ee9caf2f023a5",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14405496,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14468480
+      },
+      "model_file": ".work/z1fp/models/zc6cls.qms",
+      "recipe": {
+        "base": "vp6_nh5_vp7_vp6",
+        "from_fit": "zc6fp",
+        "full_sha256": "5d9eccabdc18d0f5e1a5715f00f2b522ce2fee99ec27b0c36c47f026c9ce60ca",
+        "branch": "cls",
+        "calibration": "inherited"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 67.9193640358602,
+          "ball_F1": 94.88243430152143,
+          "bat_AP": 79.59737240226774,
+          "bat_F1": 96.45390070921985,
+          "endpoints": 94.91701244813278,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.112796754888922,
+          "mlb_F1": 52.01072386058981
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 343,
+          "pred": 361,
+          "gt": 362,
+          "precision": 0.9501385041551247,
+          "recall": 0.9475138121546961,
+          "f1": 0.9488243430152143,
+          "false_positive": 18,
+          "miss": 19
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 498,
+          "tp": 476,
+          "visible_points": 964,
+          "correct_points": 915,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9558232931726908,
+          "recall": 0.9734151329243353,
+          "f1": 0.9645390070921985,
+          "endpoint_fraction": 0.9491701244813278
+        },
+        "points": {
+          "visible": 964,
+          "point02": 463,
+          "point05": 826,
+          "point10": 915,
+          "point15": 923
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 97,
+          "pred": 117,
+          "gt": 256,
+          "precision": 0.8290598290598291,
+          "recall": 0.37890625,
+          "f1": 0.5201072386058981,
+          "false_positive": 20,
+          "miss": 159
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "0531569d531d71bd40ba34b05030f39603a6a4efde52bcb8bc30002ef4c756d1"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "bb66a4242ab7d449c8ee4fdcc21d8207f116c3a8d3d40a4386eb9d432e45ac66"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.32710131300379,
+          "ball_F1": 81.94070080862534,
+          "bat_AP": 68.03114592551977,
+          "bat_F1": 88.1808838643371,
+          "endpoints": 80.08298755186722,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 17.119937988648186,
+          "mlb_F1": 53.54330708661418
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 304,
+          "pred": 380,
+          "gt": 362,
+          "precision": 0.8,
+          "recall": 0.8397790055248618,
+          "f1": 0.8194070080862533,
+          "false_positive": 76,
+          "miss": 58
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 484,
+          "tp": 429,
+          "visible_points": 964,
+          "correct_points": 772,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.8863636363636364,
+          "recall": 0.8773006134969326,
+          "f1": 0.881808838643371,
+          "endpoint_fraction": 0.8008298755186722
+        },
+        "points": {
+          "visible": 964,
+          "point02": 256,
+          "point05": 635,
+          "point10": 772,
+          "point15": 791
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 102,
+          "pred": 125,
+          "gt": 256,
+          "precision": 0.816,
+          "recall": 0.3984375,
+          "f1": 0.5354330708661418,
+          "false_positive": 23,
+          "miss": 154
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "b8b20621e16ab27575d1c1940e0357150e8d9e7e8ad1979eae6b9358b7e99335"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "54439f28fa330de86241ef28fef0509af88a1196442b95c910ca7c4564a07e25"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv3.0.2": {
+          "initial": 0.0,
+          "final": -0.07212214171886444,
+          "changed": 239,
+          "changed_steps": 0,
+          "improved_rows": 2,
+          "residual_before": 2.774811267852783,
+          "residual_target": 2.6116554737091064,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.1.2": {
+          "initial": 0.0,
+          "final": -1.2443132400512695,
+          "changed": 378,
+          "changed_steps": 1,
+          "improved_rows": 2,
+          "residual_before": 12.547935485839844,
+          "residual_target": 10.06309700012207,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv3.2.2": {
+          "initial": 0.0,
+          "final": -0.0642981007695198,
+          "changed": 334,
+          "changed_steps": 2,
+          "improved_rows": 2,
+          "residual_before": 2.1192736625671387,
+          "residual_target": 1.9929535388946533,
+          "branch": "cls",
+          "weights": 512,
+          "encoded_bias_changed": true
+        }
+      }
+    },
+    "zc6box": {
+      "key": "vp6_nh5_vp7_zc6box",
+      "qms_bytes": 12725199,
+      "qms_sha256": "d100934a33444352bf44c213286de345960919a1e6f45bf47df4921cdff4862b",
+      "head_bytes": 1681440,
+      "unchanged_sha256": "071e1ad713c197c1c29d09589ecd3729174e44d6527481916a1ca3f0726af59f",
+      "bank_hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+        "zc6box": "58ee401f259707a2f3aeceebbc3f174ec4fc7d7877e9095aaa9b0ad2d58fc312"
+      },
+      "one_class": {
+        "source_sha256": "56779fd6d3bdeaa396fb29d818b7482df6eb209ff96b8741ac8c34d5ebf0753b",
+        "sha256": "49a127017aaed5888aed22eac62bc06eb2fec90b74f88b7725727413434622df",
+        "folded_before": 19863968,
+        "folded_after": 19803059,
+        "removed_parameters": 60909,
+        "payload_bytes": 14405496,
+        "removed_payload_bytes": 54285,
+        "model_bytes": 14468480
+      },
+      "model_file": ".work/z1fp/models/zc6box.qms",
+      "recipe": {
+        "base": "vp6_nh5_vp7_vp6",
+        "from_fit": "zc6fp",
+        "full_sha256": "5d9eccabdc18d0f5e1a5715f00f2b522ce2fee99ec27b0c36c47f026c9ce60ca",
+        "branch": "box",
+        "calibration": "inherited"
+      },
+      "dev": {
+        "metrics": {
+          "ball_AP": 68.12711905301856,
+          "ball_F1": 94.57579972183588,
+          "bat_AP": 79.45294777721234,
+          "bat_F1": 96.24365482233502,
+          "endpoints": 94.50207468879668,
+          "person_AP": 60.735494355799844,
+          "mlb_AP": 17.154806528343844,
+          "mlb_F1": 51.75202156334232
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 340,
+          "pred": 357,
+          "gt": 362,
+          "precision": 0.9523809523809523,
+          "recall": 0.9392265193370166,
+          "f1": 0.9457579972183588,
+          "false_positive": 17,
+          "miss": 22
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 496,
+          "tp": 474,
+          "visible_points": 964,
+          "correct_points": 911,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9556451612903226,
+          "recall": 0.9693251533742331,
+          "f1": 0.9624365482233502,
+          "endpoint_fraction": 0.9450207468879668
+        },
+        "points": {
+          "visible": 964,
+          "point02": 462,
+          "point05": 818,
+          "point10": 911,
+          "point15": 919
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 96,
+          "pred": 115,
+          "gt": 256,
+          "precision": 0.8347826086956521,
+          "recall": 0.375,
+          "f1": 0.5175202156334232,
+          "false_positive": 19,
+          "miss": 160
+        },
+        "outputs": {
+          "detect": "6919da4836b95b532dd820b5c74c857274d88032427de947cb13f2605c0c3f9f",
+          "pose": "33d8759a10e16ed90203a73676df5a92a57ff9bb2386e49f2fa5538e82d6e101"
+        },
+        "integer_ops": 1207,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "f8bffe30d58b45ae9fd044aa32507d11dd44a9e49d8b1a261dd537711fbabe36"
+      },
+      "mirror": {
+        "metrics": {
+          "ball_AP": 50.97826284267537,
+          "ball_F1": 81.98924731182797,
+          "bat_AP": 68.75208686903508,
+          "bat_F1": 88.88888888888889,
+          "endpoints": 80.08298755186722,
+          "person_AP": 58.57347814695535,
+          "mlb_AP": 16.558510692933083,
+          "mlb_F1": 52.800000000000004
+        },
+        "ball": {
+          "threshold": 0.275,
+          "images": 600,
+          "tp": 305,
+          "pred": 382,
+          "gt": 362,
+          "precision": 0.7984293193717278,
+          "recall": 0.8425414364640884,
+          "f1": 0.8198924731182796,
+          "false_positive": 77,
+          "miss": 57
+        },
+        "bat": {
+          "gt": 489,
+          "pred": 474,
+          "tp": 428,
+          "visible_points": 964,
+          "correct_points": 772,
+          "images": 600,
+          "groups": 232,
+          "precision": 0.9029535864978903,
+          "recall": 0.8752556237218814,
+          "f1": 0.8888888888888888,
+          "endpoint_fraction": 0.8008298755186722
+        },
+        "points": {
+          "visible": 964,
+          "point02": 257,
+          "point05": 633,
+          "point10": 772,
+          "point15": 791
+        },
+        "mlb": {
+          "threshold": 0.275,
+          "images": 256,
+          "tp": 99,
+          "pred": 119,
+          "gt": 256,
+          "precision": 0.8319327731092437,
+          "recall": 0.38671875,
+          "f1": 0.528,
+          "false_positive": 20,
+          "miss": 157
+        },
+        "outputs": {
+          "detect": "188b8f8fdc81e072cf4752adc0ce0eec4b927bc0d25a7eaf119b416feb518701",
+          "pose": "fe56c0e4cc8336a07582ba8c9e5b0f9be8a18aa1f94266eb1f2aeaaa77d8adff"
+        },
+        "integer_ops": 1208,
+        "types": [
+          "torch.bool",
+          "torch.int16",
+          "torch.int32",
+          "torch.int64",
+          "torch.int8",
+          "torch.uint8"
+        ],
+        "sha256": "f28bdf938af14c8c32cb22f8d45afc2a82312d6e738e6fd9e820ac86fabaee1d"
+      },
+      "diagnostics": {
+        "graph.model.23.pose_head.one2one_cv2.0.2": {
+          "initial": 0.0,
+          "final": -0.0017449946608394384,
+          "changed": 50,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.06708379089832306,
+          "residual_target": 0.06341472268104553,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        },
+        "graph.model.23.pose_head.one2one_cv2.1.2": {
+          "initial": 0.0,
+          "final": -0.001492080045863986,
+          "changed": 59,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.0706702172756195,
+          "residual_target": 0.06729783862829208,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": false
+        },
+        "graph.model.23.pose_head.one2one_cv2.2.2": {
+          "initial": 0.0,
+          "final": -0.0005369862774387002,
+          "changed": 34,
+          "changed_steps": 0,
+          "improved_rows": 4,
+          "residual_before": 0.08282320201396942,
+          "residual_target": 0.08151689171791077,
+          "branch": "box",
+          "weights": 256,
+          "encoded_bias_changed": true
+        }
+      }
+    }
+  }
+}

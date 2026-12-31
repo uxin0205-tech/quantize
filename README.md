@@ -1,5 +1,21 @@
 # YOLO × MambaPose 如何做四區整數量化
 
+## 從哪裡開始
+
+**[最新實驗總覽](uxin_data/README.md)** 收錄 YOLO C6 / H5 / C7 / H6 與 MambaPose N5 / N6 / H5 / N7 的分區選擇、QAT 和 activation 比較。查看新結果時，請使用下表的入口。
+
+| 目的 | 入口 |
+|---|---|
+| 選擇兩個模型各自的 A8 至 A4 | [互動選擇表](uxin_data/activation/widths/index.html) · [判讀和硬體取捨](uxin_data/activation/widths/README.md) · [折線圖](uxin_data/activation/widths/figures.pdf) · [數值表](uxin_data/activation/widths/tables.xlsx) |
+| 比較權重和訓練方式 | [YOLO](uxin_data/yolo_coco/README.md) · [MambaPose](uxin_data/mamba_readout/README.md) · [PTQ 與 QAT 串接](uxin_data/mamba_qat/README.md) |
+| 重跑單張影像或整套評估 | [簡化版 activation](uxin_data/activation/widths/METHODS.md#重現方式) · [整數模型與串接](uxin_data/mamba_qat/models/README.md) |
+
+本機的 `.work/README.md` 列出工作目錄、已清理的中間檔和舊裁切的還原方式。`.work/quantize` 及 `.work/system` 內有推論和計分程式，整個資料夾需保留。`.cache` 另存早期報告和環境快照。
+
+## 早期四區研究
+
+下方報告使用當時的權重組合和評估流程。根目錄的 `index.html`、`01-YOLO`、`02-MambaPose` 和 `03-Combined` 都屬於這一輪。
+
 <!-- study27 files -->
 [**四區圖解與研究結果 PDF**](03-Combined/summary.pdf) · [離線互動報告](index.html) · [Excel 實驗表](03-Combined/study.xlsx) · [75 次 QAT](03-Combined/data/QAT.csv) · [完整研究資料包](03-Combined/data/study.zip)
 <!-- end study27 files -->
@@ -9,7 +25,7 @@
 <!-- guide intro -->
 ## YOLO 和 MambaPose 實際做了哪些量化？
 
-從同一套姿態系統出發，把 YOLO 和 MambaPose 各分成四區，測試不同的權重位元與量化方法，再用 5,000 張 COCO 影像測完整串接。現在採用的組合是 **YOLO 7/4/7/7 加 MambaPose 6/4/6/7**，Pose AP 為 **70.663**，比原系統 70.941 低 0.278 點。兩份權重共 22.813 MB，比雙 W8 小 26.74%。
+從同一套姿態系統出發，把 YOLO 和 MambaPose 各分成四區，測試不同的權重位元與量化方法，再用 5,000 張 COCO 影像測完整串接。這一輪採用的組合是 **YOLO 7/4/7/7 加 MambaPose 6/4/6/7**，Pose AP 為 **70.663**，比原系統 70.941 低 0.278 點。兩份權重共 22.813 MB，比雙 W8 小 26.74%。
 
 ![兩個模型的四區、各區方法和人框到 17 個關節的路徑](03-Combined/figures/how-it-works.svg)
 
@@ -81,7 +97,7 @@
 
 | 章節 | 先看這個例子 | 接著核對 |
 |---|---|---|
-| [01　YOLO](01-YOLO/) | 骨幹原圖選 P7，為什麼翻轉後改選 T7？ | [四區排名](01-YOLO/figures/one-region.svg) · [10 種融合區方法](01-YOLO/history/fusion.csv) |
+| [01　YOLO](01-YOLO/) | 骨幹原圖選 C7，為什麼翻轉後改選 T7？ | [四區排名](01-YOLO/figures/one-region.svg) · [10 種融合區方法](01-YOLO/history/fusion.csv) |
 | [02　MambaPose](02-MambaPose/) | 三個單區第一名合在一起，為什麼輸給三區 T4？ | [固定條件](02-MambaPose/data/region-tests.csv) · [SS2D 的兩批資料](02-MambaPose/figures/selection.svg) |
 | [03　一起評估](03-Combined/) | 換同一個姿態模型，為什麼兩個 YOLO 的結果方向相反？ | [配對圖](03-Combined/figures/paired-path.svg) · [查表怎麼省 31.53%](03-Combined/figures/lookup.svg) |
 

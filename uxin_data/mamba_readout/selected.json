@@ -1,0 +1,11 @@
+{
+  "detector": "c6ptq",
+  "detector_weights": "../yolo_qat/models/runtime/models/c6ptq.qms",
+  "model_dir": "models/n5_n6_h5_n7",
+  "policy": {
+    "backbone": "n5",
+    "ss2d": "n6",
+    "transformer": "h5",
+    "readout": "n7"
+  }
+}

@@ -135,7 +135,7 @@ def yolo(folder, t, runs):
     p = StudyPage(
         folder,
         "融合區壓到 4 位元，怎樣保留精度？",
-        "01   /   單類人框 S16　　骨幹 P6、人框 T6、球類 z1fp 固定　　下游 M04 固定 6／4／6／7",
+        "01   /   單類人框 S16　　骨幹 C6、人框 T6、球類 z1fp 固定　　下游 M04 固定 6／4／6／7",
     )
     p.heading("開發初篩與正式評估")
     p.text(

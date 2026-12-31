@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOLO × MambaPose｜Activation 位元比較</title>
+<style>
+:root{color-scheme:light;--ink:#142d40;--sub:#446077;--line:#d8e2e9;--muted:#f4f7fa;--sea:#006d59;--faint:#e0f3ee}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 system-ui,"Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1180px,96%);margin:auto;padding:27px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+h1,h2,p{margin:0}h1 i{font-style:normal}
+h1{font-size:clamp(21px,3vw,29px);letter-spacing:-.035em}
+h2{font-size:19px;margin-bottom:8px}
+small,.hint{font-size:14px;color:var(--sub)}
+a{color:#125997;text-underline-offset:3px}
+nav{display:flex;gap:18px;font-size:14px}
+select,input,button{font:inherit;color:inherit}
+select,input[type=number],button{border:1px solid #b1c5d2;border-radius:5px;padding:.33rem .63rem;background:white;min-height:38px}
+button,select,input[type=checkbox]{cursor:pointer}
+button:hover{background:#eef4f9}
+:focus-visible{outline:3px solid #ca6900;outline-offset:1px;z-index:1;position:relative}
+.options{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin:20px 0 8px;font-size:15px}
+.options label{display:flex;gap:7px;align-items:center}
+input[type=number]{width:5.5em}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--sea)}
+section{margin-top:24px}
+.two{display:grid;grid-template-columns:1.08fr 1fr;gap:36px}
+.two>div{min-width:0}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:15px;white-space:nowrap}
+th,td{font-weight:400;padding:9px 5px;border-bottom:1px solid var(--line)}
+th{color:#36536a;font-size:.94em;font-weight:600}
+thead th{background:var(--muted)}
+#summary th:first-child{text-align:left}
+#grid{border-spacing:4px;border-collapse:separate;text-align:center;table-layout:fixed}
+#grid td,#grid th{padding:0;border:0}
+#grid th{padding:.2em;background:#fff}
+#grid thead th:first-child{font-size:12px}
+#grid button{width:100%;font-size:15px;padding:9px 0;color:#2c4659;background:#f1f5f8;border:1px solid transparent;position:relative}
+#grid button.ok{background:var(--faint);color:#075445}
+#grid button:hover{border-color:#005d4c}
+#grid button[aria-pressed=true]{background:var(--sea);color:white;font-weight:bold}
+#grid th.active{color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+#readout{margin-top:12px;font-size:15px}
+#readout strong{font-size:20px;color:var(--sea)}
+#readout span{display:block;color:var(--sub);font-size:14px}
+#choice{color:var(--sea)}
+.pick{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;background:var(--muted);border-top:1px solid var(--line);padding:14px 16px;font-size:15px}
+.pick label{display:flex;gap:7px;align-items:center}
+.pick .hint{flex:1 0 100%}
+.pick button{background:#fff;color:var(--sea);font-weight:bold}
+.pick button:hover{border-color:var(--sea);background:var(--faint)}
+.pick p:last-child{font-size:14px}
+#figures{border-top:1px solid var(--line);padding-top:12px}
+#figures .options{margin-top:0}
+#chart{display:block;width:100%;max-width:875px;height:auto;margin:15px auto}
+footer{border-top:1px solid var(--line);padding-top:20px;color:var(--sub);font-size:14px;display:grid;gap:8px}
+@media(max-width:1000px){.two{grid-template-columns:1fr;gap:16px}main{max-width:770px}.options{gap:10px}}
+@media(max-width:600px){h1 span{display:block;font-size:17px}h1 i{display:none}body{font-size:15px}main{padding:15px 8px 36px}h2{font-size:17px}.options{margin-top:14px}#grid{border-spacing:2px}#grid button,table{font-size:12px}#grid th,#grid thead th:first-child{font-size:11px}#grid td button{padding:7px 0}#grid button[aria-pressed=true]{font-weight:600}th,td{padding:8px 2px}.hint,small{font-size:13px}.options select{font-size:14px;max-width:82vw}.pick{padding:10px 8px;gap:10px}nav{gap:14px}section{margin-top:18px}}
+@media(max-width:365px){#grid button,table{font-size:11px}h1{font-size:19px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>YOLO × MambaPose<i>｜</i><span>Activation 位元比較</span></h1>
+<small>固定 PTQ 權重　YOLO C6 / H5 / C7 / H6　·　MambaPose N5 / N6 / H5 / N7</small></div>
+<nav><a href="#figures">折線圖</a><a href="figures.pdf">圖表 PDF</a><a href="figures.zip">PNG 與 SVG</a><a href="tables.xlsx">Excel</a><a href="README.md">實驗報告</a></nav></header>
+<div class="options">
+<label>步階設定<select id="mode"><option value="simple">簡化版 · 10 處寬步階</option><option value="literal">一般版 · 28 處寬步階</option><option value="selection">延伸版 · 28 處寬步階</option></select></label>
+<label>姿態指標<select id="metric"><option>AP</option><option>AP50</option><option>AP75</option></select></label>
+<label>特徵寫入量<select id="cost"><option value="byte_group_MB">每組對齊 byte</option><option value="ideal_MB">緊密打包</option><option value="int8_MB">沿用 INT8 容器</option></select></label>
+</div>
+<p class="hint" id="method"></p>
+<section class="two">
+<div><h2 id="matrix-title">Pose AP</h2>
+<table id="grid" aria-labelledby="matrix-title"></table>
+<p class="hint">左側選 YOLO，上方選 MambaPose。點選分數查看配對差值。深綠是目前選擇，淺綠符合下方條件。</p></div>
+<div aria-live="polite"><h2 id="choice"></h2>
+<table id="summary"><thead><tr><th>指標</th><th>AP</th><th>較雙 A8</th><th>差值的 95% 區間</th></tr></thead><tbody id="scores"></tbody></table>
+<div id="readout"></div></div></section>
+<section class="pick">
+<label>各項容許下降<input id="limit" type="number" min="0" max="100" step="0.05" value="0.50"> AP 點</label>
+<label><input id="same" type="checkbox" checked>兩模型同位元</label>
+<button id="apply" type="button"></button><span id="count"></span>
+<p class="hint">依整體 Pose、Person、Ball、Bat 的 AP 點估計篩選。符合時選預估寫入量最低者，同量時取 Pose AP 較高者。0.50 是可修改的示例。切換 AP50 或 AP75 只更換矩陣指標。</p>
+</section>
+<section id="figures"><div class="options"><h2>Python 折線圖</h2><label>圖表<select id="plots"></select></label>
+<a id="svg" download>下載 SVG</a></div>
+<p id="caption" class="hint"></p>
+<img id="chart" width="1800" height="1480" alt="Activation 比較折線圖"></section>
+<footer>
+<p>Pose 與 Person 取自 COCO val2017 的 5,000 張原圖。球與球棒取自 BBAT 的 683 張驗證圖。Pose 按影像配對重抽 10,000 次，偵測按影像或來源群組配對重抽 2,000 次。區間未校正多重比較。</p>
+<p>各位元都實際跑過模型。每張圖的寫入量固定按 2.2042 個人框計算，包含碼值與步階，排除重複沿用。這是各層寫入一次的估算，未測量晶片速度或峰值記憶體。</p>
+<p>圖中的雙斜線縮短無觀測點的區段，每段刻度可不同。折線圖均由 Matplotlib 產生，圖上固定的模型和分組請見標題與圖例。</p>
+</footer>
+</main>
+<script type="application/json" id="payload">%%DATA%%</script>
+<script>
+const $=id=>document.getElementById(id);
+const D=JSON.parse($("payload").textContent);
+const bits=[8,7,6,5,4];
+const notes={
+ simple:"一般步階直接存 INT16，下採樣與 SS2D 共 10 處保留 INT32。適合比較固定硬體設定。",
+ literal:"前述 10 處加上 Transformer 的 18 處保留 INT32。一般步階直接存 INT16。",
+ selection:"沿用 28 處 INT32。一般 INT16 遇到超範圍時可改用 32 倍單位，觀察低位元下的捨入損失。"
+};
+let active=77,best=77;
+const id=r=>10*r.yolo_bits+r.pose_bits;
+const fixed=(x,n=4)=>x.toFixed(n).replace("-","−");
+const sign=x=>(x>0?"+":"")+fixed(x);
+const group=(y,m)=>"YOLO A"+y+" ＋ MambaPose A"+m;
+function redraw(){
+ const mode=$("mode").value, rows=D[mode],metric=$("metric").value,field=$("cost").value;
+ const max=Math.min(100,Math.max(0,Number($("limit").value)||0));
+ const viable=r=>(!$("same").checked||r.same_bits)&&r.max_loss<=max+1e-10;
+ const matches=rows.filter(viable).sort((a,b)=>a[field]-b[field]||b.AP-a.AP||b.yolo_bits-a.yolo_bits);
+ best=id(matches[0]);
+ const here=rows.find(r=>id(r)===active),base=rows[0];
+ $("method").textContent=notes[mode]+"　各版的 within_norm 都使用每 4 通道一組。";
+ $("matrix-title").textContent="Pose "+metric+"　·　欄為 MambaPose";
+ const th=b=>'<th scope="col" class="'+(b===here.pose_bits?'active':'')+'">A'+b+'</th>';
+ const body=bits.map(y=>'<tr><th scope="row" class="'+(y===here.yolo_bits?'active':'')+'">A'+y+'</th>'+
+  rows.filter(r=>r.yolo_bits===y).map(r=>'<td><button type="button" class="'+(viable(r)?"ok":"")+'" aria-pressed="'+(id(r)===active)+'" aria-label="'+group(y,r.pose_bits)+'，'+metric+' '+fixed(r[metric])+'" data-key="'+id(r)+'">'+(r[metric]>0&&r[metric]<.001?"&lt;0.001":fixed(r[metric],3))+'</button></td>').join("")+'</tr>').join("");
+ $("grid").innerHTML='<thead><tr><th>YOLO</th>'+bits.map(th).join("")+'</tr></thead><tbody>'+body+'</tbody>';
+ $("choice").textContent=group(here.yolo_bits,here.pose_bits);
+ const row=(label,r)=>'<tr><th scope="row">'+label+'</th><td>'+fixed(r.AP)+'</td><td>'+sign(r.delta)+'</td><td>'+(r.low_95===0&&r.high_95===0?'基準':"["+sign(r.low_95)+", "+sign(r.high_95)+"]")+'</td></tr>';
+ $("scores").innerHTML=row("Pose",here)+[["Person","person_AP"],["Ball","bbat_ball_AP"],["Bat","bbat_bat_AP"]].map(([label,k])=>row(label,D.det[here.yolo_bits][k])).join("");
+ const pct=100*(1-here[field]/base[field]);
+ $("readout").innerHTML='<strong>'+fixed(here[field],2)+' MB／張</strong>　較雙 A8 少 '+fixed(pct,2)+'%<span>Pose AP50　'+fixed(here.AP50)+'　·　AP75　'+fixed(here.AP75)+'</span><span>人框數 '+here.boxes.toLocaleString("en-US")+'　·　手腕和手肘 PCK '+fixed(here.arms,2)+'%</span><span>截斷碼值數　YOLO '+here.yolo_clipped.toLocaleString("en-US")+'　·　MambaPose '+here.pose_clipped.toLocaleString("en-US")+'</span>';
+ $("count").textContent="符合 "+matches.length+" 組";
+ $("apply").textContent="選取 "+group(matches[0].yolo_bits,matches[0].pose_bits);
+}
+function show(){
+ const record=D.charts[$("plots").value];
+ $("chart").src=record.pic;
+ $("chart").alt=record.title;
+ $("svg").href=record.pic;
+ $("svg").download=$("plots").value+".svg";
+ $("caption").textContent=record.note;
+}
+function showDefault(){
+ $("plots").value=({simple:"simple_ap",literal:"step_ap",selection:"pose_ap"})[$("mode").value];
+ show();
+}
+$("grid").addEventListener("click",e=>{
+ const b=e.target.closest("button"); if(!b)return;
+ active=Number(b.dataset.key);redraw();$("grid").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+});
+$("apply").onclick=()=>{active=best;redraw()};
+for(const name of ["mode","cost","metric","limit","same"])$(name).addEventListener("input",()=>{redraw();if(name==="mode")showDefault()});
+for(const [k,v] of Object.entries(D.charts))$("plots").add(new Option(v.title,k));
+$("plots").onchange=show;
+redraw();showDefault();
+</script></body></html>

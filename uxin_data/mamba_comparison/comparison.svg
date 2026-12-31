@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="964.8pt" height="432pt" viewBox="0 0 964.8 432" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-30T14:26:50.425751</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 432 
+L 964.8 432 
+L 964.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 25.92 85.68 
+L 938.88 85.68 
+L 938.88 127.44 
+L 25.92 127.44 
+z
+" clip-path="url(#p50d861fab1)" style="fill: #142e47"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 25.92 127.44 
+L 938.88 127.44 
+L 938.88 187.92 
+L 25.92 187.92 
+z
+" clip-path="url(#p50d861fab1)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 25.92 187.92 
+L 938.88 187.92 
+L 938.88 248.4 
+L 25.92 248.4 
+z
+" clip-path="url(#p50d861fab1)" style="fill: #f2f6fa"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 25.92 248.4 
+L 938.88 248.4 
+L 938.88 308.88 
+L 25.92 308.88 
+z
+" clip-path="url(#p50d861fab1)" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 25.92 308.88 
+L 938.88 308.88 
+L 938.88 369.36 
+L 25.92 369.36 
+z
+" clip-path="url(#p50d861fab1)" style="fill: #e3f5f0"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 25.92 308.88 
+L 29.52 308.88 
+L 29.52 369.36 
+L 25.92 369.36 
+z
+" clip-path="url(#p50d861fab1)" style="fill: #006853"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #142e47; font: 700 24px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="27.36" y="37.5825" transform="rotate(-0 27.36 37.5825)">YOLO + MambaPose quantization</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #475f73; font: 13px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="28.8" y="65.507188" transform="rotate(-0 28.8 65.507188)">Pose AP on COCO val2017 (5,000 images)    ·    Ball and Bat AP on BBAT search-val (600 images)    ·    No flip</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #ffffff; font: 700 14px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="41.76" y="110.368438" transform="rotate(-0 41.76 110.368438)">Setting</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #ffffff; font: 700 14px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="442.08" y="110.423125" transform="rotate(-0 442.08 110.423125)">Pose AP</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #ffffff; font: 700 14px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="578.88" y="110.423125" transform="rotate(-0 578.88 110.423125)">Ball AP</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #ffffff; font: 700 14px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="715.68" y="110.423125" transform="rotate(-0 715.68 110.423125)">Bat AP</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #ffffff; font: 700 14px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="859.68" y="110.368438" transform="rotate(-0 859.68 110.368438)">Weight (MB)</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #142e47; font: 700 14px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="41.76" y="151.463125" transform="rotate(-0 41.76 151.463125)">FP32</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #475f73; font: 11.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="41.76" y="171.653281" transform="rotate(-0 41.76 171.653281)">YOLO FP32   /   MambaPose FP32</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="442.08" y="162.370938" transform="rotate(-0 442.08 162.370938)">70.9413</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="578.88" y="162.370938" transform="rotate(-0 578.88 162.370938)">68.6037</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="715.68" y="162.370938" transform="rotate(-0 715.68 162.370938)">79.9069</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="859.68" y="162.370938" transform="rotate(-0 859.68 162.370938)">132.161</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #142e47; font: 700 14px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="41.76" y="211.943125" transform="rotate(-0 41.76 211.943125)">All INT8</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #475f73; font: 11.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="41.76" y="232.133281" transform="rotate(-0 41.76 232.133281)">YOLO W8   /   MambaPose W8</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="442.08" y="222.850938" transform="rotate(-0 442.08 222.850938)">70.6259</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="578.88" y="222.850938" transform="rotate(-0 578.88 222.850938)">68.4875</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="715.68" y="222.850938" transform="rotate(-0 715.68 222.850938)">79.5119</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="859.68" y="222.850938" transform="rotate(-0 859.68 222.850938)">31.138</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #142e47; font: 700 14px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="41.76" y="272.423125" transform="rotate(-0 41.76 272.423125)">Mixed-bit YOLO + INT8 MambaPose</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #475f73; font: 11.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="41.76" y="292.613281" transform="rotate(-0 41.76 292.613281)">YOLO C6 H5 C7 H6   /   MambaPose W8</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="442.08" y="283.330938" transform="rotate(-0 442.08 283.330938)">70.5661</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="578.88" y="283.330938" transform="rotate(-0 578.88 283.330938)">68.1057</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="715.68" y="283.330938" transform="rotate(-0 715.68 283.330938)">79.6340</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #142e47; font: 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="859.68" y="283.330938" transform="rotate(-0 859.68 283.330938)">25.474</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #006853; font: 700 14px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="41.76" y="332.903125" transform="rotate(-0 41.76 332.903125)">Mixed-bit YOLO + mixed-bit MambaPose</text>
+   </g>
+   <g id="text_27">
+    <text style="fill: #475f73; font: 11.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="41.76" y="353.093281" transform="rotate(-0 41.76 353.093281)">YOLO C6 H5 C7 H6   /   MambaPose N5 N6 H5 N7</text>
+   </g>
+   <g id="text_28">
+    <text style="fill: #006853; font: 700 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="442.08" y="343.810938" transform="rotate(-0 442.08 343.810938)">70.7408</text>
+   </g>
+   <g id="text_29">
+    <text style="fill: #006853; font: 700 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="578.88" y="343.810938" transform="rotate(-0 578.88 343.810938)">68.1057</text>
+   </g>
+   <g id="text_30">
+    <text style="fill: #006853; font: 700 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="715.68" y="343.810938" transform="rotate(-0 715.68 343.810938)">79.6340</text>
+   </g>
+   <g id="text_31">
+    <text style="fill: #006853; font: 700 17px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="859.68" y="343.810938" transform="rotate(-0 859.68 343.810938)">21.191</text>
+   </g>
+   <g id="text_32">
+    <text style="fill: #475f73; font: 11.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="28.8" y="394.853281" transform="rotate(-0 28.8 394.853281)">Weight includes both models in decimal MB. FP32 uses 4 bytes per parameter. Quantized sizes use the two QMS files.</text>
+   </g>
+   <g id="text_33">
+    <text style="fill: #475f73; font: 11.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="28.8" y="415.733281" transform="rotate(-0 28.8 415.733281)">INT8 refers to W8 weights. Pose AP uses OKS 0.50–0.95. Ball and Bat AP use box IoU 0.50–0.95.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p50d861fab1">
+   <rect x="0" y="0" width="964.8" height="432"/>
+  </clipPath>
+ </defs>
+</svg>

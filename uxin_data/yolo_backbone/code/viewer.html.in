@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YOLO S16 Backbone 偵測 AP</title>
+<style>
+*{box-sizing:border-box}
+body{color:#192430;background:white;font:16px/1.65 system-ui,sans-serif;margin:0}
+main{width:min(100%,1040px);margin:auto;padding:24px clamp(12px,3vw,38px)}
+h1{font-size:clamp(21px,3vw,28px);margin:0}
+p{margin:0;color:#516171;font-size:14px}
+nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:20px 0 5px;border-bottom:1px solid #cfd7df}
+button{background:none;border:0;color:#415874;cursor:pointer;font:inherit;padding:6px 0;border-bottom:3px solid transparent}
+button[aria-pressed=true]{color:#125898;font-weight:700;border-color:currentColor}
+main img{display:block;width:100%;height:auto;max-width:930px;margin:auto}
+#sheet{max-width:710px}
+footer{border-top:1px solid #cfd7df;padding-top:12px}
+a{color:#175d9a;margin-right:16px}
+#scale{font-size:14px;color:#516171;margin:0 0 12px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:610px){nav{gap:16px}button,footer,#scale{font-size:14px}}
+</style>
+<main>
+<h1>YOLO S16 Backbone 偵測 AP</h1>
+<p>原圖開發集　·　其餘區域 W8　·　動態 A8</p>
+<nav aria-label="顯示內容">
+<button aria-pressed="true">人框</button><button aria-pressed="false">球</button><button aria-pressed="false">球棒</button><button aria-pressed="false">數值表</button>
+</nav>
+<section aria-label="Python Matplotlib 圖表">
+<img alt="人框 AP，7b 到 3b，縱軸省略沒有資料的區間" src="data:image/svg+xml;base64,@@person_AP@@">
+<img alt="棒球 AP，7b 到 3b，縱軸省略沒有資料的區間" hidden src="data:image/svg+xml;base64,@@ball_AP@@">
+<img alt="球棒 AP，7b 到 3b，縱軸省略沒有資料的區間" hidden src="data:image/svg+xml;base64,@@bat_AP@@">
+<img id="sheet" alt="17 組 Backbone 三項 AP 分數表" hidden src="data:image/png;base64,@@table@@">
+<p id="scale">7b、6b 都在最上段，每大格 0.1 分，每小格 0.02 分。雙斜線上下的刻度不同，跨段請對照數值表。</p>
+</section>
+<footer>
+<a href="backbone_ap.pdf">三張折線圖 PDF</a><a href="ap_table.pdf">數值表 PDF</a><a href="results.csv">完整精度 CSV</a>
+</footer>
+</main>
+<script>
+const controls=document.querySelectorAll("button"), images=document.querySelectorAll("img");
+function select(i){
+ controls.forEach((btn,k)=>btn.setAttribute("aria-pressed",i===k));
+ images.forEach((im,k)=>im.hidden=k!==i);
+ document.getElementById("scale").hidden=images[i].id==="sheet";
+}
+controls.forEach((btn,i)=>btn.onclick=()=>select(i));
+select(0);
+</script>
+</html>

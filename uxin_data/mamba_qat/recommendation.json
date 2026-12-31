@@ -1,0 +1,70 @@
+{
+  "criterion": "Mean COCO val2017 pose AP over all available seed pairs for each method",
+  "paths_relative_to": "recommendation.json directory",
+  "command": "code/run_pair.py",
+  "original_settings_unchanged": true,
+  "recommended": {
+    "detector": "c6ptq",
+    "pose": "ptq",
+    "detector_weights": "../yolo_qat/models/runtime/models/c6ptq.qms",
+    "pose_weights": "models/runtime/models/ptq.qms",
+    "detector_sha256": "97a4c5e2ff041001dc6842c9170bcdfc6c7ec3a13a2fde3adc0f838a9d230fef",
+    "pose_sha256": "c16d2de930d4ce8f9abc9608c81c3cfee06563f26a986222cfc5d093d5ecba49",
+    "qms_bytes": 21191430,
+    "coco_pose": {
+      "AP": 70.74078747061321,
+      "AP50": 87.81765638171156,
+      "AP75": 78.73102895902713,
+      "delta": 0.0,
+      "delta_low": 0.0,
+      "delta_high": 0.0
+    },
+    "coco_person_AP": 57.66611791234853,
+    "bbat_ball_AP": 51.80417909881538,
+    "bbat_bat_AP": 71.21387828999251,
+    "method_summary": {
+      "yolo": "PTQ",
+      "scope": "PTQ",
+      "method": "PTQ",
+      "n": 1,
+      "AP": 70.74078747061321,
+      "delta": 0.0,
+      "wins": 0
+    }
+  },
+  "exploratory_highest_single_pair": {
+    "detector": "c6q1222",
+    "pose": "bw1222",
+    "detector_weights": "../yolo_qat/models/runtime/models/c6q1222.qms",
+    "pose_weights": "models/runtime/models/bw1222.qms",
+    "detector_sha256": "728b3e1e8adefe1a1d7c1ba4577169ab3bf15306c743717b1eb5ebc61bb84204",
+    "pose_sha256": "fc1947009b928fb8bdda17c58178f5a07f5601c6e418308d9b9fda5f1912ef8b",
+    "qms_bytes": 21193647,
+    "coco_pose": {
+      "AP": 71.01195723096787,
+      "AP50": 88.71622730988648,
+      "AP75": 78.7661651890903,
+      "delta": 0.27116976035465257,
+      "delta_low": -0.10413007646317886,
+      "delta_high": 0.5197100895104885
+    },
+    "coco_person_AP": 57.082570512518394,
+    "bbat_ball_AP": 51.94272312596119,
+    "bbat_bat_AP": 70.43579981925545,
+    "method_summary": {
+      "yolo": "Original",
+      "scope": "Backbone",
+      "method": "Weight Only",
+      "n": 9,
+      "AP": 70.59373517391663,
+      "delta": -0.1470522966965875,
+      "wins": 2
+    }
+  },
+  "positive_pairs_by_detector": {
+    "c6q1222": 41,
+    "c6q1221": 4,
+    "c6d20s1221": 36,
+    "c6d20s1222": 1
+  }
+}

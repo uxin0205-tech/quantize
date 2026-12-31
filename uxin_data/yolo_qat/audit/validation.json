@@ -1,0 +1,408 @@
+{
+  "plan": {
+    "design": "de22682bd2596db02cf5c594ca0f7634a97c585a0307a9c6e42b1fe4682391dc",
+    "rates": "139db40683aec2dcb627a751d9d225832d0399e6f1bdc3efc835cc9e6dad1ea7",
+    "cases": {
+      "c6ptq": {
+        "key": "vp6_nh5_vp7_vh6",
+        "backbone": 6,
+        "condition": "PTQ",
+        "seed": null,
+        "weight_digest": null,
+        "fit_sha": null
+      },
+      "c6q1221": {
+        "key": "vp6_c6q1221_vp7_vh6",
+        "backbone": 6,
+        "condition": "inherited",
+        "seed": 1221,
+        "weight_digest": "f0ce49eb88e9213cf95f8071e71e19fff2330a5033d9b50ffa1dd74089d5d053",
+        "fit_sha": "eb015c518a4522266897edccbde6c9613176b973a3b252178118e7cd8ea8bd27"
+      },
+      "c6q1222": {
+        "key": "vp6_c6q1222_vp7_vh6",
+        "backbone": 6,
+        "condition": "inherited",
+        "seed": 1222,
+        "weight_digest": "a38a209caf7a2b97045a9b28b78485a2557bab5f2a787a18b4c9a21f7a8dac03",
+        "fit_sha": "193f872ee5545fd1b42d6aef1cafdcc1a419c92a0ca9a54f0cd2eaaf33131bc4"
+      },
+      "c6q1223": {
+        "key": "vp6_c6q1223_vp7_vh6",
+        "backbone": 6,
+        "condition": "inherited",
+        "seed": 1223,
+        "weight_digest": "d7b4c051121d561de23cd4d95b89053c12dd5f3ae4f026c26b9568fcfbfc3b38",
+        "fit_sha": "9a116e354efcdafbae2ee98d4ad1492e8fe752270ee543ca5639e4ca9da25c70"
+      },
+      "c6d20s1221": {
+        "key": "vp6_c6d20s1221_vp7_vh6",
+        "backbone": 6,
+        "condition": "reduced",
+        "seed": 1221,
+        "weight_digest": "c074782907c65efeb8efc9d3379368b3648e218a71cf451889eb0d0d485ca2d5",
+        "fit_sha": "2979d3c1fdeebbc898a0b76fb04de5d8e69520429c7a7ca2da29a59a2a6183b6"
+      },
+      "c6d20s1222": {
+        "key": "vp6_c6d20s1222_vp7_vh6",
+        "backbone": 6,
+        "condition": "reduced",
+        "seed": 1222,
+        "weight_digest": "ef8455c2ba6dd249eed5e38f1aa9b46b12132af3b9b700743ce24b7651761fc4",
+        "fit_sha": "9a40fd8d59a82116464a873afca7dc75e7dcd2b8d898d9f9f2a5332c444b8e6d"
+      },
+      "c6d20s1223": {
+        "key": "vp6_c6d20s1223_vp7_vh6",
+        "backbone": 6,
+        "condition": "reduced",
+        "seed": 1223,
+        "weight_digest": "0d16dca7b640d3b958f57769a069c17ecf8deec22c6665f94a54f3a3b4c9cdc4",
+        "fit_sha": "b7ec4631aba90b3232235d6471294e1344fb57428ebe3473c615beb4cd27611b"
+      }
+    }
+  },
+  "evaluation": "no-flip",
+  "coco_detection_table_sha256": "6dd7a2d38087ddd8fb0825c4a493d798efe94511f89804c3dde9e86e2868d3dd",
+  "ap_sources": {
+    "COCO val2017": [
+      "person_AP",
+      "pose_AP",
+      "coco_ball_AP",
+      "coco_bat_AP"
+    ],
+    "BBAT": [
+      "ball_AP",
+      "bat_AP"
+    ]
+  },
+  "original_pose_AP": 70.94125463637222,
+  "original_person_AP": 57.75536077381943,
+  "runtime": "6ddf3f18f55ac5bf75446186439caf3dea3db20c3d7b2013957cc88121c7f6b3",
+  "system_source": "02261bc969d19500d44c98995ae49cb442c094bc60d46b52d5eba09a00967115",
+  "w8": {
+    "dev": {
+      "ball_AP": 68.48746124470657,
+      "ball_F1": 94.56066945606695,
+      "bat_AP": 79.51187765824143,
+      "bat_F1": 96.46107178968654,
+      "endpoints": 94.70954356846472,
+      "person_AP": 60.31232805381508,
+      "mlb_AP": 17.011909139931863,
+      "mlb_F1": 49.04632152588556
+    }
+  },
+  "records": {
+    "c6ptq": {
+      "qms": "97a4c5e2ff041001dc6842c9170bcdfc6c7ec3a13a2fde3adc0f838a9d230fef",
+      "manifest": "63fc54ed4d8a907e804d4d4170f17ca5e44324cabed831fab6ea65fc022e324e",
+      "hashes": {
+        "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+        "vh6": "e4b08dcb7d9314b136e0e2fabea09b6514b6bbb0747cb4338f2fdd1eef448b7d",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "sports": "2e8a97272368bf15b13d5cc5225b9e88e082aed28dade280b337b8bb4c274252",
+      "sports_source": "c3405fb5d2716b8ce70f71e6922306400e5fc149a9fc5100ac2ac5b9d5a0997f",
+      "sports_outputs": [
+        "7bd13865dc6d930703b0c4b0f96d3c618862c0d8adc336f7cacd60174dbcfb2d",
+        "c21412dacd81315010e6767b5e29f371f7c0261b02be0ef51a501a04c0644887"
+      ],
+      "real_examples": {
+        "ball": 1,
+        "bat": 1
+      },
+      "stages": [
+        "531751ecd2a25ddd393ad07db8b8bf6a96188435f3d944f43acc97feccaf4aa4",
+        "64993ddf55f6181529f1eb4b7182c2262a905711aa3ec807fcb4a5de007c5c8f",
+        "9aaa59dd10b9b605f1a2a79acf1675a8b34b1b186b3e9294f5f49af54823ea77"
+      ],
+      "boxes": "8207305114bdd9e087a2d6d262350a3a6354fe79fbb4a6535a71e24af6784d9f",
+      "person": "4b23ada7abff9f706b9bc87aba14d4d48a3fbfbc55940e7c613477f2a1cbbace",
+      "pose": "ac35d287ff60d2094eaf70b9ede0fddf4f91383c5f08e1ec17b69411923dc722",
+      "pose_outputs": "99451ff85724c9ede47d0c13b5bd1b67e3a56fc7e900010ba9a9e878853e4bf1",
+      "detector_kernels": 2485,
+      "pose_kernels": 68,
+      "with_fp_opcode": 0,
+      "coco_detector": {
+        "predictions": "c614e87a30cd0824e306a56cfe4a5972622e53bf9ab8964b4e434b47c965f01b",
+        "boxes": {
+          "37": "4d130899fcfa7c1b2e3090c167ae8b2de31bc7ea1b4873a7bbfa2680519fc36c",
+          "39": "1b3849ce24403c579146400e4f73d5bd26c1234dcac11d7f8a1c96eae8317415"
+        }
+      },
+      "dev": "39b46e8155aa735d15aae27071b7e1df856fe1a5346cd0734e073a53d205da2c"
+    },
+    "c6q1221": {
+      "qms": "9a4c0137cabe8eda56eb84b8760e0b02886a37fa60e7f00494e5bf506a720855",
+      "manifest": "43cb478d38c4ab9779bd823382dedede7759538677f581ee4725ff0fc60a9f60",
+      "hashes": {
+        "c6q1221": "f0ce49eb88e9213cf95f8071e71e19fff2330a5033d9b50ffa1dd74089d5d053",
+        "vh6": "e4b08dcb7d9314b136e0e2fabea09b6514b6bbb0747cb4338f2fdd1eef448b7d",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "sports": "03dba777f1bb8b3047779f84b1aec7a45b67b997366b964e39e4d4d639c98974",
+      "sports_source": "c3405fb5d2716b8ce70f71e6922306400e5fc149a9fc5100ac2ac5b9d5a0997f",
+      "sports_outputs": [
+        "d64f37540e87848a1455049bab05f9612e21dcb2fe9b1dd5973d26298e35a0b7",
+        "96d82e4e10ca089ef6a4481baef8d833632ec4784e9311aa8492a9edb2221308"
+      ],
+      "real_examples": {
+        "ball": 1,
+        "bat": 1
+      },
+      "stages": [
+        "0becbe67f79fc2767693caf296b189cfeaa4ea4742a6fc2f6acff687a6ac7be2",
+        "51642a94e1ce16ca43e1a5ba7a30bb3dddbf5291bfb16c9ca8d183b8c057edad",
+        "45c0d8641ebfb8f7d18d78d1cf21c8bbae040fa8c4b2be7a4e6c88e8208af8a9"
+      ],
+      "boxes": "952164aad7baeeb61e6dfd016ca93c22cb031c85fe33c316398e7c65e955a21a",
+      "person": "aeebcf07e753f7cb8386184df6fb2416323946a145e39005f87927e5361dbb2a",
+      "pose": "6fbd7396272f288a4ac3e4efdb36667877823325dcb11422a492d0d605edfcf2",
+      "pose_outputs": "41cb60fb0f0bb148e92ff5f121c715624ba9a58935570a1f07bb6d004758efeb",
+      "detector_kernels": 2491,
+      "pose_kernels": 68,
+      "with_fp_opcode": 0,
+      "coco_detector": {
+        "predictions": "75300f4bba546258589bceb3f50541a460b5d460b3b3b6ca9bfe5103a39d709e",
+        "boxes": {
+          "37": "ac93d6053bef61900f721ded9e9fdc0fab2c3c878fad220982a9b3408c333a22",
+          "39": "c79b38a484f89fefd71bf506a2727b2c3ef0dee4b7f5fb956aaea75f69381ec2"
+        }
+      },
+      "dev": "8282f1bd83518d3dad3b2abfa3aebbc6706dc618257e3947dc9f4e3b671428ea"
+    },
+    "c6q1222": {
+      "qms": "728b3e1e8adefe1a1d7c1ba4577169ab3bf15306c743717b1eb5ebc61bb84204",
+      "manifest": "f91e531cbcfcd91cb2bca9703058e9e5266d1f4a6b2da816a1823025a02dd111",
+      "hashes": {
+        "c6q1222": "a38a209caf7a2b97045a9b28b78485a2557bab5f2a787a18b4c9a21f7a8dac03",
+        "vh6": "e4b08dcb7d9314b136e0e2fabea09b6514b6bbb0747cb4338f2fdd1eef448b7d",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "sports": "b4ee066f6e8f15992cb022af3871b32b7e5565b2dc3216b14a170a49b09d1b4d",
+      "sports_source": "c3405fb5d2716b8ce70f71e6922306400e5fc149a9fc5100ac2ac5b9d5a0997f",
+      "sports_outputs": [
+        "8bbe9c5254df689f20aa36a92f2360ee7d57d947811242946f96c0fc438f270a",
+        "6b776d349a5f032c739c74ad48fa1180bfa7045537d66ef247c7c1f303ace03a"
+      ],
+      "real_examples": {
+        "ball": 1,
+        "bat": 1
+      },
+      "stages": [
+        "9ef856e7599311ecf2b1c3c10c1da45b39672ba4bed7fd078a7fe38907549828",
+        "9c951d5b601fa002c850b847aa9976dd12a098aa0a6b6f8460fc1196f426faf4",
+        "fb23d186f2f7e0493a108fbeb78f3df5c43922a99d6e0ec126e09c084be15e88"
+      ],
+      "boxes": "209ffb8631c4b47d2986c494b57eda0e520ff132be7c2f68b6daa984ce37d9df",
+      "person": "b8aa6483cdc20115c0fc6a3cc0fcdcf5ad27acea99542e5503efee7d6ebee668",
+      "pose": "20cac365227eebabf8fe192d7cc211d30afd5ef32b9314e2e13118ab78a506b6",
+      "pose_outputs": "e85354d31a5f6f3fbf798a0abc10e2af426a2d94a71be10786884c23add62013",
+      "detector_kernels": 2484,
+      "pose_kernels": 68,
+      "with_fp_opcode": 0,
+      "coco_detector": {
+        "predictions": "998fa0f3ece7e640dc05b1d5e86355168fd2d21d0b96612aeaab83a905293714",
+        "boxes": {
+          "37": "4ae56cace99eae6a3d65c22ee13789ec65f73678c4efd0acdf0baffc9f969ed7",
+          "39": "ca2ef7d4692e32f97fdab2545eaf48b79b9caa810d1d1d99a077fd1e6f6baf89"
+        }
+      },
+      "dev": "589f193f476137bd199548cff9396ea399c568da502bdf7a1638349f60acb2dd"
+    },
+    "c6q1223": {
+      "qms": "5e5a1355039d73596fd3075b065d47066fd1638d543868394432b3565603d4af",
+      "manifest": "9850d1fdd651e8d3ceaf639440a8b3ba56a83b03c264e27687226254786f3bdd",
+      "hashes": {
+        "c6q1223": "d7b4c051121d561de23cd4d95b89053c12dd5f3ae4f026c26b9568fcfbfc3b38",
+        "vh6": "e4b08dcb7d9314b136e0e2fabea09b6514b6bbb0747cb4338f2fdd1eef448b7d",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "sports": "f678524a2de0693f4c22de9c8ecae5c9859c348e57a632ca14a080f46029f53d",
+      "sports_source": "c3405fb5d2716b8ce70f71e6922306400e5fc149a9fc5100ac2ac5b9d5a0997f",
+      "sports_outputs": [
+        "6008513ac6a4a36fe1a9d8b8673f53ea3ff8b428f610e2f7c846fcc0b40a079d",
+        "ab94bdd9b7fb6a87ec1249098f1f5f64f745811699986b5600005ae2b468e68a"
+      ],
+      "real_examples": {
+        "ball": 1,
+        "bat": 1
+      },
+      "stages": [
+        "d0486933b23b914d08bb9fe4a26303803bd084c5760262e0924924f5bf554180",
+        "c2b112a6ba38a7b1a035705b9d259f4394da6b941e5e3c779fb320e030057db2",
+        "6a01e447dd062d47cf7c7022bff3504e68c03cbd4df35b6eb10bcf3c8d73b690"
+      ],
+      "boxes": "21c416059adae5614744aa7b4f0c1859c4d34b0add57032c23f4381f5476dc5e",
+      "person": "be80edbb72b5965d08155df41250541430ba3a9ed5b225823e1cbf5bce7353b8",
+      "pose": "d7e0d0c684d792f97573e57abd72726d327c5b3cdea9f7493c2fca34b05a2e8a",
+      "pose_outputs": "03249753ec64a755d7567fc48d4ef4d9eb2cab58043081fa89b284f486e595b1",
+      "detector_kernels": 2487,
+      "pose_kernels": 68,
+      "with_fp_opcode": 0,
+      "coco_detector": {
+        "predictions": "42394fc9b9b1d1d3a7c97cf701bd6ee146dbbc0d50c5e1c03186370422780126",
+        "boxes": {
+          "37": "d5ffca6cceb518a8c528fe4f18f37d42cb0956f16aff9df0b7f205c86e68322e",
+          "39": "27b2bd0b792e31788b8095593fe0205913d04c154f3ed7971c1f02d4972e19f5"
+        }
+      },
+      "dev": "5186ddda6d8a6f11b216b108e7708feffbb61dd2588aa5607575f3946622c6fc"
+    },
+    "c6d20s1221": {
+      "qms": "00443e64782be74159d5ab6da290efa9df9625b61f34db33f6a1e7dfff370153",
+      "manifest": "bafa47f1fbe231a0255478704ad4d145058d5786a7c9c73fca447f0a062ee7ef",
+      "hashes": {
+        "c6d20s1221": "c074782907c65efeb8efc9d3379368b3648e218a71cf451889eb0d0d485ca2d5",
+        "vh6": "e4b08dcb7d9314b136e0e2fabea09b6514b6bbb0747cb4338f2fdd1eef448b7d",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "sports": "c8d24d6c6dd2ed1bd0e29a3fd5aeb1e761cb31e504c090df80a1868004755b84",
+      "sports_source": "c3405fb5d2716b8ce70f71e6922306400e5fc149a9fc5100ac2ac5b9d5a0997f",
+      "sports_outputs": [
+        "b35d5e0cded0bebf37cac40406497e6bc8703a357eac5366f1f678c270b017cc",
+        "49e55277e461cd04bf7c1f8dcd4e551536a1fbffc62ea8f76afc8870300e5ace"
+      ],
+      "real_examples": {
+        "ball": 1,
+        "bat": 1
+      },
+      "stages": [
+        "cc0b22d8391e2ec3bfc0b920e6710ba903b49f7d59d6f198798da27e964e01cb",
+        "dcadbed21ecc5bddb036cf48a28f5e731d7f6963f25dc2f5c6a8a8f56fd80659",
+        "192e5663ed1820d2e3d91175494b77405fb1a25ca2ec29891eab3e3900a9b5ac"
+      ],
+      "boxes": "9975d8986d242b74ecf5748e5d67cb41a007c4f566cbd5657a70535031aa4214",
+      "person": "df52dc6cf9e5137b43ddba31675e5d4ce5a4d05abf5818c35eb3836f4453a5e9",
+      "pose": "989b32b2a7f85ae8c09c01d1c5e303f1ca2159a4223bac17a5c8fc7365129485",
+      "pose_outputs": "c01c45b6592050e6e926ab073a4dcb6c2cde183f0531866c21481035d699ada0",
+      "detector_kernels": 2487,
+      "pose_kernels": 68,
+      "with_fp_opcode": 0,
+      "coco_detector": {
+        "predictions": "bb25719b8c51804ed31329dae8d50489e6dca25e1dab5339e673633b6c6e883a",
+        "boxes": {
+          "37": "fd4e8c401a6ff241fffd0fe0b925f8b174e7568b5bedd2286487b7790df55fc6",
+          "39": "a6d25d1d6e52b690b588a519f7e813da2720c6e8298401a2309640e06852971d"
+        }
+      },
+      "dev": "baaca5bb430f1e515633325a5ee587d98f5764b56f67bf42817cfadfdb4dd0b4"
+    },
+    "c6d20s1222": {
+      "qms": "8aca9b5dcd49e659bcd5cddb6b1d2f511567613ef613cef7847f44d38178e79c",
+      "manifest": "0f6bba2700329e2331726de0b20fe46dbe437cd86ea715158a692e5925a3e50a",
+      "hashes": {
+        "c6d20s1222": "ef8455c2ba6dd249eed5e38f1aa9b46b12132af3b9b700743ce24b7651761fc4",
+        "vh6": "e4b08dcb7d9314b136e0e2fabea09b6514b6bbb0747cb4338f2fdd1eef448b7d",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "sports": "9f3541bc6f444fd4ed2b42f4f507ab41af7bb7db49436c76d7059f09acf14fed",
+      "sports_source": "c3405fb5d2716b8ce70f71e6922306400e5fc149a9fc5100ac2ac5b9d5a0997f",
+      "sports_outputs": [
+        "a645ded738463279b7c747037b43c7e03609189eeb7a7504d701a8913a0810c8",
+        "94a30725804dc42cf2a3ec106d1845e1f255bc11e356539ad337559d107039f0"
+      ],
+      "real_examples": {
+        "ball": 1,
+        "bat": 1
+      },
+      "stages": [
+        "2a1f761f45074a7ff0f61fbdf4f1b7fb3c4094b92c5ecd029f98b7271474e374",
+        "576959f6bb006a406287b67e24a8ad2cf715547fe9213000da80ee6284164002",
+        "f15d077b53928553451c68d80d780fc89883d83b0c6b12f2f75c906ff9967f41"
+      ],
+      "boxes": "4fae1e77cf7d60fe0890b04ad43ec51dcaf5ddb1101e3e0eb87760e74e80f8d1",
+      "person": "0706fbd1ad8e76acf9795cc3e92e6791096f3c2f740937be063b66082906bad9",
+      "pose": "0dc638f89e2d7c5616a97e353aeb887e6229058828f7d475df5db68e8fbad1a4",
+      "pose_outputs": "e572ef0531c69b81f4cc7539e2a15545844a9a7d9fba6962f24b37739fc9b081",
+      "detector_kernels": 2485,
+      "pose_kernels": 68,
+      "with_fp_opcode": 0,
+      "coco_detector": {
+        "predictions": "7d72424dbb677487deb087900d0b1c09293cf129667cf500dbadb0dfd3a02477",
+        "boxes": {
+          "37": "b26fbfd19d8ed9636dc6486f4032cf39ea5a01fdece8f14bfcde9fb895b42e43",
+          "39": "2a14cc8e1326fc718381ef83d1cdb49c970a8446a3fe0eed2ac60fdbc64def5c"
+        }
+      },
+      "dev": "1831c47c3da9d0c998f9680076af89c078db9bfe400af11d9fc9e90e07db626f"
+    },
+    "c6d20s1223": {
+      "qms": "a2fc963c9693772f73e06757f77efa8848b66af0e42cef75bb521c17aeb91fc3",
+      "manifest": "8c9611810e8fae675dc4ae03392b583506fc1d3ab73aaadb4d1ecfa61afe25d5",
+      "hashes": {
+        "c6d20s1223": "0d16dca7b640d3b958f57769a069c17ecf8deec22c6665f94a54f3a3b4c9cdc4",
+        "vh6": "e4b08dcb7d9314b136e0e2fabea09b6514b6bbb0747cb4338f2fdd1eef448b7d",
+        "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+        "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4"
+      },
+      "sports": "625516eb268f2a86d4c69a3fded34d305e3e39dabcbf69cb7721ef0f49b05cfd",
+      "sports_source": "c3405fb5d2716b8ce70f71e6922306400e5fc149a9fc5100ac2ac5b9d5a0997f",
+      "sports_outputs": [
+        "718f4be383acfa05822f4fcea50790ec6608625d9dd9b4c846f4b8ed48f2dc80",
+        "ef616d70dcbe0b5994c35e9e3a8bb7cba987bd24e4e5d2ad3e636546f785bafe"
+      ],
+      "real_examples": {
+        "ball": 1,
+        "bat": 1
+      },
+      "stages": [
+        "29ffb69aec475bdd46b9c5de8202df414e134496b508506cf1f310d8b94efda8",
+        "5076a8219496914a74e1032d50e3236ee3c22e60597e21beec4477f37e337bfc",
+        "fd00dd7bb3b909894007f4dd3996c5f89c46027cd816caa79227bc00228f535d"
+      ],
+      "boxes": "54ab16aae43effb4b312b63e70c060594634f573042744b3dbd1ea43f7e6ba3c",
+      "person": "40ed2f4ca42d2f585c8240e09220b973744a7efd61e68dfa706ca4a89dd208ab",
+      "pose": "bbb046aa1eeeb7c8ff4293f6f940e2e257638c16a118aa781f39356591b9eafa",
+      "pose_outputs": "f94def329926f3de768deec28bd607c7c49e3e1d4def6af4b3dc9b4ffb67c861",
+      "detector_kernels": 2489,
+      "pose_kernels": 68,
+      "with_fp_opcode": 0,
+      "coco_detector": {
+        "predictions": "5a24387d0b7e4735fe706ad0981dc9b321bb73e7994c528fb5d15e7cc8157139",
+        "boxes": {
+          "37": "4bfad2731e49d5e182d2e5db20d41d0bb4982f1c7931f8d2863691fda916a2a2",
+          "39": "99d465a0606dc4d8680fa1ed5e2dd18d0d247607fdb3e74f974a9310c5b01c8c"
+        }
+      },
+      "dev": "7bc738c16984cda5ff03e90e1b2dd4dd7404084e17e9ce9d39b5c84389f3d8bd"
+    }
+  },
+  "resamples": {
+    "c6ptq-person": "a6ba8908ea6260e0ab8c57d0f0f924e9908ad70ba69a6b1ddbfd0e5117c42dd7",
+    "c6q1221-person": "c23fea5207617111dd684691280e6db0f93a8c9f8713953fad88fe072dff4a26",
+    "c6q1222-person": "cb34a032a5fec9ac60e85f018e132766e1c327dd81e1ffa3015bf3d7ba6aef22",
+    "c6q1223-person": "edb7991f34423cdcdc5eec97a4c4bba1f2cf4b0f36334f7ab05c0486394b44a1",
+    "c6d20s1221-person": "6d91ac810bfabe1724a82a479a97ec653ca63741a588e4f4526e27596284ec8f",
+    "c6d20s1222-person": "4c60918f1b9f0370bcc89bab7bfcdb023a6830919f60a94e25eee726c8e5affb",
+    "c6d20s1223-person": "63899b9ad6f81bb729f355c4c5ce922dc998a59eea01aa695036e4e2f54333f6",
+    "reference-person": "11d3b7a8cc9c5f00b153920edce574863dbf550f7daca74abc11292c44cb01fd",
+    "c6ptq-pose": "471367844eec3353bfa9800e13c2c1e6bd4b507b46c94bb6fd5977da686dd392",
+    "c6q1221-pose": "de31bf2230cdddc474277064f7d39c7c2c473dd4a8b128dc35b608a571674be6",
+    "c6q1222-pose": "5f5212c74de382409f864a79b3821617b889afd0aaf1d939304e2380fe2cbd42",
+    "c6q1223-pose": "3f7ec8dec5fea5a947daf88e0e877ae14e179d3063c99abca47a5d62e74dc179",
+    "c6d20s1221-pose": "ef8aaf86d4013ae99113501b5a0fc9574c8c42c5fcf6116b0f9dc7c12001fe5c",
+    "c6d20s1222-pose": "1d460ddb9a4eec613180352c80baa78a69c99f768e3ddb0fbd55e0936de3be54",
+    "c6d20s1223-pose": "8165d7c5e56228236cb46a0fcef60cdff542e058117ca91a9edaef8b24dd1059",
+    "reference-pose": "cdedded088a4a3a35ec9178d2611a4c4f8a63e2048110e59bef3c57e417ca8ea",
+    "c6ptq-coco_sports": "54b4fb9e3a9435b28fbcbebbcf4dda9490482052ff985bd8cb94d0f6d10aff8d",
+    "c6q1221-coco_sports": "4d85e667e54deef7cda12ab327f1db71484e2605c60118fb3802bc74012ab346",
+    "c6q1222-coco_sports": "ee226039049e2b8e0896feaf4002cd92fe53f0848b1850a22728fb37620c958e",
+    "c6q1223-coco_sports": "6534599555a3ef787c7c151882e87c361dc90e7ac806730dd7f6156b328a229f",
+    "c6d20s1221-coco_sports": "73a8d19be75012e7003b6c0d4f60b0264bf902640d852b01d4a506a34a594564",
+    "c6d20s1222-coco_sports": "458c8b5c8a085db5622fff157b31a13c94fd369fc00718f2890b73eb890c8daf",
+    "c6d20s1223-coco_sports": "5ec41dc534503246e61f43067fd1941187d664702fd50058701b010975b537ac",
+    "c6ptq-bbat": "05a708a4ffdb1562e12186306282ccba42458865a61fd569b316f6ac11c44869",
+    "c6q1221-bbat": "b133646cdc8a762ab10c56a8bcdc5f1da78bfdc7cb60d3eb650c51e93e80aa35",
+    "c6q1222-bbat": "976581509157d43ca4d2d6b93579eec37d65adc4be2e301a63dc9ab331112b3f",
+    "c6q1223-bbat": "2d843942771955ad516bceec0183c057d130b267fb7c1fba04edf3d7db47b10a",
+    "c6d20s1221-bbat": "3cd2bd1915e01e659a1442e1f96cb0a38eb77954e0aafa2901665da2c26f10bc",
+    "c6d20s1222-bbat": "9d788e17aedd2b2f54f827017db64df61f1ba92dca711a872e47b94077630868",
+    "c6d20s1223-bbat": "56259e7439396b9c1adccba5e30e291755b46da25f4ba3bb459cd86e7cbb6f8b"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "PTQ_AP": 70.74078747061321,
+  "final_AP": 70.5326157282152,
+  "AP": 70.62347379165422,
+  "AP50": 87.82620722401481,
+  "AP75": 78.17977513596053,
+  "wrists": 81.57178165975452,
+  "elbows": 83.23005125851121,
+  "arms": 82.43856597284706,
+  "delta_final": 0.09085806343900533,
+  "delta_ptq": -0.11731367895899325,
+  "delta_final_low": -0.07221897752166413,
+  "delta_final_high": 0.15242778361012482,
+  "delta_ptq_low": -0.1728077698435168,
+  "delta_ptq_high": 0.165007759703721,
+  "design": {
+    "base": "91e2abedc3abcc8c938fc44ce6847f9c759b72fc702bddb47a7aef0f30e66170",
+    "detector": "c6ptq",
+    "source": "bstj",
+    "seeds": {
+      "bstj1221": {
+        "epoch": 6,
+        "receipt": "fbd650aa71751a2d75ae4ae95846ebd442300b2c1dea8ff7fcf474744d273f4c",
+        "lr": [
+          0.001,
+          0.00025
+        ]
+      },
+      "bstj1222": {
+        "epoch": 1,
+        "receipt": "a5340254c3865517a46965cedb3ef1d5275de3ef5ee26f471edca89543654b9f",
+        "lr": [
+          0.001,
+          0.00025
+        ]
+      },
+      "bstj1223": {
+        "epoch": 6,
+        "receipt": "6980a53a4536398ea0c6d0c64460a9686529401489a7ad0e3c02e65225db31f9",
+        "lr": [
+          0.001,
+          0.00025
+        ]
+      }
+    },
+    "criterion": "minimum training-split check objective among epochs 1-8 for each seed; same initial state and LR schedule; supplementary only"
+  },
+  "verified_replay": true,
+  "seeds": 3,
+  "images": 5000
+}

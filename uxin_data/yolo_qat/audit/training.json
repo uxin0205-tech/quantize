@@ -1,0 +1,528 @@
+{
+  "protocol": {
+    "system": "6080a77c2f968b1f9a680273a6b7e517f9627758",
+    "source": {
+      "source": "yolo_part/p5_s16/actshape_p5_s16.pt",
+      "source_sha256": "dae2d4953b4fb42f15a4543c84c6e349eb11a31698c4a1dcabe9c91f4f4d0abd",
+      "w8_sha256": "70759d4ad9fbf91237dca445383c6cdae6cdf7f7eb41048aae1c0f9d096eb148",
+      "regions": [
+        "backbone",
+        "neck",
+        "detect",
+        "pose"
+      ]
+    },
+    "bank": {
+      "vp6": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+      "nh5": "4159d3c6532c5f084312d5e9c70be94c15596b5a87522e5d86cf583bfda40809",
+      "vp7": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+      "vh6": "e4b08dcb7d9314b136e0e2fabea09b6514b6bbb0747cb4338f2fdd1eef448b7d"
+    },
+    "ptq_anchor": "97a4c5e2ff041001dc6842c9170bcdfc6c7ec3a13a2fde3adc0f838a9d230fef",
+    "activation": "dynamic grouped A8",
+    "lut": "signed INT16",
+    "rom": {
+      "s16": "29a0717c2b22ae9017e8083f1a0076aabf360e4ba2ab742fe0452d50bda4d2c6",
+      "m04": "dd8676cce88dabd26821141e70f1e6921ebba142161f5e26eaf631d422f50465"
+    },
+    "mamba": "a19ab13732cf2b007e3bae2b8a5ae9a55179c5c989e1ce595050c9c6d72055aa",
+    "method": "person",
+    "selection": {
+      "scores": {
+        "equal": {
+          "1221": 70.5291393965284,
+          "1222": 70.5175603022947,
+          "1223": 70.43078532096827
+        },
+        "crop": {
+          "1221": 70.53613035097077,
+          "1222": 70.50980798762711,
+          "1223": 70.58043543134758
+        },
+        "shuffle": {
+          "1221": 70.53136969249691,
+          "1222": 70.52268292848981,
+          "1223": 70.52423420133319
+        },
+        "scale": {
+          "1221": 70.71855934403003,
+          "1222": 70.4366945265916,
+          "1223": 70.39623058206872
+        },
+        "weight": {
+          "1221": 70.62496522959383,
+          "1222": 70.74442040281482,
+          "1223": 70.79868201094132
+        },
+        "joint": {
+          "1221": 70.7289210556068,
+          "1222": 70.60903104342991,
+          "1223": 70.63828014376419
+        },
+        "person": {
+          "1221": 70.69452429655156,
+          "1222": 71.24443198684816,
+          "1223": 70.39901476812126
+        },
+        "roll": {
+          "1221": 70.53638961616569,
+          "1222": 70.53296204499915,
+          "1223": 70.7813166039644
+        }
+      },
+      "means": {
+        "equal": 70.49249500659712,
+        "crop": 70.54212458998182,
+        "shuffle": 70.52609560743997,
+        "scale": 70.51716148423012,
+        "weight": 70.72268921444999,
+        "joint": 70.65874408093363,
+        "person": 70.77932368384033,
+        "roll": 70.61688942170974
+      },
+      "sha256": "a2d84bc1cf0ca84d495e48f474d478a46a8b1fe8a349c888f87c5252598fcc55"
+    },
+    "previous_recipe": {
+      "arm": "person",
+      "seed": 1221,
+      "cache": "2126c87d4b1525dc759e608713b9fab9fa0bf1cd34bf499b958037c4866a9399",
+      "protocol": "346c82885301e6dde49dbb3773e4cdbd9fc7dcace49cd819197deb8758973f72",
+      "script": "04191a784df23f6e48837987a573b17d67b180c55744cc14ff332a27473b2131",
+      "loader": "5bb8853c4edeabc56252adc66c2efbae8dddebf5ed61bf4b8c5956a27d8fbd88",
+      "epochs": 4,
+      "lr_weight": 0.003,
+      "lr_scale": 0.00075,
+      "s_limit": 0.22314355131420976,
+      "parent": "p6_lsq4_t6_z1fp",
+      "feature_masks": [
+        0.5,
+        0.5
+      ],
+      "wmin": -8,
+      "wmax": 7
+    },
+    "regions": [
+      "backbone",
+      "neck",
+      "detect",
+      "pose"
+    ],
+    "config": {
+      "c6ptq": "vp6_nh5_vp7_vh6",
+      "c6q1221": "vp6_c6q1221_vp7_vh6",
+      "c6q1222": "vp6_c6q1222_vp7_vh6",
+      "c6q1223": "vp6_c6q1223_vp7_vh6"
+    },
+    "teachers": {
+      "6": "vp6_w8_vp7_vh6"
+    },
+    "train_only": "neck matrices, uniform H5 codes and steps",
+    "signed": [
+      -16,
+      15
+    ],
+    "step_bounds": [
+      0.8,
+      1.25
+    ],
+    "masks": [
+      0.5,
+      0.5
+    ],
+    "epochs": 4,
+    "final_checkpoint": "epoch 4 only",
+    "seeds": [
+      1221,
+      1222,
+      1223
+    ],
+    "learning_rates": [
+      0.003,
+      0.00075
+    ],
+    "training_images": {
+      "train": 192,
+      "check": 64
+    },
+    "batch_size": 2,
+    "steps_per_epoch": 101,
+    "split_digest": "2126c87d4b1525dc759e608713b9fab9fa0bf1cd34bf499b958037c4866a9399",
+    "grading": {
+      "views": [
+        "dev"
+      ],
+      "development": [
+        384,
+        600,
+        256
+      ],
+      "formal": [
+        5000,
+        683,
+        408
+      ],
+      "person_threshold": 0.25,
+      "pose": "fixed w6467, batch 1 Joint4",
+      "no_early_selection": true
+    },
+    "code": {
+      "study27/neck.py": "5bb8853c4edeabc56252adc66c2efbae8dddebf5ed61bf4b8c5956a27d8fbd88",
+      "study27/joint.py": "04191a784df23f6e48837987a573b17d67b180c55744cc14ff332a27473b2131",
+      "study27/plan.py": "5a5cc1343a65d38961265abb009f27d1903c40d5a601071b5cc5479ad59c165e",
+      "final06/s16_study.py": "6b20ba53b9eb964cef608958ad16bc8aa42d9fbac0319d9d127c357c23a8bfae",
+      "adaptive/grids.py": "9015beb8a09f2cf8fcd1114399ce5206d76404da61498e025bf1f4287bb532b3",
+      "adaptive/storage.py": "aa11f8ceb8c511b3d5d8ed880bc79ae62d0a3fd199151117e2d39c11c3dd77bc"
+    }
+  },
+  "evaluation": "no-flip",
+  "active_backbone": "C6",
+  "original_rate_plan_sha256": "0b58e0eb79ac293f7017f99cc9222f2e730b50063d9c237af1a7a71be3227153",
+  "active_rate_code_sha256": "cde0993873c68bbd9b10a37ed87e7f6fa9ba10752dd6a7e33ea63f1cf841bfb1",
+  "training_receipt_sha256": "de22682bd2596db02cf5c594ca0f7634a97c585a0307a9c6e42b1fe4682391dc",
+  "split": {
+    "calibration_person": {
+      "n": 128,
+      "common_fit": 1,
+      "common_holdout": 0
+    },
+    "development_person": {
+      "n": 384,
+      "common_fit": 0,
+      "common_holdout": 0
+    },
+    "development_mlb": {
+      "n": 256,
+      "common_fit": 0,
+      "common_holdout": 0
+    },
+    "development_bbat": {
+      "n": 600,
+      "common_fit": 0,
+      "common_holdout": 0
+    },
+    "formal_mlb": {
+      "n": 408,
+      "common_fit": 0,
+      "common_holdout": 0
+    },
+    "formal_bbat": {
+      "n": 683,
+      "common_fit": 0,
+      "common_holdout": 0
+    },
+    "formal_person": {
+      "n": 5000,
+      "common_fit": 0,
+      "common_holdout": 0
+    }
+  },
+  "images": "3f27242e672c7c40e7998c0aef207c2a3fd644df8d389f0186a1e48e649b71c3",
+  "supplements": {
+    "original": "de22682bd2596db02cf5c594ca0f7634a97c585a0307a9c6e42b1fe4682391dc",
+    "trigger": "eb015c518a4522266897edccbde6c9613176b973a3b252178118e7cd8ea8bd27",
+    "change": "Divide both inherited learning rates, all other settings unchanged",
+    "original_rates": [
+      0.003,
+      0.00075
+    ],
+    "divisors": [
+      4,
+      10,
+      20
+    ],
+    "pilot": 1221,
+    "confirmation": [
+      1222,
+      1223
+    ],
+    "criterion": "Smallest mean epoch 4 / epoch 0 person-weighted check NMSE over both backbones, then larger divisor",
+    "train": "63657f530943bfa713ac9b12b35c570ac8ad24f8d9c978c65465b7a193bcec8b",
+    "adapter": "0bcab67fe333380b70c18a27e6ad96287b510bc593ce7f98083485bb9964878f"
+  },
+  "selection": {
+    "protocol": "0b58e0eb79ac293f7017f99cc9222f2e730b50063d9c237af1a7a71be3227153",
+    "sources": {
+      "c6d4s1221": "da6990ad4a21effcc7ab61a420704347151f0b7c8359f756a77c76a44b0c94f7",
+      "c6d10s1221": "fde4c9da1e126669fc25117c4ea10a022f54b917f0560cae25dd661f3d3b53c6",
+      "c6d20s1221": "2979d3c1fdeebbc898a0b76fb04de5d8e69520429c7a7ca2da29a59a2a6183b6"
+    },
+    "scores": {
+      "4": {
+        "C6": 1.6243435641973325,
+        "original_mean": 1.940921614234894
+      },
+      "10": {
+        "C6": 0.8602629358830146,
+        "original_mean": 0.910944154795028
+      },
+      "20": {
+        "C6": 0.8348477422465049,
+        "original_mean": 0.8474892593693173
+      }
+    },
+    "divisor": 20,
+    "rates": [
+      0.00015000000000000001,
+      3.7500000000000003e-05
+    ]
+  },
+  "accepted": "139db40683aec2dcb627a751d9d225832d0399e6f1bdc3efc835cc9e6dad1ea7",
+  "runs": {
+    "c6q1221": {
+      "recipe": {
+        "arm": "person",
+        "seed": 1221,
+        "parent": "vp6_nh5_vp7_vh6",
+        "teacher": "vp6_w8_vp7_vh6",
+        "script": "63657f530943bfa713ac9b12b35c570ac8ad24f8d9c978c65465b7a193bcec8b",
+        "protocol": "de22682bd2596db02cf5c594ca0f7634a97c585a0307a9c6e42b1fe4682391dc",
+        "cache": "30639ef22910a5375b8bd5b57f1312f255b337963a45e30e94e994e2f4c2e31a",
+        "lr_weight": 0.003,
+        "lr_scale": 0.00075,
+        "epochs": 4,
+        "bits": 5,
+        "range": [
+          -16,
+          15
+        ],
+        "latent": [
+          -18,
+          17
+        ],
+        "mask": [
+          0.5,
+          0.5
+        ],
+        "clip": 10.0
+      },
+      "run": "eb015c518a4522266897edccbde6c9613176b973a3b252178118e7cd8ea8bd27",
+      "checks": "4cb67a42821f0da2215c82091847cf605168a8eae6bfe9ed1128c87b3a42544c",
+      "bank": "f0ce49eb88e9213cf95f8071e71e19fff2330a5033d9b50ffa1dd74089d5d053",
+      "raw": "69a43c8eeb89677f675e314decfaa3d0abd11827caaee0fe5254450f1d3bb436"
+    },
+    "c6q1222": {
+      "recipe": {
+        "arm": "person",
+        "seed": 1222,
+        "parent": "vp6_nh5_vp7_vh6",
+        "teacher": "vp6_w8_vp7_vh6",
+        "script": "63657f530943bfa713ac9b12b35c570ac8ad24f8d9c978c65465b7a193bcec8b",
+        "protocol": "de22682bd2596db02cf5c594ca0f7634a97c585a0307a9c6e42b1fe4682391dc",
+        "cache": "30639ef22910a5375b8bd5b57f1312f255b337963a45e30e94e994e2f4c2e31a",
+        "lr_weight": 0.003,
+        "lr_scale": 0.00075,
+        "epochs": 4,
+        "bits": 5,
+        "range": [
+          -16,
+          15
+        ],
+        "latent": [
+          -18,
+          17
+        ],
+        "mask": [
+          0.5,
+          0.5
+        ],
+        "clip": 10.0
+      },
+      "run": "193f872ee5545fd1b42d6aef1cafdcc1a419c92a0ca9a54f0cd2eaaf33131bc4",
+      "checks": "591ddd8586014b6c02db106a8596b16551c09ff75528cb10de956549b3398d6e",
+      "bank": "a38a209caf7a2b97045a9b28b78485a2557bab5f2a787a18b4c9a21f7a8dac03",
+      "raw": "a68f3860237262ea71383f9377c296075760abd8cd07909ab4a79cb6605fd2c4"
+    },
+    "c6q1223": {
+      "recipe": {
+        "arm": "person",
+        "seed": 1223,
+        "parent": "vp6_nh5_vp7_vh6",
+        "teacher": "vp6_w8_vp7_vh6",
+        "script": "63657f530943bfa713ac9b12b35c570ac8ad24f8d9c978c65465b7a193bcec8b",
+        "protocol": "de22682bd2596db02cf5c594ca0f7634a97c585a0307a9c6e42b1fe4682391dc",
+        "cache": "30639ef22910a5375b8bd5b57f1312f255b337963a45e30e94e994e2f4c2e31a",
+        "lr_weight": 0.003,
+        "lr_scale": 0.00075,
+        "epochs": 4,
+        "bits": 5,
+        "range": [
+          -16,
+          15
+        ],
+        "latent": [
+          -18,
+          17
+        ],
+        "mask": [
+          0.5,
+          0.5
+        ],
+        "clip": 10.0
+      },
+      "run": "9a116e354efcdafbae2ee98d4ad1492e8fe752270ee543ca5639e4ca9da25c70",
+      "checks": "02388694dd8554e9bc502948b75fab1a3fce494b6d45ea18fd42db586b9d2aa0",
+      "bank": "d7b4c051121d561de23cd4d95b89053c12dd5f3ae4f026c26b9568fcfbfc3b38",
+      "raw": "39c3dd5eeba17513fa1856f06ee0f9706758019ee146bfbf36a968a3edf3cf13"
+    },
+    "c6d4s1221": {
+      "recipe": {
+        "arm": "person",
+        "seed": 1221,
+        "parent": "vp6_nh5_vp7_vh6",
+        "teacher": "vp6_w8_vp7_vh6",
+        "script": "63657f530943bfa713ac9b12b35c570ac8ad24f8d9c978c65465b7a193bcec8b",
+        "protocol": "de22682bd2596db02cf5c594ca0f7634a97c585a0307a9c6e42b1fe4682391dc",
+        "cache": "30639ef22910a5375b8bd5b57f1312f255b337963a45e30e94e994e2f4c2e31a",
+        "lr_weight": 0.00075,
+        "lr_scale": 0.0001875,
+        "epochs": 4,
+        "bits": 5,
+        "range": [
+          -16,
+          15
+        ],
+        "latent": [
+          -18,
+          17
+        ],
+        "mask": [
+          0.5,
+          0.5
+        ],
+        "clip": 10.0
+      },
+      "run": "da6990ad4a21effcc7ab61a420704347151f0b7c8359f756a77c76a44b0c94f7",
+      "checks": "e54d7b69a9c9c9f16595dd63a747503db615c4365142f3426cfd432f9c104ae1",
+      "bank": "18732587c8c16bc5c2678aa35d8efc98029190afe541af89b1828ff26f9dd2ad",
+      "raw": "62aa1fc019d396a97187b7f1656af71ba32b7ccd398716ce49ebf2798a5c1de1"
+    },
+    "c6d10s1221": {
+      "recipe": {
+        "arm": "person",
+        "seed": 1221,
+        "parent": "vp6_nh5_vp7_vh6",
+        "teacher": "vp6_w8_vp7_vh6",
+        "script": "63657f530943bfa713ac9b12b35c570ac8ad24f8d9c978c65465b7a193bcec8b",
+        "protocol": "de22682bd2596db02cf5c594ca0f7634a97c585a0307a9c6e42b1fe4682391dc",
+        "cache": "30639ef22910a5375b8bd5b57f1312f255b337963a45e30e94e994e2f4c2e31a",
+        "lr_weight": 0.00030000000000000003,
+        "lr_scale": 7.500000000000001e-05,
+        "epochs": 4,
+        "bits": 5,
+        "range": [
+          -16,
+          15
+        ],
+        "latent": [
+          -18,
+          17
+        ],
+        "mask": [
+          0.5,
+          0.5
+        ],
+        "clip": 10.0
+      },
+      "run": "fde4c9da1e126669fc25117c4ea10a022f54b917f0560cae25dd661f3d3b53c6",
+      "checks": "12addede9b27e662c5f406a4eb91621db470ba38ce44d3d61add8e07d460c9be",
+      "bank": "bf315084b759a43a025852dbdac735f182deb0250aa3acf9f7c4d929b3ccd508",
+      "raw": "c5278b859bacee5cbad600fda850cfb9905f0dfd3d858b5dbd6110a4c102a10c"
+    },
+    "c6d20s1221": {
+      "recipe": {
+        "arm": "person",
+        "seed": 1221,
+        "parent": "vp6_nh5_vp7_vh6",
+        "teacher": "vp6_w8_vp7_vh6",
+        "script": "63657f530943bfa713ac9b12b35c570ac8ad24f8d9c978c65465b7a193bcec8b",
+        "protocol": "de22682bd2596db02cf5c594ca0f7634a97c585a0307a9c6e42b1fe4682391dc",
+        "cache": "30639ef22910a5375b8bd5b57f1312f255b337963a45e30e94e994e2f4c2e31a",
+        "lr_weight": 0.00015000000000000001,
+        "lr_scale": 3.7500000000000003e-05,
+        "epochs": 4,
+        "bits": 5,
+        "range": [
+          -16,
+          15
+        ],
+        "latent": [
+          -18,
+          17
+        ],
+        "mask": [
+          0.5,
+          0.5
+        ],
+        "clip": 10.0
+      },
+      "run": "2979d3c1fdeebbc898a0b76fb04de5d8e69520429c7a7ca2da29a59a2a6183b6",
+      "checks": "b02a44ad7999ea7c575e481986384ec631cf3030900e32ba84601fa63792d68a",
+      "bank": "c074782907c65efeb8efc9d3379368b3648e218a71cf451889eb0d0d485ca2d5",
+      "raw": "f608a47394621125634a2d6b6b570f3a78617adaf9d1046031ae0c9625354a89"
+    },
+    "c6d20s1222": {
+      "recipe": {
+        "arm": "person",
+        "seed": 1222,
+        "parent": "vp6_nh5_vp7_vh6",
+        "teacher": "vp6_w8_vp7_vh6",
+        "script": "63657f530943bfa713ac9b12b35c570ac8ad24f8d9c978c65465b7a193bcec8b",
+        "protocol": "de22682bd2596db02cf5c594ca0f7634a97c585a0307a9c6e42b1fe4682391dc",
+        "cache": "30639ef22910a5375b8bd5b57f1312f255b337963a45e30e94e994e2f4c2e31a",
+        "lr_weight": 0.00015000000000000001,
+        "lr_scale": 3.7500000000000003e-05,
+        "epochs": 4,
+        "bits": 5,
+        "range": [
+          -16,
+          15
+        ],
+        "latent": [
+          -18,
+          17
+        ],
+        "mask": [
+          0.5,
+          0.5
+        ],
+        "clip": 10.0
+      },
+      "run": "9a40fd8d59a82116464a873afca7dc75e7dcd2b8d898d9f9f2a5332c444b8e6d",
+      "checks": "e7db0067403b04d37fcd3a99d4228cbecc2d88804398f9d46f9a61bd9018ff01",
+      "bank": "ef8455c2ba6dd249eed5e38f1aa9b46b12132af3b9b700743ce24b7651761fc4",
+      "raw": "b584fe85adb3d34760182586504246dca7690421371defbb6b953dbab9acf676"
+    },
+    "c6d20s1223": {
+      "recipe": {
+        "arm": "person",
+        "seed": 1223,
+        "parent": "vp6_nh5_vp7_vh6",
+        "teacher": "vp6_w8_vp7_vh6",
+        "script": "63657f530943bfa713ac9b12b35c570ac8ad24f8d9c978c65465b7a193bcec8b",
+        "protocol": "de22682bd2596db02cf5c594ca0f7634a97c585a0307a9c6e42b1fe4682391dc",
+        "cache": "30639ef22910a5375b8bd5b57f1312f255b337963a45e30e94e994e2f4c2e31a",
+        "lr_weight": 0.00015000000000000001,
+        "lr_scale": 3.7500000000000003e-05,
+        "epochs": 4,
+        "bits": 5,
+        "range": [
+          -16,
+          15
+        ],
+        "latent": [
+          -18,
+          17
+        ],
+        "mask": [
+          0.5,
+          0.5
+        ],
+        "clip": 10.0
+      },
+      "run": "b7ec4631aba90b3232235d6471294e1344fb57428ebe3473c615beb4cd27611b",
+      "checks": "704109f23a1edf982f55f99aac0d7ecc2b0fd9ad457221f6982b690f0b25a2f0",
+      "bank": "0d16dca7b640d3b958f57769a069c17ecf8deec22c6665f94a54f3a3b4c9cdc4",
+      "raw": "56145c70157eb6c55c2cf8714ac4304e880879469e86819e67b44cf6c0516211"
+    }
+  }
+}

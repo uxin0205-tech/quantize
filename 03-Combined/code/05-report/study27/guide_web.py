@@ -12,10 +12,9 @@ from statistics import mean
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from bs4 import BeautifulSoup
-
 from final06.protocol import ROOT
 
-from .guide import NAMES, ORDER, PROJECT, SITES, chapters
+from .guide import NAMES, ORDER, PROJECT, SITES, chapters, method_label
 from .guide_sheets import matched, training
 from .share import C, M, Y
 
@@ -201,6 +200,7 @@ def controls(area, raw, method_raw):
             "group": tab,
             "records": records,
             "start": START[area],
+            "labels": {key: method_label(area, key) for key in sorted(methods)},
             "methods": {key: r["explanation"] for key, r in sorted(methods.items())},
         },
         ensure_ascii=False,

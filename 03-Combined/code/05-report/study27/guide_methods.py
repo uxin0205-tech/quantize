@@ -4,6 +4,7 @@ from collections import defaultdict
 
 from final06.protocol import ROOT, read, sha
 
+from .guide import method_label
 from .share import SHARE, M, Y, save_table
 
 
@@ -47,7 +48,7 @@ def yolo(k, p):
         what = "連碼表一起更新" if p["optimize_table"] else "保持原有碼表當對照"
         return (
             "碼表再校正",
-            f"從 {p['parent'].upper()} 出發，做 {p['rounds']} 輪特徵校正，{what}。",
+            f"從 {method_label(Y, p['parent'])} 出發，做 {p['rounds']} 輪特徵校正，{what}。",
         )
     if "scale" in p:
         data = {
@@ -64,7 +65,7 @@ def yolo(k, p):
         }[p["scale"]]
         return "輸入特徵校正", data + "。" + grid + "。"
     if "full_feedback" in p:
-        base = p["parent"].upper()
+        base = method_label(Y, p["parent"])
         shape = "非等距" if base[0] in "NAE" else "等距"
         where = "全圖和物體附近各半" if p["localized"] else "全圖"
         return (
@@ -85,7 +86,7 @@ def yolo(k, p):
         action += "，限分類分支"
     return (
         "輸出頭校正",
-        f"從 {p['parent'].upper()} 出發，參考 W8 的{mode}，以 {pct(p['fraction'])} 的修正強度{action}。",
+        f"從 {method_label(Y, p['parent'])} 出發，參考 W8 的{mode}，以 {pct(p['fraction'])} 的修正強度{action}。",
     )
 
 

@@ -1,0 +1,236 @@
+{
+  "model": "s16",
+  "view": "dev",
+  "metric": "bbox AP50:95 x 100",
+  "activation": "original dynamic grouped A8, full fixed-point boundaries",
+  "design_sha256": "4fec8c28a78a95e7d8fa83fe976749f5792c477c2d0cf4507f33b78cdf1b24ac",
+  "other_regions_w8_sha256": "70759d4ad9fbf91237dca445383c6cdae6cdf7f7eb41048aae1c0f9d096eb148",
+  "data": {
+    "bbat": 600,
+    "bbat_ids": "b32d5932cf5869bf821f4b4045a6a999d798f0482ce722d953f0f55299272bb3",
+    "person": 384,
+    "person_ids": "b2c8c77007d1fd15c972e27d35e808a44549f417e3ef355e07489002d449ff60",
+    "person_annotations": 827,
+    "source_sha256": "610fce4944abdeb15354cc765333805529359d12d88f2f711393ca586901d01d",
+    "mlb": 256,
+    "mlb_ids": "dcb275b06f6181446947cea49d4868e505d3c4ea2e8974ef50b23bef73057957"
+  },
+  "ternary_selection": {
+    "prior_pool": [
+      "exact",
+      "paper",
+      "filter",
+      "group",
+      "aware"
+    ],
+    "prior_best": "aware",
+    "packed_3b": {
+      "baware3": {
+        "name": "Aware",
+        "score": 99.38973855300696,
+        "model_bytes": 14709480,
+        "dev": {
+          "loss": 102.9735269514048,
+          "raw_sha256": "43e5cea47dec867424ed34f6e296bdc5af99711e501a0535c086bed6198f4999"
+        },
+        "mirror": {
+          "loss": 92.73413152741095,
+          "raw_sha256": "bdd4f6bcdd80119acba9af9214eaedf992c02cb1c19895f6b74a00d25f337eb2"
+        }
+      },
+      "btrif3": {
+        "name": "Tri+",
+        "score": 90.02378790004656,
+        "model_bytes": 14709479,
+        "dev": {
+          "loss": 93.53571958158616,
+          "raw_sha256": "be88dc75c6490f910d28024b5aa4e7d3d35cdfd725770582e067aed19291da6e"
+        },
+        "mirror": {
+          "loss": 83.50162906290157,
+          "raw_sha256": "d67422b242f966b386a1d8dd305482946594589750de04a7ed6c5f615fe91ee5"
+        }
+      }
+    },
+    "selected": "Tri+"
+  },
+  "check_codes": {
+    "ternary_codes": [
+      -1,
+      0,
+      1
+    ]
+  },
+  "results": [
+    {
+      "run": "vn7",
+      "path": ".work/quantize/runs/final06/stepwise/dev/n7_w8_w8_w8.json",
+      "raw_sha256": "73e718c871cd7f2bc419f0cf1db87793e3def14bcb87d4de6799be11b3ca9fc6",
+      "weights_sha256": "d61ce821bef4e96fb6c11e698444446b9a96826909a083e052ec7aa90edeac04",
+      "one_class_sha256": "6a1cc48b71bd77e1fa88606a8738b14ec18c392c854bfc0cc20d6ad0f74f86bd",
+      "person_AP": 60.66874061025816,
+      "ball_AP": 68.83996789236839,
+      "bat_AP": 79.51679301866675
+    },
+    {
+      "run": "vn6",
+      "path": ".work/quantize/runs/final06/stepwise/dev/n6_w8_w8_w8.json",
+      "raw_sha256": "ff23ae0012a02aa2cec12215a5032d4f609902525f9f27d55e9e27c575486cf8",
+      "weights_sha256": "7026aafed17c616f4d7be4f7ef8304302ab117400cef32e9c15e8c9638c73ea9",
+      "one_class_sha256": "22444122b6e5d1bf4ef99c8d6848c8819bb3209db0d3ed6309e8ab992d0d904c",
+      "person_AP": 60.27085708843085,
+      "ball_AP": 68.0502824665297,
+      "bat_AP": 80.30214927604257
+    },
+    {
+      "run": "vn5",
+      "path": ".work/quantize/runs/final06/stepwise/dev/n5_w8_w8_w8.json",
+      "raw_sha256": "dda53ef8bb4c5ecaff26078e23c231cc4be564a0ce797bcd3fcaef2fd3246e1e",
+      "weights_sha256": "d4d79cfd1c3c678cee20162e7cae50ad76f10b665c737b5359ecf29bbe4038ce",
+      "one_class_sha256": "80147609a6af31b33c1bcffc2b263289fb18c1f833d07728d7160a8c4949c032",
+      "person_AP": 60.197102621511114,
+      "ball_AP": 66.93737148006889,
+      "bat_AP": 79.18989484590108
+    },
+    {
+      "run": "vn4",
+      "path": ".work/quantize/runs/final06/stepwise/dev/n4_w8_w8_w8.json",
+      "raw_sha256": "a209c8f403d51b93ea2c0d17d4a385a69f3aee38f09b434c74216d1a154f83d1",
+      "weights_sha256": "d038a412a0d645115ac6f0426ed830e2dd6df82ee0ae01d3114720ca66fa553e",
+      "one_class_sha256": "8b858c1a1dfb8fd33880ec9581603a7178297bac169612ccdf94e33887b22724",
+      "person_AP": 59.27380995557051,
+      "ball_AP": 66.2201105065446,
+      "bat_AP": 77.89218508372407
+    },
+    {
+      "run": "vp7",
+      "path": ".work/quantize/runs/final06/stepwise/dev/p7_w8_w8_w8.json",
+      "raw_sha256": "57be5da31bf0612562cc00d6b2b3a5d55ab26fe47ef8e8df85f8d4a554f2c3e2",
+      "weights_sha256": "d4a121a0d1e5ad8d8f2b72dda2c47a94031f0cb5d895f5ca694aec938a2389d4",
+      "one_class_sha256": "bddd4cdacb0f1abf008b24248dbcdd216c0d6121474d8b18c6651cf06c66ac77",
+      "person_AP": 60.592524064106826,
+      "ball_AP": 68.20234835619866,
+      "bat_AP": 79.4489271727872
+    },
+    {
+      "run": "vp6",
+      "path": ".work/quantize/runs/final06/stepwise/dev/p6_w8_w8_w8.json",
+      "raw_sha256": "b695dd5b9ec23c35e1a7be64cb327efc20b06a2980d6373c312cd043dc265662",
+      "weights_sha256": "dabf403eb347a074dd9eb5ea6b40b351f2824cf82857da6bde9e828211f019ea",
+      "one_class_sha256": "bd3c548b31f9da5f61695dc96701e270c45420b230ca45e25da2a6890902853e",
+      "person_AP": 60.22213912268175,
+      "ball_AP": 68.19190659804457,
+      "bat_AP": 80.12769686019722
+    },
+    {
+      "run": "vp5",
+      "path": ".work/quantize/runs/final06/stepwise/dev/p5_w8_w8_w8.json",
+      "raw_sha256": "bc922a0193d97eef26d4f1c184d806070b45a5d623467c8719d630fc8e81c437",
+      "weights_sha256": "87d3e562f253c10f225fdf3189a5b8eb73ac672af543299b5f861f9281fce1cc",
+      "one_class_sha256": "28e1810a4ce94ed520201888b29e484400dce9af67785a1ca20c678930e49f97",
+      "person_AP": 60.18163129729233,
+      "ball_AP": 67.37876933323122,
+      "bat_AP": 80.15900531455758
+    },
+    {
+      "run": "vp4",
+      "path": ".work/quantize/runs/final06/stepwise/dev/p4_w8_w8_w8.json",
+      "raw_sha256": "f0c41e52cbd76ed034a3987d9e943e79644508f515be700f669ab094eb2b482f",
+      "weights_sha256": "d1aa7340837c4d4c0e3e9c5e3430bd0b9402843be90a3555970672037f8b9ef1",
+      "one_class_sha256": "4ce565e5fdc10e0c3fe1c59b89a9635a8e7ed86b698049318d55a58abde557da",
+      "person_AP": 58.93906153697173,
+      "ball_AP": 63.47418190770481,
+      "bat_AP": 79.21823953930016
+    },
+    {
+      "run": "blsq7",
+      "path": ".work/backbone_ap/blsq7-dev.json",
+      "raw_sha256": "013bde2887e7f63bc6d3ac0dea5d909996313ff7959954a157116db3c6534875",
+      "weights_sha256": "d227b89f69239ccbb4288298f8a67b8b69733ed18ae17ce3b144593434577e3e",
+      "one_class_sha256": "02163a10b2c76014eacdb7ad464bda5f21afe9508a13c15940456f62c8999a4e",
+      "person_AP": 60.231220027984456,
+      "ball_AP": 68.5636937355668,
+      "bat_AP": 79.65850520625219
+    },
+    {
+      "run": "blsq6",
+      "path": ".work/backbone_ap/blsq6-dev.json",
+      "raw_sha256": "c905faff89490eb4b775920d8e6ffb5860bcec1bb5b2721d6e697badefff3d60",
+      "weights_sha256": "0576f76ce81dcb53ff7cdb70118baf0164f80290f51a1e0277ac2c1e7277f661",
+      "one_class_sha256": "290b537b3a65172edc703c7ca13b0313d2849feca70fbb8c74fa59b3fee51e49",
+      "person_AP": 60.29263269641271,
+      "ball_AP": 67.93125958138509,
+      "bat_AP": 79.46271396188833
+    },
+    {
+      "run": "vlsq5",
+      "path": ".work/quantize/runs/final06/stepwise/dev/lsq5_w8_w8_w8.json",
+      "raw_sha256": "d25375e19e615a94b28016ce673b84a001cf3d5c33092928ca447c5c5af0fa7c",
+      "weights_sha256": "3736c67f4f0a419b97dddbab49322aa542a03388ad8f9478079fb5fc255e49ae",
+      "one_class_sha256": "857392dfa001cc9c8e57efc63388760343e009eba3ad0d8a9ae068265f1e7637",
+      "person_AP": 56.95023898901521,
+      "ball_AP": 61.79076259264181,
+      "bat_AP": 77.50410448386415
+    },
+    {
+      "run": "vlsq4",
+      "path": ".work/quantize/runs/final06/stepwise/dev/lsq4_w8_w8_w8.json",
+      "raw_sha256": "17f00d80dcac5544067376b9fc86b93f91a3f7698d32b512d25e980dd5817af5",
+      "weights_sha256": "6133f6d5f29fd5a139e94a401f51a660f8f2e9a377ee25b3790bd2bf1600ea85",
+      "one_class_sha256": "25f75705a9f9c235163c0d14c48e55c76311e5c12789a4f3798347801ab73f07",
+      "person_AP": 50.604046558655,
+      "ball_AP": 54.662240964288344,
+      "bat_AP": 70.90208441372752
+    },
+    {
+      "run": "vw7",
+      "path": ".work/quantize/runs/final06/stepwise/dev/w7_w8_w8_w8.json",
+      "raw_sha256": "5d00b5729ffeac3fc9d05a3097520d364e05a966854536881c34fb2c9cc7f956",
+      "weights_sha256": "90b0f9b2b7d5e8a00f476a2e74daa7910cd4bbe3dc33b9cfb57dbd699222a146",
+      "one_class_sha256": "2b8c4830bafd829f46aa260cd77115144a493133dad10304e68cb9ba338d841b",
+      "person_AP": 60.40618812336108,
+      "ball_AP": 68.13872902271363,
+      "bat_AP": 79.24332036202101
+    },
+    {
+      "run": "vw6",
+      "path": ".work/quantize/runs/final06/stepwise/dev/w6_w8_w8_w8.json",
+      "raw_sha256": "725e45739f0a6fe241a19e44286bd1f7990ecb0842b0662a8d1bef569766083e",
+      "weights_sha256": "4619e6395b2b20aaf3df7fa2a5848ffcbdbc6f4650dee0439d4f8fa6e6211399",
+      "one_class_sha256": "4ab030e43885d70253041c691b38e3d845bf4689fd362afd0ae9ef05b370f9a1",
+      "person_AP": 59.90531499932109,
+      "ball_AP": 68.16753602691071,
+      "bat_AP": 79.69410717450019
+    },
+    {
+      "run": "vw5",
+      "path": ".work/quantize/runs/final06/stepwise/dev/w5_w8_w8_w8.json",
+      "raw_sha256": "9c616038c2d703b1f0f17915376162a11f677cc4f0f157f3d7eb6fcd91171021",
+      "weights_sha256": "6418e21ca5e5a1606ed1bd1230afb036ae81db2755a5f3811ea58055bd542bdc",
+      "one_class_sha256": "ecd9900ba544b838ef4fa857923b43265a88306495ec01559b0062965b5a0a70",
+      "person_AP": 57.44827029573438,
+      "ball_AP": 63.06172987314472,
+      "bat_AP": 76.9156022396236
+    },
+    {
+      "run": "vw4",
+      "path": ".work/quantize/runs/final06/stepwise/dev/w4_w8_w8_w8.json",
+      "raw_sha256": "2b74bbcb498fa0e33239021ab51d0416bf078e1002df55acbf9f3224ab13861e",
+      "weights_sha256": "60d8194b84118102576c2dff4a8b85b5c2a4245abdb762ad5cc408cf246803f7",
+      "one_class_sha256": "f3fb2625dcdace9f7c053d8126e564a090e5fba6ca8cc6d188e15152ffa50f48",
+      "person_AP": 50.96322516781843,
+      "ball_AP": 55.43129693086066,
+      "bat_AP": 70.3114466786716
+    },
+    {
+      "run": "btrif3",
+      "path": ".work/backbone_ap/btrif3-dev.json",
+      "raw_sha256": "be88dc75c6490f910d28024b5aa4e7d3d35cdfd725770582e067aed19291da6e",
+      "weights_sha256": "289d17b5d688f94e8c2efc28f4b4accad82bb9e55d630255df2c37f465fb1f9d",
+      "one_class_sha256": "c7ef33acddf4ab1723124f8ecb52294b465df7feec7c3a31f88f5afca70bb095",
+      "person_AP": 3.6001813659773534,
+      "ball_AP": 12.267286548767949,
+      "bat_AP": 6.070511640766061
+    }
+  ]
+}

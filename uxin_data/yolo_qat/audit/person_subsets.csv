@@ -1,0 +1,2 @@
+﻿run,evaluation,split,images,subset_size,draws,sampling,seed,person_threshold,full_AP,p025,median,p975,count_AP_ge_60,dev_train2017_AP,matches_SHA256
+c6ptq,no-flip,val2017,5000,384,10000,without replacement within each draw,1219,0.25,57.66611791234853,54.0255274491207,57.82485046810662,61.65778242070634,1317,60.735494355799844,87f991f55201abd9e509515d1e621141129deceef1f83655ea29842c7c78dbbb
